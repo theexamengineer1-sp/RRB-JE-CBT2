@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grinding &amp; Finishing Smart MCQ Set 2 – Wheel Marking, Selection &amp; Maintenance | THE EXAM ENGINEER</title>
+<style>
+:root{
+  --navy:#12306b; --navy-deep:#0c2350; --orange:#f07f1a;
+  --bg:#f3f6fb; --card:#ffffff; --text:#16213a; --muted:#5b6782;
+  --line:#d9e0ec; --opt:#f7f9fd; --opt-hover:#eaf0fa;
+  --ok:#17803d; --ok-bg:#e6f6ec; --bad:#c0272d; --bad-bg:#fdecec;
+  --ex-bg:#fff7ee; --ex-line:#f3c58f; --chip:#e9eef8;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --navy:#2b4f9a; --navy-deep:#16264a; --orange:#ff9a3d;
+    --bg:#0f1524; --card:#18213a; --text:#e8edf8; --muted:#a3aec6;
+    --line:#2c3857; --opt:#1e2944; --opt-hover:#26345a;
+    --ok:#4cd17e; --ok-bg:#163a26; --bad:#ff6b70; --bad-bg:#3d1a1e;
+    --ex-bg:#2a2216; --ex-line:#6b4b22; --chip:#25304d;
+    color-scheme: dark;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:"Segoe UI","Noto Sans","Nirmala UI","Mangal",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  line-height:1.6;font-size:16px}
+header{background:var(--navy-deep);color:#fff;padding:22px 16px 18px}
+.wrap{max-width:860px;margin:0 auto}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand a{color:var(--orange);font-weight:700;text-decoration:none}
+.brand a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.channel{font-weight:800;letter-spacing:.5px}
+h1{margin:14px 0 4px;font-size:clamp(1.4rem,4.5vw,2rem);line-height:1.2}
+.sub{margin:0;color:#c9d5ee;font-size:.95rem}
+.rules{margin-top:10px;font-size:.88rem;color:#c9d5ee}
+.bar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:3px solid var(--orange);
+  box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 16px}
+.seg{display:inline-flex;border:2px solid var(--navy);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:transparent;color:var(--text);padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.stats{display:flex;gap:12px;flex-wrap:wrap;font-size:.9rem;font-weight:600}
+.stats .c{color:var(--ok)} .stats .w{color:var(--bad)} .stats .s{color:var(--orange)}
+.tools button{border:1px solid var(--line);background:var(--opt);color:var(--text);border-radius:8px;
+  padding:6px 10px;font:inherit;font-size:.85rem;cursor:pointer}
+.tools button:hover{background:var(--opt-hover)}
+button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+main{padding:18px 16px 40px}
+.q{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--navy);
+  border-radius:10px;padding:16px 16px 14px;margin:0 0 16px}
+.qhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.qno{font-weight:800;color:var(--navy)}
+@media (prefers-color-scheme: dark){.qno{color:#8fb0f5}}
+.chip{background:var(--chip);color:var(--muted);font-size:.75rem;font-weight:700;padding:2px 9px;border-radius:999px}
+.chip.lv-t{background:var(--bad-bg);color:var(--bad)}
+.chip.lv-h{background:var(--ex-bg);color:var(--orange)}
+.qtext{font-weight:600;margin:4px 0 12px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;border:1.5px solid var(--line);
+  background:var(--opt);color:var(--text);border-radius:8px;padding:9px 12px;font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){background:var(--opt-hover)}
+.opt:disabled{cursor:default}
+.opt .l{font-weight:800;min-width:1.8em;color:var(--muted)}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.opt.right .l{color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt.wrong .l{color:var(--bad)}
+.opt.sel{border-color:var(--navy);background:var(--opt-hover);box-shadow:inset 0 0 0 1px var(--navy)}
+.opt.sel .l{color:var(--navy)}
+@media (prefers-color-scheme: dark){.opt.sel .l{color:#8fb0f5}.opt.sel{border-color:#8fb0f5;box-shadow:inset 0 0 0 1px #8fb0f5}}
+.timer{font-variant-numeric:tabular-nums;font-weight:800}
+.timer.low{color:var(--bad)}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+.tools button.primary{background:var(--orange);border-color:var(--orange);color:#fff;font-weight:700}
+.tools button.primary:hover{filter:brightness(1.05);background:var(--orange)}
+.hidden{display:none !important}
+.result{background:var(--card);border:2px solid var(--orange);border-radius:12px;padding:16px;margin-bottom:18px}
+.result h2{margin:0 0 10px;font-size:1.2rem;color:var(--orange)}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.rgrid div{background:var(--opt);border-radius:8px;padding:8px 10px}
+.rgrid b{display:block;font-size:1.3rem}
+.result p{margin:10px 0 0;color:var(--muted);font-size:.9rem}
+.start{position:fixed;inset:0;z-index:20;background:rgba(8,18,40,.78);display:flex;align-items:center;justify-content:center;padding:16px}
+.start .card{background:var(--card);color:var(--text);border-top:6px solid var(--orange);border-radius:14px;max-width:440px;width:100%;padding:22px 20px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.start h2{margin:0 0 6px;font-size:1.3rem;color:var(--navy)}
+@media (prefers-color-scheme: dark){.start h2{color:#8fb0f5}}
+.start p{margin:0 0 16px;color:var(--muted);font-size:.92rem}
+.start .big{display:block;width:100%;margin:10px 0;padding:14px;border-radius:10px;font:inherit;font-size:1.05rem;font-weight:800;cursor:pointer;border:2px solid var(--navy);background:var(--opt);color:var(--text)}
+.start .big.primary{background:var(--orange);border-color:var(--orange);color:#fff}
+.start .big small{display:block;font-weight:500;font-size:.82rem;opacity:.9;margin-top:2px}
+.start .seg{margin-top:10px}
+.ex{margin-top:12px;background:var(--ex-bg);border:1px solid var(--ex-line);border-radius:8px;padding:12px 14px;font-size:.95rem}
+.ex .ans{font-weight:800;color:var(--ok);margin-bottom:4px}
+.ex .verdict-bad{color:var(--bad)}
+.sec{margin:24px 0 12px;font-weight:800;color:var(--orange);font-size:1.05rem;border-bottom:2px solid var(--line);padding-bottom:4px}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:10px 16px 30px}
+footer a{color:var(--orange)}
+@media (prefers-reduced-motion: no-preference){.ex{animation:show .25s ease-out}
+  @keyframes show{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<div class="start" id="start" role="dialog" aria-modal="true" aria-labelledby="stTitle">
+  <div class="card">
+    <h2 id="stTitle"></h2>
+    <p id="stSub"></p>
+    <button class="big primary" id="stTest"></button>
+    <button class="big" id="stPrac"></button>
+    <div class="seg" role="group" aria-label="Language">
+      <button id="stEn" aria-pressed="true">English</button>
+      <button id="stHi" aria-pressed="false">हिंदी</button>
+    </div>
+  </div>
+</div>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <span class="channel">THE EXAM ENGINEER</span>
+      <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a>
+    </div>
+    <h1 id="title"></h1>
+    <p class="sub" id="subtitle"></p>
+    <p class="rules" id="rules"></p>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="seg" role="group" aria-label="Language">
+      <button id="bEn" aria-pressed="true">English</button>
+      <button id="bHi" aria-pressed="false">हिंदी</button>
+    </div>
+    <div class="seg" role="group" aria-label="Mode">
+      <button id="mTest" aria-pressed="true"></button>
+      <button id="mPrac" aria-pressed="false"></button>
+    </div>
+    <div class="stats" aria-live="polite">
+      <span class="timer" id="timer"></span>
+      <span id="sAtt"></span><span class="c" id="sC"></span><span class="w" id="sW"></span><span class="s" id="sS"></span>
+    </div>
+    <div class="tools">
+      <button id="bSubmit" class="primary"></button>
+      <button id="bShow"></button>
+      <button id="bReset"></button>
+    </div>
+  </div>
+</div>
+
+<main><div class="wrap"><div id="result"></div><div id="list"></div></div></main>
+
+<footer>
+  <div id="foot"></div>
+  <div>© 2026 THE EXAM ENGINEER · <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a> · theexamengineer1@gmail.com</div>
+  <div>SSC JE AIR 14 · RRB JE 2025 (DMS)</div>
+</footer>
+
+<script>
+const UI = {
+  en:{title:"Grinding & Finishing Smart MCQ – Set 2",
+      sub:"Wheel Marking, Selection & Maintenance · RRB JE CBT-2 (Mechanical & Allied) · RRB JE PYQ based",
+      rules:"25 questions · 20 minutes (RRB CBT-2 pace: 150 Qs in 120 min) · +1 correct, −1/3 wrong",
+      stT:"Start Test",stTs:"20 minutes · timer · submit · full result",stP:"Practice Mode",stPs:"no timer · answer and explanation instantly",stSub:"Choose how you want to attempt this set",
+      rulesP:"Practice mode · no timer · tap an option to see the answer with full explanation instantly",
+      test:"Test",prac:"Practice",submit:"Submit test",time:"Time left",
+      cSub:"Submit the test now? You cannot change answers after submitting.",
+      cMode:"Switching mode will reset your current attempt. Continue?",
+      res:"Your result",un:"Not attempted",taken:"Time taken",acc:"Accuracy",auto:"Time over – test submitted automatically.",
+      resNote:"Answers and full explanations are now shown below each question. Read the explanation of every wrong and unattempted question.",
+      att:"Attempted",c:"Correct",w:"Wrong",s:"Score",show:"Show all answers",hide:"Hide unattempted answers",reset:"Reset",
+      ans:"Correct answer",yours:"Your answer is wrong.",right:"Your answer is correct.",num:"Simple numericals",
+      lv:{e:"Easy",p:"PYQ level",h:"Higher",t:"Tough"},
+      foot:"Original work, free for personal study. Share as it is with the channel link – no re-branding."},
+  hi:{title:"ग्राइंडिंग एवं फ़िनिशिंग स्मार्ट MCQ – सेट 2",
+      sub:"पहिए की मार्किंग, चयन एवं रखरखाव · RRB JE CBT-2 (मैकेनिकल एवं संबद्ध) · RRB JE PYQ आधारित",
+      rules:"25 प्रश्न · 20 मिनट (RRB CBT-2 गति: 120 मिनट में 150 प्रश्न) · सही +1, गलत −1/3",
+      stT:"टेस्ट शुरू करें",stTs:"20 मिनट · टाइमर · सबमिट · पूरा परिणाम",stP:"प्रैक्टिस मोड",stPs:"कोई टाइमर नहीं · उत्तर व व्याख्या तुरंत",stSub:"यह सेट कैसे हल करना है, चुनें",
+      rulesP:"प्रैक्टिस मोड · कोई टाइमर नहीं · विकल्प पर टैप करें, उत्तर और पूरी व्याख्या तुरंत दिखेगी",
+      test:"टेस्ट",prac:"प्रैक्टिस",submit:"टेस्ट सबमिट करें",time:"शेष समय",
+      cSub:"क्या अभी टेस्ट सबमिट करें? सबमिट के बाद उत्तर नहीं बदल सकेंगे।",
+      cMode:"मोड बदलने पर आपका वर्तमान प्रयास रीसेट हो जाएगा। जारी रखें?",
+      res:"आपका परिणाम",un:"बिना प्रयास",taken:"लिया गया समय",acc:"सटीकता",auto:"समय समाप्त – टेस्ट स्वतः सबमिट हो गया।",
+      resNote:"अब हर प्रश्न के नीचे उत्तर और पूरी व्याख्या दिख रही है। हर गलत और बिना प्रयास वाले प्रश्न की व्याख्या ज़रूर पढ़ें।",
+      att:"प्रयास",c:"सही",w:"गलत",s:"स्कोर",show:"सभी उत्तर दिखाएँ",hide:"बिना प्रयास वाले उत्तर छिपाएँ",reset:"रीसेट",
+      ans:"सही उत्तर",yours:"आपका उत्तर गलत है।",right:"आपका उत्तर सही है।",num:"सरल न्यूमेरिकल",
+      lv:{e:"आसान",p:"PYQ स्तर",h:"उच्च",t:"कठिन"},
+      foot:"मौलिक कार्य, व्यक्तिगत अध्ययन हेतु निःशुल्क। चैनल लिंक सहित जैसा है वैसा ही शेयर करें – री-ब्रांडिंग नहीं।"}
+};
+
+const Q = [
+/* 1 */ {ans:2, lv:"e", tag:{en:"Wheel marking",hi:"पहिए की मार्किंग"},
+en:{q:"In the wheel marking \"A 46 K 8 V\", the letter K stands for:",
+o:["abrasive type","grain size","grade","bond"],
+e:"Standard (IS) order of wheel marking: <b>abrasive – grain size – grade – structure – bond</b> (plus maker's prefix and suffix) (RRB-CBT2 Apr'25-I).<br>In <b>A 46 K 8 V</b>: A = aluminium oxide (abrasive) · 46 = grain size (medium) · <b>K = grade</b> (hardness of the wheel, medium range) · 8 = structure · V = vitrified bond.<br><b>Why not the others:</b> (a) abrasive is the first letter (A); (b) grain size is the first number (46); (d) bond is the last letter (V).<br><b>Grade letters:</b> A–H soft · I–P medium · Q–Z hard (RRB-CBT2 2019; Old Railway JE/SSE).<br><b>PYQ:</b> 'in A-48-L-7-V-25, L stands for → grade' (RRB-CBT2 Apr'25-I)."},
+hi:{q:"पहिए की मार्किंग \"A 46 K 8 V\" में अक्षर K दर्शाता है:",
+o:["अपघर्षक का प्रकार","ग्रेन साइज़","ग्रेड","बॉन्ड"],
+e:"पहिए की मार्किंग का मानक (IS) क्रम: <b>अपघर्षक – ग्रेन साइज़ – ग्रेड – स्ट्रक्चर – बॉन्ड</b> (साथ में निर्माता का उपसर्ग व प्रत्यय) (RRB-CBT2 Apr'25-I)।<br><b>A 46 K 8 V</b> में: A = एल्युमिनियम ऑक्साइड (अपघर्षक) · 46 = ग्रेन साइज़ (मध्यम) · <b>K = ग्रेड</b> (पहिए की कठोरता, मध्यम सीमा) · 8 = स्ट्रक्चर · V = विट्रिफ़ाइड बॉन्ड।<br><b>अन्य क्यों नहीं:</b> (a) अपघर्षक पहला अक्षर (A) है; (b) ग्रेन साइज़ पहली संख्या (46) है; (d) बॉन्ड अंतिम अक्षर (V) है।<br><b>ग्रेड अक्षर:</b> A–H नरम · I–P मध्यम · Q–Z कठोर (RRB-CBT2 2019; पुराना रेलवे JE/SSE)।<br><b>PYQ:</b> 'A-48-L-7-V-25 में L दर्शाता है → ग्रेड' (RRB-CBT2 Apr'25-I)।"}},
+
+/* 2 */ {ans:2, lv:"p", tag:{en:"Wheel marking",hi:"पहिए की मार्किंग"},
+en:{q:"In the marking \"51 A 60 L 7 V 25\", the number that shows the structure is:",
+o:["51","60","7","25"],
+e:"Read the code in IS order: <b>51</b> = maker's prefix (exact type of abrasive) · <b>A</b> = aluminium oxide · <b>60</b> = grain size · <b>L</b> = grade · <b>7</b> = <b>structure</b> · <b>V</b> = vitrified bond · <b>25</b> = maker's own record mark (suffix).<br>So the structure number is <b>7</b> – a fairly dense spacing.<br><b>Why not the others:</b> (a) 51 is the manufacturer's prefix; (b) 60 is grain size (medium-fine); (d) 25 is the manufacturer's suffix.<br><b>Structure scale:</b> 1–8 dense (close spacing – finishing), 9–15 and above open (wide spacing – rough work, soft metals) (Old Railway JE/SSE; RRB-CBT2 2019: 12 = open).<br><b>TRAP:</b> grade is a <b>letter</b>, structure is a <b>number</b> after the grade."},
+hi:{q:"मार्किंग \"51 A 60 L 7 V 25\" में स्ट्रक्चर दर्शाने वाली संख्या है:",
+o:["51","60","7","25"],
+e:"कोड को IS क्रम में पढ़ें: <b>51</b> = निर्माता का उपसर्ग (अपघर्षक का सटीक प्रकार) · <b>A</b> = एल्युमिनियम ऑक्साइड · <b>60</b> = ग्रेन साइज़ · <b>L</b> = ग्रेड · <b>7</b> = <b>स्ट्रक्चर</b> · <b>V</b> = विट्रिफ़ाइड बॉन्ड · <b>25</b> = निर्माता का अपना रिकॉर्ड चिह्न (प्रत्यय)।<br>अतः स्ट्रक्चर संख्या <b>7</b> है – काफ़ी घनी दूरी।<br><b>अन्य क्यों नहीं:</b> (a) 51 निर्माता का उपसर्ग है; (b) 60 ग्रेन साइज़ (मध्यम-महीन) है; (d) 25 निर्माता का प्रत्यय है।<br><b>स्ट्रक्चर स्केल:</b> 1–8 घना (पास-पास कण – फ़िनिशिंग), 9–15 व ऊपर खुला (दूर-दूर कण – रफ़ कार्य, नरम धातु) (पुराना रेलवे JE/SSE; RRB-CBT2 2019: 12 = खुला)।<br><b>चाल:</b> ग्रेड <b>अक्षर</b> है, स्ट्रक्चर ग्रेड के बाद आने वाली <b>संख्या</b> है।"}},
+
+/* 3 */ {ans:3, lv:"p", tag:{en:"Grade",hi:"ग्रेड"},
+en:{q:"The \"grade\" of a grinding wheel refers to the:",
+o:["hardness of the abrasive grain","size of the abrasive grain","spacing between the grains","grip of the bond on the grains"],
+e:"<b>Grade</b> = the <b>hardness of the wheel</b>, meaning the <b>strength with which the bond holds the abrasive grains</b> (Old Railway JE/SSE). A 'hard' wheel holds its grits firmly; a 'soft' wheel releases them easily. It is shown by letters A (softest) to Z (hardest).<br><b>Why not the others:</b> (a) the hardness of the grain itself is a property of the abrasive (e.g. SiC harder than Al₂O₃) – a hard wheel can be made of either; (b) grain size is the mesh number; (c) grain spacing is the <b>structure</b> number.<br><b>TRAP:</b> 'hard wheel' does not mean 'hard abrasive' – it means 'strong bond'.<br><b>Confusion killer (notes):</b> grade = bond strength (letters) · structure = grit spacing (numbers) · grain = grit size (mesh number)."},
+hi:{q:"ग्राइंडिंग पहिए का \"ग्रेड\" किसे दर्शाता है?",
+o:["अपघर्षक कण की कठोरता","अपघर्षक कण का आकार","कणों के बीच की दूरी","कणों पर बॉन्ड की पकड़"],
+e:"<b>ग्रेड</b> = <b>पहिए की कठोरता</b>, अर्थात <b>बॉन्ड द्वारा अपघर्षक कणों को पकड़ने की मज़बूती</b> (पुराना रेलवे JE/SSE)। 'कठोर' पहिया ग्रिट को कसकर पकड़ता है; 'नरम' पहिया उन्हें आसानी से छोड़ता है। इसे A (सबसे नरम) से Z (सबसे कठोर) अक्षरों से दर्शाते हैं।<br><b>अन्य क्यों नहीं:</b> (a) कण की अपनी कठोरता अपघर्षक का गुण है (जैसे SiC, Al₂O₃ से कठोर) – कठोर पहिया दोनों से बन सकता है; (b) ग्रेन साइज़ मेश संख्या है; (c) कणों की दूरी <b>स्ट्रक्चर</b> संख्या है।<br><b>चाल:</b> 'कठोर पहिया' का अर्थ 'कठोर अपघर्षक' नहीं – 'मज़बूत बॉन्ड' है।<br><b>भ्रम दूर करें (नोट्स):</b> ग्रेड = बॉन्ड की मज़बूती (अक्षर) · स्ट्रक्चर = ग्रिट की दूरी (संख्या) · ग्रेन = ग्रिट का आकार (मेश संख्या)।"}},
+
+/* 4 */ {ans:0, lv:"p", num:1, tag:{en:"Numerical – grain size",hi:"न्यूमेरिकल – ग्रेन साइज़"},
+en:{q:"A wheel has a grain-size number of 36. The approximate size of its grit is:",
+o:["0.71 mm","1.42 mm","0.36 mm","9.1 mm"],
+e:"The grain-size number is the <b>mesh number</b> – the number of openings per inch (25.4 mm) of the sieve through which the grit just passes. So, as a rough guide:<br><b>grit size ≈ 25.4 / grain-size number</b> = 25.4 / 36 ≈ <b>0.71 mm</b>.<br><b>Distractor check:</b> (b) 1.42 mm = twice the answer (2 × 25.4/36); (c) 0.36 mm = the number simply read as hundredths; (d) 9.1 mm = 36 × 25.4 / 100 – multiplied instead of divided.<br><b>Key idea:</b> grain size ∝ 1/number – a <b>bigger number means finer grit</b>. 6–24 coarse · 30–60 medium · 70–180 fine · 220–600 very fine (RRB-CBT2 2019).<br><b>Same idea:</b> grain-size number 27 → ≈ 0.94 mm (notes)."},
+hi:{q:"एक पहिए की ग्रेन-साइज़ संख्या 36 है। इसकी ग्रिट का लगभग आकार है:",
+o:["0.71 mm","1.42 mm","0.36 mm","9.1 mm"],
+e:"ग्रेन-साइज़ संख्या <b>मेश संख्या</b> है – छलनी के प्रति इंच (25.4 mm) छिद्रों की संख्या, जिससे ग्रिट बस निकल जाती है। अतः मोटे तौर पर:<br><b>ग्रिट आकार ≈ 25.4 / ग्रेन-साइज़ संख्या</b> = 25.4 / 36 ≈ <b>0.71 mm</b>।<br><b>गलत विकल्प कैसे बने:</b> (b) 1.42 mm = उत्तर का दोगुना (2 × 25.4/36); (c) 0.36 mm = संख्या को सीधे सौवाँ भाग पढ़ा; (d) 9.1 mm = 36 × 25.4 / 100 – भाग की जगह गुणा।<br><b>मुख्य विचार:</b> ग्रेन साइज़ ∝ 1/संख्या – <b>बड़ी संख्या = महीन ग्रिट</b>। 6–24 मोटा · 30–60 मध्यम · 70–180 महीन · 220–600 बहुत महीन (RRB-CBT2 2019)।<br><b>समान प्रश्न:</b> ग्रेन-साइज़ संख्या 27 → ≈ 0.94 mm (नोट्स)।"}},
+
+/* 5 */ {ans:1, lv:"p", tag:{en:"Wheel selection",hi:"पहिए का चयन"},
+en:{q:"For grinding hardened tool steel, the wheel should be of:",
+o:["hard grade, coarse grain","soft grade, fine grain","hard grade, dense structure","hard grade, open structure"],
+e:"Selection rule: <b>hard material → soft wheel, fine grain</b> (Old Railway JE/SSE; RRB-CBT2 Apr'25-I).<br><b>Soft grade:</b> hard work dulls the grits quickly; a soft bond lets the dull grits break out so fresh sharp grits keep cutting – the wheel stays self-sharpening and cool, with no glazing or burning.<br><b>Fine grain:</b> hard material resists penetration, so a small cut per grit is enough, and fine grain gives the accuracy and finish needed on tool steel.<br><b>Why not the others:</b> (a), (c) and (d) all use a <b>hard grade</b> – the dull grits would stay in the wheel, it would glaze, rub and burn the hardened surface.<br><b>Opposite rule:</b> soft, ductile material → hard wheel, coarse grain, open structure."},
+hi:{q:"कठोर टूल स्टील की ग्राइंडिंग हेतु पहिया होना चाहिए:",
+o:["कठोर ग्रेड, मोटा ग्रेन","नरम ग्रेड, महीन ग्रेन","कठोर ग्रेड, घना स्ट्रक्चर","कठोर ग्रेड, खुला स्ट्रक्चर"],
+e:"चयन नियम: <b>कठोर पदार्थ → नरम पहिया, महीन ग्रेन</b> (पुराना रेलवे JE/SSE; RRB-CBT2 Apr'25-I)।<br><b>नरम ग्रेड:</b> कठोर जॉब ग्रिट को जल्दी कुंद करता है; नरम बॉन्ड कुंद ग्रिट को टूटकर गिरने देता है ताकि नई तेज़ ग्रिट काटती रहें – पहिया स्व-धार वाला व ठंडा रहता है, ग्लेज़िंग या बर्न नहीं।<br><b>महीन ग्रेन:</b> कठोर पदार्थ में धँसना कठिन है, अतः प्रति ग्रिट छोटा कट पर्याप्त है, और महीन ग्रेन टूल स्टील पर आवश्यक सटीकता व फ़िनिश देता है।<br><b>अन्य क्यों नहीं:</b> (a), (c) व (d) सभी में <b>कठोर ग्रेड</b> है – कुंद ग्रिट पहिए में रहेंगी, पहिया ग्लेज़ होगा, रगड़ेगा और कठोर सतह जला देगा।<br><b>उल्टा नियम:</b> नरम, तन्य पदार्थ → कठोर पहिया, मोटा ग्रेन, खुला स्ट्रक्चर।"}},
+
+/* 6 */ {ans:3, lv:"h", tag:{en:"Wheel selection · why",hi:"पहिए का चयन · क्यों"},
+en:{q:"A soft-grade wheel is chosen for hard materials because:",
+o:["it can run at a much lower speed","it never needs any dressing at all","its abrasive grains are harder than usual","dull grits break out to expose new edges"],
+e:"On a hard material the grits become dull very quickly. In a <b>soft-grade</b> wheel, the bond holds the grits only lightly; as soon as a grit is dull, the rising cutting force <b>tears it out</b>, and fresh sharp grits below take over – the wheel is <b>self-sharpening</b> (notes: 'soft wheel = self-sharpening').<br>A hard wheel would keep the dull grits, which rub instead of cut – causing glazing, heat and burns.<br><b>Why not the others:</b> (a) grade does not decide wheel speed; (b) soft wheels still need dressing for shape and form – they just glaze less; (c) 'soft' refers to the bond, not the grain – the grain is the same abrasive.<br><b>Linked rule:</b> soft material → hard wheel – grits stay sharp longer on soft work, so a hard bond keeps them in use and the wheel wears less."},
+hi:{q:"कठोर पदार्थों हेतु नरम-ग्रेड पहिया चुना जाता है, क्योंकि:",
+o:["यह बहुत कम गति पर चल सकता है","इसे ड्रेसिंग की बिल्कुल ज़रूरत नहीं","इसके कण सामान्य से अधिक कठोर हैं","कुंद ग्रिट टूटकर नए किनारे खोलती"],
+e:"कठोर पदार्थ पर ग्रिट बहुत जल्दी कुंद होती हैं। <b>नरम-ग्रेड</b> पहिए में बॉन्ड ग्रिट को हल्के से पकड़ता है; जैसे ही ग्रिट कुंद होती है, बढ़ता कटिंग बल उसे <b>उखाड़ देता</b> है, और नीचे की नई तेज़ ग्रिट काम संभालती हैं – पहिया <b>स्व-धार (सेल्फ़-शार्पनिंग)</b> वाला है (नोट्स: 'नरम पहिया = स्व-धार')।<br>कठोर पहिया कुंद ग्रिट को पकड़े रखेगा, जो काटने के बजाय रगड़ेंगी – ग्लेज़िंग, ऊष्मा व बर्न।<br><b>अन्य क्यों नहीं:</b> (a) ग्रेड पहिए की गति तय नहीं करता; (b) नरम पहिए को भी आकार हेतु ड्रेसिंग चाहिए – बस ग्लेज़िंग कम होती है; (c) 'नरम' बॉन्ड के लिए है, कण के लिए नहीं – अपघर्षक वही है।<br><b>संबंधित नियम:</b> नरम पदार्थ → कठोर पहिया – नरम जॉब पर ग्रिट देर तक तेज़ रहती हैं, अतः कठोर बॉन्ड उन्हें काम में रखता है और पहिया कम घिसता है।"}},
+
+/* 7 */ {ans:0, lv:"p", tag:{en:"Loading",hi:"लोडिंग"},
+en:{q:"While grinding soft copper, the wheel pores soon fill with metal and the wheel stops cutting. This fault is called:",
+o:["loading","glazing","burning","chatter"],
+e:"<b>Loading</b> = metal particles (chips) get <b>embedded in and clog the pores</b> of the wheel face. The cutting points are covered, and the wheel rubs instead of cutting. It happens with <b>soft, ductile materials</b> such as copper, aluminium and brass, especially with a dense structure, fine grit or too little coolant (Old Railway JE/SSE).<br><b>Why not the others:</b> (b) glazing = grits become dull and shiny while staying in the wheel – due to a too-hard wheel on hard work; (c) burning = heat damage on the work surface; (d) chatter = vibration marks from an unbalanced wheel or loose setup.<br><b>Remedy:</b> open structure, coarser grit, plenty of coolant, then <b>dress</b> the wheel.<br><b>HOOK:</b> Loading = Lump of metal in pores; Glazing = Glassy dull grits."},
+hi:{q:"नरम ताँबे की ग्राइंडिंग में पहिए के छिद्र जल्दी धातु से भर जाते हैं और पहिया काटना बंद कर देता है। यह दोष कहलाता है:",
+o:["लोडिंग","ग्लेज़िंग","बर्निंग","चैटर"],
+e:"<b>लोडिंग</b> = धातु के कण (चिप) पहिए की सतह के <b>छिद्रों में धँसकर उन्हें बंद</b> कर देते हैं। कटिंग बिंदु ढक जाते हैं और पहिया काटने के बजाय रगड़ता है। यह <b>नरम, तन्य पदार्थों</b> जैसे ताँबा, एल्युमिनियम व पीतल पर होता है, विशेषकर घने स्ट्रक्चर, महीन ग्रिट या कम कूलेंट से (पुराना रेलवे JE/SSE)।<br><b>अन्य क्यों नहीं:</b> (b) ग्लेज़िंग = ग्रिट पहिए में रहते हुए कुंद व चमकदार हो जाती हैं – कठोर जॉब पर अधिक कठोर पहिए से; (c) बर्निंग = जॉब सतह पर ऊष्मा क्षति; (d) चैटर = असंतुलित पहिए या ढीले सेटअप से कंपन के निशान।<br><b>उपाय:</b> खुला स्ट्रक्चर, मोटी ग्रिट, भरपूर कूलेंट, फिर पहिए की <b>ड्रेसिंग</b>।<br><b>याद रखें:</b> लोडिंग = छिद्रों में धातु का ढेला; ग्लेज़िंग = काँच-जैसी कुंद ग्रिट।"}},
+
+/* 8 */ {ans:1, lv:"p", tag:{en:"Loading · remedy",hi:"लोडिंग · उपाय"},
+en:{q:"To reduce loading when grinding a soft, ductile metal, choose a wheel with:",
+o:["dense structure, fine grit","open structure, coarse grit","harder bond, finer grit","dense structure, harder bond"],
+e:"Loading happens when chips have no room and stick in the pores. An <b>open structure</b> (high structure number, wide grit spacing) gives large pores and plenty of chip clearance; a <b>coarse grit</b> takes bigger bites that clear more easily and gives more space between cutting points. Together they let the chips escape and the coolant reach the zone (notes: soft material → hard wheel, coarse grain, open structure).<br><b>Why not the others:</b> (a) dense structure and fine grit mean small, crowded pores – loading gets worse; (c) finer grit again means smaller pores; (d) dense structure is the main cause of loading.<br><b>Also:</b> use plenty of coolant to wash chips out, and dress the wheel to remove the loaded layer.<br><b>PYQ:</b> 'soft materials cannot be ground economically because the wheel loads quickly' (Old Railway JE/SSE)."},
+hi:{q:"नरम, तन्य धातु की ग्राइंडिंग में लोडिंग घटाने हेतु पहिया चुनें, जिसमें हो:",
+o:["घना स्ट्रक्चर, महीन ग्रिट","खुला स्ट्रक्चर, मोटी ग्रिट","कठोर बॉन्ड, अधिक महीन ग्रिट","घना स्ट्रक्चर, कठोर बॉन्ड"],
+e:"लोडिंग तब होती है जब चिप को जगह न मिले और वह छिद्रों में फँस जाए। <b>खुला स्ट्रक्चर</b> (बड़ी स्ट्रक्चर संख्या, दूर-दूर ग्रिट) बड़े छिद्र व चिप हेतु भरपूर जगह देता है; <b>मोटी ग्रिट</b> बड़े कट लेती है जो आसानी से निकलते हैं और कटिंग बिंदुओं के बीच अधिक जगह देती है। दोनों मिलकर चिप को निकलने और कूलेंट को क्षेत्र तक पहुँचने देते हैं (नोट्स: नरम पदार्थ → कठोर पहिया, मोटा ग्रेन, खुला स्ट्रक्चर)।<br><b>अन्य क्यों नहीं:</b> (a) घना स्ट्रक्चर व महीन ग्रिट = छोटे, भीड़ वाले छिद्र – लोडिंग बढ़ेगी; (c) महीन ग्रिट फिर छोटे छिद्र; (d) घना स्ट्रक्चर लोडिंग का मुख्य कारण है।<br><b>साथ ही:</b> चिप धोने हेतु भरपूर कूलेंट, और लोडेड परत हटाने हेतु ड्रेसिंग।<br><b>PYQ:</b> 'नरम पदार्थ आर्थिक रूप से ग्राइंड नहीं होते क्योंकि पहिया जल्दी लोड होता है' (पुराना रेलवे JE/SSE)।"}},
+
+/* 9 */ {ans:2, lv:"h", tag:{en:"Glazing",hi:"ग्लेज़िंग"},
+en:{q:"A wheel face turns smooth and shiny and stops cutting, though the grits are not falling out. The most likely cause is that the:",
+o:["wheel is too soft","structure is too open","wheel is too hard for the job","feed is too heavy"],
+e:"This is <b>glazing</b>: the grits at the face have become <b>dull and flat</b>, but the bond is too strong to release them, so the face looks glassy and only rubs. Cause: the <b>wheel is too hard</b> for the job (usually hard work), or the <b>wheel speed is too high</b> (a wheel acts harder at higher speed) (RRB-CBT2 2019; Old Railway JE/SSE).<br><b>Remedy:</b> use a softer wheel or lower the wheel speed; <b>dress</b> the wheel to expose sharp grits.<br><b>Why not the others:</b> (a) a too-soft wheel sheds grits quickly – it wears fast, it does not glaze; (b) an open structure reduces loading, not glazing; (d) a heavy feed raises the force per grit and tends to break grits out – the opposite of glazing.<br><b>Glazing vs loading:</b> glazing = dull shiny grits (hard wheel/hard work) · loading = pores clogged with metal (soft work)."},
+hi:{q:"पहिए की सतह चिकनी व चमकदार होकर काटना बंद कर देती है, जबकि ग्रिट गिर नहीं रहीं। सबसे संभावित कारण है कि:",
+o:["पहिया बहुत नरम है","स्ट्रक्चर बहुत खुला है","पहिया जॉब के लिए बहुत कठोर है","फ़ीड बहुत भारी है"],
+e:"यह <b>ग्लेज़िंग</b> है: सतह की ग्रिट <b>कुंद व चपटी</b> हो गई हैं, पर बॉन्ड इतना मज़बूत है कि उन्हें छोड़ता नहीं, इसलिए सतह काँच-जैसी दिखती है और केवल रगड़ती है। कारण: <b>पहिया जॉब हेतु बहुत कठोर</b> (प्रायः कठोर जॉब), या <b>पहिए की गति बहुत अधिक</b> (अधिक गति पर पहिया कठोर जैसा कार्य करता है) (RRB-CBT2 2019; पुराना रेलवे JE/SSE)।<br><b>उपाय:</b> नरम पहिया या कम गति; तेज़ ग्रिट खोलने हेतु <b>ड्रेसिंग</b>।<br><b>अन्य क्यों नहीं:</b> (a) बहुत नरम पहिया जल्दी ग्रिट छोड़ता है – जल्दी घिसता है, ग्लेज़ नहीं होता; (b) खुला स्ट्रक्चर लोडिंग घटाता है, ग्लेज़िंग नहीं; (d) भारी फ़ीड प्रति ग्रिट बल बढ़ाती है और ग्रिट तोड़ती है – ग्लेज़िंग का उल्टा।<br><b>ग्लेज़िंग बनाम लोडिंग:</b> ग्लेज़िंग = कुंद चमकदार ग्रिट (कठोर पहिया/कठोर जॉब) · लोडिंग = धातु से भरे छिद्र (नरम जॉब)।"}},
+
+/* 10 */ {ans:2, lv:"p", tag:{en:"Dressing & truing",hi:"ड्रेसिंग व ट्रूइंग"},
+en:{q:"Consider these statements:<br>I. Dressing sharpens the wheel by removing the glazed or loaded layer.<br>II. Truing restores the true shape and concentricity of the wheel.<br>III. Truing is done only once, at the time of manufacture.<br>Which of these are correct?",
+o:["I only","II only","I and II only","I, II and III"],
+e:"<b>I – correct:</b> <b>dressing</b> = sharpening – it removes the dull (glazed) or clogged (loaded) outer layer and exposes fresh, sharp grits (Old Railway JE/SSE).<br><b>II – correct:</b> <b>truing</b> = restoring the wheel's <b>true geometric shape</b> – making the face run concentric with the spindle, or giving it the required form (RRB-CBT2 2019).<br><b>III – wrong:</b> truing is done <b>after every mounting</b> of the wheel and whenever the wheel wears unevenly – not just once.<br><b>Tools:</b> diamond-tipped dresser, star (Huntington) dresser, abrasive stick; precision truing with a single-point or cluster diamond.<br><b>HOOK:</b> Dressing = De-dull (sharpen); Truing = True shape. One diamond pass often does both."},
+hi:{q:"निम्न कथनों पर विचार करें:<br>I. ड्रेसिंग, ग्लेज़्ड या लोडेड परत हटाकर पहिए को तेज़ करती है।<br>II. ट्रूइंग पहिए का सही आकार और संकेंद्रिता लौटाती है।<br>III. ट्रूइंग केवल एक बार, निर्माण के समय की जाती है।<br>इनमें से कौन-से सही हैं?",
+o:["केवल I","केवल II","केवल I और II","I, II और III"],
+e:"<b>I – सही:</b> <b>ड्रेसिंग</b> = धार लगाना – कुंद (ग्लेज़्ड) या भरी हुई (लोडेड) बाहरी परत हटाकर नई, तेज़ ग्रिट खोलती है (पुराना रेलवे JE/SSE)।<br><b>II – सही:</b> <b>ट्रूइंग</b> = पहिए का <b>सही ज्यामितीय आकार</b> लौटाना – सतह को स्पिंडल के साथ संकेंद्रित घुमाना, या आवश्यक रूप देना (RRB-CBT2 2019)।<br><b>III – गलत:</b> ट्रूइंग पहिए को <b>हर बार लगाने के बाद</b> और असमान घिसाव होने पर की जाती है – केवल एक बार नहीं।<br><b>टूल:</b> डायमंड-टिप ड्रेसर, स्टार (हंटिंगटन) ड्रेसर, अपघर्षक स्टिक; परिशुद्ध ट्रूइंग सिंगल-पॉइंट या क्लस्टर डायमंड से।<br><b>याद रखें:</b> ड्रेसिंग = कुंदपन हटाना (धार); ट्रूइंग = सही आकार। डायमंड का एक पास प्रायः दोनों करता है।"}},
+
+/* 11 */ {ans:3, lv:"p", tag:{en:"Truing tool",hi:"ट्रूइंग टूल"},
+en:{q:"Truing a precision wheel after mounting is done with a:",
+o:["star wheel dresser","hand abrasive stick","steel wire brush","single-point diamond tool"],
+e:"Truing needs the wheel face to be cut to an <b>exact, concentric shape</b>. A <b>single-point diamond tool</b>, held rigidly and traversed across the face, is hard enough to cut the abrasive and bond precisely – so it is the standard tool for truing precision wheels (Old Railway JE/SSE: truing → diamond tool).<br><b>Why not the others:</b> (a) the star (Huntington) dresser has freely rotating star-shaped cutters that crush the face – good for rough dressing of coarse wheels (e.g. bench grinders), not for accurate shape; (b) an abrasive stick is a hand tool for light dressing; (c) a wire brush only cleans the face – it cannot reshape it.<br><b>Note:</b> rotate the diamond in its holder now and then so a sharp point keeps cutting."},
+hi:{q:"लगाने के बाद परिशुद्ध पहिए की ट्रूइंग किससे की जाती है?",
+o:["स्टार व्हील ड्रेसर","हाथ की अपघर्षक स्टिक","स्टील तार का ब्रश","सिंगल-पॉइंट डायमंड टूल"],
+e:"ट्रूइंग में पहिए की सतह को <b>सटीक, संकेंद्रित आकार</b> में काटना होता है। <b>सिंगल-पॉइंट डायमंड टूल</b>, दृढ़ता से पकड़कर सतह पर चलाया गया, अपघर्षक व बॉन्ड को सटीक काटने हेतु पर्याप्त कठोर है – अतः परिशुद्ध पहियों की ट्रूइंग का मानक टूल (पुराना रेलवे JE/SSE: ट्रूइंग → डायमंड टूल)।<br><b>अन्य क्यों नहीं:</b> (a) स्टार (हंटिंगटन) ड्रेसर में स्वतंत्र घूमने वाले तारे-जैसे कटर होते हैं जो सतह को कुचलते हैं – मोटे पहियों की रफ़ ड्रेसिंग हेतु (जैसे बेंच ग्राइंडर), सटीक आकार हेतु नहीं; (b) अपघर्षक स्टिक हल्की ड्रेसिंग का हाथ-टूल है; (c) तार का ब्रश केवल सतह साफ़ करता है – आकार नहीं बदलता।<br><b>नोट:</b> डायमंड को होल्डर में समय-समय पर घुमाएँ ताकि तेज़ नोक काटती रहे।"}},
+
+/* 12 */ {ans:0, lv:"p", tag:{en:"Wheel life",hi:"पहिए का जीवन"},
+en:{q:"\"Wheel life\" in grinding is the:",
+o:["time between two dressings","time until the wheel breaks","total running hours on the machine","time taken to wear half the diameter"],
+e:"In grinding, <b>wheel life = the grinding time between two successive dressings</b> (notes notebook). After this time the wheel has glazed, loaded or lost its form, and it must be dressed again before it can cut well.<br>This is the grinding counterpart of 'tool life' in turning (time between two regrinds).<br><b>Why not the others:</b> (b) breaking is a failure, not the normal end of a cutting period; (c) total running hours include many dressing cycles; (d) a wheel is used down to a minimum safe diameter – the overall wheel consumption is measured by the grinding ratio, not by 'wheel life'.<br><b>Linked:</b> a wheel that cuts longer between dressings and wears less (higher grinding ratio) is more economical."},
+hi:{q:"ग्राइंडिंग में \"पहिए का जीवन\" (व्हील लाइफ़) है:",
+o:["दो ड्रेसिंग के बीच का समय","पहिया टूटने तक का समय","मशीन पर कुल चलने के घंटे","आधा व्यास घिसने में लगा समय"],
+e:"ग्राइंडिंग में <b>पहिए का जीवन = दो क्रमिक ड्रेसिंग के बीच का ग्राइंडिंग समय</b> (नोट्स नोटबुक)। इस समय के बाद पहिया ग्लेज़ या लोड हो जाता है या उसका रूप बिगड़ जाता है, और अच्छी कटिंग हेतु फिर ड्रेसिंग करनी पड़ती है।<br>यह टर्निंग के 'टूल जीवन' (दो बार धार लगाने के बीच का समय) का ग्राइंडिंग रूप है।<br><b>अन्य क्यों नहीं:</b> (b) टूटना विफलता है, कटिंग अवधि का सामान्य अंत नहीं; (c) कुल घंटों में कई ड्रेसिंग चक्र आते हैं; (d) पहिया न्यूनतम सुरक्षित व्यास तक प्रयुक्त होता है – कुल खपत ग्राइंडिंग अनुपात से मापी जाती है, 'व्हील लाइफ़' से नहीं।<br><b>संबंधित:</b> जो पहिया दो ड्रेसिंग के बीच अधिक काटे व कम घिसे (अधिक ग्राइंडिंग अनुपात), वह अधिक किफ़ायती है।"}},
+
+/* 13 */ {ans:1, lv:"p", tag:{en:"Wheel safety · ring test",hi:"पहिए की सुरक्षा · रिंग टेस्ट"},
+en:{q:"Before mounting, a vitrified wheel is tapped lightly with a non-metallic tool. A dull, dead sound means the wheel:",
+o:["is too soft for use","may be cracked","has a resinoid bond","is still wet"],
+e:"This is the <b>ring test</b>. A sound vitrified wheel, hung freely and tapped lightly (about 45° on either side of the vertical) with a wooden mallet or screwdriver handle, gives a <b>clear, metallic ring</b>. A <b>dull, dead sound</b> means the wheel <b>may be cracked</b> – such a wheel must not be used, as it can burst at speed (notes: ring test before mounting).<br><b>Why not the others:</b> (a) grade is read from the marking, not from the sound; (c) the bond type is read from the marking – and this wheel is vitrified, which should ring clearly; (d) a wet wheel should not be tested or used at all – it may be out of balance – but wetness is not what the dull sound points to.<br><b>Safety chain:</b> ring test → blotters → equal flanges → guard → never exceed the marked rpm."},
+hi:{q:"लगाने से पहले विट्रिफ़ाइड पहिए को अधात्विक टूल से हल्के से ठोका जाता है। धीमी, मरी हुई आवाज़ का अर्थ है कि पहिया:",
+o:["उपयोग हेतु बहुत नरम है","चटका हुआ हो सकता है","रेज़िनॉइड बॉन्ड का है","अभी गीला है"],
+e:"यह <b>रिंग टेस्ट</b> है। ठीक विट्रिफ़ाइड पहिया, स्वतंत्र लटकाकर लकड़ी के हथौड़े या पेचकस के हत्थे से हल्के से ठोकने पर (ऊर्ध्वाधर के दोनों ओर लगभग 45°), <b>साफ़, धात्विक खनक</b> देता है। <b>धीमी, मरी आवाज़</b> का अर्थ है पहिया <b>चटका हो सकता है</b> – ऐसा पहिया प्रयोग नहीं करना चाहिए, यह गति पर फट सकता है (नोट्स: लगाने से पहले रिंग टेस्ट)।<br><b>अन्य क्यों नहीं:</b> (a) ग्रेड मार्किंग से पढ़ा जाता है, आवाज़ से नहीं; (c) बॉन्ड का प्रकार मार्किंग से पढ़ा जाता है – और यह पहिया विट्रिफ़ाइड है, जिसे साफ़ खनकना चाहिए; (d) गीले पहिए को न परखें न चलाएँ – असंतुलित हो सकता है – पर धीमी आवाज़ गीलेपन का संकेत नहीं।<br><b>सुरक्षा क्रम:</b> रिंग टेस्ट → ब्लॉटर → बराबर फ़्लैंज → गार्ड → अंकित rpm से अधिक कभी नहीं।"}},
+
+/* 14 */ {ans:3, lv:"p", tag:{en:"Balancing",hi:"बैलेंसिंग"},
+en:{q:"An unbalanced wheel on a surface grinder mainly causes:",
+o:["glazing of the wheel face","loading of the wheel pores","a change in the wheel grade","chatter marks, poor finish"],
+e:"If the mass of a mounted wheel is not evenly spread about its axis, the wheel throws a rotating force at every revolution. This causes <b>vibration</b>, which shows as <b>chatter marks</b> (regular wavy marks) and a <b>poor surface finish</b>, extra wear on spindle bearings and – at worst – a danger of wheel failure (Old Railway JE/SSE: balancing done frequently).<br><b>Remedy:</b> <b>static balancing</b> of the wheel with its flanges on a balancing arbor, by moving the adjustable weights in the flange; then true and re-balance.<br><b>Why not the others:</b> (a) glazing comes from a too-hard wheel or high speed; (b) loading comes from soft work and a dense structure; (c) grade is fixed by the bond – balance does not change it."},
+hi:{q:"सरफ़ेस ग्राइंडर पर असंतुलित पहिया मुख्यतः क्या करता है?",
+o:["पहिए की सतह की ग्लेज़िंग","पहिए के छिद्रों की लोडिंग","पहिए के ग्रेड में बदलाव","चैटर निशान, खराब फ़िनिश"],
+e:"यदि लगे हुए पहिए का द्रव्यमान अक्ष के चारों ओर समान न फैला हो, तो हर चक्कर में पहिया घूर्णी बल फेंकता है। इससे <b>कंपन</b> होता है, जो <b>चैटर के निशान</b> (नियमित लहरदार निशान) व <b>खराब सतह फ़िनिश</b> के रूप में दिखता है, स्पिंडल बेयरिंग पर अधिक घिसाव और – सबसे बुरा – पहिए के टूटने का खतरा (पुराना रेलवे JE/SSE: बैलेंसिंग बार-बार की जाती है)।<br><b>उपाय:</b> फ़्लैंज सहित पहिए की बैलेंसिंग आर्बर पर <b>स्थैतिक बैलेंसिंग</b>, फ़्लैंज के समायोज्य भार खिसकाकर; फिर ट्रूइंग व पुनः बैलेंसिंग।<br><b>अन्य क्यों नहीं:</b> (a) ग्लेज़िंग अधिक कठोर पहिए या अधिक गति से; (b) लोडिंग नरम जॉब व घने स्ट्रक्चर से; (c) ग्रेड बॉन्ड से तय है – संतुलन उसे नहीं बदलता।"}},
+
+/* 15 */ {ans:3, lv:"e", tag:{en:"Grade letters",hi:"ग्रेड अक्षर"},
+en:{q:"Among these grade letters, the hardest wheel is:",
+o:["E","H","M","T"],
+e:"Grade letters run from <b>A (softest) to Z (hardest)</b>: <b>A–H soft</b> (RRB-CBT2 2019) · <b>I–P medium</b> · <b>Q–Z hard</b> (Old Railway JE/SSE).<br>So E and H are soft, M is medium and <b>T is hard</b> – the hardest of the four.<br><b>Remember:</b> the later the letter in the alphabet, the stronger the bond grips the grits.<br><b>Use:</b> hard grades (Q–Z) for soft, ductile materials and small areas of contact; soft grades (A–H) for hard materials and large areas of contact.<br><b>TRAP:</b> do not mix up grade letters with abrasive letters (A = aluminium oxide, C = silicon carbide) or bond letters (V, S, E, R, B, M, O)."},
+hi:{q:"इन ग्रेड अक्षरों में सबसे कठोर पहिया है:",
+o:["E","H","M","T"],
+e:"ग्रेड अक्षर <b>A (सबसे नरम) से Z (सबसे कठोर)</b> तक: <b>A–H नरम</b> (RRB-CBT2 2019) · <b>I–P मध्यम</b> · <b>Q–Z कठोर</b> (पुराना रेलवे JE/SSE)।<br>अतः E व H नरम, M मध्यम और <b>T कठोर</b> – चारों में सबसे कठोर।<br><b>याद रखें:</b> वर्णमाला में अक्षर जितना बाद में, बॉन्ड की ग्रिट पर पकड़ उतनी मज़बूत।<br><b>उपयोग:</b> कठोर ग्रेड (Q–Z) नरम, तन्य पदार्थ व छोटे संपर्क क्षेत्र हेतु; नरम ग्रेड (A–H) कठोर पदार्थ व बड़े संपर्क क्षेत्र हेतु।<br><b>चाल:</b> ग्रेड अक्षरों को अपघर्षक अक्षरों (A = एल्युमिनियम ऑक्साइड, C = सिलिकॉन कार्बाइड) या बॉन्ड अक्षरों (V, S, E, R, B, M, O) से न मिलाएँ।"}},
+
+/* 16 */ {ans:1, lv:"p", num:1, tag:{en:"Numerical – grinding ratio",hi:"न्यूमेरिकल – ग्राइंडिंग अनुपात"},
+en:{q:"While 18,000 mm³ of steel is ground away, the wheel loses 600 mm³. The grinding ratio is:",
+o:["0.033","30","300","3"],
+e:"<b>Grinding ratio G = volume of work removed ÷ volume of wheel worn</b><br>G = 18,000 / 600 = <b>30</b>.<br>A value of about 30 is typical for a conventional wheel on steel (notes: 'G is usually in the tens'). Higher G = better wheel (Old Railway JE/SSE).<br><b>Distractor check:</b> (a) 0.033 = 600/18,000 – the ratio inverted; (c) 300 – an extra zero; (d) 3 – a zero dropped.<br><b>Harder version (notes):</b> wheel 200 → 196 mm diameter, 25 mm wide, while 1.2 × 10⁶ mm³ is removed → wheel loss = (π/4)(200² − 196²) × 25 ≈ 31,102 mm³ → G ≈ 38.6. Always use D<sub>f</sub> = D<sub>i</sub> − 2t for a radial wear t."},
+hi:{q:"18,000 mm³ स्टील ग्राइंड करते समय पहिया 600 mm³ घिसता है। ग्राइंडिंग अनुपात है:",
+o:["0.033","30","300","3"],
+e:"<b>ग्राइंडिंग अनुपात G = हटाए गए जॉब का आयतन ÷ घिसे पहिए का आयतन</b><br>G = 18,000 / 600 = <b>30</b>।<br>स्टील पर पारंपरिक पहिए हेतु लगभग 30 सामान्य मान है (नोट्स: 'G प्रायः दहाई में')। अधिक G = बेहतर पहिया (पुराना रेलवे JE/SSE)।<br><b>गलत विकल्प कैसे बने:</b> (a) 0.033 = 600/18,000 – अनुपात उल्टा; (c) 300 – एक शून्य अधिक; (d) 3 – एक शून्य कम।<br><b>कठिन रूप (नोट्स):</b> पहिया 200 → 196 mm व्यास, 25 mm चौड़ा, जबकि 1.2 × 10⁶ mm³ हटाया गया → पहिया घिसाव = (π/4)(200² − 196²) × 25 ≈ 31,102 mm³ → G ≈ 38.6। त्रिज्य घिसाव t हेतु सदा D<sub>f</sub> = D<sub>i</sub> − 2t लें।"}},
+
+/* 17 */ {ans:2, lv:"e", tag:{en:"Grain size",hi:"ग्रेन साइज़"},
+en:{q:"Compared with a wheel of grain size 24, a wheel of grain size 120 has:",
+o:["coarser grains","a harder bond","finer grains","a more open structure"],
+e:"The grain-size number is the <b>sieve mesh number</b> – the more openings per inch, the smaller the grain that passes. So a <b>bigger number = finer grain</b> (grain size ∝ 1/number).<br>24 = coarse (6–24 coarse range) · 120 = fine (70–180 fine range) (RRB-CBT2 2019).<br><b>Why not the others:</b> (a) it is the opposite; (b) bond hardness is the <b>grade letter</b>, not the grain number; (d) openness is the <b>structure number</b>.<br><b>Use:</b> coarse grain for rough cuts, soft and ductile materials and large contact areas; fine grain for finishing, hard and brittle materials and small contact areas (notes Sec 4)."},
+hi:{q:"ग्रेन साइज़ 24 वाले पहिए की तुलना में ग्रेन साइज़ 120 वाले पहिए में होते हैं:",
+o:["अधिक मोटे कण","अधिक कठोर बॉन्ड","अधिक महीन कण","अधिक खुला स्ट्रक्चर"],
+e:"ग्रेन-साइज़ संख्या <b>छलनी की मेश संख्या</b> है – प्रति इंच जितने अधिक छिद्र, उतना छोटा कण निकलता है। अतः <b>बड़ी संख्या = महीन कण</b> (ग्रेन साइज़ ∝ 1/संख्या)।<br>24 = मोटा (6–24 मोटी सीमा) · 120 = महीन (70–180 महीन सीमा) (RRB-CBT2 2019)।<br><b>अन्य क्यों नहीं:</b> (a) यह उल्टा है; (b) बॉन्ड की कठोरता <b>ग्रेड अक्षर</b> है, ग्रेन संख्या नहीं; (d) खुलापन <b>स्ट्रक्चर संख्या</b> है।<br><b>उपयोग:</b> मोटा ग्रेन रफ़ कट, नरम व तन्य पदार्थ व बड़े संपर्क क्षेत्र हेतु; महीन ग्रेन फ़िनिशिंग, कठोर व भंगुर पदार्थ व छोटे संपर्क क्षेत्र हेतु (नोट्स Sec 4)।"}},
+
+/* 18 */ {ans:0, lv:"p", tag:{en:"Structure",hi:"स्ट्रक्चर"},
+en:{q:"For heavy stock removal with chips that need plenty of room, the structure number chosen is likely to be:",
+o:["12","4","2","6"],
+e:"<b>Structure</b> = spacing of the grits in the wheel, shown by numbers: <b>1–8 dense</b> (close spacing) and <b>9–15 and above open</b> (wide spacing) (Old Railway JE/SSE; notes notebook).<br>Heavy stock removal makes large chips that need big pores for clearance and coolant – so an <b>open structure such as 12</b> is chosen (RRB-CBT2 2019: '12 = open structure').<br><b>Why not the others:</b> 2, 4 and 6 are all <b>dense</b> structures – small pores that would load quickly under heavy cuts; dense structures suit fine finishing and form holding.<br><b>Rule:</b> rough work, soft materials, large contact area → open structure · finishing, hard materials, fine forms → dense structure."},
+hi:{q:"भारी स्टॉक हटाने हेतु, जहाँ चिप को भरपूर जगह चाहिए, संभवतः कौन-सी स्ट्रक्चर संख्या चुनी जाएगी?",
+o:["12","4","2","6"],
+e:"<b>स्ट्रक्चर</b> = पहिए में ग्रिट की दूरी, संख्याओं से: <b>1–8 घना</b> (पास-पास) और <b>9–15 व ऊपर खुला</b> (दूर-दूर) (पुराना रेलवे JE/SSE; नोट्स नोटबुक)।<br>भारी स्टॉक हटाने में बड़ी चिप बनती हैं जिन्हें निकलने व कूलेंट हेतु बड़े छिद्र चाहिए – अतः <b>12 जैसा खुला स्ट्रक्चर</b> चुना जाता है (RRB-CBT2 2019: '12 = खुला स्ट्रक्चर')।<br><b>अन्य क्यों नहीं:</b> 2, 4 व 6 सभी <b>घने</b> स्ट्रक्चर हैं – छोटे छिद्र जो भारी कट में जल्दी लोड होंगे; घना स्ट्रक्चर महीन फ़िनिशिंग व रूप बनाए रखने हेतु।<br><b>नियम:</b> रफ़ कार्य, नरम पदार्थ, बड़ा संपर्क क्षेत्र → खुला स्ट्रक्चर · फ़िनिशिंग, कठोर पदार्थ, महीन रूप → घना स्ट्रक्चर।"}},
+
+/* 19 */ {ans:1, lv:"h", tag:{en:"Wheel selection · contact area",hi:"पहिए का चयन · संपर्क क्षेत्र"},
+en:{q:"A cup wheel on a vertical-spindle surface grinder has a large area of contact, so the wheel should generally be:",
+o:["harder and finer","softer and more open","harder and denser","finer and denser"],
+e:"With a <b>large area of contact</b> (cup or segment wheels on vertical-spindle grinders, internal grinding of large bores), many grits cut at once, so the force on each grit is small. The grits would dull without breaking out, and heat and chips have little room to escape. So choose a wheel that is <b>softer</b> (to release dull grits), <b>coarser</b> and with an <b>open structure</b> (room for chips and coolant) (notes Sec 4: large area of contact → softer, coarser, open).<br><b>Why not the others:</b> (a), (c) and (d) all make the wheel harder or denser – on a large contact area such a wheel would glaze, load and burn the work.<br><b>Opposite case:</b> a narrow line contact (e.g. cylindrical grinding of a small diameter) can use a harder, finer wheel."},
+hi:{q:"वर्टिकल-स्पिंडल सरफ़ेस ग्राइंडर पर कप पहिए का संपर्क क्षेत्र बड़ा होता है, अतः पहिया सामान्यतः होना चाहिए:",
+o:["अधिक कठोर और महीन","अधिक नरम और खुला","अधिक कठोर और घना","अधिक महीन और घना"],
+e:"<b>बड़े संपर्क क्षेत्र</b> (वर्टिकल-स्पिंडल ग्राइंडर पर कप या सेगमेंट पहिए, बड़े छेदों की आंतरिक ग्राइंडिंग) में एक साथ कई ग्रिट काटती हैं, इसलिए प्रति ग्रिट बल कम होता है। ग्रिट बिना टूटे कुंद होंगी, और ऊष्मा व चिप को निकलने की कम जगह मिलेगी। अतः पहिया <b>नरम</b> (कुंद ग्रिट छोड़ने हेतु), <b>मोटा</b> और <b>खुले स्ट्रक्चर</b> वाला (चिप व कूलेंट हेतु जगह) चुनें (नोट्स Sec 4: बड़ा संपर्क क्षेत्र → नरम, मोटा, खुला)।<br><b>अन्य क्यों नहीं:</b> (a), (c) व (d) सभी पहिए को कठोर या घना बनाते हैं – बड़े संपर्क क्षेत्र पर ऐसा पहिया ग्लेज़ व लोड होगा और जॉब जलाएगा।<br><b>उल्टी स्थिति:</b> संकरा रेखा-संपर्क (जैसे छोटे व्यास की बेलनाकार ग्राइंडिंग) में कठोर, महीन पहिया चल सकता है।"}},
+
+/* 20 */ {ans:0, lv:"h", tag:{en:"Wheel speed vs grade · assertion–reason",hi:"गति बनाम ग्रेड · कथन–कारण"},
+en:{q:"Assertion (A): When the wheel speed is raised, a softer grade of wheel is chosen.<br>Reason (R): At a higher speed each grit takes a smaller cut, so the wheel acts harder.",
+o:["Both A and R are true, and R explains A","Both are true, but R does not explain A","A is true, but R is false","A is false, but R is true"],
+e:"<b>R is true:</b> at a higher wheel speed (same work speed and feed), more grits pass the work per second, so <b>each grit takes a thinner chip</b>. The force on each grit falls, so dull grits are <b>less likely to be torn out</b> – the wheel behaves as if it were <b>harder</b>.<br><b>A is true and follows from R:</b> to bring the effective hardness back to normal, a <b>softer grade</b> is chosen for high wheel speeds (notes Sec 4: high wheel speed → softer grade).<br><b>Linked fault:</b> running a wheel too fast for its grade causes <b>glazing</b> (RRB-CBT2 2019: remedy – softer wheel or lower wheel speed).<br><b>Reverse rule:</b> raising the <b>work</b> speed (or feed) makes each grit take a bigger cut, so the wheel acts <b>softer</b>."},
+hi:{q:"कथन (A): पहिए की गति बढ़ाने पर नरम ग्रेड का पहिया चुना जाता है।<br>कारण (R): अधिक गति पर हर ग्रिट छोटा कट लेती है, इसलिए पहिया कठोर जैसा कार्य करता है।",
+o:["A व R दोनों सत्य, R, A की व्याख्या करता है","दोनों सत्य हैं, पर R, A की व्याख्या नहीं करता","A सत्य है, पर R असत्य है","A असत्य है, पर R सत्य है"],
+e:"<b>R सत्य:</b> पहिए की अधिक गति पर (जॉब गति व फ़ीड समान), प्रति सेकंड अधिक ग्रिट जॉब से गुज़रती हैं, अतः <b>हर ग्रिट पतली चिप</b> लेती है। प्रति ग्रिट बल घटता है, इसलिए कुंद ग्रिट <b>कम उखड़ती</b> हैं – पहिया <b>अधिक कठोर</b> जैसा व्यवहार करता है।<br><b>A सत्य और R से निकलता है:</b> प्रभावी कठोरता सामान्य रखने हेतु अधिक गति पर <b>नरम ग्रेड</b> चुना जाता है (नोट्स Sec 4: अधिक पहिया गति → नरम ग्रेड)।<br><b>जुड़ा दोष:</b> ग्रेड की तुलना में बहुत तेज़ चलाने से <b>ग्लेज़िंग</b> (RRB-CBT2 2019: उपाय – नरम पहिया या कम गति)।<br><b>उल्टा नियम:</b> <b>जॉब</b> गति (या फ़ीड) बढ़ाने से हर ग्रिट बड़ा कट लेती है, अतः पहिया <b>नरम</b> जैसा कार्य करता है।"}},
+
+/* 21 */ {ans:2, lv:"p", tag:{en:"Super-abrasive marking",hi:"सुपर-अपघर्षक मार्किंग"},
+en:{q:"In the marking of a diamond or CBN wheel, the \"concentration\" number shows the:",
+o:["grit size of the super-abrasive","hardness grade of the bond","abrasive amount per unit volume","maximum safe running speed"],
+e:"Super-abrasive (diamond and CBN) wheels carry a <b>concentration</b> number in their marking. It gives the <b>amount of abrasive in the cutting layer per unit volume</b>: <b>concentration 100 = 4.4 carats per cm³</b> (25% by volume); 50 = 2.2 carats/cm³, and so on (RRB-CBT2 2019).<br>Higher concentration – longer wheel life and better form holding, but higher cost; lower concentration – freer cutting on large contact areas.<br><b>Why not the others:</b> (a) grit size is the mesh number, as in ordinary wheels; (b) bond hardness is the grade letter; (d) the maximum speed is marked separately as rpm or m/s.<br><b>Linked:</b> super-abrasives are usually held in metal, resinoid or vitrified bonds (RRB-CBT2 Jun'25 – metal bond)."},
+hi:{q:"हीरे या CBN पहिए की मार्किंग में \"कंसन्ट्रेशन\" संख्या दर्शाती है:",
+o:["सुपर-अपघर्षक का ग्रिट आकार","बॉन्ड का कठोरता ग्रेड","प्रति इकाई आयतन अपघर्षक मात्रा","अधिकतम सुरक्षित चलने की गति"],
+e:"सुपर-अपघर्षक (हीरा व CBN) पहियों की मार्किंग में <b>कंसन्ट्रेशन</b> संख्या होती है। यह कटिंग परत में <b>प्रति इकाई आयतन अपघर्षक की मात्रा</b> बताती है: <b>कंसन्ट्रेशन 100 = 4.4 कैरेट प्रति cm³</b> (आयतन का 25%); 50 = 2.2 कैरेट/cm³, आदि (RRB-CBT2 2019)।<br>अधिक कंसन्ट्रेशन – लंबा पहिया जीवन व बेहतर रूप, पर अधिक लागत; कम कंसन्ट्रेशन – बड़े संपर्क क्षेत्र पर मुक्त कटिंग।<br><b>अन्य क्यों नहीं:</b> (a) ग्रिट आकार साधारण पहियों की तरह मेश संख्या है; (b) बॉन्ड की कठोरता ग्रेड अक्षर है; (d) अधिकतम गति अलग से rpm या m/s में अंकित होती है।<br><b>संबंधित:</b> सुपर-अपघर्षक प्रायः मेटल, रेज़िनॉइड या विट्रिफ़ाइड बॉन्ड में (RRB-CBT2 Jun'25 – मेटल बॉन्ड)।"}},
+
+/* 22 */ {ans:1, lv:"p", tag:{en:"Wheel selection · finishing",hi:"पहिए का चयन · फ़िनिशिंग"},
+en:{q:"For a fine finishing pass, the wheel should have:",
+o:["coarse grain, open structure","fine grain, dense structure","coarse grain, dense structure","fine grain, open structure"],
+e:"A finishing pass removes very little metal; the aim is a smooth surface and close size. A <b>fine grain</b> gives many small cutting points and shallow scratches – a smooth finish. A <b>dense structure</b> packs grits closely, so more grits act per unit area and the wheel <b>holds its form</b> well (notes Sec 4: finishing cut → fine grain, dense structure).<br><b>Why not the others:</b> (a) coarse and open is the rough-grinding choice – large scratches; (c) coarse grain leaves deep marks however dense the wheel; (d) an open structure with fine grain spaces the cutting points apart and holds form less well.<br><b>Rough vs finish:</b> rough / heavy cut → coarse grain, open structure · finishing → fine grain, dense structure (Other exams)."},
+hi:{q:"महीन फ़िनिशिंग पास हेतु पहिए में होना चाहिए:",
+o:["मोटा ग्रेन, खुला स्ट्रक्चर","महीन ग्रेन, घना स्ट्रक्चर","मोटा ग्रेन, घना स्ट्रक्चर","महीन ग्रेन, खुला स्ट्रक्चर"],
+e:"फ़िनिशिंग पास में बहुत कम धातु हटती है; लक्ष्य चिकनी सतह व सटीक आकार है। <b>महीन ग्रेन</b> कई छोटे कटिंग बिंदु व उथली खरोंचें देता है – चिकनी फ़िनिश। <b>घना स्ट्रक्चर</b> ग्रिट को पास-पास रखता है, अतः प्रति इकाई क्षेत्र अधिक ग्रिट काम करती हैं और पहिया <b>अपना रूप</b> अच्छी तरह बनाए रखता है (नोट्स Sec 4: फ़िनिशिंग कट → महीन ग्रेन, घना स्ट्रक्चर)।<br><b>अन्य क्यों नहीं:</b> (a) मोटा व खुला रफ़ ग्राइंडिंग का चयन है – बड़ी खरोंचें; (c) मोटा ग्रेन घने पहिए में भी गहरे निशान छोड़ता है; (d) महीन ग्रेन के साथ खुला स्ट्रक्चर कटिंग बिंदुओं को दूर रखता है और रूप कम टिकता है।<br><b>रफ़ बनाम फ़िनिश:</b> रफ़ / भारी कट → मोटा ग्रेन, खुला स्ट्रक्चर · फ़िनिशिंग → महीन ग्रेन, घना स्ट्रक्चर (अन्य परीक्षाएँ)।"}},
+
+/* 23 */ {ans:3, lv:"p", tag:{en:"Wheel faults · match",hi:"पहिए के दोष · मिलान"},
+en:{q:"Match each term (List-I) with its meaning (List-II):<br>P. Loading<br>Q. Glazing<br>R. Dressing<br>S. Truing<br>1. sharpening the wheel face<br>2. restoring the round shape<br>3. pores clogged with metal<br>4. dull, shiny grits",
+o:["P-4, Q-3, R-1, S-2","P-3, Q-4, R-2, S-1","P-1, Q-4, R-3, S-2","P-3, Q-4, R-1, S-2"],
+e:"<b>P – 3: Loading</b> – metal chips embedded in the pores (soft, ductile work).<br><b>Q – 4: Glazing</b> – grits dull and shiny, not falling out (too-hard wheel or high speed).<br><b>R – 1: Dressing</b> – sharpening: removes the loaded or glazed layer and exposes fresh grits.<br><b>S – 2: Truing</b> – restores the true round shape and concentricity with the spindle.<br><b>Traps in the options:</b> (a) swaps loading and glazing; (b) swaps dressing and truing; (c) puts loading and dressing in each other's place.<br><b>HOOK (notes):</b> Loading = Lump of metal in pores · Glazing = Glassy dull grits · Dressing = De-dull · Truing = True shape. Faults (loading, glazing) are cured by a remedy (dressing)."},
+hi:{q:"प्रत्येक पद (सूची-I) का उसके अर्थ (सूची-II) से मिलान करें:<br>P. लोडिंग<br>Q. ग्लेज़िंग<br>R. ड्रेसिंग<br>S. ट्रूइंग<br>1. पहिए की सतह को तेज़ करना<br>2. गोल आकार लौटाना<br>3. धातु से भरे छिद्र<br>4. कुंद, चमकदार ग्रिट",
+o:["P-4, Q-3, R-1, S-2","P-3, Q-4, R-2, S-1","P-1, Q-4, R-3, S-2","P-3, Q-4, R-1, S-2"],
+e:"<b>P – 3: लोडिंग</b> – छिद्रों में धँसी धातु की चिप (नरम, तन्य जॉब)।<br><b>Q – 4: ग्लेज़िंग</b> – ग्रिट कुंद व चमकदार, गिरती नहीं (अधिक कठोर पहिया या अधिक गति)।<br><b>R – 1: ड्रेसिंग</b> – धार लगाना: लोडेड या ग्लेज़्ड परत हटाकर नई ग्रिट खोलना।<br><b>S – 2: ट्रूइंग</b> – सही गोल आकार व स्पिंडल के साथ संकेंद्रिता लौटाना।<br><b>विकल्पों की चालें:</b> (a) लोडिंग व ग्लेज़िंग उलटे; (b) ड्रेसिंग व ट्रूइंग उलटे; (c) लोडिंग व ड्रेसिंग एक-दूसरे की जगह।<br><b>याद रखें (नोट्स):</b> लोडिंग = छिद्रों में धातु · ग्लेज़िंग = काँच-जैसी कुंद ग्रिट · ड्रेसिंग = कुंदपन हटाना · ट्रूइंग = सही आकार। दोष (लोडिंग, ग्लेज़िंग) का उपाय ड्रेसिंग है।"}},
+
+/* 24 */ {ans:0, lv:"h", tag:{en:"Wheel marking · decode",hi:"मार्किंग · पूरा अर्थ"},
+en:{q:"The grinding wheel marking \"C 60 H 9 R\" means:",
+o:["silicon carbide, medium grain, soft grade, open structure, rubber bond","cubic boron nitride, fine grain, hard grade, dense structure, resinoid bond","silicon carbide, coarse grain, hard grade, dense structure, rubber bond","aluminium oxide, medium grain, soft grade, open structure, resinoid bond"],
+e:"Decode in IS order – abrasive, grain, grade, structure, bond:<br><b>C</b> = silicon carbide · <b>60</b> = medium grain (30–60 medium) · <b>H</b> = soft grade (A–H soft) · <b>9</b> = open structure (9–15 open) · <b>R</b> = rubber bond.<br><b>Why not the others:</b> (b) C is not CBN (super-abrasives are marked B/CBN or D), 60 is not fine, H is not hard, R is not resinoid (resinoid = B); (c) 60 is not coarse, H is not hard, 9 is not dense; (d) C is not aluminium oxide (that is A), and R is rubber, not resinoid.<br><b>Common traps:</b> R = rubber, B = resinoid; S = silicate, E = shellac; C = silicon carbide, A = aluminium oxide.<br><b>PYQs:</b> 'C in marking → silicon carbide' (Old Railway JE/SSE); 'correct sequence of marking → abrasive – grit – grade – structure – bond' (RRB-CBT2 2025)."},
+hi:{q:"ग्राइंडिंग पहिए की मार्किंग \"C 60 H 9 R\" का अर्थ है:",
+o:["सिलिकॉन कार्बाइड, मध्यम ग्रेन, नरम ग्रेड, खुला स्ट्रक्चर, रबर बॉन्ड","क्यूबिक बोरॉन नाइट्राइड, महीन ग्रेन, कठोर ग्रेड, घना स्ट्रक्चर, रेज़िनॉइड बॉन्ड","सिलिकॉन कार्बाइड, मोटा ग्रेन, कठोर ग्रेड, घना स्ट्रक्चर, रबर बॉन्ड","एल्युमिनियम ऑक्साइड, मध्यम ग्रेन, नरम ग्रेड, खुला स्ट्रक्चर, रेज़िनॉइड बॉन्ड"],
+e:"IS क्रम में पढ़ें – अपघर्षक, ग्रेन, ग्रेड, स्ट्रक्चर, बॉन्ड:<br><b>C</b> = सिलिकॉन कार्बाइड · <b>60</b> = मध्यम ग्रेन (30–60 मध्यम) · <b>H</b> = नरम ग्रेड (A–H नरम) · <b>9</b> = खुला स्ट्रक्चर (9–15 खुला) · <b>R</b> = रबर बॉन्ड।<br><b>अन्य क्यों नहीं:</b> (b) C, CBN नहीं है (सुपर-अपघर्षक B/CBN या D से अंकित), 60 महीन नहीं, H कठोर नहीं, R रेज़िनॉइड नहीं (रेज़िनॉइड = B); (c) 60 मोटा नहीं, H कठोर नहीं, 9 घना नहीं; (d) C एल्युमिनियम ऑक्साइड नहीं (वह A है), और R रबर है, रेज़िनॉइड नहीं।<br><b>सामान्य चालें:</b> R = रबर, B = रेज़िनॉइड; S = सिलिकेट, E = शेलैक; C = सिलिकॉन कार्बाइड, A = एल्युमिनियम ऑक्साइड।<br><b>PYQ:</b> 'मार्किंग में C → सिलिकॉन कार्बाइड' (पुराना रेलवे JE/SSE); 'मार्किंग का सही क्रम → अपघर्षक – ग्रिट – ग्रेड – स्ट्रक्चर – बॉन्ड' (RRB-CBT2 2025)।"}},
+
+/* 25 */ {ans:3, lv:"h", tag:{en:"Wheel marking · selection",hi:"मार्किंग · चयन"},
+en:{q:"Which wheel marking best suits rough grinding of grey cast-iron castings?",
+o:["A 120 Q 3 B","A 100 P 2 E","D 220 R 4 M","C 24 K 10 V"],
+e:"Build the right wheel step by step:<br>• <b>Abrasive:</b> grey cast iron is a low-tensile, brittle material → <b>silicon carbide (C)</b> (notes: SiC for cast iron, brass, glass).<br>• <b>Grain:</b> rough grinding → <b>coarse grain (24)</b>.<br>• <b>Grade:</b> medium (<b>K</b>) – neither glazing nor shedding too fast.<br>• <b>Structure:</b> rough work, big chips → <b>open (10)</b>.<br>• <b>Bond:</b> general-purpose <b>vitrified (V)</b>.<br>So <b>C 24 K 10 V</b> fits.<br><b>Why not the others:</b> (a) A (aluminium oxide) is for steels; 120 is fine, Q hard, 3 dense – a finishing wheel for steel; (b) aluminium oxide, fine, dense, shellac bond – a fine-finish wheel; (c) D = diamond, 220 very fine, metal bond – for carbide and ceramics, far too costly and fine for rough cast iron.<br><b>Rule recap:</b> brittle / low-tensile → C; rough → coarse + open."},
+hi:{q:"ग्रे कास्ट-आयरन कास्टिंग की रफ़ ग्राइंडिंग हेतु कौन-सी पहिया मार्किंग सबसे उपयुक्त है?",
+o:["A 120 Q 3 B","A 100 P 2 E","D 220 R 4 M","C 24 K 10 V"],
+e:"सही पहिया क्रम से बनाएँ:<br>• <b>अपघर्षक:</b> ग्रे कास्ट आयरन निम्न-तन्यता, भंगुर पदार्थ → <b>सिलिकॉन कार्बाइड (C)</b> (नोट्स: कास्ट आयरन, पीतल, काँच हेतु SiC)।<br>• <b>ग्रेन:</b> रफ़ ग्राइंडिंग → <b>मोटा ग्रेन (24)</b>।<br>• <b>ग्रेड:</b> मध्यम (<b>K</b>) – न ग्लेज़िंग, न बहुत जल्दी ग्रिट गिरना।<br>• <b>स्ट्रक्चर:</b> रफ़ कार्य, बड़ी चिप → <b>खुला (10)</b>।<br>• <b>बॉन्ड:</b> सामान्य उपयोग का <b>विट्रिफ़ाइड (V)</b>।<br>अतः <b>C 24 K 10 V</b> उपयुक्त है।<br><b>अन्य क्यों नहीं:</b> (a) A (एल्युमिनियम ऑक्साइड) स्टील हेतु; 120 महीन, Q कठोर, 3 घना – स्टील का फ़िनिशिंग पहिया; (b) एल्युमिनियम ऑक्साइड, महीन, घना, शेलैक बॉन्ड – महीन-फ़िनिश पहिया; (c) D = हीरा, 220 बहुत महीन, मेटल बॉन्ड – कार्बाइड व सिरेमिक हेतु, रफ़ कास्ट आयरन हेतु बहुत महँगा व महीन।<br><b>नियम दोहराव:</b> भंगुर / निम्न-तन्यता → C; रफ़ → मोटा + खुला।"}}
+];
+
+const LIMIT = 20*60;
+let lang = "en";
+let mode = "test";
+let picked = new Array(Q.length).fill(null);
+let showAll = false;
+let submitted = false;
+let autoSub = false;
+let left = LIMIT;
+let tick = null;
+const L = ["a","b","c","d"];
+const $ = id => document.getElementById(id);
+
+function fmt(t){ const m=Math.floor(t/60), s=t%60; return String(m).padStart(2,"0")+":"+String(s).padStart(2,"0"); }
+
+function startTimer(){
+  stopTimer();
+  if(mode!=="test" || submitted) return;
+  tick = setInterval(()=>{
+    left--;
+    if(left<=0){ left=0; autoSub=true; doSubmit(); return; }
+    paintTimer();
+  },1000);
+}
+function stopTimer(){ if(tick){clearInterval(tick); tick=null;} }
+function paintTimer(){
+  const t=$("timer"), u=UI[lang];
+  if(mode!=="test"){ t.classList.add("hidden"); return; }
+  t.classList.remove("hidden");
+  t.textContent = submitted ? u.taken+": "+fmt(LIMIT-left) : u.time+": "+fmt(left);
+  t.classList.toggle("low", !submitted && left<=120);
+}
+
+function isRevealed(i){ return mode==="practice" ? (picked[i]!==null || showAll) : submitted; }
+
+function render(){
+  const u = UI[lang];
+  document.documentElement.lang = lang;
+  $("title").textContent = u.title;
+  $("subtitle").textContent = u.sub;
+  $("rules").textContent = mode==="test" ? u.rules : u.rulesP;
+  $("foot").textContent = u.foot;
+  $("mTest").textContent = u.test; $("mPrac").textContent = u.prac;
+  $("mTest").setAttribute("aria-pressed", mode==="test");
+  $("mPrac").setAttribute("aria-pressed", mode==="practice");
+  $("bSubmit").textContent = u.submit;
+  $("bSubmit").classList.toggle("hidden", !(mode==="test" && !submitted));
+  $("bShow").textContent = showAll ? u.hide : u.show;
+  $("bShow").classList.toggle("hidden", mode!=="practice");
+  $("bReset").textContent = u.reset;
+  $("bEn").setAttribute("aria-pressed", lang==="en");
+  $("bHi").setAttribute("aria-pressed", lang==="hi");
+
+  let html = "";
+  Q.forEach((q,i)=>{
+    if(q.num && i>0 && !Q[i-1].num) html += `<div class="sec">${u.num}</div>`;
+    const d = q[lang], p = picked[i], rev = isRevealed(i);
+    const lvClass = q.lv==="t" ? "lv-t" : q.lv==="h" ? "lv-h" : "";
+    html += `<article class="q" id="q${i}">
+      <div class="qhead"><span class="qno">Q${i+1}.</span><span class="chip">${q.tag[lang]}</span><span class="chip ${lvClass}">${u.lv[q.lv]}</span></div>
+      <div class="qtext">${d.q}</div><div class="opts">`;
+    d.o.forEach((o,j)=>{
+      let cls = "opt";
+      if(rev && j===q.ans) cls += " right";
+      if(rev && p===j && p!==q.ans) cls += " wrong";
+      if(!rev && p===j) cls += " sel";
+      html += `<button class="${cls}" data-q="${i}" data-o="${j}" ${rev?"disabled":""} aria-pressed="${p===j}"><span class="l">(${L[j]})</span><span>${o}</span></button>`;
+    });
+    html += `</div>`;
+    if(rev){
+      let v = "";
+      if(p!==null) v = p===q.ans ? `<div>${u.right}</div>` : `<div class="verdict-bad">${u.yours}</div>`;
+      else if(mode==="test") v = `<div class="verdict-bad">${u.un}</div>`;
+      html += `<div class="ex">${v}<div class="ans">${u.ans}: (${L[q.ans]})</div>${d.e}</div>`;
+    }
+    html += `</article>`;
+  });
+  $("list").innerHTML = html;
+  stats(); paintTimer(); result();
+}
+
+function counts(){
+  let c=0,w=0,a=0;
+  picked.forEach((p,i)=>{ if(p!==null){a++; if(p===Q[i].ans)c++; else w++;} });
+  return {c,w,a,s:(c-w/3).toFixed(2)};
+}
+
+function stats(){
+  const u = UI[lang], k = counts();
+  const hide = mode==="test" && !submitted;
+  $("sAtt").textContent = `${u.att}: ${k.a}/${Q.length}`;
+  $("sC").textContent = `${u.c}: ${k.c}`;
+  $("sW").textContent = `${u.w}: ${k.w}`;
+  $("sS").textContent = `${u.s}: ${k.s}`;
+  ["sC","sW","sS"].forEach(id=>$(id).classList.toggle("hidden", hide));
+}
+
+function result(){
+  const box = $("result");
+  if(!(mode==="test" && submitted)){ box.innerHTML=""; return; }
+  const u = UI[lang], k = counts();
+  const acc = k.a ? Math.round(k.c*100/k.a) : 0;
+  box.innerHTML = `<section class="result" aria-live="polite">
+    <h2>${u.res}: ${k.s} / ${Q.length}</h2>
+    <div class="rgrid">
+      <div>${u.c}<b>${k.c}</b></div><div>${u.w}<b>${k.w}</b></div>
+      <div>${u.un}<b>${Q.length-k.a}</b></div><div>${u.acc}<b>${acc}%</b></div>
+      <div>${u.taken}<b>${fmt(LIMIT-left)}</b></div>
+    </div>
+    <p>${autoSub ? u.auto+" " : ""}${u.resNote}</p></section>`;
+}
+
+function doSubmit(){
+  submitted = true; stopTimer(); render();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function resetAll(){
+  picked = new Array(Q.length).fill(null);
+  showAll=false; submitted=false; autoSub=false; left=LIMIT;
+  render(); startTimer(); window.scrollTo({top:0});
+}
+
+$("list").addEventListener("click", e=>{
+  const b = e.target.closest(".opt");
+  if(!b || b.disabled) return;
+  const i = +b.dataset.q, j = +b.dataset.o;
+  if(mode==="test"){ picked[i] = picked[i]===j ? null : j; }
+  else { if(picked[i]!==null) return; picked[i] = j; }
+  render();
+  const btn = document.querySelector(`#q${i} .opt[data-o="${j}"]`) || document.querySelector(`#q${i} .opt`);
+  if(btn) btn.focus({preventScroll:true});
+});
+$("bEn").onclick = ()=>{ lang="en"; render(); };
+$("bHi").onclick = ()=>{ lang="hi"; render(); };
+function setMode(m){
+  if(m===mode) return;
+  const dirty = picked.some(p=>p!==null) || submitted;
+  if(dirty && !confirm(UI[lang].cMode)) return;
+  mode = m; resetAll();
+}
+$("mTest").onclick = ()=>setMode("test");
+$("mPrac").onclick = ()=>setMode("practice");
+$("bSubmit").onclick = ()=>{ if(confirm(UI[lang].cSub)) doSubmit(); };
+$("bShow").onclick = ()=>{ showAll=!showAll; render(); };
+$("bReset").onclick = resetAll;
+
+function paintStart(){
+  const u=UI[lang];
+  $("stTitle").textContent=u.title;
+  $("stSub").textContent=u.stSub;
+  $("stTest").innerHTML=u.stT+"<small>"+u.stTs+"</small>";
+  $("stPrac").innerHTML=u.stP+"<small>"+u.stPs+"</small>";
+  $("stEn").setAttribute("aria-pressed",lang==="en");
+  $("stHi").setAttribute("aria-pressed",lang==="hi");
+}
+function begin(m){ mode=m; $("start").classList.add("hidden"); resetAll(); }
+$("stTest").onclick=()=>begin("test");
+$("stPrac").onclick=()=>begin("practice");
+$("stEn").onclick=()=>{ lang="en"; render(); paintStart(); };
+$("stHi").onclick=()=>{ lang="hi"; render(); paintStart(); };
+$("bEn").addEventListener("click",paintStart);
+$("bHi").addEventListener("click",paintStart);
+render(); paintStart(); $("stTest").focus();
+</script>
+</body>
+</html>
