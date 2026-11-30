@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grinding &amp; Finishing Smart MCQ Set 3 – Grinding Machines, Centreless &amp; Coolants | THE EXAM ENGINEER</title>
+<style>
+:root{
+  --navy:#12306b; --navy-deep:#0c2350; --orange:#f07f1a;
+  --bg:#f3f6fb; --card:#ffffff; --text:#16213a; --muted:#5b6782;
+  --line:#d9e0ec; --opt:#f7f9fd; --opt-hover:#eaf0fa;
+  --ok:#17803d; --ok-bg:#e6f6ec; --bad:#c0272d; --bad-bg:#fdecec;
+  --ex-bg:#fff7ee; --ex-line:#f3c58f; --chip:#e9eef8;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --navy:#2b4f9a; --navy-deep:#16264a; --orange:#ff9a3d;
+    --bg:#0f1524; --card:#18213a; --text:#e8edf8; --muted:#a3aec6;
+    --line:#2c3857; --opt:#1e2944; --opt-hover:#26345a;
+    --ok:#4cd17e; --ok-bg:#163a26; --bad:#ff6b70; --bad-bg:#3d1a1e;
+    --ex-bg:#2a2216; --ex-line:#6b4b22; --chip:#25304d;
+    color-scheme: dark;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:"Segoe UI","Noto Sans","Nirmala UI","Mangal",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  line-height:1.6;font-size:16px}
+header{background:var(--navy-deep);color:#fff;padding:22px 16px 18px}
+.wrap{max-width:860px;margin:0 auto}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand a{color:var(--orange);font-weight:700;text-decoration:none}
+.brand a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.channel{font-weight:800;letter-spacing:.5px}
+h1{margin:14px 0 4px;font-size:clamp(1.4rem,4.5vw,2rem);line-height:1.2}
+.sub{margin:0;color:#c9d5ee;font-size:.95rem}
+.rules{margin-top:10px;font-size:.88rem;color:#c9d5ee}
+.bar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:3px solid var(--orange);
+  box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 16px}
+.seg{display:inline-flex;border:2px solid var(--navy);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:transparent;color:var(--text);padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.stats{display:flex;gap:12px;flex-wrap:wrap;font-size:.9rem;font-weight:600}
+.stats .c{color:var(--ok)} .stats .w{color:var(--bad)} .stats .s{color:var(--orange)}
+.tools button{border:1px solid var(--line);background:var(--opt);color:var(--text);border-radius:8px;
+  padding:6px 10px;font:inherit;font-size:.85rem;cursor:pointer}
+.tools button:hover{background:var(--opt-hover)}
+button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+main{padding:18px 16px 40px}
+.q{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--navy);
+  border-radius:10px;padding:16px 16px 14px;margin:0 0 16px}
+.qhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.qno{font-weight:800;color:var(--navy)}
+@media (prefers-color-scheme: dark){.qno{color:#8fb0f5}}
+.chip{background:var(--chip);color:var(--muted);font-size:.75rem;font-weight:700;padding:2px 9px;border-radius:999px}
+.chip.lv-t{background:var(--bad-bg);color:var(--bad)}
+.chip.lv-h{background:var(--ex-bg);color:var(--orange)}
+.qtext{font-weight:600;margin:4px 0 12px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;border:1.5px solid var(--line);
+  background:var(--opt);color:var(--text);border-radius:8px;padding:9px 12px;font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){background:var(--opt-hover)}
+.opt:disabled{cursor:default}
+.opt .l{font-weight:800;min-width:1.8em;color:var(--muted)}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.opt.right .l{color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt.wrong .l{color:var(--bad)}
+.opt.sel{border-color:var(--navy);background:var(--opt-hover);box-shadow:inset 0 0 0 1px var(--navy)}
+.opt.sel .l{color:var(--navy)}
+@media (prefers-color-scheme: dark){.opt.sel .l{color:#8fb0f5}.opt.sel{border-color:#8fb0f5;box-shadow:inset 0 0 0 1px #8fb0f5}}
+.timer{font-variant-numeric:tabular-nums;font-weight:800}
+.timer.low{color:var(--bad)}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+.tools button.primary{background:var(--orange);border-color:var(--orange);color:#fff;font-weight:700}
+.tools button.primary:hover{filter:brightness(1.05);background:var(--orange)}
+.hidden{display:none !important}
+.result{background:var(--card);border:2px solid var(--orange);border-radius:12px;padding:16px;margin-bottom:18px}
+.result h2{margin:0 0 10px;font-size:1.2rem;color:var(--orange)}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.rgrid div{background:var(--opt);border-radius:8px;padding:8px 10px}
+.rgrid b{display:block;font-size:1.3rem}
+.result p{margin:10px 0 0;color:var(--muted);font-size:.9rem}
+.start{position:fixed;inset:0;z-index:20;background:rgba(8,18,40,.78);display:flex;align-items:center;justify-content:center;padding:16px}
+.start .card{background:var(--card);color:var(--text);border-top:6px solid var(--orange);border-radius:14px;max-width:440px;width:100%;padding:22px 20px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.start h2{margin:0 0 6px;font-size:1.3rem;color:var(--navy)}
+@media (prefers-color-scheme: dark){.start h2{color:#8fb0f5}}
+.start p{margin:0 0 16px;color:var(--muted);font-size:.92rem}
+.start .big{display:block;width:100%;margin:10px 0;padding:14px;border-radius:10px;font:inherit;font-size:1.05rem;font-weight:800;cursor:pointer;border:2px solid var(--navy);background:var(--opt);color:var(--text)}
+.start .big.primary{background:var(--orange);border-color:var(--orange);color:#fff}
+.start .big small{display:block;font-weight:500;font-size:.82rem;opacity:.9;margin-top:2px}
+.start .seg{margin-top:10px}
+.ex{margin-top:12px;background:var(--ex-bg);border:1px solid var(--ex-line);border-radius:8px;padding:12px 14px;font-size:.95rem}
+.ex .ans{font-weight:800;color:var(--ok);margin-bottom:4px}
+.ex .verdict-bad{color:var(--bad)}
+.sec{margin:24px 0 12px;font-weight:800;color:var(--orange);font-size:1.05rem;border-bottom:2px solid var(--line);padding-bottom:4px}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:10px 16px 30px}
+footer a{color:var(--orange)}
+@media (prefers-reduced-motion: no-preference){.ex{animation:show .25s ease-out}
+  @keyframes show{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<div class="start" id="start" role="dialog" aria-modal="true" aria-labelledby="stTitle">
+  <div class="card">
+    <h2 id="stTitle"></h2>
+    <p id="stSub"></p>
+    <button class="big primary" id="stTest"></button>
+    <button class="big" id="stPrac"></button>
+    <div class="seg" role="group" aria-label="Language">
+      <button id="stEn" aria-pressed="true">English</button>
+      <button id="stHi" aria-pressed="false">हिंदी</button>
+    </div>
+  </div>
+</div>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <span class="channel">THE EXAM ENGINEER</span>
+      <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a>
+    </div>
+    <h1 id="title"></h1>
+    <p class="sub" id="subtitle"></p>
+    <p class="rules" id="rules"></p>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="seg" role="group" aria-label="Language">
+      <button id="bEn" aria-pressed="true">English</button>
+      <button id="bHi" aria-pressed="false">हिंदी</button>
+    </div>
+    <div class="seg" role="group" aria-label="Mode">
+      <button id="mTest" aria-pressed="true"></button>
+      <button id="mPrac" aria-pressed="false"></button>
+    </div>
+    <div class="stats" aria-live="polite">
+      <span class="timer" id="timer"></span>
+      <span id="sAtt"></span><span class="c" id="sC"></span><span class="w" id="sW"></span><span class="s" id="sS"></span>
+    </div>
+    <div class="tools">
+      <button id="bSubmit" class="primary"></button>
+      <button id="bShow"></button>
+      <button id="bReset"></button>
+    </div>
+  </div>
+</div>
+
+<main><div class="wrap"><div id="result"></div><div id="list"></div></div></main>
+
+<footer>
+  <div id="foot"></div>
+  <div>© 2026 THE EXAM ENGINEER · <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a> · theexamengineer1@gmail.com</div>
+  <div>SSC JE AIR 14 · RRB JE 2025 (DMS)</div>
+</footer>
+
+<script>
+const UI = {
+  en:{title:"Grinding & Finishing Smart MCQ – Set 3",
+      sub:"Grinding Machines, Centreless Grinding & Coolants · RRB JE CBT-2 (Mechanical & Allied) · RRB JE PYQ based",
+      rules:"25 questions · 20 minutes (RRB CBT-2 pace: 150 Qs in 120 min) · +1 correct, −1/3 wrong",
+      stT:"Start Test",stTs:"20 minutes · timer · submit · full result",stP:"Practice Mode",stPs:"no timer · answer and explanation instantly",stSub:"Choose how you want to attempt this set",
+      rulesP:"Practice mode · no timer · tap an option to see the answer with full explanation instantly",
+      test:"Test",prac:"Practice",submit:"Submit test",time:"Time left",
+      cSub:"Submit the test now? You cannot change answers after submitting.",
+      cMode:"Switching mode will reset your current attempt. Continue?",
+      res:"Your result",un:"Not attempted",taken:"Time taken",acc:"Accuracy",auto:"Time over – test submitted automatically.",
+      resNote:"Answers and full explanations are now shown below each question. Read the explanation of every wrong and unattempted question.",
+      att:"Attempted",c:"Correct",w:"Wrong",s:"Score",show:"Show all answers",hide:"Hide unattempted answers",reset:"Reset",
+      ans:"Correct answer",yours:"Your answer is wrong.",right:"Your answer is correct.",num:"Simple numericals",
+      lv:{e:"Easy",p:"PYQ level",h:"Higher",t:"Tough"},
+      foot:"Original work, free for personal study. Share as it is with the channel link – no re-branding."},
+  hi:{title:"ग्राइंडिंग एवं फ़िनिशिंग स्मार्ट MCQ – सेट 3",
+      sub:"ग्राइंडिंग मशीनें, सेंटरलेस ग्राइंडिंग एवं कूलेंट · RRB JE CBT-2 (मैकेनिकल एवं संबद्ध) · RRB JE PYQ आधारित",
+      rules:"25 प्रश्न · 20 मिनट (RRB CBT-2 गति: 120 मिनट में 150 प्रश्न) · सही +1, गलत −1/3",
+      stT:"टेस्ट शुरू करें",stTs:"20 मिनट · टाइमर · सबमिट · पूरा परिणाम",stP:"प्रैक्टिस मोड",stPs:"कोई टाइमर नहीं · उत्तर व व्याख्या तुरंत",stSub:"यह सेट कैसे हल करना है, चुनें",
+      rulesP:"प्रैक्टिस मोड · कोई टाइमर नहीं · विकल्प पर टैप करें, उत्तर और पूरी व्याख्या तुरंत दिखेगी",
+      test:"टेस्ट",prac:"प्रैक्टिस",submit:"टेस्ट सबमिट करें",time:"शेष समय",
+      cSub:"क्या अभी टेस्ट सबमिट करें? सबमिट के बाद उत्तर नहीं बदल सकेंगे।",
+      cMode:"मोड बदलने पर आपका वर्तमान प्रयास रीसेट हो जाएगा। जारी रखें?",
+      res:"आपका परिणाम",un:"बिना प्रयास",taken:"लिया गया समय",acc:"सटीकता",auto:"समय समाप्त – टेस्ट स्वतः सबमिट हो गया।",
+      resNote:"अब हर प्रश्न के नीचे उत्तर और पूरी व्याख्या दिख रही है। हर गलत और बिना प्रयास वाले प्रश्न की व्याख्या ज़रूर पढ़ें।",
+      att:"प्रयास",c:"सही",w:"गलत",s:"स्कोर",show:"सभी उत्तर दिखाएँ",hide:"बिना प्रयास वाले उत्तर छिपाएँ",reset:"रीसेट",
+      ans:"सही उत्तर",yours:"आपका उत्तर गलत है।",right:"आपका उत्तर सही है।",num:"सरल न्यूमेरिकल",
+      lv:{e:"आसान",p:"PYQ स्तर",h:"उच्च",t:"कठिन"},
+      foot:"मौलिक कार्य, व्यक्तिगत अध्ययन हेतु निःशुल्क। चैनल लिंक सहित जैसा है वैसा ही शेयर करें – री-ब्रांडिंग नहीं।"}
+};
+
+const Q = [
+/* 1 */ {ans:1, lv:"e", tag:{en:"Work holding",hi:"वर्क होल्डिंग"},
+en:{q:"On a surface grinder, flat ferrous jobs are usually held on a:",
+o:["three-jaw chuck","magnetic chuck","faceplate","collet"],
+e:"A <b>magnetic chuck</b> (permanent-magnet or electromagnetic) on the table holds <b>flat steel and cast-iron jobs</b> firmly over their whole face, without clamps that would get in the way of the wheel. It also lets many small parts be loaded at once. After grinding the job is <b>demagnetised</b>.<br><b>Why not the others:</b> (a) a three-jaw chuck holds round work for internal or cylindrical grinding; (c) a faceplate is a lathe/grinder accessory for irregular work, not for flat surface grinding; (d) a collet grips small bar stock.<br><b>Holding devices (notes Sec 5):</b> centres + dog – cylindrical work · chucks and collets – internal and short work · magnetic chuck – flat ferrous work · vacuum/electrostatic chuck – thin non-magnetic work · mandrel – bored parts ground on the outside · vice, angle plate, V-block – odd shapes."},
+hi:{q:"सरफ़ेस ग्राइंडर पर समतल लौह जॉब सामान्यतः किस पर पकड़े जाते हैं?",
+o:["तीन-जॉ चक","मैग्नेटिक चक","फ़ेसप्लेट","कोलेट"],
+e:"टेबल पर लगा <b>मैग्नेटिक चक</b> (स्थायी चुंबक या विद्युत-चुंबक) <b>समतल स्टील व कास्ट-आयरन जॉब</b> को पूरी सतह पर कसकर पकड़ता है, बिना ऐसे क्लैम्प के जो पहिए के रास्ते में आएँ। इससे कई छोटे पुर्ज़े एक साथ भी लगाए जा सकते हैं। ग्राइंडिंग के बाद जॉब का <b>विचुंबकन</b> किया जाता है।<br><b>अन्य क्यों नहीं:</b> (a) तीन-जॉ चक आंतरिक या बेलनाकार ग्राइंडिंग में गोल जॉब पकड़ता है; (c) फ़ेसप्लेट अनियमित जॉब हेतु है, समतल सरफ़ेस ग्राइंडिंग हेतु नहीं; (d) कोलेट छोटे बार स्टॉक को पकड़ता है।<br><b>होल्डिंग उपकरण (नोट्स Sec 5):</b> सेंटर + डॉग – बेलनाकार जॉब · चक व कोलेट – आंतरिक व छोटे जॉब · मैग्नेटिक चक – समतल लौह जॉब · वैक्यूम/इलेक्ट्रोस्टैटिक चक – पतले अचुंबकीय जॉब · मैंड्रल – छेद वाले पुर्ज़े, बाहर ग्राइंड · वाइस, एंगल प्लेट, V-ब्लॉक – अनियमित आकार।"}},
+
+/* 2 */ {ans:2, lv:"p", num:1, tag:{en:"Numerical – surface grinding MRR",hi:"न्यूमेरिकल – सरफ़ेस ग्राइंडिंग MRR"},
+en:{q:"On a horizontal surface grinder, the contact width is 20 mm, the depth of cut is 0.02 mm and the table speed is 250 mm/s. The material removal rate is:",
+o:["100,000 mm³/s","10 mm³/s","100 mm³/s","1,000 mm³/s"],
+e:"In surface grinding, metal is removed as a strip of width b, depth d moving past the wheel at the table speed v:<br><b>MRR = b × d × v</b> = 20 × 0.02 × 250 = <b>100 mm³/s</b>.<br><b>Distractor check:</b> (a) 100,000 = 20 × 20 × 250 – depth taken as 20 (µm read as mm); (b) 10 – a zero lost; (d) 1,000 – an extra zero.<br><b>Unit trap:</b> keep every length in mm – a depth given in µm (e.g. 20 µm) must be written as 0.02 mm.<br><b>PYQ:</b> contact width 15 mm, depth 10 µm, work speed 300 mm/s → MRR = 15 × 0.010 × 300 = 45 mm³/s (RRB-CBT2 2019)."},
+hi:{q:"हॉरिज़ॉन्टल सरफ़ेस ग्राइंडर पर संपर्क चौड़ाई 20 mm, कट की गहराई 0.02 mm और टेबल गति 250 mm/s है। पदार्थ निष्कासन दर है:",
+o:["100,000 mm³/s","10 mm³/s","100 mm³/s","1,000 mm³/s"],
+e:"सरफ़ेस ग्राइंडिंग में चौड़ाई b, गहराई d की पट्टी टेबल गति v से पहिए के नीचे से गुज़रती है:<br><b>MRR = b × d × v</b> = 20 × 0.02 × 250 = <b>100 mm³/s</b>।<br><b>गलत विकल्प कैसे बने:</b> (a) 100,000 = 20 × 20 × 250 – गहराई 20 ली (µm को mm पढ़ा); (b) 10 – एक शून्य छूटा; (d) 1,000 – एक शून्य अधिक।<br><b>इकाई की चाल:</b> सभी लंबाई mm में रखें – µm में दी गहराई (जैसे 20 µm) को 0.02 mm लिखें।<br><b>PYQ:</b> संपर्क चौड़ाई 15 mm, गहराई 10 µm, जॉब गति 300 mm/s → MRR = 15 × 0.010 × 300 = 45 mm³/s (RRB-CBT2 2019)।"}},
+
+/* 3 */ {ans:3, lv:"p", tag:{en:"Work holding",hi:"वर्क होल्डिंग"},
+en:{q:"Thin, non-magnetic aluminium plates are held on a surface grinder by a:",
+o:["magnetic chuck","four-jaw chuck","V-block","vacuum chuck"],
+e:"Aluminium is <b>non-magnetic</b>, so a magnetic chuck cannot hold it; and a thin plate would bend if clamped at its edges. A <b>vacuum chuck</b> sucks the plate flat against a porous or grooved table by atmospheric pressure – firm, even holding without distortion (notes: vacuum/electrostatic chuck – non-magnetic thin work).<br><b>Why not the others:</b> (a) a magnetic chuck works only on ferrous (magnetic) jobs; (b) a four-jaw chuck holds irregular round work on lathes and cylindrical/internal grinders; (c) a V-block holds round bars, not thin plates.<br><b>Alternative:</b> electrostatic chucks hold thin non-magnetic sheets by static charge."},
+hi:{q:"पतली, अचुंबकीय एल्युमिनियम प्लेटें सरफ़ेस ग्राइंडर पर किससे पकड़ी जाती हैं?",
+o:["मैग्नेटिक चक","चार-जॉ चक","V-ब्लॉक","वैक्यूम चक"],
+e:"एल्युमिनियम <b>अचुंबकीय</b> है, अतः मैग्नेटिक चक इसे नहीं पकड़ सकता; और पतली प्लेट किनारों से क्लैम्प करने पर मुड़ जाएगी। <b>वैक्यूम चक</b> वायुमंडलीय दबाव से प्लेट को सरंध्र या खाँचेदार टेबल पर समतल खींच लेता है – बिना विकृति के मज़बूत, एकसमान पकड़ (नोट्स: वैक्यूम/इलेक्ट्रोस्टैटिक चक – पतले अचुंबकीय जॉब)।<br><b>अन्य क्यों नहीं:</b> (a) मैग्नेटिक चक केवल लौह (चुंबकीय) जॉब पर काम करता है; (b) चार-जॉ चक लेथ व बेलनाकार/आंतरिक ग्राइंडर पर अनियमित गोल जॉब पकड़ता है; (c) V-ब्लॉक गोल छड़ें पकड़ता है, पतली प्लेट नहीं।<br><b>विकल्प:</b> इलेक्ट्रोस्टैटिक चक स्थैतिक आवेश से पतली अचुंबकीय शीट पकड़ता है।"}},
+
+/* 4 */ {ans:0, lv:"h", tag:{en:"Cylindrical grinders",hi:"बेलनाकार ग्राइंडर"},
+en:{q:"Unlike a plain cylindrical grinder, a universal cylindrical grinder can grind steep tapers and internal bores because it has:",
+o:["a swivelling headstock and wheel head","a magnetic chuck on the table","two grinding wheels at once","a regulating wheel and a blade"],
+e:"In a <b>plain</b> centre-type cylindrical grinder the work turns between centres and only the table swivels a little – so it grinds straight cylinders and gentle tapers. A <b>universal</b> cylindrical grinder adds a <b>swivelling headstock</b> and a <b>swivelling wheel head</b> (and usually an internal-grinding attachment). With these it can grind <b>steep tapers, faces and internal bores</b> as well (RRB-CBT2 Apr'25-I).<br><b>Why not the others:</b> (b) a magnetic chuck belongs to surface grinders; (c) universal grinders use one wheel at a time (plus an internal spindle); (d) a regulating wheel and blade are parts of a <b>centreless</b> grinder.<br><b>Grinding modes:</b> traverse grinding – table moves past the wheel; plunge grinding – wheel fed radially, no traverse."},
+hi:{q:"प्लेन बेलनाकार ग्राइंडर के विपरीत, यूनिवर्सल बेलनाकार ग्राइंडर तीखे टेपर और आंतरिक छेद ग्राइंड कर सकता है, क्योंकि इसमें होता है:",
+o:["घूमने वाला हेडस्टॉक व व्हील हेड","टेबल पर मैग्नेटिक चक","एक साथ दो ग्राइंडिंग पहिए","रेगुलेटिंग पहिया व ब्लेड"],
+e:"<b>प्लेन</b> सेंटर-प्रकार बेलनाकार ग्राइंडर में जॉब सेंटरों के बीच घूमता है और केवल टेबल थोड़ी घूमती है – अतः यह सीधे बेलन व हल्के टेपर ग्राइंड करता है। <b>यूनिवर्सल</b> बेलनाकार ग्राइंडर में <b>घूमने वाला हेडस्टॉक</b> व <b>घूमने वाला व्हील हेड</b> (और प्रायः आंतरिक-ग्राइंडिंग अटैचमेंट) जुड़ता है। इनसे यह <b>तीखे टेपर, फ़ेस व आंतरिक छेद</b> भी ग्राइंड करता है (RRB-CBT2 Apr'25-I)।<br><b>अन्य क्यों नहीं:</b> (b) मैग्नेटिक चक सरफ़ेस ग्राइंडर का भाग है; (c) यूनिवर्सल ग्राइंडर एक समय में एक पहिया (साथ में आंतरिक स्पिंडल) प्रयोग करता है; (d) रेगुलेटिंग पहिया व ब्लेड <b>सेंटरलेस</b> ग्राइंडर के भाग हैं।<br><b>ग्राइंडिंग विधियाँ:</b> ट्रैवर्स – टेबल पहिए के पास से चलती है; प्लंज – पहिया त्रिज्यीय फ़ीड, बिना ट्रैवर्स।"}},
+
+/* 5 */ {ans:1, lv:"p", tag:{en:"Surface grinders",hi:"सरफ़ेस ग्राइंडर"},
+en:{q:"Consider these statements:<br>I. A horizontal-spindle surface grinder cuts with the periphery of the wheel.<br>II. A vertical-spindle grinder cuts with the face of a cup wheel, giving area contact.<br>III. A horizontal-spindle grinder gives faster stock removal.<br>Which of these are correct?",
+o:["I only","I and II only","II and III only","I, II and III"],
+e:"<b>I – correct:</b> in a horizontal-spindle machine the <b>periphery</b> of a straight wheel cuts – <b>line contact</b>.<br><b>II – correct:</b> a vertical-spindle machine uses the <b>face</b> of a cup or segmental wheel – <b>area contact</b>.<br><b>III – wrong:</b> it is the <b>vertical-spindle</b> grinder, with its large area of contact, that gives <b>faster stock removal</b> (but more heat). The horizontal-spindle grinder gives <b>better finish and accuracy</b> with less heat – used for precision flat work, slots and steps.<br><b>Table types:</b> both may have a reciprocating or a rotary table (notes Sec 5).<br><b>Link to selection:</b> large contact area → softer, coarser, open wheel (Set 2)."},
+hi:{q:"निम्न कथनों पर विचार करें:<br>I. हॉरिज़ॉन्टल-स्पिंडल सरफ़ेस ग्राइंडर पहिए की परिधि से काटता है।<br>II. वर्टिकल-स्पिंडल ग्राइंडर कप पहिए की सतह से काटता है, जिससे क्षेत्र-संपर्क मिलता है।<br>III. हॉरिज़ॉन्टल-स्पिंडल ग्राइंडर अधिक तेज़ी से स्टॉक हटाता है।<br>इनमें से कौन-से सही हैं?",
+o:["केवल I","केवल I और II","केवल II और III","I, II और III"],
+e:"<b>I – सही:</b> हॉरिज़ॉन्टल-स्पिंडल मशीन में सीधे पहिए की <b>परिधि</b> काटती है – <b>रेखा-संपर्क</b>।<br><b>II – सही:</b> वर्टिकल-स्पिंडल मशीन कप या सेगमेंटल पहिए की <b>सतह (फ़ेस)</b> प्रयोग करती है – <b>क्षेत्र-संपर्क</b>।<br><b>III – गलत:</b> बड़े संपर्क क्षेत्र वाला <b>वर्टिकल-स्पिंडल</b> ग्राइंडर <b>तेज़ी से स्टॉक हटाता</b> है (पर अधिक ऊष्मा)। हॉरिज़ॉन्टल-स्पिंडल ग्राइंडर कम ऊष्मा के साथ <b>बेहतर फ़िनिश व सटीकता</b> देता है – परिशुद्ध समतल कार्य, स्लॉट व स्टेप हेतु।<br><b>टेबल प्रकार:</b> दोनों में रेसिप्रोकेटिंग या रोटरी टेबल हो सकती है (नोट्स Sec 5)।<br><b>चयन से संबंध:</b> बड़ा संपर्क क्षेत्र → नरम, मोटा, खुला पहिया (सेट 2)।"}},
+
+/* 6 */ {ans:3, lv:"e", tag:{en:"Tool & cutter grinder",hi:"टूल एवं कटर ग्राइंडर"},
+en:{q:"A tool room must resharpen a set of milling cutters and reamers. The machine used is a:",
+o:["surface grinder","centreless grinder","cylindrical grinder","tool and cutter grinder"],
+e:"A <b>tool and cutter grinder</b> is built to sharpen multi-point cutting tools – <b>milling cutters, reamers, taps, drills, broaches</b> and single-point tools. It has a <b>universal wheel head and swivel table</b>, tooth rests and indexing attachments so that each tooth can be brought against the wheel at the correct clearance angle (notes Sec 5).<br><b>Why not the others:</b> (a) a surface grinder makes flat surfaces; (b) a centreless grinder grinds plain cylinders such as pins and rollers; (c) a cylindrical grinder grinds the outside of shafts between centres – it cannot set the clearance angle on each cutter tooth.<br><b>Wheels used:</b> cup and dish wheels; diamond wheels for carbide-tipped cutters."},
+hi:{q:"एक टूल-रूम को मिलिंग कटर और रीमर का एक सेट दोबारा धार देना है। प्रयुक्त मशीन है:",
+o:["सरफ़ेस ग्राइंडर","सेंटरलेस ग्राइंडर","बेलनाकार ग्राइंडर","टूल एवं कटर ग्राइंडर"],
+e:"<b>टूल एवं कटर ग्राइंडर</b> बहु-बिंदु कटिंग टूल – <b>मिलिंग कटर, रीमर, टैप, ड्रिल, ब्रोच</b> व सिंगल-पॉइंट टूल – को धार देने हेतु बना है। इसमें <b>यूनिवर्सल व्हील हेड व घूमने वाली टेबल</b>, टूथ रेस्ट व इंडेक्सिंग अटैचमेंट होते हैं ताकि हर दाँत सही क्लीयरेंस कोण पर पहिए के सामने आए (नोट्स Sec 5)।<br><b>अन्य क्यों नहीं:</b> (a) सरफ़ेस ग्राइंडर समतल सतह बनाता है; (b) सेंटरलेस ग्राइंडर पिन व रोलर जैसे सादे बेलन ग्राइंड करता है; (c) बेलनाकार ग्राइंडर सेंटरों के बीच शाफ़्ट का बाहरी भाग ग्राइंड करता है – हर कटर दाँत पर क्लीयरेंस कोण सेट नहीं कर सकता।<br><b>प्रयुक्त पहिए:</b> कप व डिश पहिए; कार्बाइड-टिप कटर हेतु डायमंड पहिए।"}},
+
+/* 7 */ {ans:2, lv:"h", tag:{en:"Internal grinding · scenario",hi:"आंतरिक ग्राइंडिंग · परिस्थिति"},
+en:{q:"A bore in a large, heavy, irregular casting must be ground, and the job cannot be rotated. The machine used is a:",
+o:["chucking internal grinder","centreless internal grinder","planetary internal grinder","plain cylindrical grinder"],
+e:"In a <b>planetary internal grinder</b> the <b>work stays stationary</b> on the table. The wheel spindle rotates about its own axis and, at the same time, its axis travels around the bore's axis – a <b>planetary motion</b> – so the wheel sweeps the whole bore. This suits <b>large, heavy or irregular jobs</b> that cannot be balanced and rotated, such as engine blocks and big housings (RRB-CBT2 Apr'25-II).<br><b>Why not the others:</b> (a) in a chucking internal grinder the work rotates in a chuck – impossible for a heavy, unbalanced casting; (b) centreless internal grinding rotates small round rings between rollers; (d) a plain cylindrical grinder grinds outer diameters between centres.<br><b>Internal grinders (notes):</b> chucking type (work rotates + wheel rotates and reciprocates) · planetary (work stationary) · centreless internal (rings, bearing races)."},
+hi:{q:"एक बड़ी, भारी, अनियमित कास्टिंग का छेद ग्राइंड करना है, और जॉब को घुमाया नहीं जा सकता। प्रयुक्त मशीन है:",
+o:["चकिंग आंतरिक ग्राइंडर","सेंटरलेस आंतरिक ग्राइंडर","प्लैनेटरी आंतरिक ग्राइंडर","प्लेन बेलनाकार ग्राइंडर"],
+e:"<b>प्लैनेटरी आंतरिक ग्राइंडर</b> में <b>जॉब टेबल पर स्थिर</b> रहता है। पहिए का स्पिंडल अपनी धुरी पर घूमता है और साथ ही उसकी धुरी छेद की धुरी के चारों ओर चक्कर लगाती है – <b>ग्रहीय (प्लैनेटरी) गति</b> – अतः पहिया पूरे छेद को घेर लेता है। यह <b>बड़े, भारी या अनियमित जॉब</b> हेतु उपयुक्त है जिन्हें संतुलित करके घुमाया नहीं जा सकता, जैसे इंजन ब्लॉक व बड़े हाउसिंग (RRB-CBT2 Apr'25-II)।<br><b>अन्य क्यों नहीं:</b> (a) चकिंग आंतरिक ग्राइंडर में जॉब चक में घूमता है – भारी, असंतुलित कास्टिंग हेतु असंभव; (b) सेंटरलेस आंतरिक ग्राइंडिंग छोटे गोल रिंग को रोलरों के बीच घुमाती है; (d) प्लेन बेलनाकार ग्राइंडर सेंटरों के बीच बाहरी व्यास ग्राइंड करता है।<br><b>आंतरिक ग्राइंडर (नोट्स):</b> चकिंग प्रकार (जॉब घूमता + पहिया घूमता व आगे-पीछे) · प्लैनेटरी (जॉब स्थिर) · सेंटरलेस आंतरिक (रिंग, बेयरिंग रेस)।"}},
+
+/* 8 */ {ans:0, lv:"p", tag:{en:"Centreless grinding",hi:"सेंटरलेस ग्राइंडिंग"},
+en:{q:"In centreless grinding, the metal is actually removed by the:",
+o:["grinding wheel","regulating wheel","work-rest blade","pressure roller"],
+e:"In centreless grinding the work is not held between centres. It rests on a <b>work-rest blade</b> between two wheels: the large <b>grinding wheel</b>, running at normal grinding speed, does the <b>cutting</b>; the smaller <b>regulating wheel</b> controls the work (RRB-CBT2 Apr'25-I: work rests on the blade).<br><b>Why not the others:</b> (b) the regulating wheel – rubber-bonded, slow, tilted 1–8° – <b>rotates the work and feeds it axially</b>, it does not grind; (c) the blade only <b>supports</b> the work; (d) a pressure roller is used in <b>internal</b> centreless grinding to hold the ring against the regulating wheel.<br><b>HOOK:</b> grinding wheel cuts · regulating wheel controls · blade supports."},
+hi:{q:"सेंटरलेस ग्राइंडिंग में वास्तव में धातु कौन हटाता है?",
+o:["ग्राइंडिंग पहिया","रेगुलेटिंग पहिया","वर्क-रेस्ट ब्लेड","प्रेशर रोलर"],
+e:"सेंटरलेस ग्राइंडिंग में जॉब सेंटरों के बीच नहीं पकड़ा जाता। यह दो पहियों के बीच <b>वर्क-रेस्ट ब्लेड</b> पर टिका रहता है: सामान्य ग्राइंडिंग गति पर चलता बड़ा <b>ग्राइंडिंग पहिया</b> <b>काटता</b> है; छोटा <b>रेगुलेटिंग पहिया</b> जॉब को नियंत्रित करता है (RRB-CBT2 Apr'25-I: जॉब ब्लेड पर टिकता है)।<br><b>अन्य क्यों नहीं:</b> (b) रेगुलेटिंग पहिया – रबर-बॉन्ड, धीमा, 1–8° झुका – <b>जॉब को घुमाता व अक्षीय फ़ीड देता</b> है, ग्राइंड नहीं करता; (c) ब्लेड केवल <b>सहारा</b> देता है; (d) प्रेशर रोलर <b>आंतरिक</b> सेंटरलेस ग्राइंडिंग में रिंग को रेगुलेटिंग पहिए पर दबाए रखता है।<br><b>याद रखें:</b> ग्राइंडिंग पहिया काटता · रेगुलेटिंग पहिया नियंत्रित करता · ब्लेड सहारा देता।"}},
+
+/* 9 */ {ans:3, lv:"p", tag:{en:"Regulating wheel",hi:"रेगुलेटिंग पहिया"},
+en:{q:"The regulating wheel of a centreless grinder is usually:",
+o:["vitrified and runs fast","metal-bonded and runs fast","resinoid and runs at grinding speed","rubber-bonded and runs slowly"],
+e:"The regulating wheel must <b>grip</b> the work by friction and turn it at a controlled, slow speed – it is not meant to cut. So it is <b>rubber-bonded</b> (high friction, flexible) and runs <b>slowly</b>, about <b>15–60 m/min</b>, against about 25–35 m/s for the grinding wheel. It is <b>tilted 1–8°</b> so that, besides rotating the work, it pushes it <b>axially</b> – the through-feed (RRB-CBT2 Apr'25-II: regulating wheel gives the axial feed force).<br><b>Why not the others:</b> (a), (b) and (c) describe fast, cutting wheels – a fast regulating wheel would spin the work at grinding speed and there would be no relative cutting action.<br><b>Bond link:</b> rubber bond R – also used for thin cut-off and fine-finish wheels (Set 1)."},
+hi:{q:"सेंटरलेस ग्राइंडर का रेगुलेटिंग पहिया सामान्यतः होता है:",
+o:["विट्रिफ़ाइड और तेज़ चलता है","मेटल-बॉन्ड और तेज़ चलता है","रेज़िनॉइड और ग्राइंडिंग गति पर चलता है","रबर-बॉन्ड और धीमा चलता है"],
+e:"रेगुलेटिंग पहिए को घर्षण से जॉब को <b>पकड़कर</b> नियंत्रित, धीमी गति से घुमाना होता है – इसका काम काटना नहीं। अतः यह <b>रबर-बॉन्ड</b> (अधिक घर्षण, लचीला) होता है और <b>धीमा</b>, लगभग <b>15–60 m/min</b> पर चलता है, जबकि ग्राइंडिंग पहिया लगभग 25–35 m/s पर। यह <b>1–8° झुका</b> होता है, ताकि जॉब घुमाने के साथ उसे <b>अक्षीय</b> दिशा में धकेले – थ्रू-फ़ीड (RRB-CBT2 Apr'25-II: रेगुलेटिंग पहिया अक्षीय फ़ीड बल देता है)।<br><b>अन्य क्यों नहीं:</b> (a), (b) व (c) तेज़, काटने वाले पहियों का वर्णन हैं – तेज़ रेगुलेटिंग पहिया जॉब को ग्राइंडिंग गति पर घुमा देगा और सापेक्ष कटिंग नहीं होगी।<br><b>बॉन्ड संबंध:</b> रबर बॉन्ड R – पतले कट-ऑफ़ व महीन-फ़िनिश पहियों में भी (सेट 1)।"}},
+
+/* 10 */ {ans:1, lv:"h", num:1, tag:{en:"Numerical – centreless through-feed",hi:"न्यूमेरिकल – सेंटरलेस थ्रू-फ़ीड"},
+en:{q:"In through-feed centreless grinding, the regulating wheel is 250 mm in diameter, runs at 30 rpm and is tilted at 3°. The through-feed rate is about:",
+o:["23.6 m/min","1.23 m/min","0.62 m/min","2.47 m/min"],
+e:"The surface speed of the regulating wheel is πDN; only its component along the work axis – set by the tilt θ – feeds the work through:<br><b>f = π D N sin θ</b> (RRB-CBT2 Apr'25-I)<br>πDN = π × 250 × 30 ≈ 23,562 mm/min; sin 3° ≈ 0.0523<br>f ≈ 23,562 × 0.0523 ≈ 1,233 mm/min ≈ <b>1.23 m/min</b>.<br><b>Distractor check:</b> (a) 23.6 m/min – sin θ left out (that is the full surface speed); (c) 0.62 m/min – radius used instead of diameter; (d) 2.47 m/min – the result doubled.<br><b>Same idea (notes):</b> regulating wheel 300 mm, 40 rpm, 3° → ≈ 1,973 mm/min ≈ 2 m/min.<br><b>Note:</b> a larger tilt gives a faster feed but a rougher finish."},
+hi:{q:"थ्रू-फ़ीड सेंटरलेस ग्राइंडिंग में रेगुलेटिंग पहिया 250 mm व्यास का है, 30 rpm पर घूमता है और 3° झुका है। थ्रू-फ़ीड दर लगभग है:",
+o:["23.6 m/min","1.23 m/min","0.62 m/min","2.47 m/min"],
+e:"रेगुलेटिंग पहिए की सतह गति πDN है; झुकाव θ से बना इसका जॉब-अक्ष के अनुदिश घटक ही जॉब को आगे बढ़ाता है:<br><b>f = π D N sin θ</b> (RRB-CBT2 Apr'25-I)<br>πDN = π × 250 × 30 ≈ 23,562 mm/min; sin 3° ≈ 0.0523<br>f ≈ 23,562 × 0.0523 ≈ 1,233 mm/min ≈ <b>1.23 m/min</b>।<br><b>गलत विकल्प कैसे बने:</b> (a) 23.6 m/min – sin θ छूटा (यह पूरी सतह गति है); (c) 0.62 m/min – व्यास की जगह त्रिज्या; (d) 2.47 m/min – परिणाम दोगुना।<br><b>समान प्रश्न (नोट्स):</b> रेगुलेटिंग पहिया 300 mm, 40 rpm, 3° → ≈ 1,973 mm/min ≈ 2 m/min।<br><b>नोट:</b> अधिक झुकाव से फ़ीड तेज़ पर फ़िनिश खुरदरी।"}},
+
+/* 11 */ {ans:0, lv:"h", tag:{en:"Centreless setup",hi:"सेंटरलेस सेटअप"},
+en:{q:"In centreless grinding, the work centre is kept slightly above the line joining the wheel centres to:",
+o:["avoid out-of-round, lobed work","reduce wear of the wheel","let the coolant reach the zone","increase the rate of feed"],
+e:"If the work centre were exactly on the line of the wheel centres, a high spot touching the regulating wheel would push the work straight into the grinding wheel, and the opposite side would be ground away – the part would come out with an <b>odd number of lobes</b> (a 'constant-diameter' shape that measures round with a micrometer but is not round). Keeping the work centre <b>slightly above</b> the line of centres (supported on an inclined blade) makes high spots correct themselves – the work becomes truly <b>round</b> (notes Sec 6; Other exams).<br><b>Why not the others:</b> (b) wheel wear is not the reason; (c) coolant reaches the zone either way; (d) the feed rate is set by the regulating-wheel tilt and speed, not by the work height."},
+hi:{q:"सेंटरलेस ग्राइंडिंग में जॉब का केंद्र पहियों के केंद्रों को मिलाने वाली रेखा से थोड़ा ऊपर रखा जाता है, ताकि:",
+o:["जॉब गैर-गोल, लोब वाला न बने","पहिए का घिसाव घटे","कूलेंट क्षेत्र तक पहुँचे","फ़ीड की दर बढ़े"],
+e:"यदि जॉब का केंद्र ठीक पहियों के केंद्रों की रेखा पर हो, तो रेगुलेटिंग पहिए को छूता उभार जॉब को सीधे ग्राइंडिंग पहिए में धकेलेगा और उल्टी ओर कट जाएगी – पुर्ज़ा <b>विषम संख्या के लोब</b> वाला बनेगा (ऐसा 'स्थिर-व्यास' आकार जो माइक्रोमीटर से गोल लगे पर गोल न हो)। जॉब केंद्र को रेखा से <b>थोड़ा ऊपर</b> रखने से (झुके ब्लेड पर) उभार स्वयं सुधर जाते हैं – जॉब वास्तव में <b>गोल</b> बनता है (नोट्स Sec 6; अन्य परीक्षाएँ)।<br><b>अन्य क्यों नहीं:</b> (b) पहिए का घिसाव कारण नहीं; (c) कूलेंट दोनों स्थितियों में पहुँचता है; (d) फ़ीड दर रेगुलेटिंग पहिए के झुकाव व गति से तय होती है, जॉब की ऊँचाई से नहीं।"}},
+
+/* 12 */ {ans:3, lv:"p", tag:{en:"Centreless – advantages",hi:"सेंटरलेस – लाभ"},
+en:{q:"A key advantage of centreless grinding in mass production is that:",
+o:["any shape, even with flats, can be ground","concentricity with other surfaces is assured","set-up is quickest for small batches","no centre holes or chucking are needed"],
+e:"In centreless grinding the work simply rests on the blade between the wheels – <b>no centre holes have to be drilled and no chucking is needed</b>. Parts can be fed in a continuous stream, so loading is very fast; long, slender work is supported along its length and does not deflect; little skill is needed and wheel wear is small (notes Sec 6 – advantages).<br><b>Why not the others – these are its limitations:</b> (a) only plain round work suits it – flats, keyways and interruptions are difficult; (b) since the work locates on its own surface, <b>concentricity with other surfaces is not assured</b>; (c) set-up is time-consuming, so it pays only for large batches.<br><b>Also:</b> accurate size – any error is removed on the diameter."},
+hi:{q:"बड़े उत्पादन में सेंटरलेस ग्राइंडिंग का एक मुख्य लाभ है कि:",
+o:["समतल भाग वाला कोई भी आकार ग्राइंड हो सकता है","अन्य सतहों के साथ संकेंद्रिता निश्चित रहती है","छोटे बैच हेतु सेटअप सबसे जल्दी होता है","सेंटर छेद या चकिंग की ज़रूरत नहीं"],
+e:"सेंटरलेस ग्राइंडिंग में जॉब बस पहियों के बीच ब्लेड पर टिकता है – <b>न सेंटर छेद ड्रिल करने पड़ते हैं, न चकिंग</b>। पुर्ज़े लगातार धारा में डाले जा सकते हैं, अतः लोडिंग बहुत तेज़; लंबा, पतला जॉब पूरी लंबाई पर सहारा पाता है और नहीं मुड़ता; कम कौशल चाहिए और पहिया कम घिसता है (नोट्स Sec 6 – लाभ)।<br><b>अन्य क्यों नहीं – ये इसकी सीमाएँ हैं:</b> (a) केवल सादा गोल जॉब उपयुक्त – समतल भाग, की-वे व रुकावटें कठिन; (b) जॉब अपनी ही सतह पर टिकता है, अतः <b>अन्य सतहों के साथ संकेंद्रिता निश्चित नहीं</b>; (c) सेटअप में समय लगता है, अतः केवल बड़े बैच में लाभदायक।<br><b>साथ ही:</b> सटीक आकार – कोई भी त्रुटि व्यास पर हट जाती है।"}},
+
+/* 13 */ {ans:2, lv:"p", tag:{en:"Centreless – limitations",hi:"सेंटरलेस – सीमाएँ"},
+en:{q:"A main limitation of centreless grinding is that:",
+o:["long, slender bars deflect badly under the wheel","centre holes must be drilled in every job first","concentricity with other surfaces is not assured","loading each job takes a very long time"],
+e:"In centreless grinding the work is located on the <b>surface being ground</b>, not on centres. So the ground diameter comes out round and to size, but its <b>concentricity with other surfaces</b> (for example a bore or another diameter that was turned separately) is <b>not assured</b> (notes Sec 6 – limitations).<br>Other limitations: only cylindrical/round work; work with flats, keyways or interruptions is difficult; set-up is time-consuming for small batches.<br><b>Why not the others – these are actually advantages:</b> (a) slender work is fully supported and does <b>not</b> deflect; (b) <b>no</b> centre holes are needed; (d) loading is <b>fast</b> and continuous.<br><b>When concentricity matters:</b> grind between centres on a cylindrical grinder, or on a mandrel located from the bore."},
+hi:{q:"सेंटरलेस ग्राइंडिंग की एक मुख्य सीमा यह है कि:",
+o:["लंबा, पतला जॉब बुरी तरह मुड़ता है","पहले सेंटर छेद ड्रिल करने पड़ते हैं","अन्य सतहों के साथ संकेंद्रिता निश्चित नहीं","जॉब लगाने में अधिक समय लगता है"],
+e:"सेंटरलेस ग्राइंडिंग में जॉब सेंटरों पर नहीं, बल्कि <b>ग्राइंड हो रही सतह</b> पर ही टिकता है। अतः ग्राइंड हुआ व्यास गोल व सही आकार का बनता है, पर <b>अन्य सतहों के साथ उसकी संकेंद्रिता</b> (जैसे अलग से टर्न किया छेद या दूसरा व्यास) <b>निश्चित नहीं</b> (नोट्स Sec 6 – सीमाएँ)।<br>अन्य सीमाएँ: केवल बेलनाकार/गोल जॉब; समतल भाग, की-वे या रुकावट वाले जॉब कठिन; छोटे बैच हेतु सेटअप समय-साध्य।<br><b>अन्य क्यों नहीं – ये वास्तव में लाभ हैं:</b> (a) पतला जॉब पूरा सहारा पाता है और <b>नहीं</b> मुड़ता; (b) सेंटर छेद <b>नहीं</b> चाहिए; (d) लोडिंग <b>तेज़</b> व लगातार।<br><b>जब संकेंद्रिता ज़रूरी हो:</b> बेलनाकार ग्राइंडर पर सेंटरों के बीच, या छेद से लोकेट किए मैंड्रल पर ग्राइंड करें।"}},
+
+/* 14 */ {ans:1, lv:"h", tag:{en:"Centreless · assertion–reason",hi:"सेंटरलेस · कथन–कारण"},
+en:{q:"Assertion (A): Centreless grinding is well suited to long, slender bars.<br>Reason (R): The regulating wheel of a centreless grinder is rubber-bonded.",
+o:["Both A and R are true, and R explains A","Both are true, but R does not explain A","A is true, but R is false","A is false, but R is true"],
+e:"<b>A is true:</b> long, slender bars do not deflect in centreless grinding because the work is <b>supported along its full length</b> by the work-rest blade and the regulating wheel – there is no unsupported span between centres (notes Sec 6 – advantages).<br><b>R is true:</b> the regulating wheel is indeed <b>rubber-bonded</b>, so that it grips the work by friction and turns it slowly.<br><b>But R does not explain A:</b> the rubber bond explains how the work is rotated and fed, not why slender work does not bend. The correct reason for A is the <b>full-length support</b>.<br><b>Exam tip:</b> in assertion–reason questions first judge A and R separately, then ask 'does R answer <i>why</i> A happens?'. Two true facts on the same topic are often not cause and effect."},
+hi:{q:"कथन (A): सेंटरलेस ग्राइंडिंग लंबी, पतली छड़ों हेतु बहुत उपयुक्त है।<br>कारण (R): सेंटरलेस ग्राइंडर का रेगुलेटिंग पहिया रबर-बॉन्ड होता है।",
+o:["A व R दोनों सत्य हैं, और R, A की व्याख्या करता है","दोनों सत्य, पर R, A की व्याख्या नहीं करता","A सत्य है, पर R असत्य है","A असत्य है, पर R सत्य है"],
+e:"<b>A सत्य:</b> सेंटरलेस ग्राइंडिंग में लंबी, पतली छड़ें नहीं मुड़तीं, क्योंकि जॉब को वर्क-रेस्ट ब्लेड व रेगुलेटिंग पहिया <b>पूरी लंबाई पर सहारा</b> देते हैं – सेंटरों के बीच कोई बिना-सहारे का भाग नहीं (नोट्स Sec 6 – लाभ)।<br><b>R सत्य:</b> रेगुलेटिंग पहिया वास्तव में <b>रबर-बॉन्ड</b> होता है, ताकि घर्षण से जॉब को पकड़कर धीरे घुमाए।<br><b>पर R, A की व्याख्या नहीं करता:</b> रबर बॉन्ड बताता है कि जॉब कैसे घूमता व आगे बढ़ता है, यह नहीं कि पतला जॉब क्यों नहीं मुड़ता। A का सही कारण <b>पूरी लंबाई का सहारा</b> है।<br><b>परीक्षा सुझाव:</b> कथन–कारण में पहले A व R को अलग-अलग जाँचें, फिर पूछें 'क्या R बताता है कि A <i>क्यों</i> होता है?'। एक ही विषय के दो सत्य तथ्य प्रायः कारण-परिणाम नहीं होते।"}},
+
+/* 15 */ {ans:0, lv:"p", tag:{en:"Centreless types · match",hi:"सेंटरलेस प्रकार · मिलान"},
+en:{q:"Match each centreless grinding method (List-I) with the work it suits (List-II):<br>P. Through-feed<br>Q. In-feed<br>R. End-feed<br>S. Internal centreless<br>1. headed, stepped or profiled parts<br>2. tapered parts fed up to a stop<br>3. plain cylinders such as pins and rollers<br>4. bores of rings and bearing races",
+o:["P-3, Q-1, R-2, S-4","P-1, Q-3, R-2, S-4","P-3, Q-2, R-1, S-4","P-4, Q-1, R-2, S-3"],
+e:"<b>P – 3: Through-feed</b> – the work passes straight through between the wheels, fed by the tilted regulating wheel; for <b>plain cylinders</b> – pins, rollers, long slender bars.<br><b>Q – 1: In-feed (plunge)</b> – the work is held axially and the regulating wheel moves in; for <b>headed, stepped, tapered or profiled</b> parts that cannot pass through (RRB-CBT2 Apr'25-II).<br><b>R – 2: End-feed</b> – the work is fed axially up to a <b>stop</b>; for <b>tapered</b> work.<br><b>S – 4: Internal centreless</b> – the ring is supported by a pressure roller, a supporting roller and the regulating wheel; for <b>bores of rings and bearing races</b> (RRB-CBT2 Apr'25-I).<br><b>Traps:</b> (b) swaps through-feed and in-feed – the most common exam confusion; (c) swaps in-feed and end-feed; (d) swaps through-feed and internal."},
+hi:{q:"प्रत्येक सेंटरलेस ग्राइंडिंग विधि (सूची-I) का उसके उपयुक्त जॉब (सूची-II) से मिलान करें:<br>P. थ्रू-फ़ीड<br>Q. इन-फ़ीड<br>R. एंड-फ़ीड<br>S. आंतरिक सेंटरलेस<br>1. हेड वाले, स्टेप्ड या प्रोफ़ाइल पुर्ज़े<br>2. स्टॉप तक डाले जाने वाले टेपर पुर्ज़े<br>3. पिन व रोलर जैसे सादे बेलन<br>4. रिंग व बेयरिंग रेस के छेद",
+o:["P-3, Q-1, R-2, S-4","P-1, Q-3, R-2, S-4","P-3, Q-2, R-1, S-4","P-4, Q-1, R-2, S-3"],
+e:"<b>P – 3: थ्रू-फ़ीड</b> – झुके रेगुलेटिंग पहिए की फ़ीड से जॉब सीधे पहियों के बीच से निकल जाता है; <b>सादे बेलन</b> – पिन, रोलर, लंबी पतली छड़ें।<br><b>Q – 1: इन-फ़ीड (प्लंज)</b> – जॉब अक्षीय दिशा में रुका रहता है और रेगुलेटिंग पहिया अंदर आता है; <b>हेड वाले, स्टेप्ड, टेपर या प्रोफ़ाइल</b> पुर्ज़े जो आर-पार नहीं जा सकते (RRB-CBT2 Apr'25-II)।<br><b>R – 2: एंड-फ़ीड</b> – जॉब को अक्षीय दिशा में एक <b>स्टॉप</b> तक डाला जाता है; <b>टेपर</b> जॉब हेतु।<br><b>S – 4: आंतरिक सेंटरलेस</b> – रिंग को प्रेशर रोलर, सपोर्टिंग रोलर व रेगुलेटिंग पहिया सहारा देते हैं; <b>रिंग व बेयरिंग रेस के छेद</b> हेतु (RRB-CBT2 Apr'25-I)।<br><b>चालें:</b> (b) थ्रू-फ़ीड व इन-फ़ीड उलटे – परीक्षा का सबसे आम भ्रम; (c) इन-फ़ीड व एंड-फ़ीड उलटे; (d) थ्रू-फ़ीड व आंतरिक उलटे।"}},
+
+/* 16 */ {ans:3, lv:"e", tag:{en:"Grinding coolants",hi:"ग्राइंडिंग कूलेंट"},
+en:{q:"The coolant most commonly used in general grinding is:",
+o:["straight mineral oil","kerosene","compressed air","soluble-oil emulsion"],
+e:"A <b>soluble-oil emulsion</b> (oil-in-water, milky) is the most widely used grinding fluid: the <b>water</b> gives excellent <b>cooling</b>, the <b>oil</b> gives some <b>lubrication and rust protection</b>, and it is cheap (RRB-CBT2 Jul'26: why water mixed with oil is preferred – water cools, oil lubricates and stops rust).<br><b>Why not the others:</b> (a) straight (neat) oil cools poorly – kept for thread and gear grinding where form and finish matter most; (b) kerosene is a cutting fluid for aluminium machining and a lapping vehicle, not the general grinding coolant; (c) compressed air or dry grinding is used only for some cast-iron and tool grinding.<br><b>Application:</b> flooded at the wheel–work contact, with filters or settling tanks to remove swarf."},
+hi:{q:"सामान्य ग्राइंडिंग में सबसे अधिक प्रयुक्त कूलेंट है:",
+o:["सीधा मिनरल तेल","केरोसिन","संपीड़ित हवा","सॉल्यूबल-ऑयल इमल्शन"],
+e:"<b>सॉल्यूबल-ऑयल इमल्शन</b> (पानी में तेल, दूधिया) सबसे अधिक प्रयुक्त ग्राइंडिंग फ़्लूइड है: <b>पानी</b> उत्कृष्ट <b>शीतलन</b> देता है, <b>तेल</b> कुछ <b>स्नेहन व जंग-रोध</b> देता है, और यह सस्ता है (RRB-CBT2 Jul'26: तेल मिला पानी क्यों – पानी ठंडा करता, तेल स्नेहन करता व जंग रोकता)।<br><b>अन्य क्यों नहीं:</b> (a) सीधा (नीट) तेल कम ठंडा करता है – थ्रेड व गियर ग्राइंडिंग हेतु रखा जाता है जहाँ रूप व फ़िनिश सबसे ज़रूरी; (b) केरोसिन एल्युमिनियम मशीनिंग का फ़्लूइड व लैपिंग वाहक है, सामान्य ग्राइंडिंग कूलेंट नहीं; (c) संपीड़ित हवा या सूखी ग्राइंडिंग केवल कुछ कास्ट-आयरन व टूल ग्राइंडिंग में।<br><b>प्रयोग:</b> पहिए–जॉब संपर्क पर फ़्लड, स्वार्फ़ हटाने हेतु फ़िल्टर या सेटलिंग टैंक।"}},
+
+/* 17 */ {ans:2, lv:"p", tag:{en:"Grinding coolants · match",hi:"ग्राइंडिंग कूलेंट · मिलान"},
+en:{q:"Match each grinding fluid (List-I) with its typical use or behaviour (List-II):<br>P. Straight neat oil<br>Q. Synthetic chemical solution<br>R. Dry grinding or compressed air<br>S. Plain water<br>1. thread and gear grinding for the best form and finish<br>2. best cooling; clean and transparent<br>3. some cast-iron and tool grinding<br>4. avoided – rusts the job and wets poorly",
+o:["P-2, Q-1, R-3, S-4","P-1, Q-3, R-2, S-4","P-1, Q-2, R-3, S-4","P-4, Q-2, R-3, S-1"],
+e:"<b>P – 1: Straight (neat) oil</b> – best lubrication; keeps the fine form of threads and gear teeth and gives the best finish, though it cools poorly.<br><b>Q – 2: Synthetic / chemical solutions</b> – water-based with chemical additives; <b>best cooling</b>, clean and <b>transparent</b> (the operator can see the work).<br><b>R – 3: Dry or compressed air</b> – used for some <b>cast-iron</b> grinding (graphite lubricates; fluid makes a sludge with the dust) and some <b>tool</b> grinding.<br><b>S – 4: Plain water</b> – cools well but <b>rusts the job and wets poorly</b> (high surface tension), so an emulsion or additives are preferred.<br><b>Traps:</b> (a) swaps neat oil and synthetic; (b) swaps synthetic and dry; (d) swaps neat oil and plain water.<br><b>Most used overall:</b> soluble-oil emulsion (notes Sec 7)."},
+hi:{q:"प्रत्येक ग्राइंडिंग फ़्लूइड (सूची-I) का उसके सामान्य उपयोग या व्यवहार (सूची-II) से मिलान करें:<br>P. सीधा नीट तेल<br>Q. सिंथेटिक रासायनिक घोल<br>R. सूखी ग्राइंडिंग या संपीड़ित हवा<br>S. सादा पानी<br>1. सर्वोत्तम रूप व फ़िनिश हेतु थ्रेड व गियर ग्राइंडिंग<br>2. सर्वोत्तम शीतलन; साफ़ व पारदर्शी<br>3. कुछ कास्ट-आयरन व टूल ग्राइंडिंग<br>4. टाला जाता है – जॉब पर जंग, कम गीला करता",
+o:["P-2, Q-1, R-3, S-4","P-1, Q-3, R-2, S-4","P-1, Q-2, R-3, S-4","P-4, Q-2, R-3, S-1"],
+e:"<b>P – 1: सीधा (नीट) तेल</b> – सर्वोत्तम स्नेहन; थ्रेड व गियर दाँतों का महीन रूप बनाए रखता है और सर्वोत्तम फ़िनिश देता है, यद्यपि कम ठंडा करता है।<br><b>Q – 2: सिंथेटिक / रासायनिक घोल</b> – रासायनिक योजकों वाला पानी-आधारित; <b>सर्वोत्तम शीतलन</b>, साफ़ व <b>पारदर्शी</b> (ऑपरेटर जॉब देख सकता है)।<br><b>R – 3: सूखा या संपीड़ित हवा</b> – कुछ <b>कास्ट-आयरन</b> ग्राइंडिंग (ग्रेफ़ाइट स्नेहन करता है; फ़्लूइड धूल से कीचड़ बनाता है) व कुछ <b>टूल</b> ग्राइंडिंग।<br><b>S – 4: सादा पानी</b> – अच्छा ठंडा करता है पर <b>जंग लगाता व कम गीला करता</b> है (उच्च पृष्ठ तनाव), अतः इमल्शन या योजक बेहतर।<br><b>चालें:</b> (a) नीट तेल व सिंथेटिक उलटे; (b) सिंथेटिक व सूखा उलटे; (d) नीट तेल व सादा पानी उलटे।<br><b>कुल मिलाकर सबसे अधिक प्रयुक्त:</b> सॉल्यूबल-ऑयल इमल्शन (नोट्स Sec 7)।"}},
+
+/* 18 */ {ans:3, lv:"p", tag:{en:"Coolant functions",hi:"कूलेंट के कार्य"},
+en:{q:"Which of these is NOT a function of a grinding coolant?",
+o:["carrying heat away","washing away chips","preventing wheel loading","raising the wheel's grade"],
+e:"Functions of a grinding coolant (notes Sec 7): <b>remove heat</b> – no burns, cracks or distortion; <b>wash away chips and loose grits</b> – which also <b>prevents loading</b>; <b>lubricate</b> the grit–work contact; give <b>better finish and size</b> (no thermal expansion during measurement); <b>protect from rust</b>.<br><b>Why (d):</b> the <b>grade</b> is the strength of the bond, fixed when the wheel is made – no coolant can make a wheel harder or softer.<br><b>Why not (a), (b), (c):</b> these are exactly what a coolant is for.<br><b>Linked:</b> filtration or settling tanks remove the swarf from the coolant before it is pumped back."},
+hi:{q:"इनमें से कौन-सा ग्राइंडिंग कूलेंट का कार्य नहीं है?",
+o:["ऊष्मा को दूर ले जाना","चिप को धो देना","पहिए की लोडिंग रोकना","पहिए का ग्रेड बढ़ाना"],
+e:"ग्राइंडिंग कूलेंट के कार्य (नोट्स Sec 7): <b>ऊष्मा हटाना</b> – बर्न, दरार या विकृति नहीं; <b>चिप व ढीली ग्रिट धोना</b> – जिससे <b>लोडिंग भी रुकती</b> है; ग्रिट–जॉब संपर्क का <b>स्नेहन</b>; <b>बेहतर फ़िनिश व आकार</b> (मापते समय तापीय प्रसार नहीं); <b>जंग से सुरक्षा</b>।<br><b>(d) क्यों:</b> <b>ग्रेड</b> बॉन्ड की मज़बूती है, जो पहिया बनाते समय तय होती है – कोई कूलेंट पहिए को कठोर या नरम नहीं बना सकता।<br><b>(a), (b), (c) क्यों नहीं:</b> ये ठीक वही हैं जिनके लिए कूलेंट है।<br><b>संबंधित:</b> फ़िल्ट्रेशन या सेटलिंग टैंक कूलेंट को वापस पंप करने से पहले उससे स्वार्फ़ हटाते हैं।"}},
+
+/* 19 */ {ans:0, lv:"h", tag:{en:"Grinding burn · scenario",hi:"ग्राइंडिंग बर्न · परिस्थिति"},
+en:{q:"After grinding, a hardened steel part shows bluish patches and fine cracks. This mostly points to:",
+o:["excess heat, causing grinding burn","too soft a grade of wheel","too open a wheel structure","too low a table speed setting"],
+e:"Bluish or brown <b>temper colours</b> and fine <b>cracks</b> on a hardened part are signs of <b>grinding burn</b> – the surface has been overheated. The heat tempers (softens) the hardened layer and the sharp temperature rise and fall create stresses that crack it. Typical causes: a <b>too-hard</b> or glazed wheel, heavy cut, too little or badly aimed coolant (notes Sec 7: coolant prevents burns, cracks and distortion).<br><b>Remedy:</b> softer wheel, dress the wheel, lighter cuts, plenty of coolant at the contact.<br><b>Why not the others:</b> (b) a soft wheel stays sharp and cuts cool – it reduces burns; (c) an open structure carries more coolant and runs cooler; (d) a low table speed is not the cause shown by these signs – the heat source is a dull or hard wheel and a lack of coolant."},
+hi:{q:"ग्राइंडिंग के बाद कठोर स्टील के पुर्ज़े पर नीले धब्बे और महीन दरारें दिखती हैं। यह मुख्यतः संकेत है:",
+o:["अधिक ऊष्मा से ग्राइंडिंग बर्न","पहिए का बहुत नरम ग्रेड","पहिए का बहुत खुला स्ट्रक्चर","टेबल गति की बहुत कम सेटिंग"],
+e:"कठोर पुर्ज़े पर नीले या भूरे <b>टेम्पर रंग</b> व महीन <b>दरारें</b> <b>ग्राइंडिंग बर्न</b> के संकेत हैं – सतह अधिक गर्म हुई है। ऊष्मा कठोर परत को टेम्पर (नरम) कर देती है और ताप का तेज़ चढ़ाव-उतार प्रतिबल बनाकर दरार डालता है। सामान्य कारण: <b>बहुत कठोर</b> या ग्लेज़्ड पहिया, भारी कट, कम या गलत दिशा में कूलेंट (नोट्स Sec 7: कूलेंट बर्न, दरार व विकृति रोकता है)।<br><b>उपाय:</b> नरम पहिया, पहिए की ड्रेसिंग, हल्के कट, संपर्क पर भरपूर कूलेंट।<br><b>अन्य क्यों नहीं:</b> (b) नरम पहिया तेज़ रहकर ठंडा काटता है – बर्न घटाता है; (c) खुला स्ट्रक्चर अधिक कूलेंट ले जाता है और ठंडा चलता है; (d) कम टेबल गति इन संकेतों का कारण नहीं – ऊष्मा का स्रोत कुंद या कठोर पहिया व कूलेंट की कमी है।"}},
+
+/* 20 */ {ans:1, lv:"p", tag:{en:"Work holding · mandrel",hi:"वर्क होल्डिंग · मैंड्रल"},
+en:{q:"Gear blanks have to be ground on the outside diameter, truly concentric with their bore. They are held on a:",
+o:["magnetic chuck","mandrel","vacuum chuck","angle plate"],
+e:"A <b>mandrel</b> is a hardened, accurately ground arbor (often with a slight taper) pushed into the finished bore of the job and held between centres. Because the job locates on its own bore, the outside diameter ground on it is <b>truly concentric with the bore</b> (notes: mandrel – bored parts ground on OD).<br><b>Why not the others:</b> (a) a magnetic chuck holds flat ferrous work on a surface grinder; (c) a vacuum chuck holds thin non-magnetic plates; (d) an angle plate holds odd-shaped work at right angles, mainly on surface or tool grinders.<br><b>Linked:</b> this is exactly the concentricity that <b>centreless</b> grinding cannot assure (Q13)."},
+hi:{q:"गियर ब्लैंक को बाहरी व्यास पर, उनके छेद के साथ पूर्णतः संकेंद्रित, ग्राइंड करना है। उन्हें किस पर पकड़ा जाता है?",
+o:["मैग्नेटिक चक","मैंड्रल","वैक्यूम चक","एंगल प्लेट"],
+e:"<b>मैंड्रल</b> कठोर, सटीक ग्राइंड किया आर्बर है (प्रायः हल्के टेपर वाला), जिसे जॉब के तैयार छेद में धकेलकर सेंटरों के बीच पकड़ा जाता है। जॉब अपने ही छेद पर लोकेट होता है, अतः उस पर ग्राइंड हुआ बाहरी व्यास <b>छेद के साथ पूर्णतः संकेंद्रित</b> होता है (नोट्स: मैंड्रल – छेद वाले पुर्ज़े, बाहरी व्यास ग्राइंड)।<br><b>अन्य क्यों नहीं:</b> (a) मैग्नेटिक चक सरफ़ेस ग्राइंडर पर समतल लौह जॉब पकड़ता है; (c) वैक्यूम चक पतली अचुंबकीय प्लेटें पकड़ता है; (d) एंगल प्लेट अनियमित जॉब को समकोण पर पकड़ती है, मुख्यतः सरफ़ेस या टूल ग्राइंडर पर।<br><b>संबंधित:</b> यही वह संकेंद्रिता है जो <b>सेंटरलेस</b> ग्राइंडिंग निश्चित नहीं कर सकती (Q13)।"}},
+
+/* 21 */ {ans:2, lv:"p", tag:{en:"Plunge grinding",hi:"प्लंज ग्राइंडिंग"},
+en:{q:"In plunge grinding on a cylindrical grinder:",
+o:["the table traverses the full job length","the work is held without any centres","the wheel is fed radially, without traverse","the wheel swivels to grind a taper"],
+e:"In <b>plunge (in-feed) grinding</b> the wheel – at least as wide as the length to be ground – is <b>fed straight in radially</b>, and the table does <b>not traverse</b>. The whole length is ground at once, so it is fast and also suits <b>form grinding</b> with a dressed profile wheel (shoulders, grooves, fillets).<br>In <b>traverse grinding</b>, the work moves lengthwise past a narrower wheel and the depth is added at each pass – used for lengths longer than the wheel width.<br><b>Why not the others:</b> (a) describes traverse grinding; (b) describes centreless grinding; (d) swivelling the wheel head or table is how tapers are ground, not what plunge means.<br><b>Link:</b> the in-feed method of centreless grinding is the same idea (Q15)."},
+hi:{q:"बेलनाकार ग्राइंडर पर प्लंज ग्राइंडिंग में:",
+o:["टेबल जॉब की पूरी लंबाई तक चलती है","जॉब बिना किसी सेंटर के पकड़ा जाता है","पहिया त्रिज्यीय फ़ीड, बिना ट्रैवर्स","टेपर बनाने हेतु पहिया घुमाया जाता है"],
+e:"<b>प्लंज (इन-फ़ीड) ग्राइंडिंग</b> में पहिया – कम-से-कम ग्राइंड होने वाली लंबाई जितना चौड़ा – <b>सीधे त्रिज्यीय दिशा में अंदर फ़ीड</b> होता है, और टेबल <b>ट्रैवर्स नहीं</b> करती। पूरी लंबाई एक साथ ग्राइंड होती है, अतः यह तेज़ है और ड्रेस किए प्रोफ़ाइल पहिए से <b>फ़ॉर्म ग्राइंडिंग</b> (शोल्डर, खाँचे, फ़िलेट) हेतु भी उपयुक्त।<br><b>ट्रैवर्स ग्राइंडिंग</b> में जॉब संकरे पहिए के पास से लंबाई में चलता है और हर पास में गहराई बढ़ाई जाती है – पहिए की चौड़ाई से लंबे भाग हेतु।<br><b>अन्य क्यों नहीं:</b> (a) ट्रैवर्स ग्राइंडिंग है; (b) सेंटरलेस ग्राइंडिंग है; (d) व्हील हेड या टेबल घुमाना टेपर ग्राइंड करने का तरीका है, प्लंज का अर्थ नहीं।<br><b>संबंध:</b> सेंटरलेस की इन-फ़ीड विधि भी यही विचार है (Q15)।"}},
+
+/* 22 */ {ans:3, lv:"p", tag:{en:"Creep-feed grinding",hi:"क्रीप-फ़ीड ग्राइंडिंग"},
+en:{q:"Creep-feed grinding is known for:",
+o:["a light cut with a fast table","grinding only internal bores","a very fine grit with no coolant","a very deep cut with a very slow table"],
+e:"<b>Creep-feed grinding</b> takes a <b>very large depth of cut</b> (often several mm, up to full depth in one pass) with a <b>very slow table feed</b> – the work 'creeps' past the wheel. It removes metal in bulk, often from the solid, like milling – for slots, profiles and turbine-blade roots (notes notebook correction).<br>It needs a soft, open-structure wheel, continuous dressing in some machines, and a heavy flood of coolant because the contact arc is long.<br><b>Why not the others:</b> (a) light cut with a fast table is <b>conventional reciprocating</b> surface grinding – the opposite; (b) it is mainly a surface/profile process, not only bores; (c) it needs plenty of coolant, not none.<br><b>HOOK:</b> creep-feed = deep and slow; conventional = shallow and fast."},
+hi:{q:"क्रीप-फ़ीड ग्राइंडिंग किसके लिए जानी जाती है?",
+o:["तेज़ टेबल के साथ हल्का कट","केवल आंतरिक छेदों की ग्राइंडिंग","बिना कूलेंट के बहुत महीन ग्रिट","बहुत धीमी टेबल के साथ बहुत गहरा कट"],
+e:"<b>क्रीप-फ़ीड ग्राइंडिंग</b> में <b>बहुत अधिक कट गहराई</b> (प्रायः कई mm, एक ही पास में पूरी गहराई तक) और <b>बहुत धीमी टेबल फ़ीड</b> होती है – जॉब पहिए के पास से 'रेंगता' है। यह मिलिंग की तरह, प्रायः ठोस से, बड़ी मात्रा में धातु हटाती है – स्लॉट, प्रोफ़ाइल व टरबाइन-ब्लेड रूट हेतु (नोट्स नोटबुक सुधार)।<br>इसे नरम, खुले स्ट्रक्चर का पहिया, कुछ मशीनों में लगातार ड्रेसिंग, और भारी कूलेंट फ़्लड चाहिए क्योंकि संपर्क चाप लंबा है।<br><b>अन्य क्यों नहीं:</b> (a) तेज़ टेबल के साथ हल्का कट <b>पारंपरिक रेसिप्रोकेटिंग</b> सरफ़ेस ग्राइंडिंग है – उल्टा; (b) यह मुख्यतः सतह/प्रोफ़ाइल प्रक्रिया है, केवल छेद नहीं; (c) इसे भरपूर कूलेंट चाहिए, बिल्कुल नहीं।<br><b>याद रखें:</b> क्रीप-फ़ीड = गहरा व धीमा; पारंपरिक = उथला व तेज़।"}},
+
+/* 23 */ {ans:0, lv:"p", num:1, tag:{en:"Numerical – wheel rpm",hi:"न्यूमेरिकल – पहिए का rpm"},
+en:{q:"A 350 mm grinding wheel must run at a peripheral speed of 33 m/s. Its speed is about:",
+o:["1800 rpm","30 rpm","3600 rpm","900 rpm"],
+e:"From V = πDN/60 (D in m):<br><b>N = 60V / (πD)</b> = (60 × 33) / (π × 0.35) = 1980 / 1.0996 ≈ <b>1800 rpm</b>.<br><b>Distractor check:</b> (b) 30 rpm = 33 / (π × 0.35) – the 60 (seconds to minutes) left out; (c) 3600 rpm – the radius 0.175 m used instead of the diameter; (d) 900 rpm – the answer halved (diameter taken twice).<br><b>PYQ link:</b> wheel 200 mm, peripheral speed 30 m/s → N ≈ 2866 rpm (Old Railway JE/SSE).<br><b>Note:</b> as a wheel wears down, its diameter falls, so the rpm must be raised to keep the same surface speed – but never above the maximum rpm marked on the wheel."},
+hi:{q:"350 mm के ग्राइंडिंग पहिए को 33 m/s परिधीय गति पर चलना है। इसकी गति लगभग है:",
+o:["1800 rpm","30 rpm","3600 rpm","900 rpm"],
+e:"V = πDN/60 से (D मीटर में):<br><b>N = 60V / (πD)</b> = (60 × 33) / (π × 0.35) = 1980 / 1.0996 ≈ <b>1800 rpm</b>।<br><b>गलत विकल्प कैसे बने:</b> (b) 30 rpm = 33 / (π × 0.35) – 60 (सेकंड से मिनट) छूटा; (c) 3600 rpm – व्यास की जगह त्रिज्या 0.175 m ली; (d) 900 rpm – उत्तर आधा (व्यास दो बार लिया)।<br><b>PYQ संबंध:</b> पहिया 200 mm, परिधीय गति 30 m/s → N ≈ 2866 rpm (पुराना रेलवे JE/SSE)।<br><b>नोट:</b> पहिया घिसने पर व्यास घटता है, अतः समान सतह गति हेतु rpm बढ़ाना पड़ता है – पर पहिए पर अंकित अधिकतम rpm से कभी ऊपर नहीं।"}},
+
+/* 24 */ {ans:1, lv:"p", tag:{en:"Cylindrical grinder · feeds",hi:"बेलनाकार ग्राइंडर · फ़ीड"},
+en:{q:"In a plain cylindrical grinder, the depth of cut is given by the:",
+o:["longitudinal movement of the table","cross-feed of the wheel head","swivelling of the headstock","movement of the tailstock spindle"],
+e:"The <b>wheel head</b> carries and drives the wheel and slides towards the work on cross-slides; this <b>cross-feed</b> (in-feed) sets the <b>depth of cut</b> (notes Sec 5: wheel head – cross-feed = depth).<br><b>Why not the others:</b> (a) the <b>sliding table</b> gives the <b>longitudinal traverse feed</b> – it moves the work past the wheel along its length (RRB-CBT2 Jul'26); (c) swivelling the headstock (on universal machines) is for tapers and faces; (d) the tailstock only supports the other end of the work.<br><b>Parts recap:</b> base – rigid support · table – longitudinal traverse · headstock – rotates the work · tailstock – supports · wheel head – drives the wheel, gives cross-feed · steady rest – supports long slender work (RRB-CBT2 Jul'26)."},
+hi:{q:"प्लेन बेलनाकार ग्राइंडर में कट की गहराई किससे दी जाती है?",
+o:["टेबल की अनुदैर्ध्य गति","व्हील हेड की क्रॉस-फ़ीड","हेडस्टॉक का घूमना","टेलस्टॉक स्पिंडल की गति"],
+e:"<b>व्हील हेड</b> पहिए को लेकर चलाता है और क्रॉस-स्लाइड पर जॉब की ओर खिसकता है; यह <b>क्रॉस-फ़ीड</b> (इन-फ़ीड) <b>कट की गहराई</b> तय करती है (नोट्स Sec 5: व्हील हेड – क्रॉस-फ़ीड = गहराई)।<br><b>अन्य क्यों नहीं:</b> (a) <b>स्लाइडिंग टेबल</b> <b>अनुदैर्ध्य ट्रैवर्स फ़ीड</b> देती है – जॉब को लंबाई में पहिए के पास से ले जाती है (RRB-CBT2 Jul'26); (c) हेडस्टॉक घुमाना (यूनिवर्सल मशीन पर) टेपर व फ़ेस हेतु है; (d) टेलस्टॉक केवल जॉब के दूसरे सिरे को सहारा देता है।<br><b>भाग दोहराव:</b> बेस – दृढ़ सहारा · टेबल – अनुदैर्ध्य ट्रैवर्स · हेडस्टॉक – जॉब घुमाता · टेलस्टॉक – सहारा · व्हील हेड – पहिया चलाता, क्रॉस-फ़ीड देता · स्टेडी रेस्ट – लंबे पतले जॉब को सहारा (RRB-CBT2 Jul'26)।"}},
+
+/* 25 */ {ans:2, lv:"p", tag:{en:"Coolant system",hi:"कूलेंट प्रणाली"},
+en:{q:"Settling tanks and filters are used in a grinding coolant system to:",
+o:["cool the coolant before reuse","add rust inhibitor to it","remove swarf and loose grit","raise its lubricating power"],
+e:"Grinding coolant picks up <b>swarf</b> (fine metal chips) and <b>loose abrasive grit</b>. If this dirty fluid is pumped back to the wheel, the hard particles get dragged between wheel and work and <b>scratch the finished surface</b>, clog the wheel and wear the pump. So the coolant passes through <b>settling tanks</b> (heavy particles sink), <b>magnetic separators</b> or <b>filters</b> before reuse (notes Sec 7: flooding at the contact, with filtration or settling tanks to remove swarf).<br><b>Why not the others:</b> (a) some cooling happens in the tank, but that is not why tanks and filters are fitted; (b) rust inhibitors are added to the fluid as a concentrate, not by filters; (d) filtering does not change the oil's lubricating power.<br><b>Linked:</b> clean coolant also helps prevent <b>loading</b> of the wheel."},
+hi:{q:"ग्राइंडिंग कूलेंट प्रणाली में सेटलिंग टैंक व फ़िल्टर किस लिए प्रयुक्त होते हैं?",
+o:["दोबारा प्रयोग से पहले कूलेंट ठंडा करने","उसमें जंग-रोधक मिलाने","स्वार्फ़ व ढीली ग्रिट हटाने","उसकी स्नेहन क्षमता बढ़ाने"],
+e:"ग्राइंडिंग कूलेंट में <b>स्वार्फ़</b> (धातु की महीन चिप) व <b>ढीली अपघर्षक ग्रिट</b> आ जाती है। यदि यह गंदा फ़्लूइड पहिए तक वापस पंप हो, तो कठोर कण पहिए व जॉब के बीच घिसटकर <b>तैयार सतह पर खरोंच</b> डालते हैं, पहिए को भर देते हैं और पंप घिसते हैं। अतः दोबारा प्रयोग से पहले कूलेंट <b>सेटलिंग टैंक</b> (भारी कण नीचे बैठते हैं), <b>मैग्नेटिक सेपरेटर</b> या <b>फ़िल्टर</b> से गुज़ारा जाता है (नोट्स Sec 7: संपर्क पर फ़्लडिंग, स्वार्फ़ हटाने हेतु फ़िल्ट्रेशन या सेटलिंग टैंक)।<br><b>अन्य क्यों नहीं:</b> (a) टैंक में कुछ ठंडक होती है, पर टैंक व फ़िल्टर इस कारण नहीं लगते; (b) जंग-रोधक फ़्लूइड में सांद्र के रूप में मिलाए जाते हैं, फ़िल्टर से नहीं; (d) छानने से तेल की स्नेहन क्षमता नहीं बदलती।<br><b>संबंधित:</b> साफ़ कूलेंट पहिए की <b>लोडिंग</b> रोकने में भी मदद करता है।"}}
+];
+
+const LIMIT = 20*60;
+let lang = "en";
+let mode = "test";
+let picked = new Array(Q.length).fill(null);
+let showAll = false;
+let submitted = false;
+let autoSub = false;
+let left = LIMIT;
+let tick = null;
+const L = ["a","b","c","d"];
+const $ = id => document.getElementById(id);
+
+function fmt(t){ const m=Math.floor(t/60), s=t%60; return String(m).padStart(2,"0")+":"+String(s).padStart(2,"0"); }
+
+function startTimer(){
+  stopTimer();
+  if(mode!=="test" || submitted) return;
+  tick = setInterval(()=>{
+    left--;
+    if(left<=0){ left=0; autoSub=true; doSubmit(); return; }
+    paintTimer();
+  },1000);
+}
+function stopTimer(){ if(tick){clearInterval(tick); tick=null;} }
+function paintTimer(){
+  const t=$("timer"), u=UI[lang];
+  if(mode!=="test"){ t.classList.add("hidden"); return; }
+  t.classList.remove("hidden");
+  t.textContent = submitted ? u.taken+": "+fmt(LIMIT-left) : u.time+": "+fmt(left);
+  t.classList.toggle("low", !submitted && left<=120);
+}
+
+function isRevealed(i){ return mode==="practice" ? (picked[i]!==null || showAll) : submitted; }
+
+function render(){
+  const u = UI[lang];
+  document.documentElement.lang = lang;
+  $("title").textContent = u.title;
+  $("subtitle").textContent = u.sub;
+  $("rules").textContent = mode==="test" ? u.rules : u.rulesP;
+  $("foot").textContent = u.foot;
+  $("mTest").textContent = u.test; $("mPrac").textContent = u.prac;
+  $("mTest").setAttribute("aria-pressed", mode==="test");
+  $("mPrac").setAttribute("aria-pressed", mode==="practice");
+  $("bSubmit").textContent = u.submit;
+  $("bSubmit").classList.toggle("hidden", !(mode==="test" && !submitted));
+  $("bShow").textContent = showAll ? u.hide : u.show;
+  $("bShow").classList.toggle("hidden", mode!=="practice");
+  $("bReset").textContent = u.reset;
+  $("bEn").setAttribute("aria-pressed", lang==="en");
+  $("bHi").setAttribute("aria-pressed", lang==="hi");
+
+  let html = "";
+  Q.forEach((q,i)=>{
+    if(q.num && i>0 && !Q[i-1].num) html += `<div class="sec">${u.num}</div>`;
+    const d = q[lang], p = picked[i], rev = isRevealed(i);
+    const lvClass = q.lv==="t" ? "lv-t" : q.lv==="h" ? "lv-h" : "";
+    html += `<article class="q" id="q${i}">
+      <div class="qhead"><span class="qno">Q${i+1}.</span><span class="chip">${q.tag[lang]}</span><span class="chip ${lvClass}">${u.lv[q.lv]}</span></div>
+      <div class="qtext">${d.q}</div><div class="opts">`;
+    d.o.forEach((o,j)=>{
+      let cls = "opt";
+      if(rev && j===q.ans) cls += " right";
+      if(rev && p===j && p!==q.ans) cls += " wrong";
+      if(!rev && p===j) cls += " sel";
+      html += `<button class="${cls}" data-q="${i}" data-o="${j}" ${rev?"disabled":""} aria-pressed="${p===j}"><span class="l">(${L[j]})</span><span>${o}</span></button>`;
+    });
+    html += `</div>`;
+    if(rev){
+      let v = "";
+      if(p!==null) v = p===q.ans ? `<div>${u.right}</div>` : `<div class="verdict-bad">${u.yours}</div>`;
+      else if(mode==="test") v = `<div class="verdict-bad">${u.un}</div>`;
+      html += `<div class="ex">${v}<div class="ans">${u.ans}: (${L[q.ans]})</div>${d.e}</div>`;
+    }
+    html += `</article>`;
+  });
+  $("list").innerHTML = html;
+  stats(); paintTimer(); result();
+}
+
+function counts(){
+  let c=0,w=0,a=0;
+  picked.forEach((p,i)=>{ if(p!==null){a++; if(p===Q[i].ans)c++; else w++;} });
+  return {c,w,a,s:(c-w/3).toFixed(2)};
+}
+
+function stats(){
+  const u = UI[lang], k = counts();
+  const hide = mode==="test" && !submitted;
+  $("sAtt").textContent = `${u.att}: ${k.a}/${Q.length}`;
+  $("sC").textContent = `${u.c}: ${k.c}`;
+  $("sW").textContent = `${u.w}: ${k.w}`;
+  $("sS").textContent = `${u.s}: ${k.s}`;
+  ["sC","sW","sS"].forEach(id=>$(id).classList.toggle("hidden", hide));
+}
+
+function result(){
+  const box = $("result");
+  if(!(mode==="test" && submitted)){ box.innerHTML=""; return; }
+  const u = UI[lang], k = counts();
+  const acc = k.a ? Math.round(k.c*100/k.a) : 0;
+  box.innerHTML = `<section class="result" aria-live="polite">
+    <h2>${u.res}: ${k.s} / ${Q.length}</h2>
+    <div class="rgrid">
+      <div>${u.c}<b>${k.c}</b></div><div>${u.w}<b>${k.w}</b></div>
+      <div>${u.un}<b>${Q.length-k.a}</b></div><div>${u.acc}<b>${acc}%</b></div>
+      <div>${u.taken}<b>${fmt(LIMIT-left)}</b></div>
+    </div>
+    <p>${autoSub ? u.auto+" " : ""}${u.resNote}</p></section>`;
+}
+
+function doSubmit(){
+  submitted = true; stopTimer(); render();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function resetAll(){
+  picked = new Array(Q.length).fill(null);
+  showAll=false; submitted=false; autoSub=false; left=LIMIT;
+  render(); startTimer(); window.scrollTo({top:0});
+}
+
+$("list").addEventListener("click", e=>{
+  const b = e.target.closest(".opt");
+  if(!b || b.disabled) return;
+  const i = +b.dataset.q, j = +b.dataset.o;
+  if(mode==="test"){ picked[i] = picked[i]===j ? null : j; }
+  else { if(picked[i]!==null) return; picked[i] = j; }
+  render();
+  const btn = document.querySelector(`#q${i} .opt[data-o="${j}"]`) || document.querySelector(`#q${i} .opt`);
+  if(btn) btn.focus({preventScroll:true});
+});
+$("bEn").onclick = ()=>{ lang="en"; render(); };
+$("bHi").onclick = ()=>{ lang="hi"; render(); };
+function setMode(m){
+  if(m===mode) return;
+  const dirty = picked.some(p=>p!==null) || submitted;
+  if(dirty && !confirm(UI[lang].cMode)) return;
+  mode = m; resetAll();
+}
+$("mTest").onclick = ()=>setMode("test");
+$("mPrac").onclick = ()=>setMode("practice");
+$("bSubmit").onclick = ()=>{ if(confirm(UI[lang].cSub)) doSubmit(); };
+$("bShow").onclick = ()=>{ showAll=!showAll; render(); };
+$("bReset").onclick = resetAll;
+
+function paintStart(){
+  const u=UI[lang];
+  $("stTitle").textContent=u.title;
+  $("stSub").textContent=u.stSub;
+  $("stTest").innerHTML=u.stT+"<small>"+u.stTs+"</small>";
+  $("stPrac").innerHTML=u.stP+"<small>"+u.stPs+"</small>";
+  $("stEn").setAttribute("aria-pressed",lang==="en");
+  $("stHi").setAttribute("aria-pressed",lang==="hi");
+}
+function begin(m){ mode=m; $("start").classList.add("hidden"); resetAll(); }
+$("stTest").onclick=()=>begin("test");
+$("stPrac").onclick=()=>begin("practice");
+$("stEn").onclick=()=>{ lang="en"; render(); paintStart(); };
+$("stHi").onclick=()=>{ lang="hi"; render(); paintStart(); };
+$("bEn").addEventListener("click",paintStart);
+$("bHi").addEventListener("click",paintStart);
+render(); paintStart(); $("stTest").focus();
+</script>
+</body>
+</html>
