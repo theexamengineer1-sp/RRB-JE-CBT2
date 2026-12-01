@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grinding &amp; Finishing Smart MCQ Set 4 – Honing, Lapping, Superfinishing &amp; Electroplating | THE EXAM ENGINEER</title>
+<style>
+:root{
+  --navy:#12306b; --navy-deep:#0c2350; --orange:#f07f1a;
+  --bg:#f3f6fb; --card:#ffffff; --text:#16213a; --muted:#5b6782;
+  --line:#d9e0ec; --opt:#f7f9fd; --opt-hover:#eaf0fa;
+  --ok:#17803d; --ok-bg:#e6f6ec; --bad:#c0272d; --bad-bg:#fdecec;
+  --ex-bg:#fff7ee; --ex-line:#f3c58f; --chip:#e9eef8;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --navy:#2b4f9a; --navy-deep:#16264a; --orange:#ff9a3d;
+    --bg:#0f1524; --card:#18213a; --text:#e8edf8; --muted:#a3aec6;
+    --line:#2c3857; --opt:#1e2944; --opt-hover:#26345a;
+    --ok:#4cd17e; --ok-bg:#163a26; --bad:#ff6b70; --bad-bg:#3d1a1e;
+    --ex-bg:#2a2216; --ex-line:#6b4b22; --chip:#25304d;
+    color-scheme: dark;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:"Segoe UI","Noto Sans","Nirmala UI","Mangal",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  line-height:1.6;font-size:16px}
+header{background:var(--navy-deep);color:#fff;padding:22px 16px 18px}
+.wrap{max-width:860px;margin:0 auto}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand a{color:var(--orange);font-weight:700;text-decoration:none}
+.brand a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.channel{font-weight:800;letter-spacing:.5px}
+h1{margin:14px 0 4px;font-size:clamp(1.4rem,4.5vw,2rem);line-height:1.2}
+.sub{margin:0;color:#c9d5ee;font-size:.95rem}
+.rules{margin-top:10px;font-size:.88rem;color:#c9d5ee}
+.bar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:3px solid var(--orange);
+  box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 16px}
+.seg{display:inline-flex;border:2px solid var(--navy);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:transparent;color:var(--text);padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.stats{display:flex;gap:12px;flex-wrap:wrap;font-size:.9rem;font-weight:600}
+.stats .c{color:var(--ok)} .stats .w{color:var(--bad)} .stats .s{color:var(--orange)}
+.tools button{border:1px solid var(--line);background:var(--opt);color:var(--text);border-radius:8px;
+  padding:6px 10px;font:inherit;font-size:.85rem;cursor:pointer}
+.tools button:hover{background:var(--opt-hover)}
+button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+main{padding:18px 16px 40px}
+.q{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--navy);
+  border-radius:10px;padding:16px 16px 14px;margin:0 0 16px}
+.qhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.qno{font-weight:800;color:var(--navy)}
+@media (prefers-color-scheme: dark){.qno{color:#8fb0f5}}
+.chip{background:var(--chip);color:var(--muted);font-size:.75rem;font-weight:700;padding:2px 9px;border-radius:999px}
+.chip.lv-t{background:var(--bad-bg);color:var(--bad)}
+.chip.lv-h{background:var(--ex-bg);color:var(--orange)}
+.qtext{font-weight:600;margin:4px 0 12px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;border:1.5px solid var(--line);
+  background:var(--opt);color:var(--text);border-radius:8px;padding:9px 12px;font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){background:var(--opt-hover)}
+.opt:disabled{cursor:default}
+.opt .l{font-weight:800;min-width:1.8em;color:var(--muted)}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.opt.right .l{color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt.wrong .l{color:var(--bad)}
+.opt.sel{border-color:var(--navy);background:var(--opt-hover);box-shadow:inset 0 0 0 1px var(--navy)}
+.opt.sel .l{color:var(--navy)}
+@media (prefers-color-scheme: dark){.opt.sel .l{color:#8fb0f5}.opt.sel{border-color:#8fb0f5;box-shadow:inset 0 0 0 1px #8fb0f5}}
+.timer{font-variant-numeric:tabular-nums;font-weight:800}
+.timer.low{color:var(--bad)}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+.tools button.primary{background:var(--orange);border-color:var(--orange);color:#fff;font-weight:700}
+.tools button.primary:hover{filter:brightness(1.05);background:var(--orange)}
+.hidden{display:none !important}
+.result{background:var(--card);border:2px solid var(--orange);border-radius:12px;padding:16px;margin-bottom:18px}
+.result h2{margin:0 0 10px;font-size:1.2rem;color:var(--orange)}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.rgrid div{background:var(--opt);border-radius:8px;padding:8px 10px}
+.rgrid b{display:block;font-size:1.3rem}
+.result p{margin:10px 0 0;color:var(--muted);font-size:.9rem}
+.start{position:fixed;inset:0;z-index:20;background:rgba(8,18,40,.78);display:flex;align-items:center;justify-content:center;padding:16px}
+.start .card{background:var(--card);color:var(--text);border-top:6px solid var(--orange);border-radius:14px;max-width:440px;width:100%;padding:22px 20px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.start h2{margin:0 0 6px;font-size:1.3rem;color:var(--navy)}
+@media (prefers-color-scheme: dark){.start h2{color:#8fb0f5}}
+.start p{margin:0 0 16px;color:var(--muted);font-size:.92rem}
+.start .big{display:block;width:100%;margin:10px 0;padding:14px;border-radius:10px;font:inherit;font-size:1.05rem;font-weight:800;cursor:pointer;border:2px solid var(--navy);background:var(--opt);color:var(--text)}
+.start .big.primary{background:var(--orange);border-color:var(--orange);color:#fff}
+.start .big small{display:block;font-weight:500;font-size:.82rem;opacity:.9;margin-top:2px}
+.start .seg{margin-top:10px}
+.ex{margin-top:12px;background:var(--ex-bg);border:1px solid var(--ex-line);border-radius:8px;padding:12px 14px;font-size:.95rem}
+.ex .ans{font-weight:800;color:var(--ok);margin-bottom:4px}
+.ex .verdict-bad{color:var(--bad)}
+.sec{margin:24px 0 12px;font-weight:800;color:var(--orange);font-size:1.05rem;border-bottom:2px solid var(--line);padding-bottom:4px}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:10px 16px 30px}
+footer a{color:var(--orange)}
+@media (prefers-reduced-motion: no-preference){.ex{animation:show .25s ease-out}
+  @keyframes show{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<div class="start" id="start" role="dialog" aria-modal="true" aria-labelledby="stTitle">
+  <div class="card">
+    <h2 id="stTitle"></h2>
+    <p id="stSub"></p>
+    <button class="big primary" id="stTest"></button>
+    <button class="big" id="stPrac"></button>
+    <div class="seg" role="group" aria-label="Language">
+      <button id="stEn" aria-pressed="true">English</button>
+      <button id="stHi" aria-pressed="false">हिंदी</button>
+    </div>
+  </div>
+</div>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <span class="channel">THE EXAM ENGINEER</span>
+      <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a>
+    </div>
+    <h1 id="title"></h1>
+    <p class="sub" id="subtitle"></p>
+    <p class="rules" id="rules"></p>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="seg" role="group" aria-label="Language">
+      <button id="bEn" aria-pressed="true">English</button>
+      <button id="bHi" aria-pressed="false">हिंदी</button>
+    </div>
+    <div class="seg" role="group" aria-label="Mode">
+      <button id="mTest" aria-pressed="true"></button>
+      <button id="mPrac" aria-pressed="false"></button>
+    </div>
+    <div class="stats" aria-live="polite">
+      <span class="timer" id="timer"></span>
+      <span id="sAtt"></span><span class="c" id="sC"></span><span class="w" id="sW"></span><span class="s" id="sS"></span>
+    </div>
+    <div class="tools">
+      <button id="bSubmit" class="primary"></button>
+      <button id="bShow"></button>
+      <button id="bReset"></button>
+    </div>
+  </div>
+</div>
+
+<main><div class="wrap"><div id="result"></div><div id="list"></div></div></main>
+
+<footer>
+  <div id="foot"></div>
+  <div>© 2026 THE EXAM ENGINEER · <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a> · theexamengineer1@gmail.com</div>
+  <div>SSC JE AIR 14 · RRB JE 2025 (DMS)</div>
+</footer>
+
+<script>
+const UI = {
+  en:{title:"Grinding & Finishing Smart MCQ – Set 4",
+      sub:"Honing, Lapping, Superfinishing, Buffing & Electroplating · RRB JE CBT-2 (Mechanical & Allied) · RRB JE PYQ based",
+      rules:"25 questions · 20 minutes (RRB CBT-2 pace: 150 Qs in 120 min) · +1 correct, −1/3 wrong",
+      stT:"Start Test",stTs:"20 minutes · timer · submit · full result",stP:"Practice Mode",stPs:"no timer · answer and explanation instantly",stSub:"Choose how you want to attempt this set",
+      rulesP:"Practice mode · no timer · tap an option to see the answer with full explanation instantly",
+      test:"Test",prac:"Practice",submit:"Submit test",time:"Time left",
+      cSub:"Submit the test now? You cannot change answers after submitting.",
+      cMode:"Switching mode will reset your current attempt. Continue?",
+      res:"Your result",un:"Not attempted",taken:"Time taken",acc:"Accuracy",auto:"Time over – test submitted automatically.",
+      resNote:"Answers and full explanations are now shown below each question. Read the explanation of every wrong and unattempted question.",
+      att:"Attempted",c:"Correct",w:"Wrong",s:"Score",show:"Show all answers",hide:"Hide unattempted answers",reset:"Reset",
+      ans:"Correct answer",yours:"Your answer is wrong.",right:"Your answer is correct.",num:"Simple numericals",
+      lv:{e:"Easy",p:"PYQ level",h:"Higher",t:"Tough"},
+      foot:"Original work, free for personal study. Share as it is with the channel link – no re-branding."},
+  hi:{title:"ग्राइंडिंग एवं फ़िनिशिंग स्मार्ट MCQ – सेट 4",
+      sub:"होनिंग, लैपिंग, सुपरफ़िनिशिंग, बफ़िंग एवं इलेक्ट्रोप्लेटिंग · RRB JE CBT-2 (मैकेनिकल एवं संबद्ध) · RRB JE PYQ आधारित",
+      rules:"25 प्रश्न · 20 मिनट (RRB CBT-2 गति: 120 मिनट में 150 प्रश्न) · सही +1, गलत −1/3",
+      stT:"टेस्ट शुरू करें",stTs:"20 मिनट · टाइमर · सबमिट · पूरा परिणाम",stP:"प्रैक्टिस मोड",stPs:"कोई टाइमर नहीं · उत्तर व व्याख्या तुरंत",stSub:"यह सेट कैसे हल करना है, चुनें",
+      rulesP:"प्रैक्टिस मोड · कोई टाइमर नहीं · विकल्प पर टैप करें, उत्तर और पूरी व्याख्या तुरंत दिखेगी",
+      test:"टेस्ट",prac:"प्रैक्टिस",submit:"टेस्ट सबमिट करें",time:"शेष समय",
+      cSub:"क्या अभी टेस्ट सबमिट करें? सबमिट के बाद उत्तर नहीं बदल सकेंगे।",
+      cMode:"मोड बदलने पर आपका वर्तमान प्रयास रीसेट हो जाएगा। जारी रखें?",
+      res:"आपका परिणाम",un:"बिना प्रयास",taken:"लिया गया समय",acc:"सटीकता",auto:"समय समाप्त – टेस्ट स्वतः सबमिट हो गया।",
+      resNote:"अब हर प्रश्न के नीचे उत्तर और पूरी व्याख्या दिख रही है। हर गलत और बिना प्रयास वाले प्रश्न की व्याख्या ज़रूर पढ़ें।",
+      att:"प्रयास",c:"सही",w:"गलत",s:"स्कोर",show:"सभी उत्तर दिखाएँ",hide:"बिना प्रयास वाले उत्तर छिपाएँ",reset:"रीसेट",
+      ans:"सही उत्तर",yours:"आपका उत्तर गलत है।",right:"आपका उत्तर सही है।",num:"सरल न्यूमेरिकल",
+      lv:{e:"आसान",p:"PYQ स्तर",h:"उच्च",t:"कठिन"},
+      foot:"मौलिक कार्य, व्यक्तिगत अध्ययन हेतु निःशुल्क। चैनल लिंक सहित जैसा है वैसा ही शेयर करें – री-ब्रांडिंग नहीं।"}
+};
+
+const Q = [
+/* 1 */ {ans:1, lv:"e", tag:{en:"Honing",hi:"होनिंग"},
+en:{q:"Honing is mainly used to finish:",
+o:["faces of flat gauge blocks","bores such as engine cylinders","teeth of spur and helical gears","external threads of bolts"],
+e:"<b>Honing</b> is an abrasive finishing process for <b>internal cylindrical surfaces (bores)</b>. A hone carrying 3–12 bonded abrasive sticks is expanded inside the bore and is <b>rotated and reciprocated</b> at the same time. It gives a fine finish and corrects small errors of size, roundness and taper with very little stock removal (notes Sec 8; Other exams).<br><b>Typical jobs:</b> engine cylinders, gun barrels, hydraulic cylinders, bearing bores, valve seats.<br><b>Why not the others:</b> (a) flat gauge blocks are <b>lapped</b>; (c) gear teeth are shaved, ground or lapped; (d) external threads are rolled or thread-ground.<br><b>HOOK (notes):</b> Hone = Hole · Lap = fLat · Super = Smallest roughness."},
+hi:{q:"होनिंग मुख्यतः किसकी फ़िनिशिंग हेतु प्रयुक्त होती है?",
+o:["समतल गेज ब्लॉक","इंजन सिलेंडर जैसे छेद","गियर के दाँत","बाहरी थ्रेड"],
+e:"<b>होनिंग</b> <b>आंतरिक बेलनाकार सतहों (छेदों)</b> की अपघर्षक फ़िनिशिंग प्रक्रिया है। 3–12 बॉन्डेड अपघर्षक स्टिक वाला होन छेद के अंदर फैलाया जाता है और एक साथ <b>घुमाया व आगे-पीछे</b> चलाया जाता है। यह बहुत कम धातु हटाकर महीन फ़िनिश देता है और आकार, गोलाई व टेपर की छोटी त्रुटियाँ सुधारता है (नोट्स Sec 8; अन्य परीक्षाएँ)।<br><b>सामान्य जॉब:</b> इंजन सिलेंडर, बंदूक की नली, हाइड्रोलिक सिलेंडर, बेयरिंग छेद, वाल्व सीट।<br><b>अन्य क्यों नहीं:</b> (a) समतल गेज ब्लॉक <b>लैप</b> किए जाते हैं; (c) गियर दाँत शेव, ग्राइंड या लैप होते हैं; (d) बाहरी थ्रेड रोल या थ्रेड-ग्राइंड होते हैं।<br><b>याद रखें (नोट्स):</b> होन = छेद (Hole) · लैप = समतल (fLat) · सुपर = सबसे कम खुरदरापन।"}},
+
+/* 2 */ {ans:0, lv:"p", tag:{en:"Honing – motion",hi:"होनिंग – गति"},
+en:{q:"The cross-hatched pattern on a honed cylinder bore comes from:",
+o:["rotation plus reciprocation of the hone","the rotation of the job alone","a figure-of-eight motion of a lap","short-stroke oscillation of a stone"],
+e:"In honing the <b>work stays still</b> and the hone does two motions together: <b>rotation</b> (about 15–30 m/min) and <b>reciprocation</b> along the bore (about 10–25 m/min). Each grit therefore moves on a <b>helical path</b>; the up-stroke and down-stroke helices cross each other and leave the typical <b>cross-hatched lay</b> (notes Sec 8).<br>In engine cylinders this pattern is useful – the fine grooves hold lubricating oil for the piston rings.<br><b>Why not the others:</b> (b) the job does not rotate in honing; (c) figure-of-eight motion belongs to <b>lapping</b>; (d) short-stroke oscillation of a stone belongs to <b>superfinishing</b>.<br><b>Also:</b> the hone 'floats' on two universal joints and follows the existing bore axis."},
+hi:{q:"होन किए गए सिलेंडर छेद पर क्रॉस-हैच पैटर्न किससे बनता है?",
+o:["होन का घूमना व आगे-पीछे चलना","केवल जॉब का घूमना","लैप की आठ-आकार गति","स्टोन का छोटा-स्ट्रोक दोलन"],
+e:"होनिंग में <b>जॉब स्थिर</b> रहता है और होन एक साथ दो गतियाँ करता है: <b>घूमना</b> (लगभग 15–30 m/min) और छेद के अनुदिश <b>आगे-पीछे चलना</b> (लगभग 10–25 m/min)। अतः हर ग्रिट <b>हेलिकल पथ</b> पर चलती है; ऊपर व नीचे के स्ट्रोक की हेलिक्स एक-दूसरे को काटती हैं और विशिष्ट <b>क्रॉस-हैच</b> निशान छोड़ती हैं (नोट्स Sec 8)।<br>इंजन सिलेंडर में यह पैटर्न उपयोगी है – महीन खाँचे पिस्टन रिंग हेतु स्नेहक तेल रखते हैं।<br><b>अन्य क्यों नहीं:</b> (b) होनिंग में जॉब नहीं घूमता; (c) आठ-आकार गति <b>लैपिंग</b> की है; (d) स्टोन का छोटा-स्ट्रोक दोलन <b>सुपरफ़िनिशिंग</b> का है।<br><b>साथ ही:</b> होन दो यूनिवर्सल जॉइंट पर 'तैरता' है और मौजूदा छेद की धुरी का अनुसरण करता है।"}},
+
+/* 3 */ {ans:3, lv:"h", tag:{en:"Honing – limits",hi:"होनिंग – सीमाएँ"},
+en:{q:"Honing can correct the roundness and taper of a bore, but it cannot correct:",
+o:["the surface finish of the bore","the final size of the bore","waviness along the bore wall","the position of the bore axis"],
+e:"The hone is connected to the spindle through <b>two universal joints</b>, so it <b>floats</b> and follows the axis of the existing hole. This is what lets it remove small errors of <b>size, roundness, taper and waviness</b> evenly along the bore. But because it follows the existing axis, it <b>cannot shift the hole</b> – errors of <b>position or alignment</b> (a bore drilled off-centre or at a slant) stay as they are (notes Sec 8).<br><b>Why not the others:</b> (a) improving finish is the main job of honing; (b) honing brings the bore to a close size tolerance; (c) waviness is corrected because the long sticks bridge the high spots.<br><b>So:</b> position and alignment must be set earlier – by boring – before honing.<br><b>Accuracy ladder of holes:</b> drill → ream → bore → hone (Other exams)."},
+hi:{q:"होनिंग छेद की गोलाई और टेपर सुधार सकती है, पर यह नहीं सुधार सकती:",
+o:["छेद की सतह फ़िनिश","छेद का अंतिम आकार","छेद की दीवार की लहरदारता","छेद की धुरी की स्थिति"],
+e:"होन स्पिंडल से <b>दो यूनिवर्सल जॉइंट</b> द्वारा जुड़ा होता है, अतः यह <b>तैरता</b> है और मौजूदा छेद की धुरी का अनुसरण करता है। इसी से यह छेद की पूरी लंबाई में <b>आकार, गोलाई, टेपर व लहरदारता</b> की छोटी त्रुटियाँ समान रूप से हटाता है। पर मौजूदा धुरी के पीछे चलने से यह <b>छेद को खिसका नहीं सकता</b> – <b>स्थिति या संरेखण</b> की त्रुटियाँ (केंद्र से हटकर या तिरछा ड्रिल किया छेद) बनी रहती हैं (नोट्स Sec 8)।<br><b>अन्य क्यों नहीं:</b> (a) फ़िनिश सुधारना होनिंग का मुख्य काम है; (b) होनिंग छेद को सटीक आकार में लाती है; (c) लहरदारता सुधरती है क्योंकि लंबी स्टिक उभारों पर पुल बनाती हैं।<br><b>अतः:</b> स्थिति व संरेखण होनिंग से पहले – बोरिंग द्वारा – सही करने होते हैं।<br><b>छेदों की सटीकता क्रम:</b> ड्रिल → रीम → बोर → होन (अन्य परीक्षाएँ)।"}},
+
+/* 4 */ {ans:2, lv:"h", tag:{en:"Lapping – lap material",hi:"लैपिंग – लैप पदार्थ"},
+en:{q:"In lapping, the lap is made softer than the work so that:",
+o:["the lap wears out quickly and evenly","less lapping pressure is needed","grains embed in the lap and cut the work","the work surface gets hardened"],
+e:"In lapping, loose abrasive grains are spread between the <b>lap</b> and the work. Because the lap is <b>softer</b>, the grains get <b>pressed into (embedded in) the lap surface</b> – the lap becomes 'charged'. The charged lap then acts like a very fine file and the embedded grains <b>cut the harder work</b>, while the lap itself wears little (notes Sec 8: lap softer than work – Old Railway JE/SSE).<br>If the lap were harder than the work, the grains would embed in the work instead and scratch it.<br><b>Why not the others:</b> (a) fast lap wear is a drawback, not the aim – a harder lap wears less; (b) pressure is set separately (7–140 kPa); (d) lapping does not harden the work.<br><b>Lap materials:</b> cast iron (most used), copper, lead, wood."},
+hi:{q:"लैपिंग में लैप को जॉब से नरम बनाया जाता है, ताकि:",
+o:["लैप जल्दी व समान रूप से घिसे","लैपिंग में कम दबाव लगे","कण लैप में धँसकर जॉब को काटें","जॉब की सतह कठोर हो जाए"],
+e:"लैपिंग में ढीले अपघर्षक कण <b>लैप</b> व जॉब के बीच फैलाए जाते हैं। लैप <b>नरम</b> होने से कण <b>लैप की सतह में दबकर धँस</b> जाते हैं – लैप 'चार्ज' हो जाता है। चार्ज हुआ लैप बहुत महीन रेती की तरह काम करता है और धँसे कण <b>कठोर जॉब को काटते</b> हैं, जबकि लैप स्वयं कम घिसता है (नोट्स Sec 8: लैप जॉब से नरम – पुराना रेलवे JE/SSE)।<br>यदि लैप जॉब से कठोर होता, तो कण जॉब में धँसकर उसे खरोंचते।<br><b>अन्य क्यों नहीं:</b> (a) लैप का जल्दी घिसना कमी है, उद्देश्य नहीं – कठोर लैप कम घिसता है; (b) दबाव अलग से तय होता है (7–140 kPa); (d) लैपिंग जॉब को कठोर नहीं करती।<br><b>लैप पदार्थ:</b> कास्ट आयरन (सबसे अधिक), ताँबा, सीसा, लकड़ी।"}},
+
+/* 5 */ {ans:0, lv:"p", tag:{en:"Finishing tools · match",hi:"फ़िनिशिंग टूल · मिलान"},
+en:{q:"Match each finishing process (List-I) with its cutting medium (List-II):<br>P. Honing<br>Q. Lapping<br>R. Buffing<br>S. Burnishing<br>1. bonded abrasive sticks on an expanding tool<br>2. loose abrasive paste with a softer lap<br>3. soft cloth wheel with a buffing compound<br>4. hardened roller or ball, with no abrasive",
+o:["P-1, Q-2, R-3, S-4","P-2, Q-1, R-3, S-4","P-1, Q-2, R-4, S-3","P-1, Q-3, R-2, S-4"],
+e:"<b>P – 1: Honing</b> – a hone with 3–12 <b>bonded abrasive sticks</b> (aluminium oxide or silicon carbide in vitrified or resin bond) pressed outward by springs (Old Railway JE/SSE: honing uses bonded-abrasive stones).<br><b>Q – 2: Lapping</b> – <b>loose abrasive</b> in oil or paste (lapping compound) between the work and a <b>softer lap</b>.<br><b>R – 3: Buffing</b> – a <b>soft cotton-cloth wheel</b> charged with buffing compound such as rouge – mirror lustre (Old Railway JE/SSE).<br><b>S – 4: Burnishing</b> – a <b>hardened ball or roller</b> pressed on the work; peaks flow into valleys – <b>no abrasive</b>.<br><b>Traps:</b> (b) swaps honing and lapping – bonded vs loose abrasive is the key difference; (c) swaps buffing and burnishing; (d) swaps lapping and buffing."},
+hi:{q:"प्रत्येक फ़िनिशिंग प्रक्रिया (सूची-I) का उसके कटिंग माध्यम (सूची-II) से मिलान करें:<br>P. होनिंग<br>Q. लैपिंग<br>R. बफ़िंग<br>S. बर्निशिंग<br>1. फैलने वाले टूल पर बॉन्डेड अपघर्षक स्टिक<br>2. नरम लैप के साथ ढीला अपघर्षक पेस्ट<br>3. बफ़िंग कंपाउंड सहित नरम कपड़े का पहिया<br>4. कठोर रोलर या बॉल, बिना अपघर्षक",
+o:["P-1, Q-2, R-3, S-4","P-2, Q-1, R-3, S-4","P-1, Q-2, R-4, S-3","P-1, Q-3, R-2, S-4"],
+e:"<b>P – 1: होनिंग</b> – 3–12 <b>बॉन्डेड अपघर्षक स्टिक</b> (विट्रिफ़ाइड या रेज़िन बॉन्ड में एल्युमिनियम ऑक्साइड या सिलिकॉन कार्बाइड) वाला होन, स्प्रिंग से बाहर दबाया हुआ (पुराना रेलवे JE/SSE: होनिंग में बॉन्डेड-अपघर्षक स्टोन)।<br><b>Q – 2: लैपिंग</b> – जॉब व <b>नरम लैप</b> के बीच तेल या पेस्ट (लैपिंग कंपाउंड) में <b>ढीला अपघर्षक</b>।<br><b>R – 3: बफ़िंग</b> – रूज़ जैसे बफ़िंग कंपाउंड से भरा <b>नरम सूती कपड़े का पहिया</b> – दर्पण जैसी चमक (पुराना रेलवे JE/SSE)।<br><b>S – 4: बर्निशिंग</b> – जॉब पर दबाया गया <b>कठोर बॉल या रोलर</b>; उभार बहकर गड्ढों में भरते हैं – <b>कोई अपघर्षक नहीं</b>।<br><b>चालें:</b> (b) होनिंग व लैपिंग उलटे – बॉन्डेड बनाम ढीला अपघर्षक मुख्य अंतर है; (c) बफ़िंग व बर्निशिंग उलटे; (d) लैपिंग व बफ़िंग उलटे।"}},
+
+/* 6 */ {ans:1, lv:"p", tag:{en:"Lapping – motion",hi:"लैपिंग – गति"},
+en:{q:"In lapping, the work is moved along a figure-of-eight path mainly to:",
+o:["raise the effective cutting speed","spread wear evenly, avoid repeat tracks","cool the work faster in the oil","keep the lap from turning round"],
+e:"If the work moved back and forth along the same line, the grains would cut the same tracks again and again, and the lap would wear into grooves – the surface would lose flatness. A <b>figure-of-eight path</b> keeps changing the direction of motion, so <b>every point of the work meets every part of the lap</b>: wear on lap and work is spread <b>evenly</b>, no track repeats, and a truly <b>flat</b> surface with random, non-directional scratches results (notes Sec 8).<br>Together with <b>uniform pressure and speed everywhere</b>, this is the key to lapping accuracy.<br><b>Why not the others:</b> (a) lapping is a slow process – speed is not the aim; (c) heat is low anyway; (d) the lap is often rotated deliberately in machine lapping.<br><b>Result:</b> Ra down to about 25 nm, tolerance about ±0.4 µm; the surface looks dull (random scratches)."},
+hi:{q:"लैपिंग में जॉब को आठ-आकार (फ़िगर-ऑफ़-एट) पथ पर मुख्यतः क्यों चलाया जाता है?",
+o:["प्रभावी कटिंग गति बढ़ाने हेतु","घिसाव समान फैलाने व पथ न दोहराने","तेल में जॉब को जल्दी ठंडा करने हेतु","लैप को घूमने से रोके रखने हेतु"],
+e:"यदि जॉब एक ही रेखा पर आगे-पीछे चले, तो कण बार-बार वही पथ काटेंगे और लैप में खाँचे बन जाएँगे – सतह की समतलता बिगड़ेगी। <b>आठ-आकार पथ</b> गति की दिशा लगातार बदलता है, अतः <b>जॉब का हर बिंदु लैप के हर भाग से मिलता</b> है: लैप व जॉब का घिसाव <b>समान</b> फैलता है, कोई पथ नहीं दोहराता, और बिना-दिशा की यादृच्छिक खरोंचों वाली पूर्णतः <b>समतल</b> सतह बनती है (नोट्स Sec 8)।<br>साथ में <b>हर जगह समान दबाव व गति</b> – यही लैपिंग की सटीकता की कुंजी है।<br><b>अन्य क्यों नहीं:</b> (a) लैपिंग धीमी प्रक्रिया है – गति उद्देश्य नहीं; (c) ऊष्मा वैसे भी कम है; (d) मशीन लैपिंग में लैप प्रायः जानबूझकर घुमाया जाता है।<br><b>परिणाम:</b> Ra लगभग 25 nm तक, सहनशीलता लगभग ±0.4 µm; सतह धुँधली दिखती है (यादृच्छिक खरोंचें)।"}},
+
+/* 7 */ {ans:3, lv:"p", tag:{en:"Lapping – use",hi:"लैपिंग – उपयोग"},
+en:{q:"Slip gauges need extreme flatness and a very fine finish. The final process used is:",
+o:["honing","buffing","burnishing","lapping"],
+e:"<b>Lapping</b> produces the <b>flattest and smoothest</b> surfaces with the closest tolerances – Ra down to about 0.013 µm and flatness within fractions of a micron. That is why <b>slip gauges (gauge blocks), optical flats, measuring wires, plug gauges and bearing races</b> are lapped (Old Railway JE/SSE: lapping gives truly flat and smooth surfaces).<br><b>Why not the others:</b> (a) honing is for <b>bores</b>, not flat faces; (b) buffing gives lustre but does not control size or flatness; (c) burnishing smooths by plastic flow but cannot produce the micron-level flatness a slip gauge needs.<br><b>Abrasives used:</b> aluminium oxide, silicon carbide, boron carbide, chromium oxide, diamond – in oil, grease or kerosene vehicles."},
+hi:{q:"स्लिप गेज को अत्यधिक समतलता और बहुत महीन फ़िनिश चाहिए। प्रयुक्त अंतिम प्रक्रिया है:",
+o:["होनिंग","बफ़िंग","बर्निशिंग","लैपिंग"],
+e:"<b>लैपिंग</b> सबसे निकट सहनशीलता के साथ <b>सबसे समतल व चिकनी</b> सतहें बनाती है – Ra लगभग 0.013 µm तक और समतलता माइक्रॉन के अंशों में। इसीलिए <b>स्लिप गेज (गेज ब्लॉक), ऑप्टिकल फ़्लैट, मापन तार, प्लग गेज व बेयरिंग रेस</b> लैप किए जाते हैं (पुराना रेलवे JE/SSE: लैपिंग से पूर्णतः समतल व चिकनी सतह)।<br><b>अन्य क्यों नहीं:</b> (a) होनिंग <b>छेदों</b> हेतु है, समतल फ़ेस हेतु नहीं; (b) बफ़िंग चमक देती है पर आकार या समतलता नियंत्रित नहीं करती; (c) बर्निशिंग प्लास्टिक बहाव से चिकना करती है पर स्लिप गेज जैसी माइक्रॉन-स्तर की समतलता नहीं दे सकती।<br><b>प्रयुक्त अपघर्षक:</b> एल्युमिनियम ऑक्साइड, सिलिकॉन कार्बाइड, बोरॉन कार्बाइड, क्रोमियम ऑक्साइड, हीरा – तेल, ग्रीस या केरोसिन वाहक में।"}},
+
+/* 8 */ {ans:2, lv:"h", tag:{en:"Superfinishing",hi:"सुपरफ़िनिशिंग"},
+en:{q:"Superfinishing mainly removes:",
+o:["a large stock allowance of the job","the out-of-roundness of long bores","the fragmented layer left by grinding","the hard scale from rough castings"],
+e:"Grinding leaves a thin <b>damaged, fragmented ('smeared') layer</b> on the surface – torn, overheated metal with fine peaks and chatter marks. <b>Superfinishing</b> uses a fine bonded stone with <b>short-stroke oscillation</b> (about 1–5 mm), <b>light pressure</b>, low speed and a flood of oil to remove just this layer and the peaks – giving the <b>lowest surface roughness</b> of the common finishing processes and a true, load-bearing surface (notes Sec 8).<br><b>Why not the others:</b> (a) it removes only a few microns – no stock allowance; (b) correcting roundness of bores is honing's job; (d) scale on castings is removed by pickling, shot blasting or grinding.<br><b>Uses:</b> crankshaft and camshaft journals, bearing races, piston pins."},
+hi:{q:"सुपरफ़िनिशिंग मुख्यतः क्या हटाती है?",
+o:["जॉब की बड़ी स्टॉक छूट","लंबे छेदों का गैर-गोलपन","ग्राइंडिंग से बची खंडित परत","रफ़ कास्टिंग की कठोर पपड़ी"],
+e:"ग्राइंडिंग सतह पर एक पतली <b>क्षतिग्रस्त, खंडित ('स्मीयर') परत</b> छोड़ती है – फटी, अधिक गर्म हुई धातु, महीन उभार व चैटर निशान सहित। <b>सुपरफ़िनिशिंग</b> महीन बॉन्डेड स्टोन से <b>छोटे-स्ट्रोक दोलन</b> (लगभग 1–5 mm), <b>हल्के दबाव</b>, कम गति व भरपूर तेल के साथ केवल यही परत व उभार हटाती है – सामान्य फ़िनिशिंग प्रक्रियाओं में <b>सबसे कम सतही खुरदरापन</b> और भार सहने वाली सच्ची सतह (नोट्स Sec 8)।<br><b>अन्य क्यों नहीं:</b> (a) यह केवल कुछ माइक्रॉन हटाती है – कोई स्टॉक छूट नहीं; (b) छेदों की गोलाई सुधारना होनिंग का काम है; (d) कास्टिंग की पपड़ी पिकलिंग, शॉट ब्लास्टिंग या ग्राइंडिंग से हटती है।<br><b>उपयोग:</b> क्रैंकशाफ़्ट व कैमशाफ़्ट जर्नल, बेयरिंग रेस, पिस्टन पिन।"}},
+
+/* 9 */ {ans:2, lv:"h", tag:{en:"Superfinishing · assertion–reason",hi:"सुपरफ़िनिशिंग · कथन–कारण"},
+en:{q:"Assertion (A): Superfinishing removes very little metal and stops on its own once the peaks are cut.<br>Reason (R): In superfinishing the stone is pressed hard and moved in long strokes.",
+o:["Both A and R are true, and R explains A","Both are true, but R does not explain A","A is true, but R is false","A is false, but R is true"],
+e:"<b>A is true:</b> superfinishing removes only the peaks and the damaged layer – a few microns. Once the surface becomes smooth, the <b>oil film</b> between stone and work can no longer be broken by the stone, the stone rides on the film and cutting <b>stops by itself</b> (notes Sec 8).<br><b>R is false:</b> the stone is pressed <b>lightly</b> and oscillated in <b>short strokes</b> (about 1–5 mm) at low speed with plenty of oil. Heavy pressure and long strokes would describe a much more aggressive process.<br><b>So the answer is (c)</b>.<br><b>Exam tip:</b> check R on its own first – if R is false, options (a) and (b) are ruled out at once."},
+hi:{q:"कथन (A): सुपरफ़िनिशिंग बहुत कम धातु हटाती है और उभार कटते ही स्वयं रुक जाती है।<br>कारण (R): सुपरफ़िनिशिंग में स्टोन को ज़ोर से दबाकर लंबे स्ट्रोक में चलाया जाता है।",
+o:["A व R दोनों सत्य हैं, और R, A की व्याख्या करता है","दोनों सत्य, पर R, A की व्याख्या नहीं करता","A सत्य है, पर R असत्य है","A असत्य है, पर R सत्य है"],
+e:"<b>A सत्य:</b> सुपरफ़िनिशिंग केवल उभार व क्षतिग्रस्त परत – कुछ माइक्रॉन – हटाती है। सतह चिकनी होते ही स्टोन व जॉब के बीच की <b>तेल-परत</b> स्टोन से टूटती नहीं, स्टोन परत पर तैरने लगता है और कटिंग <b>स्वयं रुक</b> जाती है (नोट्स Sec 8)।<br><b>R असत्य:</b> स्टोन को <b>हल्के</b> दबाया जाता है और भरपूर तेल के साथ कम गति पर <b>छोटे स्ट्रोक</b> (लगभग 1–5 mm) में दोलित किया जाता है। भारी दबाव व लंबे स्ट्रोक कहीं अधिक आक्रामक प्रक्रिया का वर्णन हैं।<br><b>अतः उत्तर (c)</b>।<br><b>परीक्षा सुझाव:</b> पहले R को अलग से जाँचें – R असत्य हो तो (a) व (b) तुरंत हट जाते हैं।"}},
+
+/* 10 */ {ans:1, lv:"p", tag:{en:"Finishing ladder",hi:"फ़िनिशिंग क्रम"},
+en:{q:"The correct order, from rougher to smoother surface, is:",
+o:["honing → grinding → lapping → superfinishing","grinding → honing → lapping → superfinishing","grinding → lapping → honing → superfinishing","lapping → grinding → honing → superfinishing"],
+e:"<b>Smoothness ladder</b> (rougher → smoother): <b>grinding → honing → lapping → superfinishing</b> (Old Railway JE/SSE).<br>Typical Ra ranges (notes): grinding 0.025–6.25 µm · honing 0.025–1.5 µm · lapping 0.013–0.75 µm · superfinishing – lowest of all (RRB-CBT2 Apr'25-II: minimum roughness).<br><b>Why not the others:</b> (a) puts honing before grinding – grinding is rougher than honing; (c) swaps honing and lapping – lapping is smoother; (d) puts lapping first – it is among the smoothest, not the roughest.<br><b>Related ladder (holes):</b> drill → ream → bore → hone.<br><b>Also very smooth:</b> burnishing 0.01–0.25 µm (no abrasive)."},
+hi:{q:"खुरदरी से चिकनी सतह की ओर सही क्रम है:",
+o:["होनिंग → ग्राइंडिंग → लैपिंग → सुपरफ़िनिशिंग","ग्राइंडिंग → होनिंग → लैपिंग → सुपरफ़िनिशिंग","ग्राइंडिंग → लैपिंग → होनिंग → सुपरफ़िनिशिंग","लैपिंग → ग्राइंडिंग → होनिंग → सुपरफ़िनिशिंग"],
+e:"<b>चिकनाई क्रम</b> (खुरदरी → चिकनी): <b>ग्राइंडिंग → होनिंग → लैपिंग → सुपरफ़िनिशिंग</b> (पुराना रेलवे JE/SSE)।<br>सामान्य Ra सीमा (नोट्स): ग्राइंडिंग 0.025–6.25 µm · होनिंग 0.025–1.5 µm · लैपिंग 0.013–0.75 µm · सुपरफ़िनिशिंग – सबसे कम (RRB-CBT2 Apr'25-II: न्यूनतम खुरदरापन)।<br><b>अन्य क्यों नहीं:</b> (a) होनिंग को ग्राइंडिंग से पहले रखा – ग्राइंडिंग होनिंग से खुरदरी है; (c) होनिंग व लैपिंग उलटे – लैपिंग अधिक चिकनी; (d) लैपिंग को पहले रखा – यह सबसे चिकनी में है, सबसे खुरदरी नहीं।<br><b>संबंधित क्रम (छेद):</b> ड्रिल → रीम → बोर → होन।<br><b>बहुत चिकनी भी:</b> बर्निशिंग 0.01–0.25 µm (बिना अपघर्षक)।"}},
+
+/* 11 */ {ans:2, lv:"p", tag:{en:"Buffing vs polishing",hi:"बफ़िंग बनाम पॉलिशिंग"},
+en:{q:"Buffing differs from polishing mainly because buffing:",
+o:["has abrasive glued on a leather wheel","corrects the size and roundness of parts","uses a cloth wheel and compound for lustre","uses a fine bonded stone flooded with oil"],
+e:"<b>Buffing</b> uses <b>soft cloth discs</b> (linen, cotton, canvas) charged with a <b>buffing compound</b> – very fine abrasive such as aluminium oxide or rouge held in grease, <b>not glued</b>. It runs fast (about 60–70 m/s) and gives a <b>mirror-like lustre</b>, removing almost no metal – no change in size (Old Railway JE/SSE).<br><b>Polishing</b> uses abrasive grains <b>glued</b> on a leather, felt or canvas wheel or belt (about 50 m/s) to remove scratches, tool marks and pits – it comes <b>before</b> buffing.<br><b>Why not the others:</b> (a) describes polishing; (b) neither corrects size – both are surface treatments; (d) describes honing or superfinishing.<br><b>Uses of buffing:</b> light reflectors, decorative and plated parts, cutlery."},
+hi:{q:"बफ़िंग, पॉलिशिंग से मुख्यतः इसलिए भिन्न है क्योंकि बफ़िंग:",
+o:["में चमड़े के पहिए पर अपघर्षक चिपका होता है","पुर्ज़ों का आकार व गोलाई सुधारती है","चमक हेतु कपड़े का पहिया व कंपाउंड लेती है","तेल के साथ महीन बॉन्डेड स्टोन प्रयोग करती है"],
+e:"<b>बफ़िंग</b> में <b>नरम कपड़े की डिस्क</b> (लिनन, सूती, कैनवास) होती हैं जिन पर <b>बफ़िंग कंपाउंड</b> लगा होता है – ग्रीस में बहुत महीन अपघर्षक जैसे एल्युमिनियम ऑक्साइड या रूज़, <b>चिपका नहीं</b>। यह तेज़ (लगभग 60–70 m/s) चलती है और लगभग कोई धातु हटाए बिना <b>दर्पण जैसी चमक</b> देती है – आकार में कोई बदलाव नहीं (पुराना रेलवे JE/SSE)।<br><b>पॉलिशिंग</b> में चमड़े, फ़ेल्ट या कैनवास के पहिए या बेल्ट पर <b>चिपके</b> अपघर्षक कण (लगभग 50 m/s) खरोंच, टूल निशान व गड्ढे हटाते हैं – यह बफ़िंग से <b>पहले</b> होती है।<br><b>अन्य क्यों नहीं:</b> (a) पॉलिशिंग का वर्णन है; (b) कोई भी आकार नहीं सुधारती – दोनों सतह उपचार हैं; (d) होनिंग या सुपरफ़िनिशिंग का वर्णन है।<br><b>बफ़िंग के उपयोग:</b> प्रकाश परावर्तक, सजावटी व प्लेटेड पुर्ज़े, कटलरी।"}},
+
+/* 12 */ {ans:0, lv:"e", tag:{en:"Polishing",hi:"पॉलिशिंग"},
+en:{q:"Abrasive grains glued on a leather or felt wheel, used to remove scratches and tool marks, describe:",
+o:["polishing","buffing","honing","lapping"],
+e:"<b>Polishing</b> uses abrasive grains <b>glued</b> onto the face of a flexible wheel or belt of leather, wool felt or canvas, running at about 50 m/s. It removes <b>scratches, tool marks, pits and small defects</b>; the mechanism is fine cutting plus smearing by frictional heat. It does not correct size (holds about ±0.025 mm) (notes Sec 8).<br><b>Why not the others:</b> (b) buffing uses a cloth wheel with <b>loose</b> compound for lustre; (c) honing uses <b>bonded</b> abrasive sticks inside bores; (d) lapping uses <b>loose</b> abrasive between a lap and the work.<br><b>Usual sequence:</b> grinding → polishing → buffing for a bright decorative finish."},
+hi:{q:"चमड़े या फ़ेल्ट के पहिए पर चिपके अपघर्षक कण, जो खरोंच व टूल निशान हटाते हैं, किसका वर्णन है?",
+o:["पॉलिशिंग","बफ़िंग","होनिंग","लैपिंग"],
+e:"<b>पॉलिशिंग</b> में चमड़े, ऊनी फ़ेल्ट या कैनवास के लचीले पहिए या बेल्ट की सतह पर <b>चिपके</b> अपघर्षक कण लगभग 50 m/s पर चलते हैं। यह <b>खरोंच, टूल निशान, गड्ढे व छोटे दोष</b> हटाती है; क्रियाविधि महीन कटिंग व घर्षण-ऊष्मा से फैलाना है। यह आकार नहीं सुधारती (लगभग ±0.025 mm) (नोट्स Sec 8)।<br><b>अन्य क्यों नहीं:</b> (b) बफ़िंग में चमक हेतु <b>ढीले</b> कंपाउंड वाला कपड़े का पहिया; (c) होनिंग में छेदों के अंदर <b>बॉन्डेड</b> अपघर्षक स्टिक; (d) लैपिंग में लैप व जॉब के बीच <b>ढीला</b> अपघर्षक।<br><b>सामान्य क्रम:</b> चमकदार सजावटी फ़िनिश हेतु ग्राइंडिंग → पॉलिशिंग → बफ़िंग।"}},
+
+/* 13 */ {ans:3, lv:"h", tag:{en:"Burnishing",hi:"बर्निशिंग"},
+en:{q:"Roller burnishing of a shaft fillet raises its fatigue strength because it:",
+o:["removes a thin hard layer of metal","adds a thin layer of fine abrasive","softens the surface layer by heating","leaves compressive surface stress"],
+e:"In <b>roller burnishing</b> a hardened, highly polished roller or ball is pressed on the rotating work. The surface peaks <b>flow plastically</b> into the valleys, giving a mirror finish in one pass. The cold-worked layer becomes <b>strain-hardened</b> and is left with <b>compressive residual stress</b>. Fatigue cracks start and grow under tension at the surface, so a compressive layer <b>delays crack initiation</b> – fatigue strength rises, especially at fillets and grooves (notes Sec 8).<br><b>Why not the others:</b> (a) burnishing removes no metal – it is chipless; (b) it uses no abrasive; (c) it is a cold process – it hardens, not softens.<br><b>Similar effect:</b> shot peening also adds compressive stress and raises fatigue life."},
+hi:{q:"शाफ़्ट फ़िलेट की रोलर बर्निशिंग उसकी थकान-सामर्थ्य बढ़ाती है, क्योंकि यह:",
+o:["एक पतली कठोर परत हटाती है","महीन अपघर्षक की परत जोड़ती है","गर्म करके सतह नरम करती है","सतह में संपीडक प्रतिबल छोड़ती है"],
+e:"<b>रोलर बर्निशिंग</b> में कठोर, अत्यधिक पॉलिश रोलर या बॉल घूमते जॉब पर दबाया जाता है। सतह के उभार <b>प्लास्टिक रूप से बहकर</b> गड्ढों में भरते हैं, एक ही पास में दर्पण फ़िनिश। ठंडे में काम हुई परत <b>स्ट्रेन-हार्डन</b> होती है और उसमें <b>संपीडक अवशिष्ट प्रतिबल</b> रह जाता है। थकान दरारें सतह पर तनाव में शुरू व बढ़ती हैं, अतः संपीडक परत <b>दरार की शुरुआत टालती</b> है – विशेषकर फ़िलेट व खाँचों पर थकान-सामर्थ्य बढ़ती है (नोट्स Sec 8)।<br><b>अन्य क्यों नहीं:</b> (a) बर्निशिंग धातु नहीं हटाती – चिपरहित है; (b) इसमें अपघर्षक नहीं; (c) यह ठंडी प्रक्रिया है – कठोर करती है, नरम नहीं।<br><b>समान प्रभाव:</b> शॉट पीनिंग भी संपीडक प्रतिबल जोड़कर थकान जीवन बढ़ाती है।"}},
+
+/* 14 */ {ans:1, lv:"p", tag:{en:"Mass finishing",hi:"मास फ़िनिशिंग"},
+en:{q:"Small stamped parts are deburred in bulk by rotating them in a barrel with abrasive media. The process is:",
+o:["lapping","tumbling","honing","burnishing"],
+e:"<b>Tumbling (barrel finishing)</b>: many small parts are loaded into a rotating or vibrating barrel with abrasive media (stones, ceramic chips), water and compound. As the barrel turns, parts and media rub against each other, <b>removing burrs, sharp edges and scale</b> and smoothing the surfaces – a cheap <b>mass finishing</b> method (notes Sec 8: tumbling, shot peening – deburring).<br><b>Why not the others:</b> (a) lapping finishes individual flat or round surfaces to micron accuracy; (c) honing finishes bores one at a time; (d) burnishing uses a hardened roller on each part.<br><b>Mechanical vs chemical (PYQ concept):</b> tumbling, shot peening, buffing and burnishing are mechanical finishing processes; pickling is a chemical process (RRB-CBT2 Apr'25-I)."},
+hi:{q:"छोटे स्टैम्प किए पुर्ज़ों को अपघर्षक मीडिया सहित बैरल में घुमाकर थोक में डीबर किया जाता है। यह प्रक्रिया है:",
+o:["लैपिंग","टम्बलिंग","होनिंग","बर्निशिंग"],
+e:"<b>टम्बलिंग (बैरल फ़िनिशिंग)</b>: कई छोटे पुर्ज़े अपघर्षक मीडिया (पत्थर, सिरेमिक टुकड़े), पानी व कंपाउंड के साथ घूमते या कंपित बैरल में डाले जाते हैं। बैरल घूमने पर पुर्ज़े व मीडिया आपस में रगड़ते हैं, <b>बर, तीखे किनारे व पपड़ी हटती</b> है और सतह चिकनी होती है – सस्ती <b>मास फ़िनिशिंग</b> विधि (नोट्स Sec 8: टम्बलिंग, शॉट पीनिंग – डीबरिंग)।<br><b>अन्य क्यों नहीं:</b> (a) लैपिंग अलग-अलग समतल या गोल सतहों को माइक्रॉन सटीकता तक फ़िनिश करती है; (c) होनिंग एक-एक करके छेद फ़िनिश करती है; (d) बर्निशिंग हर पुर्ज़े पर कठोर रोलर से होती है।<br><b>यांत्रिक बनाम रासायनिक (PYQ कॉन्सेप्ट):</b> टम्बलिंग, शॉट पीनिंग, बफ़िंग व बर्निशिंग यांत्रिक फ़िनिशिंग हैं; पिकलिंग रासायनिक प्रक्रिया है (RRB-CBT2 Apr'25-I)।"}},
+
+/* 15 */ {ans:2, lv:"p", tag:{en:"Lapping – lap material",hi:"लैपिंग – लैप पदार्थ"},
+en:{q:"The most commonly used lap material is:",
+o:["hardened steel","tungsten carbide","cast iron","diamond"],
+e:"<b>Cast iron</b> is the most widely used lap material: it is <b>softer than hardened steel work</b>, so abrasive grains embed in it and it 'charges' well; its fine porous graphite structure holds the abrasive and lubricant; it wears slowly and evenly, is cheap and easy to machine to the reverse shape of the job (notes Sec 8).<br>Other laps: copper, lead, brass and even wood for softer work or very fine finishing.<br><b>Why not the others:</b> (a) a hardened-steel lap would be as hard as the work – grains would not embed in it and would scratch the work; (b) and (d) tungsten carbide and diamond are far harder than the work – the opposite of the rule 'lap softer than work'.<br><b>Rule:</b> harder lap → less lap wear, but it must stay softer than the work."},
+hi:{q:"सबसे अधिक प्रयुक्त लैप पदार्थ है:",
+o:["कठोर स्टील","टंगस्टन कार्बाइड","कास्ट आयरन","हीरा"],
+e:"<b>कास्ट आयरन</b> सबसे अधिक प्रयुक्त लैप पदार्थ है: यह <b>कठोर स्टील जॉब से नरम</b> है, अतः अपघर्षक कण इसमें धँसते हैं और यह अच्छी तरह 'चार्ज' होता है; इसकी महीन सरंध्र ग्रेफ़ाइट संरचना अपघर्षक व स्नेहक को पकड़ती है; यह धीरे व समान घिसता है, सस्ता है और जॉब के उल्टे आकार में आसानी से मशीन होता है (नोट्स Sec 8)।<br>अन्य लैप: नरम जॉब या बहुत महीन फ़िनिश हेतु ताँबा, सीसा, पीतल व लकड़ी भी।<br><b>अन्य क्यों नहीं:</b> (a) कठोर-स्टील लैप जॉब जितना कठोर होगा – कण उसमें नहीं धँसेंगे और जॉब को खरोंचेंगे; (b) व (d) टंगस्टन कार्बाइड व हीरा जॉब से कहीं कठोर हैं – 'लैप जॉब से नरम' नियम का उल्टा।<br><b>नियम:</b> कठोर लैप → कम लैप घिसाव, पर यह जॉब से नरम ही रहना चाहिए।"}},
+
+/* 16 */ {ans:1, lv:"e", tag:{en:"Electroplating basics",hi:"इलेक्ट्रोप्लेटिंग मूल"},
+en:{q:"In electroplating, the job to be plated is connected as the:",
+o:["anode","cathode","electrolyte","neutral electrode"],
+e:"Electroplating deposits a thin metal layer on a conducting job by <b>electrolysis</b> with direct current. The <b>job is the cathode (−)</b>: positive metal ions from the electrolyte travel to it, gain electrons and deposit as metal. The <b>anode (+)</b> is usually a bar of the plating metal, which dissolves and keeps the bath topped up – or an inert anode (notes Sec 9).<br><b>Why not the others:</b> (a) the anode is where metal dissolves, not deposits; (c) the electrolyte is the solution of a salt of the plating metal; (d) there is no 'neutral electrode' in a plating cell.<br><b>Contrast:</b> in <b>anodizing</b> and <b>electropolishing</b> the job is the <b>anode</b>.<br><b>PYQ concept:</b> electroplating is the opposite of a galvanic cell – it needs external energy (RRB-CBT2 Apr'25-II)."},
+hi:{q:"इलेक्ट्रोप्लेटिंग में प्लेट होने वाला जॉब किस रूप में जोड़ा जाता है?",
+o:["एनोड","कैथोड","इलेक्ट्रोलाइट","उदासीन इलेक्ट्रोड"],
+e:"इलेक्ट्रोप्लेटिंग में दिष्ट धारा से <b>विद्युत-अपघटन</b> द्वारा चालक जॉब पर धातु की पतली परत जमाई जाती है। <b>जॉब कैथोड (−)</b> होता है: इलेक्ट्रोलाइट के धनात्मक धातु आयन इसकी ओर आते हैं, इलेक्ट्रॉन लेकर धातु के रूप में जमते हैं। <b>एनोड (+)</b> प्रायः प्लेटिंग धातु की छड़ होता है, जो घुलकर बाथ को भरा रखता है – या निष्क्रिय एनोड (नोट्स Sec 9)।<br><b>अन्य क्यों नहीं:</b> (a) एनोड पर धातु घुलती है, जमती नहीं; (c) इलेक्ट्रोलाइट प्लेटिंग धातु के लवण का घोल है; (d) प्लेटिंग सेल में कोई 'उदासीन इलेक्ट्रोड' नहीं।<br><b>तुलना:</b> <b>एनोडाइज़िंग</b> व <b>इलेक्ट्रोपॉलिशिंग</b> में जॉब <b>एनोड</b> होता है।<br><b>PYQ कॉन्सेप्ट:</b> इलेक्ट्रोप्लेटिंग गैल्वेनिक सेल का उल्टा है – बाहरी ऊर्जा चाहिए (RRB-CBT2 Apr'25-II)।"}},
+
+/* 17 */ {ans:0, lv:"p", num:1, tag:{en:"Numerical – Faraday's law",hi:"न्यूमेरिकल – फ़ैराडे का नियम"},
+en:{q:"In a plating bath, a current of 10 A deposits 1.2 g of metal in 10 minutes. At a current of 20 A, the time needed to deposit 3.6 g of the same metal is:",
+o:["15 minutes","30 minutes","60 minutes","7.5 minutes"],
+e:"By <b>Faraday's first law</b>, the mass deposited is proportional to the charge passed: <b>m ∝ I × t</b> (notes Sec 9: m = ZIt).<br>From the first run: 1.2 g needs 10 A × 10 min = 100 A·min, so 1 g needs 100/1.2 A·min.<br>3.6 g (three times the mass) needs 3 × 100 = <b>300 A·min</b>.<br>At 20 A: t = 300 / 20 = <b>15 minutes</b>.<br><b>Distractor check:</b> (b) 30 min – the mass tripled but the doubled current ignored; (c) 60 min – the current change applied the wrong way (time doubled instead of halved); (d) 7.5 min – the answer halved once more.<br><b>Linked fact:</b> rate of anodic dissolution = rate of deposition at the cathode, so the bath concentration stays constant (RRB-CBT2 Jun'25)."},
+hi:{q:"एक प्लेटिंग बाथ में 10 A धारा 10 मिनट में 1.2 g धातु जमाती है। 20 A धारा पर उसी धातु का 3.6 g जमाने में लगने वाला समय है:",
+o:["15 मिनट","30 मिनट","60 मिनट","7.5 मिनट"],
+e:"<b>फ़ैराडे के प्रथम नियम</b> से जमा द्रव्यमान प्रवाहित आवेश के समानुपाती है: <b>m ∝ I × t</b> (नोट्स Sec 9: m = ZIt)।<br>पहले प्रयोग से: 1.2 g हेतु 10 A × 10 min = 100 A·min।<br>3.6 g (तीन गुना द्रव्यमान) हेतु 3 × 100 = <b>300 A·min</b>।<br>20 A पर: t = 300 / 20 = <b>15 मिनट</b>।<br><b>गलत विकल्प कैसे बने:</b> (b) 30 मिनट – द्रव्यमान तीन गुना किया पर धारा का दोगुना होना छोड़ा; (c) 60 मिनट – धारा का प्रभाव उल्टा लगाया (समय आधा की जगह दोगुना); (d) 7.5 मिनट – उत्तर फिर से आधा किया।<br><b>संबंधित तथ्य:</b> एनोड पर घुलने की दर = कैथोड पर जमने की दर, अतः बाथ की सांद्रता स्थिर रहती है (RRB-CBT2 Jun'25)।"}},
+
+/* 18 */ {ans:1, lv:"h", num:1, tag:{en:"Numerical – plating mass",hi:"न्यूमेरिकल – प्लेटिंग द्रव्यमान"},
+en:{q:"Copper, with atomic mass 63.5 and valency 2, is plated at 5 A for 30 minutes. The mass deposited is about:",
+o:["5.92 g","2.96 g","0.049 g","1.48 g"],
+e:"By Faraday's laws: <b>m = M I t / (n F)</b>, with F = 96,500 C/mol (notes Sec 13).<br>t = 30 min = 1800 s<br>m = (63.5 × 5 × 1800) / (2 × 96,500) = 571,500 / 193,000 ≈ <b>2.96 g</b>.<br><b>Distractor check:</b> (a) 5.92 g – valency taken as 1 (n left out); (c) 0.049 g – time put in minutes (30) instead of seconds; (d) 1.48 g – valency taken as 4 (n doubled).<br><b>Same idea (notes):</b> nickel (M = 58.7, n = 2) at 10 A for 1 h → ≈ 10.9 g.<br><b>Thickness:</b> divide the mass by (density × area) – a common follow-up step."},
+hi:{q:"परमाणु द्रव्यमान 63.5 व संयोजकता 2 वाले ताँबे को 5 A पर 30 मिनट प्लेट किया जाता है। जमा द्रव्यमान लगभग है:",
+o:["5.92 g","2.96 g","0.049 g","1.48 g"],
+e:"फ़ैराडे के नियमों से: <b>m = M I t / (n F)</b>, जहाँ F = 96,500 C/mol (नोट्स Sec 13)।<br>t = 30 मिनट = 1800 s<br>m = (63.5 × 5 × 1800) / (2 × 96,500) = 571,500 / 193,000 ≈ <b>2.96 g</b>।<br><b>गलत विकल्प कैसे बने:</b> (a) 5.92 g – संयोजकता 1 ली (n छूटा); (c) 0.049 g – समय सेकंड की जगह मिनट (30) में; (d) 1.48 g – संयोजकता 4 ली (n दोगुना)।<br><b>समान प्रश्न (नोट्स):</b> निकल (M = 58.7, n = 2) 10 A पर 1 घंटा → ≈ 10.9 g।<br><b>मोटाई:</b> द्रव्यमान को (घनत्व × क्षेत्रफल) से भाग दें – सामान्य अगला चरण।"}},
+
+/* 19 */ {ans:3, lv:"p", tag:{en:"Electroplating – current",hi:"इलेक्ट्रोप्लेटिंग – धारा"},
+en:{q:"Electroplating must use direct current, because alternating current would:",
+o:["cost far more to supply","overheat the whole plating bath","give a deposit that is too thick","deposit and dissolve metal in turn"],
+e:"Plating depends on a <b>fixed polarity</b>: the job must stay the <b>cathode</b> so that metal ions keep depositing on it. With <b>alternating current</b>, the polarity reverses every half-cycle – the job would be the cathode for one half (metal deposits) and the <b>anode</b> for the next half (the same metal <b>dissolves</b> again). The net deposit would be close to zero (notes Sec 9: deposition with DC).<br><b>Why not the others:</b> (a) cost is not the reason; (b) heating is not the main issue; (c) AC would give almost <b>no</b> deposit, not a thick one.<br><b>Linked:</b> rectifiers convert mains AC to low-voltage DC for plating baths."},
+hi:{q:"इलेक्ट्रोप्लेटिंग में दिष्ट धारा ही प्रयुक्त होनी चाहिए, क्योंकि प्रत्यावर्ती धारा:",
+o:["की आपूर्ति महँगी होती","प्लेटिंग बाथ को अधिक गर्म कर देती","बहुत मोटी परत देती","बारी-बारी से धातु जमाती व घोलती"],
+e:"प्लेटिंग <b>स्थिर ध्रुवता</b> पर निर्भर है: जॉब को <b>कैथोड</b> ही रहना चाहिए ताकि धातु आयन उस पर जमते रहें। <b>प्रत्यावर्ती धारा</b> में हर अर्ध-चक्र में ध्रुवता उलटती है – जॉब एक आधे में कैथोड (धातु जमती) और अगले आधे में <b>एनोड</b> (वही धातु फिर <b>घुलती</b>) होगा। कुल जमाव लगभग शून्य रहेगा (नोट्स Sec 9: दिष्ट धारा से जमाव)।<br><b>अन्य क्यों नहीं:</b> (a) लागत कारण नहीं; (b) ऊष्मा मुख्य समस्या नहीं; (c) प्रत्यावर्ती धारा लगभग <b>कोई</b> जमाव नहीं देगी, मोटा नहीं।<br><b>संबंधित:</b> रेक्टिफ़ायर मेन्स की प्रत्यावर्ती धारा को प्लेटिंग बाथ हेतु कम-वोल्टेज दिष्ट धारा में बदलते हैं।"}},
+
+/* 20 */ {ans:2, lv:"p", tag:{en:"Plating metals",hi:"प्लेटिंग धातुएँ"},
+en:{q:"Before decorative chromium plating, steel parts are usually given an undercoat of:",
+o:["zinc","tin","nickel","cadmium"],
+e:"Decorative chromium plating is very <b>thin</b> (fractions of a micron) and slightly porous – on its own it would not stop steel from rusting. So steel is first plated with <b>nickel</b> (often over a thin copper strike): nickel gives the <b>corrosion resistance</b> and a bright, levelled base, and the thin chromium on top gives the hard, tarnish-free blue-white shine (notes Sec 9: nickel – corrosion resistance; undercoat for chromium).<br><b>Why not the others:</b> (a) zinc is used for corrosion protection of fasteners (electro-galvanizing), not under chromium; (b) tin is for food cans and solderability; (d) cadmium is for bolts and aircraft/marine parts.<br><b>Hard chrome</b> (thick, for wear) is often applied directly on steel – gauges, piston rings, rolls."},
+hi:{q:"सजावटी क्रोमियम प्लेटिंग से पहले स्टील पुर्ज़ों पर सामान्यतः किसकी निचली परत दी जाती है?",
+o:["जस्ता","टिन","निकल","कैडमियम"],
+e:"सजावटी क्रोमियम प्लेटिंग बहुत <b>पतली</b> (माइक्रॉन के अंश) और थोड़ी सरंध्र होती है – अकेले यह स्टील को जंग से नहीं बचाएगी। अतः स्टील पर पहले <b>निकल</b> प्लेट किया जाता है (प्रायः पतली ताँबा परत के ऊपर): निकल <b>संक्षारण प्रतिरोध</b> व चमकदार, समतल आधार देता है, और ऊपर का पतला क्रोमियम कठोर, बिना धुँधलापन नीली-सफ़ेद चमक देता है (नोट्स Sec 9: निकल – संक्षारण प्रतिरोध; क्रोमियम की निचली परत)।<br><b>अन्य क्यों नहीं:</b> (a) जस्ता फ़ास्टनरों की संक्षारण सुरक्षा (इलेक्ट्रो-गैल्वनाइज़िंग) हेतु, क्रोमियम के नीचे नहीं; (b) टिन खाद्य डिब्बों व सोल्डर-योग्यता हेतु; (d) कैडमियम बोल्ट व विमान/समुद्री पुर्ज़ों हेतु।<br><b>हार्ड क्रोम</b> (मोटा, घिसाव हेतु) प्रायः सीधे स्टील पर – गेज, पिस्टन रिंग, रोल।"}},
+
+/* 21 */ {ans:0, lv:"p", tag:{en:"Electropolishing",hi:"इलेक्ट्रोपॉलिशिंग"},
+en:{q:"In electropolishing, the job is made the:",
+o:["anode, so metal dissolves from the peaks","cathode, so metal deposits on it","neutral, with no current through it","container that holds the electrolyte"],
+e:"<b>Electropolishing</b> is the <b>reverse of electroplating</b> (RRB-CBT2 2019). The job is made the <b>anode (+)</b> in a suitable electrolyte. Metal dissolves from it – and because current density is highest at the <b>peaks</b> of the surface, the peaks dissolve faster than the valleys. The surface becomes smooth, bright and clean, with no mechanical stress.<br><b>Why not the others:</b> (b) the job as cathode is electroplating – metal deposits; (c) without current nothing happens; (d) the tank is separate from the electrodes.<br><b>Anode jobs (remember):</b> anodizing (oxide grows) and electropolishing (metal dissolves). <b>Cathode job:</b> electroplating (metal deposits)."},
+hi:{q:"इलेक्ट्रोपॉलिशिंग में जॉब को बनाया जाता है:",
+o:["एनोड, ताकि उभारों से धातु घुले","कैथोड, ताकि उस पर धातु जमे","उदासीन, बिना किसी धारा के","इलेक्ट्रोलाइट रखने वाला पात्र"],
+e:"<b>इलेक्ट्रोपॉलिशिंग</b> <b>इलेक्ट्रोप्लेटिंग का उल्टा</b> है (RRB-CBT2 2019)। उपयुक्त इलेक्ट्रोलाइट में जॉब को <b>एनोड (+)</b> बनाया जाता है। इससे धातु घुलती है – और सतह के <b>उभारों</b> पर धारा घनत्व सबसे अधिक होने से उभार गड्ढों से तेज़ घुलते हैं। सतह बिना यांत्रिक प्रतिबल के चिकनी, चमकदार व साफ़ हो जाती है।<br><b>अन्य क्यों नहीं:</b> (b) जॉब कैथोड हो तो इलेक्ट्रोप्लेटिंग – धातु जमती है; (c) धारा के बिना कुछ नहीं होता; (d) टैंक इलेक्ट्रोडों से अलग है।<br><b>एनोड जॉब (याद रखें):</b> एनोडाइज़िंग (ऑक्साइड बढ़ता) व इलेक्ट्रोपॉलिशिंग (धातु घुलती)। <b>कैथोड जॉब:</b> इलेक्ट्रोप्लेटिंग (धातु जमती)।"}},
+
+/* 22 */ {ans:3, lv:"p", tag:{en:"Plating metals · match",hi:"प्लेटिंग धातुएँ · मिलान"},
+en:{q:"Match each plating metal (List-I) with its main use (List-II):<br>P. Chromium<br>Q. Tin<br>R. Zinc<br>S. Silver<br>1. food cans<br>2. electrical contacts<br>3. corrosion protection of steel fasteners<br>4. wear-resistant, bright parts",
+o:["P-1, Q-4, R-3, S-2","P-4, Q-3, R-1, S-2","P-4, Q-1, R-2, S-3","P-4, Q-1, R-3, S-2"],
+e:"<b>P – 4: Chromium</b> – decorative bright finish; <b>hard chrome</b> for wear resistance on gauges, piston rings and rolls.<br><b>Q – 1: Tin</b> – non-toxic, so used for <b>food cans</b>; also improves solderability.<br><b>R – 3: Zinc</b> – electro-galvanizing of <b>steel fasteners</b> – sacrificial corrosion protection.<br><b>S – 2: Silver</b> – excellent conductivity – <b>electrical contacts</b>, electronics, jewellery.<br><b>Traps:</b> (a) swaps chromium and tin; (b) swaps tin and zinc; (c) swaps zinc and silver.<br><b>Others (notes):</b> nickel – corrosion resistance, undercoat for chromium · copper – undercoat, conductivity, printed circuit boards · cadmium – bolts, aircraft and marine parts · gold – contacts, jewellery."},
+hi:{q:"प्रत्येक प्लेटिंग धातु (सूची-I) का उसके मुख्य उपयोग (सूची-II) से मिलान करें:<br>P. क्रोमियम<br>Q. टिन<br>R. जस्ता<br>S. चाँदी<br>1. खाद्य डिब्बे<br>2. विद्युत संपर्क<br>3. स्टील फ़ास्टनरों की संक्षारण सुरक्षा<br>4. घिसाव-प्रतिरोधी, चमकदार पुर्ज़े",
+o:["P-1, Q-4, R-3, S-2","P-4, Q-3, R-1, S-2","P-4, Q-1, R-2, S-3","P-4, Q-1, R-3, S-2"],
+e:"<b>P – 4: क्रोमियम</b> – सजावटी चमकदार फ़िनिश; गेज, पिस्टन रिंग व रोल पर घिसाव-प्रतिरोध हेतु <b>हार्ड क्रोम</b>।<br><b>Q – 1: टिन</b> – विषहीन, अतः <b>खाद्य डिब्बों</b> हेतु; सोल्डर-योग्यता भी बढ़ाता है।<br><b>R – 3: जस्ता</b> – <b>स्टील फ़ास्टनरों</b> का इलेक्ट्रो-गैल्वनाइज़िंग – बलिदानी संक्षारण सुरक्षा।<br><b>S – 2: चाँदी</b> – उत्कृष्ट चालकता – <b>विद्युत संपर्क</b>, इलेक्ट्रॉनिक्स, आभूषण।<br><b>चालें:</b> (a) क्रोमियम व टिन उलटे; (b) टिन व जस्ता उलटे; (c) जस्ता व चाँदी उलटे।<br><b>अन्य (नोट्स):</b> निकल – संक्षारण प्रतिरोध, क्रोमियम की निचली परत · ताँबा – निचली परत, चालकता, PCB · कैडमियम – बोल्ट, विमान व समुद्री पुर्ज़े · सोना – संपर्क, आभूषण।"}},
+
+/* 23 */ {ans:0, lv:"h", tag:{en:"Plating – current density",hi:"प्लेटिंग – धारा घनत्व"},
+en:{q:"During plating, sharp edges and corners of the job tend to get:",
+o:["a thicker deposit","no deposit at all","a thinner deposit","an oxide layer"],
+e:"The electric field lines from the anode crowd together at <b>sharp edges, corners and projections</b> of the job, so the <b>current density is highest there</b>. Since the mass deposited is proportional to the current (Faraday), these spots get a <b>thicker deposit</b> – sometimes rough or 'burnt' – while recesses and inside corners get less ('poor throwing power').<br>That is why parts for plating are designed with <b>rounded edges</b> and generous radii, and why shields or auxiliary anodes are used (notes Sec 9: avoid sharp edges/corners – excess deposit there).<br><b>Why not the others:</b> (b) edges get the most, not none; (c) recesses get the thinner deposit; (d) an oxide layer forms on the job only when it is an anode, as in anodizing."},
+hi:{q:"प्लेटिंग के दौरान जॉब के तीखे किनारों व कोनों पर प्रायः होता है:",
+o:["अधिक मोटा जमाव","बिल्कुल कोई जमाव नहीं","अधिक पतला जमाव","एक ऑक्साइड परत"],
+e:"एनोड से आने वाली विद्युत क्षेत्र रेखाएँ जॉब के <b>तीखे किनारों, कोनों व उभारों</b> पर घनी हो जाती हैं, अतः वहाँ <b>धारा घनत्व सबसे अधिक</b> होता है। जमा द्रव्यमान धारा के समानुपाती है (फ़ैराडे), इसलिए इन स्थानों पर <b>मोटा जमाव</b> होता है – कभी-कभी खुरदरा या 'जला' – जबकि गड्ढों व भीतरी कोनों पर कम ('खराब थ्रोइंग पावर')।<br>इसीलिए प्लेटिंग वाले पुर्ज़ों में <b>गोल किनारे</b> व बड़ी त्रिज्याएँ रखी जाती हैं, और शील्ड या सहायक एनोड प्रयुक्त होते हैं (नोट्स Sec 9: तीखे किनारे/कोने टालें – वहाँ अधिक जमाव)।<br><b>अन्य क्यों नहीं:</b> (b) किनारों पर सबसे अधिक जमाव, शून्य नहीं; (c) पतला जमाव गड्ढों में होता है; (d) ऑक्साइड परत तभी बनती है जब जॉब एनोड हो, जैसे एनोडाइज़िंग में।"}},
+
+/* 24 */ {ans:3, lv:"p", tag:{en:"Plating – process sequence",hi:"प्लेटिंग – प्रक्रिया क्रम"},
+en:{q:"The correct sequence of electroplating is:",
+o:["plating → pickling → cleaning → rinsing","pickling → plating → cleaning → rinsing","cleaning → plating → pickling → rinsing","cleaning → pickling → rinsing → plating"],
+e:"Electroplating line (notes Sec 9):<br>① <b>Cleaning / degreasing</b> – alkali or solvent removes oil and grease;<br>② <b>Pickling</b> – dilute acid removes rust and scale;<br>③ <b>Rinsing</b> – water removes the acid so it does not contaminate the bath;<br>④ <b>Plating</b> – direct current in the plating bath;<br>⑤ <b>Rinse and dry</b>, then buff or polish if needed.<br>A deposit sticks only to a <b>chemically clean</b> surface – any oil or oxide left under it causes peeling and blisters.<br><b>Why not the others:</b> (a) and (c) plate before cleaning or pickling – the deposit would not adhere; (b) plates before cleaning off the grease.<br><b>PYQ concept:</b> pickling is a chemical (not mechanical) cleaning step (RRB-CBT2 Apr'25-I)."},
+hi:{q:"इलेक्ट्रोप्लेटिंग का सही क्रम है:",
+o:["प्लेटिंग → पिकलिंग → सफ़ाई → धुलाई","पिकलिंग → प्लेटिंग → सफ़ाई → धुलाई","सफ़ाई → प्लेटिंग → पिकलिंग → धुलाई","सफ़ाई → पिकलिंग → धुलाई → प्लेटिंग"],
+e:"इलेक्ट्रोप्लेटिंग क्रम (नोट्स Sec 9):<br>① <b>सफ़ाई / डीग्रीज़िंग</b> – क्षार या विलायक तेल व ग्रीस हटाता है;<br>② <b>पिकलिंग</b> – तनु अम्ल जंग व पपड़ी हटाता है;<br>③ <b>धुलाई</b> – पानी अम्ल हटाता है ताकि बाथ दूषित न हो;<br>④ <b>प्लेटिंग</b> – प्लेटिंग बाथ में दिष्ट धारा;<br>⑤ <b>धुलाई व सुखाना</b>, फिर आवश्यकता हो तो बफ़ या पॉलिश।<br>जमाव केवल <b>रासायनिक रूप से साफ़</b> सतह पर चिपकता है – नीचे बचा तेल या ऑक्साइड परत उखड़ने व फफोले बनने का कारण है।<br><b>अन्य क्यों नहीं:</b> (a) व (c) सफ़ाई या पिकलिंग से पहले प्लेटिंग – जमाव नहीं चिपकेगा; (b) ग्रीस हटाने से पहले प्लेटिंग।<br><b>PYQ कॉन्सेप्ट:</b> पिकलिंग रासायनिक (यांत्रिक नहीं) सफ़ाई चरण है (RRB-CBT2 Apr'25-I)।"}},
+
+/* 25 */ {ans:3, lv:"p", tag:{en:"Plating – applications",hi:"प्लेटिंग – उपयोग"},
+en:{q:"Hard chrome plating is used to restore a worn, undersize shaft because electroplating:",
+o:["hardens the core of the shaft","removes the worn layer first","changes the grade of the shaft","adds metal to build the surface back"],
+e:"Electroplating is an <b>additive process</b> – it deposits new metal on the surface. A worn or mis-machined shaft, journal or bore can be <b>built up</b> with a layer of hard chromium (or nickel) and then <b>ground back to the original size</b>. Hard chrome also gives a hard, wear-resistant, low-friction surface (notes Sec 9: also used to build up worn parts to original size).<br><b>Why not the others:</b> (a) plating does not affect the core – only the surface layer is new; (b) plating adds metal, it does not remove it; (d) 'grade' applies to grinding wheels, not shafts.<br><b>Other salvage methods:</b> metal spraying (Set 6) and weld build-up also restore worn parts."},
+hi:{q:"घिसे, छोटे आकार के शाफ़्ट को पुनः ठीक करने हेतु हार्ड क्रोम प्लेटिंग प्रयुक्त होती है, क्योंकि इलेक्ट्रोप्लेटिंग:",
+o:["शाफ़्ट के कोर को कठोर करती है","पहले घिसी परत हटाती है","शाफ़्ट का ग्रेड बदल देती है","धातु जोड़कर सतह को वापस बनाती है"],
+e:"इलेक्ट्रोप्लेटिंग <b>योगात्मक (एडिटिव) प्रक्रिया</b> है – यह सतह पर नई धातु जमाती है। घिसे या गलत मशीन हुए शाफ़्ट, जर्नल या छेद को हार्ड क्रोमियम (या निकल) की परत से <b>भरकर</b> फिर <b>मूल आकार तक ग्राइंड</b> किया जा सकता है। हार्ड क्रोम कठोर, घिसाव-प्रतिरोधी, कम-घर्षण सतह भी देता है (नोट्स Sec 9: घिसे पुर्ज़ों को मूल आकार तक भरने हेतु भी)।<br><b>अन्य क्यों नहीं:</b> (a) प्लेटिंग कोर को प्रभावित नहीं करती – केवल सतह परत नई है; (b) प्लेटिंग धातु जोड़ती है, हटाती नहीं; (d) 'ग्रेड' ग्राइंडिंग पहियों पर लागू है, शाफ़्ट पर नहीं।<br><b>अन्य मरम्मत विधियाँ:</b> मेटल स्प्रेइंग (सेट 6) व वेल्ड बिल्ड-अप भी घिसे पुर्ज़े ठीक करते हैं।"}}
+];
+
+const LIMIT = 20*60;
+let lang = "en";
+let mode = "test";
+let picked = new Array(Q.length).fill(null);
+let showAll = false;
+let submitted = false;
+let autoSub = false;
+let left = LIMIT;
+let tick = null;
+const L = ["a","b","c","d"];
+const $ = id => document.getElementById(id);
+
+function fmt(t){ const m=Math.floor(t/60), s=t%60; return String(m).padStart(2,"0")+":"+String(s).padStart(2,"0"); }
+
+function startTimer(){
+  stopTimer();
+  if(mode!=="test" || submitted) return;
+  tick = setInterval(()=>{
+    left--;
+    if(left<=0){ left=0; autoSub=true; doSubmit(); return; }
+    paintTimer();
+  },1000);
+}
+function stopTimer(){ if(tick){clearInterval(tick); tick=null;} }
+function paintTimer(){
+  const t=$("timer"), u=UI[lang];
+  if(mode!=="test"){ t.classList.add("hidden"); return; }
+  t.classList.remove("hidden");
+  t.textContent = submitted ? u.taken+": "+fmt(LIMIT-left) : u.time+": "+fmt(left);
+  t.classList.toggle("low", !submitted && left<=120);
+}
+
+function isRevealed(i){ return mode==="practice" ? (picked[i]!==null || showAll) : submitted; }
+
+function render(){
+  const u = UI[lang];
+  document.documentElement.lang = lang;
+  $("title").textContent = u.title;
+  $("subtitle").textContent = u.sub;
+  $("rules").textContent = mode==="test" ? u.rules : u.rulesP;
+  $("foot").textContent = u.foot;
+  $("mTest").textContent = u.test; $("mPrac").textContent = u.prac;
+  $("mTest").setAttribute("aria-pressed", mode==="test");
+  $("mPrac").setAttribute("aria-pressed", mode==="practice");
+  $("bSubmit").textContent = u.submit;
+  $("bSubmit").classList.toggle("hidden", !(mode==="test" && !submitted));
+  $("bShow").textContent = showAll ? u.hide : u.show;
+  $("bShow").classList.toggle("hidden", mode!=="practice");
+  $("bReset").textContent = u.reset;
+  $("bEn").setAttribute("aria-pressed", lang==="en");
+  $("bHi").setAttribute("aria-pressed", lang==="hi");
+
+  let html = "";
+  Q.forEach((q,i)=>{
+    if(q.num && i>0 && !Q[i-1].num) html += `<div class="sec">${u.num}</div>`;
+    const d = q[lang], p = picked[i], rev = isRevealed(i);
+    const lvClass = q.lv==="t" ? "lv-t" : q.lv==="h" ? "lv-h" : "";
+    html += `<article class="q" id="q${i}">
+      <div class="qhead"><span class="qno">Q${i+1}.</span><span class="chip">${q.tag[lang]}</span><span class="chip ${lvClass}">${u.lv[q.lv]}</span></div>
+      <div class="qtext">${d.q}</div><div class="opts">`;
+    d.o.forEach((o,j)=>{
+      let cls = "opt";
+      if(rev && j===q.ans) cls += " right";
+      if(rev && p===j && p!==q.ans) cls += " wrong";
+      if(!rev && p===j) cls += " sel";
+      html += `<button class="${cls}" data-q="${i}" data-o="${j}" ${rev?"disabled":""} aria-pressed="${p===j}"><span class="l">(${L[j]})</span><span>${o}</span></button>`;
+    });
+    html += `</div>`;
+    if(rev){
+      let v = "";
+      if(p!==null) v = p===q.ans ? `<div>${u.right}</div>` : `<div class="verdict-bad">${u.yours}</div>`;
+      else if(mode==="test") v = `<div class="verdict-bad">${u.un}</div>`;
+      html += `<div class="ex">${v}<div class="ans">${u.ans}: (${L[q.ans]})</div>${d.e}</div>`;
+    }
+    html += `</article>`;
+  });
+  $("list").innerHTML = html;
+  stats(); paintTimer(); result();
+}
+
+function counts(){
+  let c=0,w=0,a=0;
+  picked.forEach((p,i)=>{ if(p!==null){a++; if(p===Q[i].ans)c++; else w++;} });
+  return {c,w,a,s:(c-w/3).toFixed(2)};
+}
+
+function stats(){
+  const u = UI[lang], k = counts();
+  const hide = mode==="test" && !submitted;
+  $("sAtt").textContent = `${u.att}: ${k.a}/${Q.length}`;
+  $("sC").textContent = `${u.c}: ${k.c}`;
+  $("sW").textContent = `${u.w}: ${k.w}`;
+  $("sS").textContent = `${u.s}: ${k.s}`;
+  ["sC","sW","sS"].forEach(id=>$(id).classList.toggle("hidden", hide));
+}
+
+function result(){
+  const box = $("result");
+  if(!(mode==="test" && submitted)){ box.innerHTML=""; return; }
+  const u = UI[lang], k = counts();
+  const acc = k.a ? Math.round(k.c*100/k.a) : 0;
+  box.innerHTML = `<section class="result" aria-live="polite">
+    <h2>${u.res}: ${k.s} / ${Q.length}</h2>
+    <div class="rgrid">
+      <div>${u.c}<b>${k.c}</b></div><div>${u.w}<b>${k.w}</b></div>
+      <div>${u.un}<b>${Q.length-k.a}</b></div><div>${u.acc}<b>${acc}%</b></div>
+      <div>${u.taken}<b>${fmt(LIMIT-left)}</b></div>
+    </div>
+    <p>${autoSub ? u.auto+" " : ""}${u.resNote}</p></section>`;
+}
+
+function doSubmit(){
+  submitted = true; stopTimer(); render();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function resetAll(){
+  picked = new Array(Q.length).fill(null);
+  showAll=false; submitted=false; autoSub=false; left=LIMIT;
+  render(); startTimer(); window.scrollTo({top:0});
+}
+
+$("list").addEventListener("click", e=>{
+  const b = e.target.closest(".opt");
+  if(!b || b.disabled) return;
+  const i = +b.dataset.q, j = +b.dataset.o;
+  if(mode==="test"){ picked[i] = picked[i]===j ? null : j; }
+  else { if(picked[i]!==null) return; picked[i] = j; }
+  render();
+  const btn = document.querySelector(`#q${i} .opt[data-o="${j}"]`) || document.querySelector(`#q${i} .opt`);
+  if(btn) btn.focus({preventScroll:true});
+});
+$("bEn").onclick = ()=>{ lang="en"; render(); };
+$("bHi").onclick = ()=>{ lang="hi"; render(); };
+function setMode(m){
+  if(m===mode) return;
+  const dirty = picked.some(p=>p!==null) || submitted;
+  if(dirty && !confirm(UI[lang].cMode)) return;
+  mode = m; resetAll();
+}
+$("mTest").onclick = ()=>setMode("test");
+$("mPrac").onclick = ()=>setMode("practice");
+$("bSubmit").onclick = ()=>{ if(confirm(UI[lang].cSub)) doSubmit(); };
+$("bShow").onclick = ()=>{ showAll=!showAll; render(); };
+$("bReset").onclick = resetAll;
+
+function paintStart(){
+  const u=UI[lang];
+  $("stTitle").textContent=u.title;
+  $("stSub").textContent=u.stSub;
+  $("stTest").innerHTML=u.stT+"<small>"+u.stTs+"</small>";
+  $("stPrac").innerHTML=u.stP+"<small>"+u.stPs+"</small>";
+  $("stEn").setAttribute("aria-pressed",lang==="en");
+  $("stHi").setAttribute("aria-pressed",lang==="hi");
+}
+function begin(m){ mode=m; $("start").classList.add("hidden"); resetAll(); }
+$("stTest").onclick=()=>begin("test");
+$("stPrac").onclick=()=>begin("practice");
+$("stEn").onclick=()=>{ lang="en"; render(); paintStart(); };
+$("stHi").onclick=()=>{ lang="hi"; render(); paintStart(); };
+$("bEn").addEventListener("click",paintStart);
+$("bHi").addEventListener("click",paintStart);
+render(); paintStart(); $("stTest").focus();
+</script>
+</body>
+</html>
