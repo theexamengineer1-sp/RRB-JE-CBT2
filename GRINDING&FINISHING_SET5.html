@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grinding &amp; Finishing Smart MCQ Set 5 – Hot Dipping, Galvanizing, Parkerising &amp; Anodizing | THE EXAM ENGINEER</title>
+<style>
+:root{
+  --navy:#12306b; --navy-deep:#0c2350; --orange:#f07f1a;
+  --bg:#f3f6fb; --card:#ffffff; --text:#16213a; --muted:#5b6782;
+  --line:#d9e0ec; --opt:#f7f9fd; --opt-hover:#eaf0fa;
+  --ok:#17803d; --ok-bg:#e6f6ec; --bad:#c0272d; --bad-bg:#fdecec;
+  --ex-bg:#fff7ee; --ex-line:#f3c58f; --chip:#e9eef8;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --navy:#2b4f9a; --navy-deep:#16264a; --orange:#ff9a3d;
+    --bg:#0f1524; --card:#18213a; --text:#e8edf8; --muted:#a3aec6;
+    --line:#2c3857; --opt:#1e2944; --opt-hover:#26345a;
+    --ok:#4cd17e; --ok-bg:#163a26; --bad:#ff6b70; --bad-bg:#3d1a1e;
+    --ex-bg:#2a2216; --ex-line:#6b4b22; --chip:#25304d;
+    color-scheme: dark;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:"Segoe UI","Noto Sans","Nirmala UI","Mangal",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  line-height:1.6;font-size:16px}
+header{background:var(--navy-deep);color:#fff;padding:22px 16px 18px}
+.wrap{max-width:860px;margin:0 auto}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand a{color:var(--orange);font-weight:700;text-decoration:none}
+.brand a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.channel{font-weight:800;letter-spacing:.5px}
+h1{margin:14px 0 4px;font-size:clamp(1.4rem,4.5vw,2rem);line-height:1.2}
+.sub{margin:0;color:#c9d5ee;font-size:.95rem}
+.rules{margin-top:10px;font-size:.88rem;color:#c9d5ee}
+.bar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:3px solid var(--orange);
+  box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 16px}
+.seg{display:inline-flex;border:2px solid var(--navy);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:transparent;color:var(--text);padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.stats{display:flex;gap:12px;flex-wrap:wrap;font-size:.9rem;font-weight:600}
+.stats .c{color:var(--ok)} .stats .w{color:var(--bad)} .stats .s{color:var(--orange)}
+.tools button{border:1px solid var(--line);background:var(--opt);color:var(--text);border-radius:8px;
+  padding:6px 10px;font:inherit;font-size:.85rem;cursor:pointer}
+.tools button:hover{background:var(--opt-hover)}
+button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+main{padding:18px 16px 40px}
+.q{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--navy);
+  border-radius:10px;padding:16px 16px 14px;margin:0 0 16px}
+.qhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.qno{font-weight:800;color:var(--navy)}
+@media (prefers-color-scheme: dark){.qno{color:#8fb0f5}}
+.chip{background:var(--chip);color:var(--muted);font-size:.75rem;font-weight:700;padding:2px 9px;border-radius:999px}
+.chip.lv-t{background:var(--bad-bg);color:var(--bad)}
+.chip.lv-h{background:var(--ex-bg);color:var(--orange)}
+.qtext{font-weight:600;margin:4px 0 12px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;border:1.5px solid var(--line);
+  background:var(--opt);color:var(--text);border-radius:8px;padding:9px 12px;font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){background:var(--opt-hover)}
+.opt:disabled{cursor:default}
+.opt .l{font-weight:800;min-width:1.8em;color:var(--muted)}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.opt.right .l{color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt.wrong .l{color:var(--bad)}
+.opt.sel{border-color:var(--navy);background:var(--opt-hover);box-shadow:inset 0 0 0 1px var(--navy)}
+.opt.sel .l{color:var(--navy)}
+@media (prefers-color-scheme: dark){.opt.sel .l{color:#8fb0f5}.opt.sel{border-color:#8fb0f5;box-shadow:inset 0 0 0 1px #8fb0f5}}
+.timer{font-variant-numeric:tabular-nums;font-weight:800}
+.timer.low{color:var(--bad)}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+.tools button.primary{background:var(--orange);border-color:var(--orange);color:#fff;font-weight:700}
+.tools button.primary:hover{filter:brightness(1.05);background:var(--orange)}
+.hidden{display:none !important}
+.result{background:var(--card);border:2px solid var(--orange);border-radius:12px;padding:16px;margin-bottom:18px}
+.result h2{margin:0 0 10px;font-size:1.2rem;color:var(--orange)}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.rgrid div{background:var(--opt);border-radius:8px;padding:8px 10px}
+.rgrid b{display:block;font-size:1.3rem}
+.result p{margin:10px 0 0;color:var(--muted);font-size:.9rem}
+.start{position:fixed;inset:0;z-index:20;background:rgba(8,18,40,.78);display:flex;align-items:center;justify-content:center;padding:16px}
+.start .card{background:var(--card);color:var(--text);border-top:6px solid var(--orange);border-radius:14px;max-width:440px;width:100%;padding:22px 20px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.start h2{margin:0 0 6px;font-size:1.3rem;color:var(--navy)}
+@media (prefers-color-scheme: dark){.start h2{color:#8fb0f5}}
+.start p{margin:0 0 16px;color:var(--muted);font-size:.92rem}
+.start .big{display:block;width:100%;margin:10px 0;padding:14px;border-radius:10px;font:inherit;font-size:1.05rem;font-weight:800;cursor:pointer;border:2px solid var(--navy);background:var(--opt);color:var(--text)}
+.start .big.primary{background:var(--orange);border-color:var(--orange);color:#fff}
+.start .big small{display:block;font-weight:500;font-size:.82rem;opacity:.9;margin-top:2px}
+.start .seg{margin-top:10px}
+.ex{margin-top:12px;background:var(--ex-bg);border:1px solid var(--ex-line);border-radius:8px;padding:12px 14px;font-size:.95rem}
+.ex .ans{font-weight:800;color:var(--ok);margin-bottom:4px}
+.ex .verdict-bad{color:var(--bad)}
+.sec{margin:24px 0 12px;font-weight:800;color:var(--orange);font-size:1.05rem;border-bottom:2px solid var(--line);padding-bottom:4px}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:10px 16px 30px}
+footer a{color:var(--orange)}
+@media (prefers-reduced-motion: no-preference){.ex{animation:show .25s ease-out}
+  @keyframes show{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<div class="start" id="start" role="dialog" aria-modal="true" aria-labelledby="stTitle">
+  <div class="card">
+    <h2 id="stTitle"></h2>
+    <p id="stSub"></p>
+    <button class="big primary" id="stTest"></button>
+    <button class="big" id="stPrac"></button>
+    <div class="seg" role="group" aria-label="Language">
+      <button id="stEn" aria-pressed="true">English</button>
+      <button id="stHi" aria-pressed="false">हिंदी</button>
+    </div>
+  </div>
+</div>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <span class="channel">THE EXAM ENGINEER</span>
+      <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a>
+    </div>
+    <h1 id="title"></h1>
+    <p class="sub" id="subtitle"></p>
+    <p class="rules" id="rules"></p>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="seg" role="group" aria-label="Language">
+      <button id="bEn" aria-pressed="true">English</button>
+      <button id="bHi" aria-pressed="false">हिंदी</button>
+    </div>
+    <div class="seg" role="group" aria-label="Mode">
+      <button id="mTest" aria-pressed="true"></button>
+      <button id="mPrac" aria-pressed="false"></button>
+    </div>
+    <div class="stats" aria-live="polite">
+      <span class="timer" id="timer"></span>
+      <span id="sAtt"></span><span class="c" id="sC"></span><span class="w" id="sW"></span><span class="s" id="sS"></span>
+    </div>
+    <div class="tools">
+      <button id="bSubmit" class="primary"></button>
+      <button id="bShow"></button>
+      <button id="bReset"></button>
+    </div>
+  </div>
+</div>
+
+<main><div class="wrap"><div id="result"></div><div id="list"></div></div></main>
+
+<footer>
+  <div id="foot"></div>
+  <div>© 2026 THE EXAM ENGINEER · <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a> · theexamengineer1@gmail.com</div>
+  <div>SSC JE AIR 14 · RRB JE 2025 (DMS)</div>
+</footer>
+
+<script>
+const UI = {
+  en:{title:"Grinding & Finishing Smart MCQ – Set 5",
+      sub:"Hot Dipping, Galvanizing, Tin Coating, Parkerising & Anodizing · RRB JE CBT-2 (Mechanical & Allied) · RRB JE PYQ based",
+      rules:"25 questions · 20 minutes (RRB CBT-2 pace: 150 Qs in 120 min) · +1 correct, −1/3 wrong",
+      stT:"Start Test",stTs:"20 minutes · timer · submit · full result",stP:"Practice Mode",stPs:"no timer · answer and explanation instantly",stSub:"Choose how you want to attempt this set",
+      rulesP:"Practice mode · no timer · tap an option to see the answer with full explanation instantly",
+      test:"Test",prac:"Practice",submit:"Submit test",time:"Time left",
+      cSub:"Submit the test now? You cannot change answers after submitting.",
+      cMode:"Switching mode will reset your current attempt. Continue?",
+      res:"Your result",un:"Not attempted",taken:"Time taken",acc:"Accuracy",auto:"Time over – test submitted automatically.",
+      resNote:"Answers and full explanations are now shown below each question. Read the explanation of every wrong and unattempted question.",
+      att:"Attempted",c:"Correct",w:"Wrong",s:"Score",show:"Show all answers",hide:"Hide unattempted answers",reset:"Reset",
+      ans:"Correct answer",yours:"Your answer is wrong.",right:"Your answer is correct.",num:"Simple numericals",
+      lv:{e:"Easy",p:"PYQ level",h:"Higher",t:"Tough"},
+      foot:"Original work, free for personal study. Share as it is with the channel link – no re-branding."},
+  hi:{title:"ग्राइंडिंग एवं फ़िनिशिंग स्मार्ट MCQ – सेट 5",
+      sub:"हॉट डिपिंग, गैल्वनाइज़िंग, टिन कोटिंग, पार्कराइज़िंग एवं एनोडाइज़िंग · RRB JE CBT-2 (मैकेनिकल एवं संबद्ध) · RRB JE PYQ आधारित",
+      rules:"25 प्रश्न · 20 मिनट (RRB CBT-2 गति: 120 मिनट में 150 प्रश्न) · सही +1, गलत −1/3",
+      stT:"टेस्ट शुरू करें",stTs:"20 मिनट · टाइमर · सबमिट · पूरा परिणाम",stP:"प्रैक्टिस मोड",stPs:"कोई टाइमर नहीं · उत्तर व व्याख्या तुरंत",stSub:"यह सेट कैसे हल करना है, चुनें",
+      rulesP:"प्रैक्टिस मोड · कोई टाइमर नहीं · विकल्प पर टैप करें, उत्तर और पूरी व्याख्या तुरंत दिखेगी",
+      test:"टेस्ट",prac:"प्रैक्टिस",submit:"टेस्ट सबमिट करें",time:"शेष समय",
+      cSub:"क्या अभी टेस्ट सबमिट करें? सबमिट के बाद उत्तर नहीं बदल सकेंगे।",
+      cMode:"मोड बदलने पर आपका वर्तमान प्रयास रीसेट हो जाएगा। जारी रखें?",
+      res:"आपका परिणाम",un:"बिना प्रयास",taken:"लिया गया समय",acc:"सटीकता",auto:"समय समाप्त – टेस्ट स्वतः सबमिट हो गया।",
+      resNote:"अब हर प्रश्न के नीचे उत्तर और पूरी व्याख्या दिख रही है। हर गलत और बिना प्रयास वाले प्रश्न की व्याख्या ज़रूर पढ़ें।",
+      att:"प्रयास",c:"सही",w:"गलत",s:"स्कोर",show:"सभी उत्तर दिखाएँ",hide:"बिना प्रयास वाले उत्तर छिपाएँ",reset:"रीसेट",
+      ans:"सही उत्तर",yours:"आपका उत्तर गलत है।",right:"आपका उत्तर सही है।",num:"सरल न्यूमेरिकल",
+      lv:{e:"आसान",p:"PYQ स्तर",h:"उच्च",t:"कठिन"},
+      foot:"मौलिक कार्य, व्यक्तिगत अध्ययन हेतु निःशुल्क। चैनल लिंक सहित जैसा है वैसा ही शेयर करें – री-ब्रांडिंग नहीं।"}
+};
+
+const Q = [
+/* 1 */ {ans:2, lv:"e", tag:{en:"Galvanizing",hi:"गैल्वनाइज़िंग"},
+en:{q:"Galvanizing is the coating of steel with:",
+o:["tin","aluminium","zinc","chromium"],
+e:"<b>Galvanizing</b> = coating steel or iron with <b>zinc</b>, most commonly by <b>hot dipping</b> the cleaned steel in molten zinc (Old Railway JE/SSE). It is used on low-carbon steel sheets, pipes, wires, bolts, structural sections and transmission towers.<br><b>Why not the others:</b> (a) tin coating is called <b>tinning</b> (food cans); (b) aluminium diffused into steel is <b>calorizing</b>, and aluminium hot-dip is aluminizing; (d) chromium is applied by <b>electroplating</b> or diffused by <b>chromizing</b>.<br><b>HOOK (notes):</b> Galvanizing = zinc – Guards by sacrifice · Sherardizing = zinc duSt · Parkerising = Phosphate · Anodizing = Al oxide (job = Anode)."},
+hi:{q:"गैल्वनाइज़िंग स्टील पर किसकी परत चढ़ाना है?",
+o:["टिन","एल्युमिनियम","जस्ता","क्रोमियम"],
+e:"<b>गैल्वनाइज़िंग</b> = स्टील या लोहे पर <b>जस्ते (ज़िंक)</b> की परत, प्रायः साफ़ स्टील को पिघले जस्ते में <b>हॉट डिप</b> करके (पुराना रेलवे JE/SSE)। यह लो-कार्बन स्टील शीट, पाइप, तार, बोल्ट, संरचनात्मक सेक्शन व ट्रांसमिशन टावर पर प्रयुक्त होता है।<br><b>अन्य क्यों नहीं:</b> (a) टिन की परत <b>टिनिंग</b> कहलाती है (खाद्य डिब्बे); (b) स्टील में एल्युमिनियम का विसरण <b>कैलोराइज़िंग</b>, एल्युमिनियम हॉट-डिप एल्युमिनाइज़िंग; (d) क्रोमियम <b>इलेक्ट्रोप्लेटिंग</b> से चढ़ाया या <b>क्रोमाइज़िंग</b> से विसरित किया जाता है।<br><b>याद रखें (नोट्स):</b> गैल्वनाइज़िंग = जस्ता – बलिदान से रक्षा · शेरार्डाइज़िंग = जस्ते की धूल · पार्कराइज़िंग = फ़ॉस्फ़ेट · एनोडाइज़िंग = Al ऑक्साइड (जॉब = एनोड)।"}},
+
+/* 2 */ {ans:0, lv:"p", tag:{en:"Sacrificial protection",hi:"बलिदानी सुरक्षा"},
+en:{q:"Galvanized steel stays protected even where it is scratched because zinc:",
+o:["corrodes in place of the steel","is harder than the steel","heals the scratch by melting","is cathodic to the steel"],
+e:"Zinc is <b>more active (anodic)</b> than iron in the galvanic series. Where the coating is scratched and moisture forms a cell, <b>zinc becomes the anode and corrodes</b>, while the exposed steel becomes the cathode and is <b>protected</b> – this is <b>sacrificial (cathodic) protection</b> (Old Railway JE/SSE: Zn is anodic, protects steel even if scratched). The zinc corrosion products also tend to seal small scratches.<br><b>Why not the others:</b> (b) zinc is softer than steel; (c) nothing melts at room temperature – the protection is electrochemical; (d) it is the opposite – zinc is <b>anodic</b>, not cathodic.<br><b>Contrast:</b> tin is <b>cathodic</b> to iron – once scratched, tinplate rusts faster at the scratch."},
+hi:{q:"गैल्वनाइज़्ड स्टील खरोंच लगने पर भी सुरक्षित रहता है, क्योंकि जस्ता:",
+o:["स्टील की जगह स्वयं संक्षारित होता","स्टील से कहीं अधिक कठोर है","पिघलकर खरोंच को भर देता है","स्टील के सापेक्ष कैथोडिक है"],
+e:"गैल्वेनिक श्रेणी में जस्ता लोहे से <b>अधिक सक्रिय (एनोडिक)</b> है। जहाँ परत खरोंची जाए और नमी से सेल बने, वहाँ <b>जस्ता एनोड बनकर संक्षारित</b> होता है, जबकि खुला स्टील कैथोड बनकर <b>सुरक्षित</b> रहता है – यह <b>बलिदानी (कैथोडिक) सुरक्षा</b> है (पुराना रेलवे JE/SSE: Zn एनोडिक है, खरोंच पर भी स्टील की रक्षा)। जस्ते के संक्षारण उत्पाद छोटी खरोंचें भी भर देते हैं।<br><b>अन्य क्यों नहीं:</b> (b) जस्ता स्टील से नरम है; (c) कमरे के ताप पर कुछ नहीं पिघलता – सुरक्षा विद्युत-रासायनिक है; (d) उल्टा है – जस्ता <b>एनोडिक</b> है, कैथोडिक नहीं।<br><b>तुलना:</b> टिन लोहे के सापेक्ष <b>कैथोडिक</b> है – खरोंच लगने पर टिनप्लेट खरोंच पर तेज़ी से जंग खाती है।"}},
+
+/* 3 */ {ans:3, lv:"h", tag:{en:"Galvanizing · assertion–reason",hi:"गैल्वनाइज़िंग · कथन–कारण"},
+en:{q:"Assertion (A): Scratched galvanized steel rusts faster at the scratch than bare steel does.<br>Reason (R): Zinc is anodic to iron and corrodes in preference to it.",
+o:["Both A and R are true, and R explains A","Both are true, but R does not explain A","A is true, but R is false","A is false, but R is true"],
+e:"<b>R is true:</b> zinc is <b>anodic</b> to iron in the galvanic series, so in a cell with iron the zinc corrodes first (Old Railway JE/SSE).<br><b>A is false:</b> because of R, the zinc around a scratch corrodes <b>in place of</b> the steel, so the exposed steel is <b>protected</b> – it does <b>not</b> rust faster. Galvanized steel resists rusting at scratches.<br><b>So the answer is (d)</b>.<br><b>Where A would be true:</b> for <b>tinplate</b> – tin is cathodic to iron, so at a scratch the iron becomes the anode and rusts faster than bare steel.<br><b>Exam tip:</b> judge A and R separately first. If A is false, only option (d) can be correct."},
+hi:{q:"कथन (A): खरोंच लगा गैल्वनाइज़्ड स्टील खरोंच पर खुले स्टील से तेज़ी से जंग खाता है।<br>कारण (R): जस्ता लोहे के सापेक्ष एनोडिक है और उससे पहले संक्षारित होता है।",
+o:["A व R दोनों सत्य हैं, और R, A की व्याख्या करता है","दोनों सत्य, पर R, A की व्याख्या नहीं करता","A सत्य है, पर R असत्य है","A असत्य है, पर R सत्य है"],
+e:"<b>R सत्य:</b> गैल्वेनिक श्रेणी में जस्ता लोहे के सापेक्ष <b>एनोडिक</b> है, अतः लोहे के साथ सेल में जस्ता पहले संक्षारित होता है (पुराना रेलवे JE/SSE)।<br><b>A असत्य:</b> R के कारण खरोंच के आसपास का जस्ता स्टील की <b>जगह</b> संक्षारित होता है, अतः खुला स्टील <b>सुरक्षित</b> रहता है – वह तेज़ी से जंग <b>नहीं</b> खाता। गैल्वनाइज़्ड स्टील खरोंच पर भी जंग से बचा रहता है।<br><b>अतः उत्तर (d)</b>।<br><b>A कहाँ सत्य होता:</b> <b>टिनप्लेट</b> के लिए – टिन लोहे के सापेक्ष कैथोडिक है, अतः खरोंच पर लोहा एनोड बनकर खुले स्टील से तेज़ जंग खाता है।<br><b>परीक्षा सुझाव:</b> पहले A व R को अलग-अलग जाँचें। A असत्य हो तो केवल (d) सही हो सकता है।"}},
+
+/* 4 */ {ans:3, lv:"h", tag:{en:"Hot dipping",hi:"हॉट डिपिंग"},
+en:{q:"Which of these metals is NOT used for hot-dip coating of steel?",
+o:["zinc","tin","aluminium","nickel"],
+e:"In <b>hot dipping</b> the job is immersed in a bath of the <b>molten coating metal</b>. The coating metal must have a <b>much lower melting point</b> than the base metal, and it must <b>form an alloy (transition) layer</b> at the interface for good bonding (RRB-CBT2 Apr'25-I; Old Railway JE/SSE).<br>Zinc (melts ≈ 420 °C), tin (≈ 232 °C), aluminium (≈ 660 °C) and lead all qualify – giving galvanizing, tinning, aluminizing and terne coating.<br><b>Nickel</b> melts at about <b>1455 °C</b> – close to steel itself – so a molten nickel bath would melt or badly distort the steel. Nickel is applied by <b>electroplating</b> instead.<br><b>PYQ concept:</b> 'hot dipping – job immersed in a molten bath of the coating metal' (RRB-CBT2 Apr'25-II)."},
+hi:{q:"इनमें से कौन-सी धातु स्टील की हॉट-डिप कोटिंग हेतु प्रयुक्त नहीं होती?",
+o:["जस्ता","टिन","एल्युमिनियम","निकल"],
+e:"<b>हॉट डिपिंग</b> में जॉब को <b>पिघली कोटिंग धातु</b> के बाथ में डुबाया जाता है। कोटिंग धातु का गलनांक आधार धातु से <b>काफ़ी कम</b> होना चाहिए, और अच्छे जुड़ाव हेतु इंटरफ़ेस पर <b>मिश्रधातु (संक्रमण) परत</b> बननी चाहिए (RRB-CBT2 Apr'25-I; पुराना रेलवे JE/SSE)।<br>जस्ता (≈ 420 °C), टिन (≈ 232 °C), एल्युमिनियम (≈ 660 °C) व सीसा उपयुक्त हैं – गैल्वनाइज़िंग, टिनिंग, एल्युमिनाइज़िंग व टर्न कोटिंग।<br><b>निकल</b> लगभग <b>1455 °C</b> पर पिघलता है – स्टील के ही निकट – अतः पिघले निकल का बाथ स्टील को पिघला या बुरी तरह विकृत कर देगा। निकल <b>इलेक्ट्रोप्लेटिंग</b> से चढ़ाया जाता है।<br><b>PYQ कॉन्सेप्ट:</b> 'हॉट डिपिंग – जॉब को कोटिंग धातु के पिघले बाथ में डुबाना' (RRB-CBT2 Apr'25-II)।"}},
+
+/* 5 */ {ans:1, lv:"p", tag:{en:"Galvanizing – bath",hi:"गैल्वनाइज़िंग – बाथ"},
+en:{q:"The molten zinc in a hot-dip galvanizing bath is held at about:",
+o:["150 °C","450 °C","900 °C","1250 °C"],
+e:"Zinc melts at about 420 °C; the galvanizing bath is held a little above this, at about <b>450 °C</b> (notes Sec 10 – process line). At this temperature zinc is fluid enough to wet the steel and react with it to form the iron–zinc alloy layers, while the steel itself is not harmed.<br><b>Why not the others:</b> (a) 150 °C is below zinc's melting point – zinc would be solid; (c) 900 °C would boil off zinc fumes heavily (zinc boils near 907 °C) and damage the steel; (d) 1250 °C is the firing temperature of vitrified grinding wheels, not a galvanizing bath.<br><b>Process line:</b> degreasing → rinse → pickling → rinse → fluxing → drying/pre-heat → zinc bath ≈ 450 °C → cool and inspect."},
+hi:{q:"हॉट-डिप गैल्वनाइज़िंग बाथ में पिघला जस्ता लगभग किस ताप पर रखा जाता है?",
+o:["150 °C","450 °C","900 °C","1250 °C"],
+e:"जस्ता लगभग 420 °C पर पिघलता है; गैल्वनाइज़िंग बाथ इससे थोड़ा ऊपर, लगभग <b>450 °C</b> पर रखा जाता है (नोट्स Sec 10 – प्रक्रिया क्रम)। इस ताप पर जस्ता इतना तरल होता है कि स्टील को गीला करे और उससे क्रिया करके लोहा–जस्ता मिश्रधातु परतें बनाए, जबकि स्टील को हानि नहीं होती।<br><b>अन्य क्यों नहीं:</b> (a) 150 °C जस्ते के गलनांक से नीचे है – जस्ता ठोस रहेगा; (c) 900 °C पर जस्ते के धुएँ बहुत उड़ेंगे (जस्ता लगभग 907 °C पर उबलता है) और स्टील को हानि होगी; (d) 1250 °C विट्रिफ़ाइड ग्राइंडिंग पहियों का पकाने का ताप है, गैल्वनाइज़िंग बाथ नहीं।<br><b>प्रक्रिया क्रम:</b> डीग्रीज़िंग → धुलाई → पिकलिंग → धुलाई → फ़्लक्सिंग → सुखाना/पूर्व-तापन → जस्ता बाथ ≈ 450 °C → ठंडा करना व निरीक्षण।"}},
+
+/* 6 */ {ans:2, lv:"h", tag:{en:"Galvanizing – flux",hi:"गैल्वनाइज़िंग – फ़्लक्स"},
+en:{q:"In hot-dip galvanizing, the fluxing step with zinc ammonium chloride mainly:",
+o:["hardens the outer zinc layer","gives a colour to the coating","clears oxide so zinc wets steel","cools the job after dipping"],
+e:"After pickling and rinsing, a thin film of rust can form again in seconds. The <b>flux – zinc ammonium chloride</b> – dissolves this last <b>oxide film</b>, protects the clean surface until dipping and lets the molten zinc <b>wet the steel</b> and react with it, so the Fe–Zn alloy layer bonds properly (notes Sec 10: zinc ammonium chloride – saline layer helps Fe–Zn bond).<br>Without fluxing, bare spots ('black spots') appear where zinc did not stick.<br><b>Why not the others:</b> (a) the hardness comes from the Fe–Zn alloy layers, not the flux; (b) the flux adds no colour; (d) cooling is a separate step after dipping (air or water quench).<br><b>Sequence:</b> degrease → rinse → pickle → rinse → <b>flux</b> → dry → zinc bath."},
+hi:{q:"हॉट-डिप गैल्वनाइज़िंग में ज़िंक अमोनियम क्लोराइड वाला फ़्लक्सिंग चरण मुख्यतः:",
+o:["बाहरी जस्ता परत को कठोर करता है","कोटिंग को एक रंग देता है","ऑक्साइड हटा जस्ते को चिपकने देता","डुबाने के बाद जॉब को ठंडा करता है"],
+e:"पिकलिंग व धुलाई के बाद कुछ ही सेकंड में जंग की पतली परत फिर बन सकती है। <b>फ़्लक्स – ज़िंक अमोनियम क्लोराइड</b> – इस अंतिम <b>ऑक्साइड परत</b> को घोलता है, डुबाने तक साफ़ सतह की रक्षा करता है और पिघले जस्ते को <b>स्टील गीला करने</b> व उससे क्रिया करने देता है, ताकि Fe–Zn मिश्रधातु परत ठीक से जुड़े (नोट्स Sec 10: ज़िंक अमोनियम क्लोराइड – लवण परत Fe–Zn जुड़ाव में सहायक)।<br>फ़्लक्सिंग के बिना जहाँ जस्ता न चिपके वहाँ खाली धब्बे ('ब्लैक स्पॉट') बनते हैं।<br><b>अन्य क्यों नहीं:</b> (a) कठोरता Fe–Zn मिश्रधातु परतों से आती है, फ़्लक्स से नहीं; (b) फ़्लक्स रंग नहीं देता; (d) ठंडा करना डुबाने के बाद अलग चरण है (हवा या पानी)।<br><b>क्रम:</b> डीग्रीज़ → धुलाई → पिकल → धुलाई → <b>फ़्लक्स</b> → सुखाना → जस्ता बाथ।"}},
+
+/* 7 */ {ans:3, lv:"p", tag:{en:"Galvanizing – pickling",hi:"गैल्वनाइज़िंग – पिकलिंग"},
+en:{q:"Pickling before galvanizing removes scale using dilute:",
+o:["caustic soda solution","zinc ammonium chloride","sodium silicate solution","sulphuric acid"],
+e:"<b>Pickling</b> dissolves rust and mill scale (iron oxides) from the steel surface in <b>dilute hydrochloric acid (HCl) or sulphuric acid (H₂SO₄)</b>, leaving bare, clean metal for the zinc to react with (notes Sec 10 – process line). It is followed by a water rinse to remove the acid.<br><b>Why not the others:</b> (a) caustic soda (alkali) is used earlier, in <b>degreasing</b>, to remove oil and grease – it does not dissolve scale; (b) zinc ammonium chloride is the <b>flux</b>, not the pickle; (c) sodium silicate is a grinding-wheel bond and a cleaner additive, not a scale remover.<br><b>PYQ concept:</b> pickling is a <b>chemical</b> process – not a mechanical finishing process (RRB-CBT2 Apr'25-I)."},
+hi:{q:"गैल्वनाइज़िंग से पहले पिकलिंग पपड़ी हटाने हेतु किसका तनु घोल प्रयोग करती है?",
+o:["कास्टिक सोडा घोल","ज़िंक अमोनियम क्लोराइड","सोडियम सिलिकेट घोल","सल्फ़्यूरिक अम्ल"],
+e:"<b>पिकलिंग</b> स्टील की सतह से जंग व मिल स्केल (आयरन ऑक्साइड) को <b>तनु हाइड्रोक्लोरिक अम्ल (HCl) या सल्फ़्यूरिक अम्ल (H₂SO₄)</b> में घोलती है, जिससे जस्ते से क्रिया हेतु खुली, साफ़ धातु मिलती है (नोट्स Sec 10 – प्रक्रिया क्रम)। इसके बाद अम्ल हटाने हेतु पानी से धुलाई होती है।<br><b>अन्य क्यों नहीं:</b> (a) कास्टिक सोडा (क्षार) पहले <b>डीग्रीज़िंग</b> में तेल व ग्रीस हटाने हेतु – यह पपड़ी नहीं घोलता; (b) ज़िंक अमोनियम क्लोराइड <b>फ़्लक्स</b> है, पिकल का नहीं; (c) सोडियम सिलिकेट ग्राइंडिंग पहिए का बॉन्ड व क्लीनर योजक है, पपड़ी हटाने वाला नहीं।<br><b>PYQ कॉन्सेप्ट:</b> पिकलिंग <b>रासायनिक</b> प्रक्रिया है – यांत्रिक फ़िनिशिंग नहीं (RRB-CBT2 Apr'25-I)।"}},
+
+/* 8 */ {ans:0, lv:"h", tag:{en:"Sherardizing · scenario",hi:"शेरार्डाइज़िंग · परिस्थिति"},
+en:{q:"Thousands of small nuts and bolts need a zinc coating that will not fill their threads. The process used is:",
+o:["sherardizing","hot-dip galvanizing","calorizing","tin dipping"],
+e:"<b>Sherardizing</b>: small parts are tumbled in a closed drum with <b>zinc dust</b> and heated to about 350–450 °C – below zinc's melting point. Zinc <b>diffuses</b> into the steel surface, forming a thin, hard, <b>uniform</b> zinc–iron layer that follows every contour without building up. So threads, recesses and small intricate parts stay to size (Old Railway JE/SSE: sherardizing – intricate small parts such as bolts and nuts).<br><b>Why not the others:</b> (b) hot-dip galvanizing uses molten zinc, which <b>fills threads</b> and gives an uneven, thick coat – not suited to intricate shapes (Old Railway JE/SSE); (c) calorizing diffuses <b>aluminium</b>, for heat resistance; (d) tin is cathodic and gives no sacrificial protection.<br><b>HOOK:</b> Sherardizing = zinc duSt."},
+hi:{q:"हज़ारों छोटे नट-बोल्ट पर ऐसी जस्ता परत चाहिए जो उनके थ्रेड न भरे। प्रयुक्त प्रक्रिया है:",
+o:["शेरार्डाइज़िंग","हॉट-डिप गैल्वनाइज़िंग","कैलोराइज़िंग","टिन डिपिंग"],
+e:"<b>शेरार्डाइज़िंग</b>: छोटे पुर्ज़ों को बंद ड्रम में <b>जस्ते की धूल</b> के साथ घुमाकर लगभग 350–450 °C – जस्ते के गलनांक से नीचे – तक गर्म किया जाता है। जस्ता स्टील की सतह में <b>विसरित</b> होकर पतली, कठोर, <b>एकसमान</b> जस्ता–लोहा परत बनाता है जो हर आकृति का अनुसरण करती है, जमा नहीं होती। अतः थ्रेड, गड्ढे व छोटे जटिल पुर्ज़े सही आकार में रहते हैं (पुराना रेलवे JE/SSE: शेरार्डाइज़िंग – बोल्ट व नट जैसे छोटे जटिल पुर्ज़े)।<br><b>अन्य क्यों नहीं:</b> (b) हॉट-डिप गैल्वनाइज़िंग में पिघला जस्ता <b>थ्रेड भर देता</b> है और असमान, मोटी परत देता है – जटिल आकार हेतु नहीं (पुराना रेलवे JE/SSE); (c) कैलोराइज़िंग <b>एल्युमिनियम</b> विसरित करती है, ऊष्मा-प्रतिरोध हेतु; (d) टिन कैथोडिक है, बलिदानी सुरक्षा नहीं देता।<br><b>याद रखें:</b> शेरार्डाइज़िंग = जस्ते की धूल।"}},
+
+/* 9 */ {ans:1, lv:"p", tag:{en:"Calorizing",hi:"कैलोराइज़िंग"},
+en:{q:"Calorizing protects steel parts against high-temperature oxidation by diffusing:",
+o:["zinc","aluminium","tin","phosphorus"],
+e:"<b>Calorizing</b> is a <b>diffusion coating</b>: steel parts are heated in a mixture of <b>aluminium powder</b>, alumina and a little ammonium chloride. Aluminium diffuses into the surface and forms an iron–aluminium layer. In service at high temperature this layer forms a thin, tight <b>aluminium oxide (Al₂O₃) film</b> that stops further oxidation and scaling (notes Sec 10: calorizing, chromizing – high-temperature oxidation resistance).<br><b>Uses:</b> furnace parts, heat-treatment boxes, exhaust parts, pyrometer tubes.<br><b>Why not the others:</b> (a) zinc diffusion is <b>sherardizing</b> – corrosion protection at room temperature; (c) tin is applied by dipping or plating; (d) phosphorus compounds form <b>phosphate</b> conversion coatings.<br><b>Similar:</b> chromizing – chromium diffused."},
+hi:{q:"कैलोराइज़िंग किसका विसरण करके स्टील पुर्ज़ों को उच्च-ताप ऑक्सीकरण से बचाती है?",
+o:["जस्ता","एल्युमिनियम","टिन","फ़ॉस्फ़ोरस"],
+e:"<b>कैलोराइज़िंग</b> एक <b>विसरण कोटिंग</b> है: स्टील पुर्ज़ों को <b>एल्युमिनियम पाउडर</b>, एल्युमिना व थोड़े अमोनियम क्लोराइड के मिश्रण में गर्म किया जाता है। एल्युमिनियम सतह में विसरित होकर लोहा–एल्युमिनियम परत बनाता है। उच्च ताप पर कार्य करते समय यह परत पतली, कसी हुई <b>एल्युमिनियम ऑक्साइड (Al₂O₃) फ़िल्म</b> बनाती है जो आगे ऑक्सीकरण व पपड़ी बनना रोकती है (नोट्स Sec 10: कैलोराइज़िंग, क्रोमाइज़िंग – उच्च-ताप ऑक्सीकरण प्रतिरोध)।<br><b>उपयोग:</b> भट्टी पुर्ज़े, ऊष्मा-उपचार बॉक्स, एग्ज़ॉस्ट पुर्ज़े, पायरोमीटर नली।<br><b>अन्य क्यों नहीं:</b> (a) जस्ते का विसरण <b>शेरार्डाइज़िंग</b> है – कमरे के ताप पर संक्षारण सुरक्षा; (c) टिन डिपिंग या प्लेटिंग से चढ़ता है; (d) फ़ॉस्फ़ोरस यौगिक <b>फ़ॉस्फ़ेट</b> रूपांतरण परत बनाते हैं।<br><b>समान:</b> क्रोमाइज़िंग – क्रोमियम विसरित।"}},
+
+/* 10 */ {ans:2, lv:"e", tag:{en:"Tin coating",hi:"टिन कोटिंग"},
+en:{q:"Tin coating is used for food cans mainly because tin is:",
+o:["the cheapest coating metal","sacrificial to steel","non-toxic with food","the hardest coating metal"],
+e:"<b>Tinplate</b> – thin steel sheet coated with tin by hot dipping or electroplating – is the classic material for <b>food and beverage cans</b> because tin is <b>non-toxic</b>, does not react with most foods, resists corrosion by food acids, looks bright and solders easily (notes Sec 10).<br><b>Why not the others:</b> (a) tin is costlier than zinc; (b) tin is <b>cathodic</b> to steel – it protects only as an unbroken barrier, not sacrificially; (d) tin is a soft metal.<br><b>Watch out:</b> because tin is cathodic, a scratched or dented can rusts faster at the damage – unlike galvanized steel.<br><b>Zinc is not used for food:</b> zinc reacts with acidic foods and its salts are harmful."},
+hi:{q:"खाद्य डिब्बों हेतु टिन कोटिंग मुख्यतः इसलिए प्रयुक्त होती है क्योंकि टिन:",
+o:["सबसे सस्ती कोटिंग धातु है","स्टील हेतु बलिदानी है","भोजन के साथ विषहीन है","सबसे कठोर कोटिंग धातु है"],
+e:"<b>टिनप्लेट</b> – हॉट डिपिंग या इलेक्ट्रोप्लेटिंग से टिन चढ़ी पतली स्टील शीट – <b>खाद्य व पेय डिब्बों</b> का पारंपरिक पदार्थ है, क्योंकि टिन <b>विषहीन</b> है, अधिकांश खाद्य पदार्थों से क्रिया नहीं करता, खाद्य अम्लों से संक्षारण रोकता है, चमकदार दिखता है और आसानी से सोल्डर होता है (नोट्स Sec 10)।<br><b>अन्य क्यों नहीं:</b> (a) टिन जस्ते से महँगा है; (b) टिन स्टील के सापेक्ष <b>कैथोडिक</b> है – केवल अखंड अवरोध के रूप में रक्षा करता है, बलिदानी नहीं; (d) टिन नरम धातु है।<br><b>सावधान:</b> टिन कैथोडिक होने से खरोंचा या पिचका डिब्बा क्षति स्थान पर तेज़ी से जंग खाता है – गैल्वनाइज़्ड स्टील के विपरीत।<br><b>भोजन हेतु जस्ता नहीं:</b> जस्ता अम्लीय भोजन से क्रिया करता है और उसके लवण हानिकारक हैं।"}},
+
+/* 11 */ {ans:3, lv:"p", tag:{en:"Conversion coatings",hi:"रूपांतरण कोटिंग"},
+en:{q:"Parkerising and anodizing are both called conversion coatings because:",
+o:["they are applied as a liquid paint coat","a molten metal is sprayed on the job","new metal is deposited from a bath","the surface reacts to form the coat"],
+e:"In a <b>conversion coating</b>, no new metal is brought from outside – the <b>surface layer of the job itself reacts chemically</b> and is converted into a protective compound:<br>• <b>Parkerising (phosphating)</b> – the steel surface reacts with a hot phosphate solution and becomes a <b>crystalline phosphate layer</b> (RRB-CBT2 Jul'26: phosphate layer forms by chemical reaction).<br>• <b>Anodizing</b> – the aluminium surface is oxidised electrolytically into a thick <b>aluminium oxide</b> layer (RRB-CBT2 Jul'26).<br>Chromate and black-oxide coatings are other examples.<br><b>Why not the others:</b> (a) paint is an organic coating; (b) molten metal sprayed on is metal spraying; (c) metal deposited from a bath is electroplating or hot dipping – metallic coatings.<br><b>TRAP (notes):</b> galvanizing and tinning are metallic coatings, not conversion coatings."},
+hi:{q:"पार्कराइज़िंग और एनोडाइज़िंग दोनों रूपांतरण (कन्वर्ज़न) कोटिंग कहलाती हैं, क्योंकि:",
+o:["ये द्रव पेंट के रूप में लगाई जाती हैं","पिघली धातु स्प्रे की जाती है","बाथ से धातु जमाई जाती है","सतह स्वयं क्रिया करके कोटिंग बनाती है"],
+e:"<b>रूपांतरण कोटिंग</b> में बाहर से कोई नई धातु नहीं आती – <b>जॉब की सतह परत स्वयं रासायनिक क्रिया करके</b> सुरक्षात्मक यौगिक में बदल जाती है:<br>• <b>पार्कराइज़िंग (फ़ॉस्फ़ेटिंग)</b> – स्टील सतह गर्म फ़ॉस्फ़ेट घोल से क्रिया कर <b>क्रिस्टलीय फ़ॉस्फ़ेट परत</b> बनती है (RRB-CBT2 Jul'26: रासायनिक क्रिया से फ़ॉस्फ़ेट परत)।<br>• <b>एनोडाइज़िंग</b> – एल्युमिनियम सतह विद्युत-अपघटन से मोटी <b>एल्युमिनियम ऑक्साइड</b> परत में ऑक्सीकृत होती है (RRB-CBT2 Jul'26)।<br>क्रोमेट व ब्लैक-ऑक्साइड कोटिंग अन्य उदाहरण हैं।<br><b>अन्य क्यों नहीं:</b> (a) पेंट कार्बनिक कोटिंग है; (b) पिघली धातु का स्प्रे मेटल स्प्रेइंग है; (c) बाथ से धातु जमना इलेक्ट्रोप्लेटिंग या हॉट डिपिंग है – धात्विक कोटिंग।<br><b>चाल (नोट्स):</b> गैल्वनाइज़िंग व टिनिंग धात्विक कोटिंग हैं, रूपांतरण नहीं।"}},
+
+/* 12 */ {ans:0, lv:"p", tag:{en:"Phosphating",hi:"फ़ॉस्फ़ेटिंग"},
+en:{q:"A phosphate coating on steel is mainly valued as:",
+o:["a rust-resisting base for paint or oil","a hard, wear-proof outer armour layer","a decorative, mirror-bright top finish","an electrically conductive surface layer"],
+e:"A phosphate coating is a fine, <b>crystalline, slightly porous</b> layer that is chemically bonded to the steel. On its own it gives only mild rust resistance, but its real value is as a <b>base</b>: the pores <b>soak up and hold paint, oil or wax</b>, giving excellent <b>paint adhesion</b> and much better corrosion resistance than either alone (RRB-CBT2 2019; Jun'25: rust-proof base / primer for paint).<br><b>Why not the others:</b> (b) manganese phosphate does reduce wear and helps running-in, but a phosphate layer is not a hard, wear-proof armour; (c) the finish is dull grey to black, not bright; (d) phosphate is an electrical <b>insulator</b>.<br><b>Uses:</b> car bodies, refrigerators, washing machines (paint base); nuts, bolts, firearms, tools (oiled)."},
+hi:{q:"स्टील पर फ़ॉस्फ़ेट कोटिंग मुख्यतः किस रूप में मूल्यवान है?",
+o:["पेंट या तेल हेतु जंग-रोधी आधार","कठोर, घिसाव-रोधी बाहरी कवच परत","सजावटी, दर्पण-जैसी चमकदार फ़िनिश","विद्युत चालक सतही परत"],
+e:"फ़ॉस्फ़ेट कोटिंग स्टील से रासायनिक रूप से जुड़ी महीन, <b>क्रिस्टलीय, थोड़ी सरंध्र</b> परत है। अकेले यह हल्का जंग-प्रतिरोध देती है, पर इसका असली मूल्य <b>आधार</b> के रूप में है: छिद्र <b>पेंट, तेल या मोम को सोखकर पकड़ते</b> हैं, जिससे उत्कृष्ट <b>पेंट आसंजन</b> और दोनों से अलग-अलग की तुलना में कहीं बेहतर संक्षारण प्रतिरोध मिलता है (RRB-CBT2 2019; Jun'25: जंग-रोधी आधार / पेंट हेतु प्राइमर)।<br><b>अन्य क्यों नहीं:</b> (b) मैंगनीज़ फ़ॉस्फ़ेट घिसाव घटाता है व रनिंग-इन में मदद करता है, पर फ़ॉस्फ़ेट परत कठोर कवच नहीं; (c) फ़िनिश धुँधली धूसर से काली होती है, चमकदार नहीं; (d) फ़ॉस्फ़ेट विद्युत <b>कुचालक</b> है।<br><b>उपयोग:</b> कार बॉडी, फ़्रिज, वॉशिंग मशीन (पेंट आधार); नट, बोल्ट, आग्नेयास्त्र, टूल (तेल सहित)।"}},
+
+/* 13 */ {ans:1, lv:"p", tag:{en:"Bonderizing",hi:"बॉन्डराइज़िंग"},
+en:{q:"Car body panels get a thin phosphate film only to improve paint adhesion. This thin phosphating is called:",
+o:["parkerising","bonderizing","sherardizing","calorizing"],
+e:"<b>Bonderizing</b> is <b>thin phosphating</b> – about 2–15 µm – done by a short dip (about 2 min at 60–90 °C) or spray. Its purpose is mainly to give a <b>paint base</b> with excellent adhesion: car bodies, refrigerators, washing machines, cycles (notes Sec 10 – bonderizing vs parkerising).<br><b>Parkerising</b> gives a <b>thick</b> phosphate coat, over 15 µm, in a hot manganese/iron phosphate bath – used, oiled, as a <b>rust-proof, wear-resistant</b> finish on nuts, bolts, washers, firearms and tools.<br><b>Why not the others:</b> (c) sherardizing is zinc diffusion; (d) calorizing is aluminium diffusion.<br><b>HOOK:</b> Bonderizing – thin – paint Base; Parkerising – thick – Protective finish."},
+hi:{q:"कार बॉडी पैनलों पर केवल पेंट आसंजन बढ़ाने हेतु पतली फ़ॉस्फ़ेट फ़िल्म दी जाती है। यह पतली फ़ॉस्फ़ेटिंग कहलाती है:",
+o:["पार्कराइज़िंग","बॉन्डराइज़िंग","शेरार्डाइज़िंग","कैलोराइज़िंग"],
+e:"<b>बॉन्डराइज़िंग</b> <b>पतली फ़ॉस्फ़ेटिंग</b> है – लगभग 2–15 µm – छोटी डुबकी (60–90 °C पर लगभग 2 मिनट) या स्प्रे द्वारा। इसका उद्देश्य मुख्यतः उत्कृष्ट आसंजन वाला <b>पेंट आधार</b> देना है: कार बॉडी, फ़्रिज, वॉशिंग मशीन, साइकिल (नोट्स Sec 10 – बॉन्डराइज़िंग बनाम पार्कराइज़िंग)।<br><b>पार्कराइज़िंग</b> गर्म मैंगनीज़/आयरन फ़ॉस्फ़ेट बाथ में 15 µm से अधिक <b>मोटी</b> फ़ॉस्फ़ेट परत देती है – तेल सहित, नट, बोल्ट, वॉशर, आग्नेयास्त्र व टूल पर <b>जंग-रोधी, घिसाव-रोधी</b> फ़िनिश।<br><b>अन्य क्यों नहीं:</b> (c) शेरार्डाइज़िंग जस्ते का विसरण; (d) कैलोराइज़िंग एल्युमिनियम का विसरण।<br><b>याद रखें:</b> बॉन्डराइज़िंग – पतली – पेंट आधार; पार्कराइज़िंग – मोटी – सुरक्षात्मक फ़िनिश।"}},
+
+/* 14 */ {ans:2, lv:"h", tag:{en:"Parkerising · statements",hi:"पार्कराइज़िंग · कथन"},
+en:{q:"Consider these statements about parkerising:<br>I. It is commonly used on stainless steel.<br>II. A manganese phosphate coat gives the best wear resistance.<br>III. It suits carbon and alloy steels.<br>Which of these are correct?",
+o:["I only","I and II only","II and III only","I, II and III"],
+e:"<b>I – wrong:</b> phosphating is <b>not used on stainless steel</b> – the chromium-oxide passive film on stainless steel stops the phosphate reaction, and stainless steel hardly needs it (notes Sec 10).<br><b>II – correct:</b> <b>manganese phosphate</b> gives a dark grey/black coat with the <b>best wear resistance</b> – used on gears, piston rings, camshafts and firearms. Zinc phosphate gives a non-reflective grey finish; iron phosphate is thin and used as a paint base.<br><b>III – correct:</b> parkerising suits <b>carbon and alloy steels</b> (ferrous metals).<br><b>Process (notes):</b> clean and degrease → heat → dip in hot phosphate tank → rinse → oil the coating.<br><b>PYQs:</b> 'dip in hot manganese/magnesium dihydrogen phosphate → parkerising' (RRB-CBT2 Jul'26; 2019)."},
+hi:{q:"पार्कराइज़िंग के बारे में निम्न कथनों पर विचार करें:<br>I. यह सामान्यतः स्टेनलेस स्टील पर प्रयुक्त होती है।<br>II. मैंगनीज़ फ़ॉस्फ़ेट परत सर्वोत्तम घिसाव-प्रतिरोध देती है।<br>III. यह कार्बन व मिश्र स्टील हेतु उपयुक्त है।<br>इनमें से कौन-से सही हैं?",
+o:["केवल I","केवल I और II","केवल II और III","I, II और III"],
+e:"<b>I – गलत:</b> फ़ॉस्फ़ेटिंग <b>स्टेनलेस स्टील पर प्रयुक्त नहीं</b> होती – स्टेनलेस स्टील की क्रोमियम-ऑक्साइड निष्क्रिय परत फ़ॉस्फ़ेट क्रिया रोकती है, और स्टेनलेस को इसकी ज़रूरत भी नहीं (नोट्स Sec 10)।<br><b>II – सही:</b> <b>मैंगनीज़ फ़ॉस्फ़ेट</b> गहरी धूसर/काली परत देता है, <b>सर्वोत्तम घिसाव-प्रतिरोध</b> – गियर, पिस्टन रिंग, कैमशाफ़्ट व आग्नेयास्त्र पर। ज़िंक फ़ॉस्फ़ेट अपरावर्ती धूसर फ़िनिश देता है; आयरन फ़ॉस्फ़ेट पतला, पेंट आधार हेतु।<br><b>III – सही:</b> पार्कराइज़िंग <b>कार्बन व मिश्र स्टील</b> (लौह धातुओं) हेतु उपयुक्त है।<br><b>प्रक्रिया (नोट्स):</b> सफ़ाई व डीग्रीज़ → गर्म करना → गर्म फ़ॉस्फ़ेट टैंक में डुबाना → धुलाई → परत पर तेल।<br><b>PYQ:</b> 'गर्म मैंगनीज़/मैग्नीशियम डाइहाइड्रोजन फ़ॉस्फ़ेट में डुबाना → पार्कराइज़िंग' (RRB-CBT2 Jul'26; 2019)।"}},
+
+/* 15 */ {ans:0, lv:"p", tag:{en:"Anodizing – polarity",hi:"एनोडाइज़िंग – ध्रुवता"},
+en:{q:"In anodizing, the aluminium part is made the:",
+o:["anode in an acid electrolyte","cathode in a zinc bath","anode in a molten salt","cathode in an alkaline bath"],
+e:"In <b>anodizing</b> the aluminium (or magnesium, titanium) part is made the <b>anode (+)</b> in an <b>acid electrolyte</b> – usually dilute sulphuric acid. Oxygen released at the anode reacts with the aluminium surface and grows a thick, hard, porous <b>aluminium oxide (Al₂O₃)</b> layer out of the metal itself (Old Railway JE/SSE; RRB-CBT2 Jul'26: thick oxide layer forms).<br><b>Why not the others:</b> (b) a job as cathode is electroplating – metal deposits on it; (c) anodizing is done in an aqueous acid solution, not molten salt; (d) an alkaline bath with the job as cathode is again plating or cleaning.<br><b>TRAP (notes):</b> electroplating – job = cathode, metal deposited; anodizing – job = anode, its own oxide grows. The name itself says 'anode'."},
+hi:{q:"एनोडाइज़िंग में एल्युमिनियम पुर्ज़े को बनाया जाता है:",
+o:["अम्लीय इलेक्ट्रोलाइट में एनोड","जस्ता बाथ में कैथोड","पिघले लवण में एनोड","क्षारीय बाथ में कैथोड"],
+e:"<b>एनोडाइज़िंग</b> में एल्युमिनियम (या मैग्नीशियम, टाइटेनियम) पुर्ज़े को <b>अम्लीय इलेक्ट्रोलाइट</b> – प्रायः तनु सल्फ़्यूरिक अम्ल – में <b>एनोड (+)</b> बनाया जाता है। एनोड पर निकली ऑक्सीजन एल्युमिनियम सतह से क्रिया करके धातु से ही मोटी, कठोर, सरंध्र <b>एल्युमिनियम ऑक्साइड (Al₂O₃)</b> परत उगाती है (पुराना रेलवे JE/SSE; RRB-CBT2 Jul'26: मोटी ऑक्साइड परत बनती है)।<br><b>अन्य क्यों नहीं:</b> (b) जॉब कैथोड हो तो इलेक्ट्रोप्लेटिंग – उस पर धातु जमती है; (c) एनोडाइज़िंग जलीय अम्ल घोल में होती है, पिघले लवण में नहीं; (d) जॉब कैथोड के साथ क्षारीय बाथ फिर प्लेटिंग या सफ़ाई है।<br><b>चाल (नोट्स):</b> इलेक्ट्रोप्लेटिंग – जॉब = कैथोड, धातु जमती; एनोडाइज़िंग – जॉब = एनोड, अपना ऑक्साइड बढ़ता। नाम में ही 'एनोड' है।"}},
+
+/* 16 */ {ans:3, lv:"p", tag:{en:"Anodizing – electrolyte",hi:"एनोडाइज़िंग – इलेक्ट्रोलाइट"},
+en:{q:"The most common electrolyte for anodizing aluminium is:",
+o:["molten zinc","caustic soda","zinc ammonium chloride","dilute sulphuric acid"],
+e:"<b>Sulphuric-acid anodizing</b> – about <b>10–15% H₂SO₄ at about 25 °C</b> – is the most widely used process. It gives a clear to light-yellow film growing at roughly <b>25 µm per hour</b>, which can be dyed in many colours before sealing (notes Sec 10 – anodizing data).<br>Other electrolytes: <b>chromic acid</b> (about 10%, 38–42 °C, light-grey film, ≈ 15 µm/h – for alloys with under 5% copper and for aircraft parts); <b>sulphuric + oxalic acid</b> (≈ 30 µm/h); hard anodizing in cold sulphuric + oxalic acid.<br><b>Why not the others:</b> (a) molten zinc is the galvanizing bath; (b) caustic soda is used to clean or etch aluminium before anodizing, not as the anodizing bath; (c) zinc ammonium chloride is the galvanizing flux."},
+hi:{q:"एल्युमिनियम की एनोडाइज़िंग हेतु सबसे सामान्य इलेक्ट्रोलाइट है:",
+o:["पिघला जस्ता","कास्टिक सोडा","ज़िंक अमोनियम क्लोराइड","तनु सल्फ़्यूरिक अम्ल"],
+e:"<b>सल्फ़्यूरिक-अम्ल एनोडाइज़िंग</b> – लगभग <b>10–15% H₂SO₄, लगभग 25 °C</b> – सबसे अधिक प्रयुक्त प्रक्रिया है। यह साफ़ से हल्की-पीली फ़िल्म देती है जो लगभग <b>25 µm प्रति घंटा</b> बढ़ती है, और सीलिंग से पहले कई रंगों में रंगी जा सकती है (नोट्स Sec 10 – एनोडाइज़िंग डेटा)।<br>अन्य इलेक्ट्रोलाइट: <b>क्रोमिक अम्ल</b> (लगभग 10%, 38–42 °C, हल्की-धूसर फ़िल्म, ≈ 15 µm/h – 5% से कम ताँबे वाली मिश्रधातुओं व विमान पुर्ज़ों हेतु); <b>सल्फ़्यूरिक + ऑक्ज़ैलिक अम्ल</b> (≈ 30 µm/h); ठंडे सल्फ़्यूरिक + ऑक्ज़ैलिक अम्ल में हार्ड एनोडाइज़िंग।<br><b>अन्य क्यों नहीं:</b> (a) पिघला जस्ता गैल्वनाइज़िंग बाथ है; (b) कास्टिक सोडा एनोडाइज़िंग से पहले एल्युमिनियम की सफ़ाई या एचिंग हेतु है, एनोडाइज़िंग बाथ नहीं; (c) ज़िंक अमोनियम क्लोराइड गैल्वनाइज़िंग फ़्लक्स है।"}},
+
+/* 17 */ {ans:1, lv:"p", tag:{en:"Anodizing – sealing",hi:"एनोडाइज़िंग – सीलिंग"},
+en:{q:"After anodizing, the \"sealing\" step:",
+o:["removes the oxide film","closes the pores of the oxide film","adds a zinc layer on top","etches the surface for paint"],
+e:"A freshly anodized oxide film is full of fine <b>pores</b> – useful for taking up <b>dyes</b>, but if left open they would let in moisture and dirt. <b>Sealing</b> (usually in boiling water, steam or a nickel-acetate solution) hydrates the oxide so that it swells and <b>closes the pores</b>, locking in any dye and greatly improving corrosion resistance (notes Sec 10: sealing closes pores, can be dyed).<br>Order: pre-treatment (cleaning, pickling, bead blasting) → anodizing → <b>dyeing (optional)</b> → <b>sealing</b>.<br><b>Why not the others:</b> (a) sealing keeps the film – it does not remove it; (c) no zinc is involved; (d) etching is part of pre-treatment, before anodizing.<br><b>Film data:</b> normal film 5–30 µm; hard anodizing 25–100 µm, 500–900 HV."},
+hi:{q:"एनोडाइज़िंग के बाद \"सीलिंग\" चरण:",
+o:["ऑक्साइड फ़िल्म हटाता है","ऑक्साइड फ़िल्म के छिद्र बंद करता है","ऊपर जस्ते की परत जोड़ता है","पेंट हेतु सतह एच करता है"],
+e:"ताज़ा एनोडाइज़ की गई ऑक्साइड फ़िल्म महीन <b>छिद्रों</b> से भरी होती है – <b>रंग</b> लेने हेतु उपयोगी, पर खुले रहें तो नमी व गंदगी अंदर जाएगी। <b>सीलिंग</b> (प्रायः उबलते पानी, भाप या निकल-एसिटेट घोल में) ऑक्साइड को जलयोजित करती है जिससे वह फूलकर <b>छिद्र बंद</b> कर देता है, रंग को भीतर बंद करता है और संक्षारण प्रतिरोध बहुत बढ़ाता है (नोट्स Sec 10: सीलिंग छिद्र बंद करती है, रंगा जा सकता है)।<br>क्रम: पूर्व-उपचार (सफ़ाई, पिकलिंग, बीड ब्लास्टिंग) → एनोडाइज़िंग → <b>रंगाई (वैकल्पिक)</b> → <b>सीलिंग</b>।<br><b>अन्य क्यों नहीं:</b> (a) सीलिंग फ़िल्म रखती है – हटाती नहीं; (c) इसमें जस्ता नहीं; (d) एचिंग एनोडाइज़िंग से पहले के पूर्व-उपचार का भाग है।<br><b>फ़िल्म डेटा:</b> सामान्य फ़िल्म 5–30 µm; हार्ड एनोडाइज़िंग 25–100 µm, 500–900 HV।"}},
+
+/* 18 */ {ans:3, lv:"e", tag:{en:"Anodizing – metals",hi:"एनोडाइज़िंग – धातुएँ"},
+en:{q:"Anodizing is NOT applied to:",
+o:["aluminium","magnesium","titanium","mild steel"],
+e:"Anodizing works on metals whose <b>own oxide forms a dense, adherent, protective film</b> – mainly <b>aluminium</b>, and also <b>magnesium</b> and <b>titanium</b> alloys (notes Sec 10: done on Al, also Mg and Ti alloys).<br><b>Mild steel</b> is not anodized: iron oxide (rust) is <b>porous, loose and flaky</b> – growing it would only corrode the steel, not protect it. Steel is protected instead by galvanizing, plating, phosphating, painting or black-oxide treatment.<br><b>Linked:</b> phosphating suits ferrous metals (carbon and alloy steels); anodizing suits light non-ferrous metals – the two are each other's counterparts."},
+hi:{q:"एनोडाइज़िंग किस पर नहीं की जाती?",
+o:["एल्युमिनियम","मैग्नीशियम","टाइटेनियम","माइल्ड स्टील"],
+e:"एनोडाइज़िंग उन धातुओं पर काम करती है जिनका <b>अपना ऑक्साइड घनी, चिपकी, सुरक्षात्मक परत</b> बनाता है – मुख्यतः <b>एल्युमिनियम</b>, तथा <b>मैग्नीशियम</b> व <b>टाइटेनियम</b> मिश्रधातुएँ (नोट्स Sec 10: Al, साथ ही Mg व Ti मिश्रधातुओं पर)।<br><b>माइल्ड स्टील</b> एनोडाइज़ नहीं होता: आयरन ऑक्साइड (जंग) <b>सरंध्र, ढीला व परतदार</b> होता है – उसे बढ़ाना स्टील को केवल संक्षारित करेगा, बचाएगा नहीं। स्टील की रक्षा गैल्वनाइज़िंग, प्लेटिंग, फ़ॉस्फ़ेटिंग, पेंटिंग या ब्लैक-ऑक्साइड उपचार से होती है।<br><b>संबंधित:</b> फ़ॉस्फ़ेटिंग लौह धातुओं (कार्बन व मिश्र स्टील) हेतु; एनोडाइज़िंग हल्की अलौह धातुओं हेतु – दोनों एक-दूसरे के समकक्ष हैं।"}},
+
+/* 19 */ {ans:2, lv:"h", tag:{en:"Hard anodizing",hi:"हार्ड एनोडाइज़िंग"},
+en:{q:"Hard anodizing, used for wear parts, is done at:",
+o:["high temperature, low current","room temperature, with no acid","low temperature, high current density","the melting point of aluminium"],
+e:"<b>Hard anodizing</b> runs in a <b>cold</b> bath (near 0 °C, sulphuric + oxalic acid) at a <b>high current density</b>. The low temperature slows the acid from dissolving the growing oxide, so the film grows <b>thick and dense</b> – about <b>25–100 µm</b> with a hardness of about <b>500–900 HV</b> – for pistons, cylinders, gears, valves and other wear parts (notes Sec 10 – hard anodizing).<br><b>Why not the others:</b> (a) high temperature makes the acid dissolve the film – the result is a thin, soft coat; (b) anodizing always needs an electrolyte and current; (d) at aluminium's melting point (about 660 °C) the part would melt.<br><b>Compare:</b> normal sulphuric anodizing at about 25 °C gives 5–30 µm films for corrosion protection and colour."},
+hi:{q:"घिसाव वाले पुर्ज़ों हेतु प्रयुक्त हार्ड एनोडाइज़िंग किन परिस्थितियों में की जाती है?",
+o:["उच्च ताप, कम धारा","कमरे का ताप, बिना अम्ल","निम्न ताप, उच्च धारा घनत्व","एल्युमिनियम के गलनांक पर"],
+e:"<b>हार्ड एनोडाइज़िंग</b> <b>ठंडे</b> बाथ (लगभग 0 °C, सल्फ़्यूरिक + ऑक्ज़ैलिक अम्ल) में <b>उच्च धारा घनत्व</b> पर होती है। कम ताप पर अम्ल बढ़ती ऑक्साइड परत को कम घोलता है, अतः परत <b>मोटी व घनी</b> बनती है – लगभग <b>25–100 µm</b>, कठोरता लगभग <b>500–900 HV</b> – पिस्टन, सिलेंडर, गियर, वाल्व व अन्य घिसाव वाले पुर्ज़ों हेतु (नोट्स Sec 10 – हार्ड एनोडाइज़िंग)।<br><b>अन्य क्यों नहीं:</b> (a) उच्च ताप पर अम्ल फ़िल्म घोल देता है – पतली, नरम परत; (b) एनोडाइज़िंग को सदा इलेक्ट्रोलाइट व धारा चाहिए; (d) एल्युमिनियम के गलनांक (लगभग 660 °C) पर पुर्ज़ा पिघल जाएगा।<br><b>तुलना:</b> लगभग 25 °C पर सामान्य सल्फ़्यूरिक एनोडाइज़िंग संक्षारण सुरक्षा व रंग हेतु 5–30 µm फ़िल्म देती है।"}},
+
+/* 20 */ {ans:0, lv:"p", tag:{en:"Cladding",hi:"क्लैडिंग"},
+en:{q:"Alclad sheet used in aircraft is:",
+o:["alloy sheet with pure aluminium rolled on","steel sheet dipped in molten aluminium","pure aluminium sheet coated with zinc","aluminium sheet anodized on both faces"],
+e:"<b>Cladding</b> bonds a thin layer of a corrosion-resistant metal onto a stronger base metal, usually by <b>rolling them together</b>. <b>Alclad</b> = a strong <b>aluminium alloy</b> core (e.g. duralumin, with copper – strong but less corrosion-resistant) with thin layers of <b>pure aluminium</b> rolled onto both faces (notes Sec 10: Alclad = pure Al on Al-alloy).<br>Pure aluminium resists corrosion well and is also anodic to the alloy, so it protects the core even at scratches – while the core gives the strength needed in aircraft skins.<br><b>Why not the others:</b> (b) steel dipped in molten aluminium is <b>aluminizing</b> (hot dipping); (c) zinc on aluminium is not Alclad; (d) anodizing grows an oxide, it does not roll on a metal layer."},
+hi:{q:"विमानों में प्रयुक्त एल्क्लैड शीट है:",
+o:["शुद्ध Al रोल की गई मिश्रधातु शीट","पिघले एल्युमिनियम में डुबाई स्टील शीट","जस्ते से लेपित शुद्ध एल्युमिनियम शीट","दोनों ओर एनोडाइज़ एल्युमिनियम शीट"],
+e:"<b>क्लैडिंग</b> में संक्षारण-प्रतिरोधी धातु की पतली परत मज़बूत आधार धातु पर, प्रायः <b>साथ रोल करके</b>, जोड़ी जाती है। <b>एल्क्लैड</b> = मज़बूत <b>एल्युमिनियम मिश्रधातु</b> कोर (जैसे ड्यूरालुमिन, ताँबा सहित – मज़बूत पर कम संक्षारण-प्रतिरोधी) जिसके दोनों फ़ेस पर <b>शुद्ध एल्युमिनियम</b> की पतली परतें रोल की जाती हैं (नोट्स Sec 10: एल्क्लैड = Al-मिश्रधातु पर शुद्ध Al)।<br>शुद्ध एल्युमिनियम संक्षारण का अच्छा प्रतिरोध करता है और मिश्रधातु के सापेक्ष एनोडिक भी है, अतः खरोंच पर भी कोर की रक्षा करता है – जबकि कोर विमान की बाहरी परत हेतु आवश्यक सामर्थ्य देता है।<br><b>अन्य क्यों नहीं:</b> (b) पिघले एल्युमिनियम में डुबाया स्टील <b>एल्युमिनाइज़िंग</b> (हॉट डिपिंग) है; (c) एल्युमिनियम पर जस्ता एल्क्लैड नहीं; (d) एनोडाइज़िंग ऑक्साइड उगाती है, धातु परत रोल नहीं करती।"}},
+
+/* 21 */ {ans:1, lv:"p", num:1, tag:{en:"Numerical – anodizing time",hi:"न्यूमेरिकल – एनोडाइज़िंग समय"},
+en:{q:"In a sulphuric-acid anodizing bath, the oxide film grows at about 25 µm per hour. The time needed to build a 15 µm film is about:",
+o:["0.6 minutes","36 minutes","60 minutes","1.67 minutes"],
+e:"At a steady growth rate, time = required thickness ÷ growth rate:<br>t = 15 µm ÷ 25 µm/h = <b>0.6 h</b> = 0.6 × 60 = <b>36 minutes</b>.<br><b>Distractor check:</b> (a) 0.6 minutes – the answer left in hours but read as minutes; (c) 60 minutes – one full hour, as if the rate were 15 µm/h; (d) 1.67 minutes – the ratio inverted (25/15) and read as minutes.<br><b>Data (notes Sec 10):</b> sulphuric acid 10–15% at about 25 °C → ≈ 25 µm/h · sulphuric + oxalic at about 30 °C → ≈ 30 µm/h · chromic acid at 38–42 °C → ≈ 15 µm/h.<br><b>Normal film:</b> 5–30 µm, so a 15 µm film is a typical decorative and protective coat."},
+hi:{q:"सल्फ़्यूरिक-अम्ल एनोडाइज़िंग बाथ में ऑक्साइड फ़िल्म लगभग 25 µm प्रति घंटा बढ़ती है। 15 µm फ़िल्म बनाने में लगभग कितना समय लगेगा?",
+o:["0.6 मिनट","36 मिनट","60 मिनट","1.67 मिनट"],
+e:"स्थिर वृद्धि दर पर, समय = आवश्यक मोटाई ÷ वृद्धि दर:<br>t = 15 µm ÷ 25 µm/h = <b>0.6 घंटा</b> = 0.6 × 60 = <b>36 मिनट</b>।<br><b>गलत विकल्प कैसे बने:</b> (a) 0.6 मिनट – उत्तर घंटे में था पर मिनट पढ़ा; (c) 60 मिनट – पूरा एक घंटा, मानो दर 15 µm/h हो; (d) 1.67 मिनट – अनुपात उल्टा (25/15) और मिनट पढ़ा।<br><b>डेटा (नोट्स Sec 10):</b> सल्फ़्यूरिक अम्ल 10–15%, लगभग 25 °C → ≈ 25 µm/h · सल्फ़्यूरिक + ऑक्ज़ैलिक, लगभग 30 °C → ≈ 30 µm/h · क्रोमिक अम्ल, 38–42 °C → ≈ 15 µm/h।<br><b>सामान्य फ़िल्म:</b> 5–30 µm, अतः 15 µm फ़िल्म सामान्य सजावटी व सुरक्षात्मक परत है।"}},
+
+/* 22 */ {ans:1, lv:"p", tag:{en:"Galvanizing – uses",hi:"गैल्वनाइज़िंग – उपयोग"},
+en:{q:"Hot-dip galvanizing is most widely applied to:",
+o:["cast-iron engine blocks","low-carbon steel sheets and pipes","copper electrical busbars","aluminium window frames"],
+e:"Hot-dip galvanizing is applied mainly to <b>low-carbon steel</b> – sheets (roofing, ducts), <b>pipes</b> (water lines), <b>wires</b> (fencing, ACSR core), structural sections, transmission towers, bolts and railway fittings (Old Railway JE/SSE: hot-dip zinc coating on low-carbon steel).<br>Low-carbon steel reacts evenly with molten zinc and forms a well-controlled Fe–Zn alloy layer; high-silicon or high-carbon steels react too fast and give thick, brittle coats.<br><b>Why not the others:</b> (a) engine blocks are machined and painted, not galvanized; (c) copper does not rust and is not zinc-coated – busbars may be tin- or silver-plated; (d) aluminium is anodized or powder-coated.<br><b>Limit (PYQ concept):</b> not suited to intricate shapes – use sherardizing there (Old Railway JE/SSE)."},
+hi:{q:"हॉट-डिप गैल्वनाइज़िंग सबसे अधिक किस पर की जाती है?",
+o:["कास्ट-आयरन इंजन ब्लॉक","लो-कार्बन स्टील शीट, पाइप व तार","ताँबे के विद्युत बसबार","एल्युमिनियम खिड़की फ़्रेम"],
+e:"हॉट-डिप गैल्वनाइज़िंग मुख्यतः <b>लो-कार्बन स्टील</b> पर होती है – शीट (छत, डक्ट), <b>पाइप</b> (पानी की लाइन), <b>तार</b> (बाड़, ACSR कोर), संरचनात्मक सेक्शन, ट्रांसमिशन टावर, बोल्ट व रेलवे फ़िटिंग (पुराना रेलवे JE/SSE: लो-कार्बन स्टील पर हॉट-डिप ज़िंक कोटिंग)।<br>लो-कार्बन स्टील पिघले जस्ते से समान क्रिया करता है और नियंत्रित Fe–Zn मिश्रधातु परत बनती है; अधिक सिलिकॉन या कार्बन वाले स्टील बहुत तेज़ क्रिया कर मोटी, भंगुर परत देते हैं।<br><b>अन्य क्यों नहीं:</b> (a) इंजन ब्लॉक मशीन व पेंट होते हैं, गैल्वनाइज़ नहीं; (c) ताँबे में जंग नहीं लगती और उस पर जस्ता नहीं चढ़ता – बसबार पर टिन या चाँदी प्लेटिंग हो सकती है; (d) एल्युमिनियम एनोडाइज़ या पाउडर-कोट होता है।<br><b>सीमा (PYQ कॉन्सेप्ट):</b> जटिल आकारों हेतु उपयुक्त नहीं – वहाँ शेरार्डाइज़िंग (पुराना रेलवे JE/SSE)।"}},
+
+/* 23 */ {ans:2, lv:"h", tag:{en:"Hot dipping – bonding",hi:"हॉट डिपिंग – जुड़ाव"},
+en:{q:"The good adhesion of a hot-dip zinc coating to steel comes from:",
+o:["a layer of glue under the zinc","a phosphate film formed first","an iron–zinc alloy layer at the interface","the roughness left by grinding"],
+e:"When clean, fluxed steel enters molten zinc at about 450 °C, iron and zinc <b>react and inter-diffuse</b>, forming a series of <b>iron–zinc alloy layers</b> (gamma, delta, zeta) at the interface, topped by a layer of nearly pure zinc (eta). This <b>metallurgical bond</b> is far stronger than any mechanical or adhesive bond – the coating will not peel like paint (RRB-CBT2 Apr'25-I; Old Railway JE/SSE: coating metal must form an alloy/transition layer at the interface).<br><b>Why not the others:</b> (a) no glue is used; (b) phosphating is a separate conversion coating – it is not done before galvanizing; (d) roughness gives the bond in <b>metal spraying</b>, not in hot dipping.<br><b>Bonus:</b> the alloy layers are harder than steel, so galvanizing also resists abrasion."},
+hi:{q:"हॉट-डिप जस्ता परत का स्टील से अच्छा आसंजन किससे आता है?",
+o:["जस्ते के नीचे गोंद की परत","पहले बनी फ़ॉस्फ़ेट फ़िल्म","इंटरफ़ेस पर लोहा–जस्ता मिश्रधातु परत","ग्राइंडिंग से बचा खुरदरापन"],
+e:"जब साफ़, फ़्लक्स किया स्टील लगभग 450 °C पर पिघले जस्ते में जाता है, तो लोहा व जस्ता <b>क्रिया करके परस्पर विसरित</b> होते हैं और इंटरफ़ेस पर <b>लोहा–जस्ता मिश्रधातु परतों</b> (गामा, डेल्टा, ज़ेटा) की श्रृंखला बनती है, जिसके ऊपर लगभग शुद्ध जस्ते की परत (ईटा) होती है। यह <b>धात्विक जुड़ाव</b> किसी यांत्रिक या चिपकाने वाले जुड़ाव से कहीं मज़बूत है – परत पेंट की तरह नहीं उखड़ती (RRB-CBT2 Apr'25-I; पुराना रेलवे JE/SSE: कोटिंग धातु को इंटरफ़ेस पर मिश्रधातु/संक्रमण परत बनानी चाहिए)।<br><b>अन्य क्यों नहीं:</b> (a) गोंद प्रयुक्त नहीं होता; (b) फ़ॉस्फ़ेटिंग अलग रूपांतरण कोटिंग है – गैल्वनाइज़िंग से पहले नहीं होती; (d) खुरदरापन <b>मेटल स्प्रेइंग</b> में जुड़ाव देता है, हॉट डिपिंग में नहीं।<br><b>अतिरिक्त:</b> मिश्रधातु परतें स्टील से कठोर हैं, अतः गैल्वनाइज़िंग घर्षण का भी प्रतिरोध करती है।"}},
+
+/* 24 */ {ans:3, lv:"p", tag:{en:"Electro-galvanizing",hi:"इलेक्ट्रो-गैल्वनाइज़िंग"},
+en:{q:"Compared with hot-dip galvanizing, electro-galvanizing gives a zinc layer that is:",
+o:["thicker and rougher","made of an iron–zinc alloy only","brittle and porous","thinner and more uniform"],
+e:"<b>Electro-galvanizing</b> = zinc <b>electroplated</b> on steel at room temperature. The deposit is <b>thin</b> (typically 5–25 µm), <b>smooth and uniform</b>, with no alloy layers – good for paintable car-body sheet, small fasteners and parts that must keep close dimensions (notes Sec 9: zinc electroplating – corrosion protection of steel fasteners).<br><b>Hot-dip galvanizing</b> gives a <b>thicker</b> coat (often 45–100 µm or more) with iron–zinc alloy layers – longer life outdoors, but rougher and less exact in thickness.<br><b>Why not the others:</b> (a) that describes hot-dip; (b) alloy layers form only in hot dipping, from the reaction with molten zinc; (c) the electroplated zinc is dense and ductile.<br><b>Rule of thumb:</b> life of a zinc coating ∝ its thickness – so hot-dip lasts longer outdoors."},
+hi:{q:"हॉट-डिप गैल्वनाइज़िंग की तुलना में इलेक्ट्रो-गैल्वनाइज़िंग से मिलने वाली जस्ता परत होती है:",
+o:["अधिक मोटी व खुरदरी","केवल लोहा–जस्ता मिश्रधातु की","भंगुर व सरंध्र","अधिक पतली व एकसमान"],
+e:"<b>इलेक्ट्रो-गैल्वनाइज़िंग</b> = कमरे के ताप पर स्टील पर जस्ते की <b>इलेक्ट्रोप्लेटिंग</b>। जमाव <b>पतला</b> (प्रायः 5–25 µm), <b>चिकना व एकसमान</b> होता है, मिश्रधातु परतें नहीं – पेंट होने वाली कार-बॉडी शीट, छोटे फ़ास्टनर व सटीक आयाम वाले पुर्ज़ों हेतु अच्छा (नोट्स Sec 9: जस्ता इलेक्ट्रोप्लेटिंग – स्टील फ़ास्टनरों की संक्षारण सुरक्षा)।<br><b>हॉट-डिप गैल्वनाइज़िंग</b> लोहा–जस्ता मिश्रधातु परतों के साथ <b>मोटी</b> परत देती है (प्रायः 45–100 µm या अधिक) – बाहर लंबा जीवन, पर खुरदरी व मोटाई में कम सटीक।<br><b>अन्य क्यों नहीं:</b> (a) यह हॉट-डिप का वर्णन है; (b) मिश्रधातु परतें केवल हॉट डिपिंग में पिघले जस्ते की क्रिया से बनती हैं; (c) प्लेटेड जस्ता घना व तन्य होता है।<br><b>मोटा नियम:</b> जस्ता परत का जीवन ∝ उसकी मोटाई – अतः बाहर हॉट-डिप अधिक चलती है।"}},
+
+/* 25 */ {ans:0, lv:"p", tag:{en:"Coating types · match",hi:"कोटिंग प्रकार · मिलान"},
+en:{q:"Match each coating (List-I) with its class (List-II):<br>P. Galvanizing<br>Q. Anodizing<br>R. Vitreous enamel<br>S. Epoxy paint<br>1. metallic coating<br>2. chemical conversion coating<br>3. inorganic glassy coating<br>4. organic coating",
+o:["P-1, Q-2, R-3, S-4","P-2, Q-1, R-3, S-4","P-1, Q-3, R-2, S-4","P-1, Q-2, R-4, S-3"],
+e:"<b>Protective coatings (notes Sec 10):</b><br><b>P – 1: Galvanizing</b> – a <b>metallic</b> coating (zinc). Others: electroplating, hot dipping, tinning, metal spraying, diffusion coatings (sherardizing, calorizing), cladding.<br><b>Q – 2: Anodizing</b> – a <b>chemical conversion</b> coating – the aluminium surface itself becomes oxide. Others: phosphating, chromating, black oxide.<br><b>R – 3: Vitreous enamel</b> – an <b>inorganic, glassy</b> coating fused onto metal at high temperature (bath-ware, cookware). Others: cement and ceramic coatings.<br><b>S – 4: Epoxy paint</b> – an <b>organic</b> coating. Others: paints, varnishes, lacquers, polyurethane, bituminous and rubber coatings (Set 6).<br><b>Traps:</b> (b) swaps galvanizing and anodizing – the classic metallic vs conversion confusion; (c) swaps anodizing and enamel; (d) swaps enamel and epoxy."},
+hi:{q:"प्रत्येक कोटिंग (सूची-I) का उसकी श्रेणी (सूची-II) से मिलान करें:<br>P. गैल्वनाइज़िंग<br>Q. एनोडाइज़िंग<br>R. विट्रियस एनामेल<br>S. एपॉक्सी पेंट<br>1. धात्विक कोटिंग<br>2. रासायनिक रूपांतरण कोटिंग<br>3. अकार्बनिक काँच-जैसी कोटिंग<br>4. कार्बनिक कोटिंग",
+o:["P-1, Q-2, R-3, S-4","P-2, Q-1, R-3, S-4","P-1, Q-3, R-2, S-4","P-1, Q-2, R-4, S-3"],
+e:"<b>सुरक्षात्मक कोटिंग (नोट्स Sec 10):</b><br><b>P – 1: गैल्वनाइज़िंग</b> – <b>धात्विक</b> कोटिंग (जस्ता)। अन्य: इलेक्ट्रोप्लेटिंग, हॉट डिपिंग, टिनिंग, मेटल स्प्रेइंग, विसरण कोटिंग (शेरार्डाइज़िंग, कैलोराइज़िंग), क्लैडिंग।<br><b>Q – 2: एनोडाइज़िंग</b> – <b>रासायनिक रूपांतरण</b> कोटिंग – एल्युमिनियम सतह स्वयं ऑक्साइड बनती है। अन्य: फ़ॉस्फ़ेटिंग, क्रोमेटिंग, ब्लैक ऑक्साइड।<br><b>R – 3: विट्रियस एनामेल</b> – उच्च ताप पर धातु पर पिघलाकर जोड़ी गई <b>अकार्बनिक, काँच-जैसी</b> परत (बाथ-वेयर, कुकवेयर)। अन्य: सीमेंट व सिरेमिक कोटिंग।<br><b>S – 4: एपॉक्सी पेंट</b> – <b>कार्बनिक</b> कोटिंग। अन्य: पेंट, वार्निश, लैकर, पॉलीयूरेथेन, बिटुमिनस व रबर कोटिंग (सेट 6)।<br><b>चालें:</b> (b) गैल्वनाइज़िंग व एनोडाइज़िंग उलटे – धात्विक बनाम रूपांतरण का क्लासिक भ्रम; (c) एनोडाइज़िंग व एनामेल उलटे; (d) एनामेल व एपॉक्सी उलटे।"}}
+];
+
+const LIMIT = 20*60;
+let lang = "en";
+let mode = "test";
+let picked = new Array(Q.length).fill(null);
+let showAll = false;
+let submitted = false;
+let autoSub = false;
+let left = LIMIT;
+let tick = null;
+const L = ["a","b","c","d"];
+const $ = id => document.getElementById(id);
+
+function fmt(t){ const m=Math.floor(t/60), s=t%60; return String(m).padStart(2,"0")+":"+String(s).padStart(2,"0"); }
+
+function startTimer(){
+  stopTimer();
+  if(mode!=="test" || submitted) return;
+  tick = setInterval(()=>{
+    left--;
+    if(left<=0){ left=0; autoSub=true; doSubmit(); return; }
+    paintTimer();
+  },1000);
+}
+function stopTimer(){ if(tick){clearInterval(tick); tick=null;} }
+function paintTimer(){
+  const t=$("timer"), u=UI[lang];
+  if(mode!=="test"){ t.classList.add("hidden"); return; }
+  t.classList.remove("hidden");
+  t.textContent = submitted ? u.taken+": "+fmt(LIMIT-left) : u.time+": "+fmt(left);
+  t.classList.toggle("low", !submitted && left<=120);
+}
+
+function isRevealed(i){ return mode==="practice" ? (picked[i]!==null || showAll) : submitted; }
+
+function render(){
+  const u = UI[lang];
+  document.documentElement.lang = lang;
+  $("title").textContent = u.title;
+  $("subtitle").textContent = u.sub;
+  $("rules").textContent = mode==="test" ? u.rules : u.rulesP;
+  $("foot").textContent = u.foot;
+  $("mTest").textContent = u.test; $("mPrac").textContent = u.prac;
+  $("mTest").setAttribute("aria-pressed", mode==="test");
+  $("mPrac").setAttribute("aria-pressed", mode==="practice");
+  $("bSubmit").textContent = u.submit;
+  $("bSubmit").classList.toggle("hidden", !(mode==="test" && !submitted));
+  $("bShow").textContent = showAll ? u.hide : u.show;
+  $("bShow").classList.toggle("hidden", mode!=="practice");
+  $("bReset").textContent = u.reset;
+  $("bEn").setAttribute("aria-pressed", lang==="en");
+  $("bHi").setAttribute("aria-pressed", lang==="hi");
+
+  let html = "";
+  Q.forEach((q,i)=>{
+    if(q.num && i>0 && !Q[i-1].num) html += `<div class="sec">${u.num}</div>`;
+    const d = q[lang], p = picked[i], rev = isRevealed(i);
+    const lvClass = q.lv==="t" ? "lv-t" : q.lv==="h" ? "lv-h" : "";
+    html += `<article class="q" id="q${i}">
+      <div class="qhead"><span class="qno">Q${i+1}.</span><span class="chip">${q.tag[lang]}</span><span class="chip ${lvClass}">${u.lv[q.lv]}</span></div>
+      <div class="qtext">${d.q}</div><div class="opts">`;
+    d.o.forEach((o,j)=>{
+      let cls = "opt";
+      if(rev && j===q.ans) cls += " right";
+      if(rev && p===j && p!==q.ans) cls += " wrong";
+      if(!rev && p===j) cls += " sel";
+      html += `<button class="${cls}" data-q="${i}" data-o="${j}" ${rev?"disabled":""} aria-pressed="${p===j}"><span class="l">(${L[j]})</span><span>${o}</span></button>`;
+    });
+    html += `</div>`;
+    if(rev){
+      let v = "";
+      if(p!==null) v = p===q.ans ? `<div>${u.right}</div>` : `<div class="verdict-bad">${u.yours}</div>`;
+      else if(mode==="test") v = `<div class="verdict-bad">${u.un}</div>`;
+      html += `<div class="ex">${v}<div class="ans">${u.ans}: (${L[q.ans]})</div>${d.e}</div>`;
+    }
+    html += `</article>`;
+  });
+  $("list").innerHTML = html;
+  stats(); paintTimer(); result();
+}
+
+function counts(){
+  let c=0,w=0,a=0;
+  picked.forEach((p,i)=>{ if(p!==null){a++; if(p===Q[i].ans)c++; else w++;} });
+  return {c,w,a,s:(c-w/3).toFixed(2)};
+}
+
+function stats(){
+  const u = UI[lang], k = counts();
+  const hide = mode==="test" && !submitted;
+  $("sAtt").textContent = `${u.att}: ${k.a}/${Q.length}`;
+  $("sC").textContent = `${u.c}: ${k.c}`;
+  $("sW").textContent = `${u.w}: ${k.w}`;
+  $("sS").textContent = `${u.s}: ${k.s}`;
+  ["sC","sW","sS"].forEach(id=>$(id).classList.toggle("hidden", hide));
+}
+
+function result(){
+  const box = $("result");
+  if(!(mode==="test" && submitted)){ box.innerHTML=""; return; }
+  const u = UI[lang], k = counts();
+  const acc = k.a ? Math.round(k.c*100/k.a) : 0;
+  box.innerHTML = `<section class="result" aria-live="polite">
+    <h2>${u.res}: ${k.s} / ${Q.length}</h2>
+    <div class="rgrid">
+      <div>${u.c}<b>${k.c}</b></div><div>${u.w}<b>${k.w}</b></div>
+      <div>${u.un}<b>${Q.length-k.a}</b></div><div>${u.acc}<b>${acc}%</b></div>
+      <div>${u.taken}<b>${fmt(LIMIT-left)}</b></div>
+    </div>
+    <p>${autoSub ? u.auto+" " : ""}${u.resNote}</p></section>`;
+}
+
+function doSubmit(){
+  submitted = true; stopTimer(); render();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function resetAll(){
+  picked = new Array(Q.length).fill(null);
+  showAll=false; submitted=false; autoSub=false; left=LIMIT;
+  render(); startTimer(); window.scrollTo({top:0});
+}
+
+$("list").addEventListener("click", e=>{
+  const b = e.target.closest(".opt");
+  if(!b || b.disabled) return;
+  const i = +b.dataset.q, j = +b.dataset.o;
+  if(mode==="test"){ picked[i] = picked[i]===j ? null : j; }
+  else { if(picked[i]!==null) return; picked[i] = j; }
+  render();
+  const btn = document.querySelector(`#q${i} .opt[data-o="${j}"]`) || document.querySelector(`#q${i} .opt`);
+  if(btn) btn.focus({preventScroll:true});
+});
+$("bEn").onclick = ()=>{ lang="en"; render(); };
+$("bHi").onclick = ()=>{ lang="hi"; render(); };
+function setMode(m){
+  if(m===mode) return;
+  const dirty = picked.some(p=>p!==null) || submitted;
+  if(dirty && !confirm(UI[lang].cMode)) return;
+  mode = m; resetAll();
+}
+$("mTest").onclick = ()=>setMode("test");
+$("mPrac").onclick = ()=>setMode("practice");
+$("bSubmit").onclick = ()=>{ if(confirm(UI[lang].cSub)) doSubmit(); };
+$("bShow").onclick = ()=>{ showAll=!showAll; render(); };
+$("bReset").onclick = resetAll;
+
+function paintStart(){
+  const u=UI[lang];
+  $("stTitle").textContent=u.title;
+  $("stSub").textContent=u.stSub;
+  $("stTest").innerHTML=u.stT+"<small>"+u.stTs+"</small>";
+  $("stPrac").innerHTML=u.stP+"<small>"+u.stPs+"</small>";
+  $("stEn").setAttribute("aria-pressed",lang==="en");
+  $("stHi").setAttribute("aria-pressed",lang==="hi");
+}
+function begin(m){ mode=m; $("start").classList.add("hidden"); resetAll(); }
+$("stTest").onclick=()=>begin("test");
+$("stPrac").onclick=()=>begin("practice");
+$("stEn").onclick=()=>{ lang="en"; render(); paintStart(); };
+$("stHi").onclick=()=>{ lang="hi"; render(); paintStart(); };
+$("bEn").addEventListener("click",paintStart);
+$("bHi").addEventListener("click",paintStart);
+render(); paintStart(); $("stTest").focus();
+</script>
+</body>
+</html>
