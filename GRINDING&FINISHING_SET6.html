@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grinding &amp; Finishing Smart MCQ Set 6 – Metal Spraying, Organic Coatings &amp; Paints | THE EXAM ENGINEER</title>
+<style>
+:root{
+  --navy:#12306b; --navy-deep:#0c2350; --orange:#f07f1a;
+  --bg:#f3f6fb; --card:#ffffff; --text:#16213a; --muted:#5b6782;
+  --line:#d9e0ec; --opt:#f7f9fd; --opt-hover:#eaf0fa;
+  --ok:#17803d; --ok-bg:#e6f6ec; --bad:#c0272d; --bad-bg:#fdecec;
+  --ex-bg:#fff7ee; --ex-line:#f3c58f; --chip:#e9eef8;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --navy:#2b4f9a; --navy-deep:#16264a; --orange:#ff9a3d;
+    --bg:#0f1524; --card:#18213a; --text:#e8edf8; --muted:#a3aec6;
+    --line:#2c3857; --opt:#1e2944; --opt-hover:#26345a;
+    --ok:#4cd17e; --ok-bg:#163a26; --bad:#ff6b70; --bad-bg:#3d1a1e;
+    --ex-bg:#2a2216; --ex-line:#6b4b22; --chip:#25304d;
+    color-scheme: dark;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:"Segoe UI","Noto Sans","Nirmala UI","Mangal",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  line-height:1.6;font-size:16px}
+header{background:var(--navy-deep);color:#fff;padding:22px 16px 18px}
+.wrap{max-width:860px;margin:0 auto}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand a{color:var(--orange);font-weight:700;text-decoration:none}
+.brand a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.channel{font-weight:800;letter-spacing:.5px}
+h1{margin:14px 0 4px;font-size:clamp(1.4rem,4.5vw,2rem);line-height:1.2}
+.sub{margin:0;color:#c9d5ee;font-size:.95rem}
+.rules{margin-top:10px;font-size:.88rem;color:#c9d5ee}
+.bar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:3px solid var(--orange);
+  box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 16px}
+.seg{display:inline-flex;border:2px solid var(--navy);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:transparent;color:var(--text);padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.stats{display:flex;gap:12px;flex-wrap:wrap;font-size:.9rem;font-weight:600}
+.stats .c{color:var(--ok)} .stats .w{color:var(--bad)} .stats .s{color:var(--orange)}
+.tools button{border:1px solid var(--line);background:var(--opt);color:var(--text);border-radius:8px;
+  padding:6px 10px;font:inherit;font-size:.85rem;cursor:pointer}
+.tools button:hover{background:var(--opt-hover)}
+button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+main{padding:18px 16px 40px}
+.q{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--navy);
+  border-radius:10px;padding:16px 16px 14px;margin:0 0 16px}
+.qhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.qno{font-weight:800;color:var(--navy)}
+@media (prefers-color-scheme: dark){.qno{color:#8fb0f5}}
+.chip{background:var(--chip);color:var(--muted);font-size:.75rem;font-weight:700;padding:2px 9px;border-radius:999px}
+.chip.lv-t{background:var(--bad-bg);color:var(--bad)}
+.chip.lv-h{background:var(--ex-bg);color:var(--orange)}
+.qtext{font-weight:600;margin:4px 0 12px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;border:1.5px solid var(--line);
+  background:var(--opt);color:var(--text);border-radius:8px;padding:9px 12px;font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){background:var(--opt-hover)}
+.opt:disabled{cursor:default}
+.opt .l{font-weight:800;min-width:1.8em;color:var(--muted)}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.opt.right .l{color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt.wrong .l{color:var(--bad)}
+.opt.sel{border-color:var(--navy);background:var(--opt-hover);box-shadow:inset 0 0 0 1px var(--navy)}
+.opt.sel .l{color:var(--navy)}
+@media (prefers-color-scheme: dark){.opt.sel .l{color:#8fb0f5}.opt.sel{border-color:#8fb0f5;box-shadow:inset 0 0 0 1px #8fb0f5}}
+.timer{font-variant-numeric:tabular-nums;font-weight:800}
+.timer.low{color:var(--bad)}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+.tools button.primary{background:var(--orange);border-color:var(--orange);color:#fff;font-weight:700}
+.tools button.primary:hover{filter:brightness(1.05);background:var(--orange)}
+.hidden{display:none !important}
+.result{background:var(--card);border:2px solid var(--orange);border-radius:12px;padding:16px;margin-bottom:18px}
+.result h2{margin:0 0 10px;font-size:1.2rem;color:var(--orange)}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.rgrid div{background:var(--opt);border-radius:8px;padding:8px 10px}
+.rgrid b{display:block;font-size:1.3rem}
+.result p{margin:10px 0 0;color:var(--muted);font-size:.9rem}
+.start{position:fixed;inset:0;z-index:20;background:rgba(8,18,40,.78);display:flex;align-items:center;justify-content:center;padding:16px}
+.start .card{background:var(--card);color:var(--text);border-top:6px solid var(--orange);border-radius:14px;max-width:440px;width:100%;padding:22px 20px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.start h2{margin:0 0 6px;font-size:1.3rem;color:var(--navy)}
+@media (prefers-color-scheme: dark){.start h2{color:#8fb0f5}}
+.start p{margin:0 0 16px;color:var(--muted);font-size:.92rem}
+.start .big{display:block;width:100%;margin:10px 0;padding:14px;border-radius:10px;font:inherit;font-size:1.05rem;font-weight:800;cursor:pointer;border:2px solid var(--navy);background:var(--opt);color:var(--text)}
+.start .big.primary{background:var(--orange);border-color:var(--orange);color:#fff}
+.start .big small{display:block;font-weight:500;font-size:.82rem;opacity:.9;margin-top:2px}
+.start .seg{margin-top:10px}
+.ex{margin-top:12px;background:var(--ex-bg);border:1px solid var(--ex-line);border-radius:8px;padding:12px 14px;font-size:.95rem}
+.ex .ans{font-weight:800;color:var(--ok);margin-bottom:4px}
+.ex .verdict-bad{color:var(--bad)}
+.sec{margin:24px 0 12px;font-weight:800;color:var(--orange);font-size:1.05rem;border-bottom:2px solid var(--line);padding-bottom:4px}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:10px 16px 30px}
+footer a{color:var(--orange)}
+@media (prefers-reduced-motion: no-preference){.ex{animation:show .25s ease-out}
+  @keyframes show{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<div class="start" id="start" role="dialog" aria-modal="true" aria-labelledby="stTitle">
+  <div class="card">
+    <h2 id="stTitle"></h2>
+    <p id="stSub"></p>
+    <button class="big primary" id="stTest"></button>
+    <button class="big" id="stPrac"></button>
+    <div class="seg" role="group" aria-label="Language">
+      <button id="stEn" aria-pressed="true">English</button>
+      <button id="stHi" aria-pressed="false">हिंदी</button>
+    </div>
+  </div>
+</div>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <span class="channel">THE EXAM ENGINEER</span>
+      <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a>
+    </div>
+    <h1 id="title"></h1>
+    <p class="sub" id="subtitle"></p>
+    <p class="rules" id="rules"></p>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="seg" role="group" aria-label="Language">
+      <button id="bEn" aria-pressed="true">English</button>
+      <button id="bHi" aria-pressed="false">हिंदी</button>
+    </div>
+    <div class="seg" role="group" aria-label="Mode">
+      <button id="mTest" aria-pressed="true"></button>
+      <button id="mPrac" aria-pressed="false"></button>
+    </div>
+    <div class="stats" aria-live="polite">
+      <span class="timer" id="timer"></span>
+      <span id="sAtt"></span><span class="c" id="sC"></span><span class="w" id="sW"></span><span class="s" id="sS"></span>
+    </div>
+    <div class="tools">
+      <button id="bSubmit" class="primary"></button>
+      <button id="bShow"></button>
+      <button id="bReset"></button>
+    </div>
+  </div>
+</div>
+
+<main><div class="wrap"><div id="result"></div><div id="list"></div></div></main>
+
+<footer>
+  <div id="foot"></div>
+  <div>© 2026 THE EXAM ENGINEER · <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a> · theexamengineer1@gmail.com</div>
+  <div>SSC JE AIR 14 · RRB JE 2025 (DMS)</div>
+</footer>
+
+<script>
+const UI = {
+  en:{title:"Grinding & Finishing Smart MCQ – Set 6",
+      sub:"Metal Spraying, Organic Coatings & Paints · RRB JE CBT-2 (Mechanical & Allied) · RRB JE PYQ based",
+      rules:"25 questions · 20 minutes (RRB CBT-2 pace: 150 Qs in 120 min) · +1 correct, −1/3 wrong",
+      stT:"Start Test",stTs:"20 minutes · timer · submit · full result",stP:"Practice Mode",stPs:"no timer · answer and explanation instantly",stSub:"Choose how you want to attempt this set",
+      rulesP:"Practice mode · no timer · tap an option to see the answer with full explanation instantly",
+      test:"Test",prac:"Practice",submit:"Submit test",time:"Time left",
+      cSub:"Submit the test now? You cannot change answers after submitting.",
+      cMode:"Switching mode will reset your current attempt. Continue?",
+      res:"Your result",un:"Not attempted",taken:"Time taken",acc:"Accuracy",auto:"Time over – test submitted automatically.",
+      resNote:"Answers and full explanations are now shown below each question. Read the explanation of every wrong and unattempted question.",
+      att:"Attempted",c:"Correct",w:"Wrong",s:"Score",show:"Show all answers",hide:"Hide unattempted answers",reset:"Reset",
+      ans:"Correct answer",yours:"Your answer is wrong.",right:"Your answer is correct.",num:"Simple numericals",
+      lv:{e:"Easy",p:"PYQ level",h:"Higher",t:"Tough"},
+      foot:"Original work, free for personal study. Share as it is with the channel link – no re-branding."},
+  hi:{title:"ग्राइंडिंग एवं फ़िनिशिंग स्मार्ट MCQ – सेट 6",
+      sub:"मेटल स्प्रेइंग, कार्बनिक कोटिंग एवं पेंट · RRB JE CBT-2 (मैकेनिकल एवं संबद्ध) · RRB JE PYQ आधारित",
+      rules:"25 प्रश्न · 20 मिनट (RRB CBT-2 गति: 120 मिनट में 150 प्रश्न) · सही +1, गलत −1/3",
+      stT:"टेस्ट शुरू करें",stTs:"20 मिनट · टाइमर · सबमिट · पूरा परिणाम",stP:"प्रैक्टिस मोड",stPs:"कोई टाइमर नहीं · उत्तर व व्याख्या तुरंत",stSub:"यह सेट कैसे हल करना है, चुनें",
+      rulesP:"प्रैक्टिस मोड · कोई टाइमर नहीं · विकल्प पर टैप करें, उत्तर और पूरी व्याख्या तुरंत दिखेगी",
+      test:"टेस्ट",prac:"प्रैक्टिस",submit:"टेस्ट सबमिट करें",time:"शेष समय",
+      cSub:"क्या अभी टेस्ट सबमिट करें? सबमिट के बाद उत्तर नहीं बदल सकेंगे।",
+      cMode:"मोड बदलने पर आपका वर्तमान प्रयास रीसेट हो जाएगा। जारी रखें?",
+      res:"आपका परिणाम",un:"बिना प्रयास",taken:"लिया गया समय",acc:"सटीकता",auto:"समय समाप्त – टेस्ट स्वतः सबमिट हो गया।",
+      resNote:"अब हर प्रश्न के नीचे उत्तर और पूरी व्याख्या दिख रही है। हर गलत और बिना प्रयास वाले प्रश्न की व्याख्या ज़रूर पढ़ें।",
+      att:"प्रयास",c:"सही",w:"गलत",s:"स्कोर",show:"सभी उत्तर दिखाएँ",hide:"बिना प्रयास वाले उत्तर छिपाएँ",reset:"रीसेट",
+      ans:"सही उत्तर",yours:"आपका उत्तर गलत है।",right:"आपका उत्तर सही है।",num:"सरल न्यूमेरिकल",
+      lv:{e:"आसान",p:"PYQ स्तर",h:"उच्च",t:"कठिन"},
+      foot:"मौलिक कार्य, व्यक्तिगत अध्ययन हेतु निःशुल्क। चैनल लिंक सहित जैसा है वैसा ही शेयर करें – री-ब्रांडिंग नहीं।"}
+};
+
+const Q = [
+ {
+  "ans": 1,
+  "lv": "e",
+  "tag": {
+   "en": "Metal spraying – wire process",
+   "hi": "मेटल स्प्रेइंग – वायर प्रक्रिया"
+  },
+  "en": {
+   "q": "In the wire process of metal spraying, the molten metal is broken into droplets and blown onto the job by:",
+   "o": [
+    "an inert gas shield",
+    "compressed air",
+    "an electric field",
+    "gravity"
+   ],
+   "e": "In the <b>wire process</b> a metal wire (zinc, aluminium, steel, bronze) is fed steadily into a spray gun, where an <b>oxy-acetylene flame</b> melts its tip. A jet of <b>compressed air</b> then <b>atomises</b> the molten metal into fine droplets and <b>blows</b> them onto the prepared surface, where they flatten and build up a coating (notes Sec 11; Old Railway JE/SSE).<br><b>Why not the others:</b> (a) no inert gas shield is needed – that belongs to welding processes like MIG and TIG; (c) an electric field carries charged particles in electrostatic <b>powder coating</b> of paint; (d) gravity cannot throw droplets at high speed onto a vertical or overhead surface.<br><b>PYQ concept:</b> the wire is melted by an oxy-acetylene flame (RRB-CBT2 Jun'25)."
+  },
+  "hi": {
+   "q": "मेटल स्प्रेइंग की वायर प्रक्रिया में पिघली धातु को बूँदों में तोड़कर जॉब पर किसके द्वारा फेंका जाता है?",
+   "o": [
+    "निष्क्रिय गैस आवरण",
+    "संपीड़ित हवा",
+    "विद्युत क्षेत्र",
+    "गुरुत्व"
+   ],
+   "e": "<b>वायर प्रक्रिया</b> में धातु का तार (जस्ता, एल्युमिनियम, स्टील, काँसा) लगातार स्प्रे गन में डाला जाता है, जहाँ <b>ऑक्सी-एसिटिलीन ज्वाला</b> उसकी नोक पिघलाती है। फिर <b>संपीड़ित हवा</b> की धार पिघली धातु को महीन बूँदों में <b>परमाणुकृत</b> कर तैयार सतह पर <b>फेंकती</b> है, जहाँ वे चपटी होकर परत बनाती हैं (नोट्स Sec 11; पुराना रेलवे JE/SSE)।<br><b>अन्य क्यों नहीं:</b> (a) निष्क्रिय गैस आवरण नहीं चाहिए – यह MIG व TIG जैसी वेल्डिंग का भाग है; (c) विद्युत क्षेत्र पेंट की इलेक्ट्रोस्टैटिक <b>पाउडर कोटिंग</b> में आवेशित कणों को ले जाता है; (d) गुरुत्व ऊर्ध्वाधर या ऊपरी सतह पर तेज़ी से बूँदें नहीं फेंक सकता।<br><b>PYQ कॉन्सेप्ट:</b> तार ऑक्सी-एसिटिलीन ज्वाला से पिघलता है (RRB-CBT2 Jun'25)।"
+  }
+ },
+ {
+  "ans": 0,
+  "lv": "p",
+  "tag": {
+   "en": "Metal spraying – surface preparation",
+   "hi": "मेटल स्प्रेइंग – सतह तैयारी"
+  },
+  "en": {
+   "q": "Before metal spraying, the surface is grit-blasted mainly because the sprayed coating:",
+   "o": [
+    "keys into a rough and clean surface",
+    "needs a hard surface to melt into",
+    "reacts chemically with the grit used",
+    "must go on a mirror-polished surface"
+   ],
+   "e": "Sprayed droplets hit the surface, flatten into 'splats' and freeze almost instantly. The base metal stays fairly cool, so there is little fusion or alloying – the coating holds mainly by <b>mechanical keying</b>: the splats lock into the peaks and hollows of a <b>rough, clean</b> surface. <b>Grit blasting</b> provides exactly this – it removes rust, scale and oil and leaves a rough anchor profile (notes Sec 11: surface must be grit-blasted – rough and clean – coating bonds mechanically).<br><b>Why not the others:</b> (b) the droplets do not melt into the base; (c) the grit only roughens and cleans – no chemical reaction; (d) a polished surface gives the <b>worst</b> grip for a sprayed coat.<br><b>Contrast:</b> in hot-dip galvanizing the bond is metallurgical – an Fe–Zn alloy layer (Set 5)."
+  },
+  "hi": {
+   "q": "मेटल स्प्रेइंग से पहले सतह की ग्रिट-ब्लास्टिंग मुख्यतः इसलिए की जाती है क्योंकि स्प्रे की गई परत:",
+   "o": [
+    "खुरदरी व साफ़ सतह में फँसकर टिकती",
+    "को पिघलकर घुसने हेतु कठोर सतह चाहिए",
+    "प्रयुक्त ग्रिट से रासायनिक क्रिया करती",
+    "केवल दर्पण-पॉलिश सतह पर लगती है"
+   ],
+   "e": "स्प्रे की बूँदें सतह से टकराकर चपटी 'स्प्लैट' बनती हैं और लगभग तुरंत जम जाती हैं। आधार धातु काफ़ी ठंडी रहती है, अतः पिघलकर मिलना या मिश्रधातु बहुत कम – परत मुख्यतः <b>यांत्रिक पकड़</b> से टिकती है: स्प्लैट <b>खुरदरी, साफ़</b> सतह के उभारों व गड्ढों में फँस जाते हैं। <b>ग्रिट ब्लास्टिंग</b> ठीक यही देती है – जंग, पपड़ी व तेल हटाकर खुरदरी पकड़ सतह (नोट्स Sec 11: सतह ग्रिट-ब्लास्ट – खुरदरी व साफ़ – परत यांत्रिक रूप से जुड़ती है)।<br><b>अन्य क्यों नहीं:</b> (b) बूँदें आधार में पिघलकर नहीं घुसतीं; (c) ग्रिट केवल खुरदरा व साफ़ करती है – कोई रासायनिक क्रिया नहीं; (d) पॉलिश सतह स्प्रे परत हेतु <b>सबसे खराब</b> पकड़ देती है।<br><b>तुलना:</b> हॉट-डिप गैल्वनाइज़िंग में जुड़ाव धात्विक है – Fe–Zn मिश्रधातु परत (सेट 5)।"
+  }
+ },
+ {
+  "ans": 2,
+  "lv": "p",
+  "tag": {
+   "en": "Metal spraying – features",
+   "hi": "मेटल स्प्रेइंग – विशेषताएँ"
+  },
+  "en": {
+   "q": "A useful feature of flame spraying is that the base part:",
+   "o": [
+    "melts a little at its surface",
+    "must be heated to red heat",
+    "stays cool and does not distort",
+    "must always be a ferrous metal"
+   ],
+   "e": "In flame spraying only the <b>coating material</b> is melted, in the flame at about 3100 °C; the droplets travel 100–250 mm and freeze on the part. The base part itself is kept <b>below about 100 °C</b>, so it suffers <b>no distortion</b>, no change in heat treatment and no metallurgical damage (notes Sec 11 – powder flame spraying data).<br>This is why spraying can coat finished, hardened or thin parts – and even <b>non-metals</b> such as wood, glass, plastics and concrete.<br><b>Why not the others:</b> (a) the base does not melt – that would be welding or hard-facing by fusion; (b) no red heat is needed; (d) both ferrous and non-ferrous metals, and non-metals, can be sprayed."
+  },
+  "hi": {
+   "q": "फ़्लेम स्प्रेइंग की एक उपयोगी विशेषता यह है कि आधार पुर्ज़ा:",
+   "o": [
+    "सतह पर थोड़ा पिघल जाता है",
+    "को लाल-गर्म करना ही पड़ता है",
+    "ठंडा रहता है और विकृत नहीं होता",
+    "सदा लौह धातु ही होना चाहिए"
+   ],
+   "e": "फ़्लेम स्प्रेइंग में केवल <b>कोटिंग पदार्थ</b> लगभग 3100 °C की ज्वाला में पिघलता है; बूँदें 100–250 mm चलकर पुर्ज़े पर जम जाती हैं। आधार पुर्ज़ा स्वयं <b>लगभग 100 °C से नीचे</b> रहता है, अतः उसमें <b>कोई विकृति नहीं</b>, ऊष्मा-उपचार में बदलाव नहीं और कोई धात्विक क्षति नहीं (नोट्स Sec 11 – पाउडर फ़्लेम स्प्रेइंग डेटा)।<br>इसीलिए तैयार, कठोर या पतले पुर्ज़ों – और लकड़ी, काँच, प्लास्टिक व कंक्रीट जैसे <b>अधात्विक</b> पदार्थों – पर भी स्प्रे किया जा सकता है।<br><b>अन्य क्यों नहीं:</b> (a) आधार नहीं पिघलता – वह वेल्डिंग या फ़्यूज़न से हार्ड-फ़ेसिंग होगी; (b) लाल-गर्म करने की ज़रूरत नहीं; (d) लौह व अलौह धातुएँ, और अधातु, सभी पर स्प्रे हो सकता है।"
+  }
+ },
+ {
+  "ans": 3,
+  "lv": "h",
+  "tag": {
+   "en": "Plasma spraying · scenario",
+   "hi": "प्लाज़्मा स्प्रेइंग · परिस्थिति"
+  },
+  "en": {
+   "q": "A turbine part needs a zirconia ceramic thermal-barrier coating. The spraying method suited to such high-melting powders is:",
+   "o": [
+    "wire flame spraying",
+    "hot dipping",
+    "electroplating",
+    "plasma spraying"
+   ],
+   "e": "Zirconia melts at about 2700 °C – too high for an ordinary oxy-fuel flame to melt reliably. In <b>plasma spraying</b> an electric arc inside a <b>water-cooled copper gun</b> heats a gas (argon, nitrogen) into a <b>plasma jet</b> of 10,000 °C or more. Powder fed into the jet melts fully and is thrown at high speed onto the part – so <b>refractory materials</b> such as ceramics, carbides, titanium and chromium can be sprayed (notes Sec 11; Old Railway JE/SSE: plasma – refractory materials, water-cooled copper gun).<br><b>Why not the others:</b> (a) wire flame spraying suits metals that can be drawn into wire and melt in a flame (Zn, Al, steel); (b) hot dipping needs a bath of a low-melting molten metal; (c) a ceramic cannot be electroplated – it is not a metal ion in solution.<br><b>Uses of thermal-barrier coatings:</b> turbine blades, combustion liners, piston crowns."
+  },
+  "hi": {
+   "q": "टरबाइन पुर्ज़े पर ज़िरकोनिया सिरेमिक की थर्मल-बैरियर परत चाहिए। ऐसे उच्च-गलनांक पाउडर हेतु उपयुक्त स्प्रे विधि है:",
+   "o": [
+    "वायर फ़्लेम स्प्रेइंग",
+    "हॉट डिपिंग",
+    "इलेक्ट्रोप्लेटिंग",
+    "प्लाज़्मा स्प्रेइंग"
+   ],
+   "e": "ज़िरकोनिया लगभग 2700 °C पर पिघलता है – साधारण ऑक्सी-ईंधन ज्वाला हेतु बहुत अधिक। <b>प्लाज़्मा स्प्रेइंग</b> में <b>पानी से ठंडी ताँबे की गन</b> के अंदर विद्युत आर्क गैस (आर्गन, नाइट्रोजन) को 10,000 °C या अधिक के <b>प्लाज़्मा जेट</b> में बदल देता है। जेट में डाला पाउडर पूरा पिघलकर तेज़ी से पुर्ज़े पर फेंका जाता है – अतः सिरेमिक, कार्बाइड, टाइटेनियम व क्रोमियम जैसे <b>दुर्गलनीय पदार्थ</b> स्प्रे हो सकते हैं (नोट्स Sec 11; पुराना रेलवे JE/SSE: प्लाज़्मा – दुर्गलनीय पदार्थ, पानी-ठंडी ताँबे की गन)।<br><b>अन्य क्यों नहीं:</b> (a) वायर फ़्लेम स्प्रेइंग उन धातुओं हेतु है जिनका तार बने और ज्वाला में पिघलें (Zn, Al, स्टील); (b) हॉट डिपिंग को कम-गलनांक पिघली धातु का बाथ चाहिए; (c) सिरेमिक इलेक्ट्रोप्लेट नहीं होता – वह घोल में धातु आयन नहीं है।<br><b>थर्मल-बैरियर परत के उपयोग:</b> टरबाइन ब्लेड, दहन लाइनर, पिस्टन क्राउन।"
+  }
+ },
+ {
+  "ans": 1,
+  "lv": "p",
+  "tag": {
+   "en": "Metal spraying – uses",
+   "hi": "मेटल स्प्रेइंग – उपयोग"
+  },
+  "en": {
+   "q": "Metal spraying is commonly used to:",
+   "o": [
+    "harden the core of gears",
+    "build up worn shafts and journals",
+    "remove scale from castings",
+    "join two steel plates"
+   ],
+   "e": "A big use of metal spraying is <b>salvage</b>: worn or mis-machined <b>shafts, journals, bearing seats and rolls</b> are sprayed with steel, bronze or hard-facing alloys, built up beyond size and then machined or ground back to the original dimension. Because the part stays cool, there is no distortion (notes Sec 11 – applications).<br>Other uses: <b>corrosion protection</b> of bridges, tanks and ship hulls with zinc or aluminium; hard-facing; heat- and wear-resistant layers.<br><b>Why not the others:</b> (a) core hardening is done by heat treatment – spraying touches only the surface; (c) scale is removed by pickling or shot blasting; (d) joining plates is welding – spraying is a coating, not a joint.<br><b>Same salvage idea:</b> hard chrome plating also restores worn shafts (Set 4)."
+  },
+  "hi": {
+   "q": "मेटल स्प्रेइंग सामान्यतः किस हेतु प्रयुक्त होती है?",
+   "o": [
+    "गियर के कोर को कठोर करने",
+    "घिसे शाफ़्ट व जर्नल को भरने",
+    "कास्टिंग से पपड़ी हटाने",
+    "दो स्टील प्लेटें जोड़ने"
+   ],
+   "e": "मेटल स्प्रेइंग का बड़ा उपयोग <b>मरम्मत (साल्वेज)</b> है: घिसे या गलत मशीन हुए <b>शाफ़्ट, जर्नल, बेयरिंग सीट व रोल</b> पर स्टील, काँसा या हार्ड-फ़ेसिंग मिश्रधातु स्प्रे कर आकार से अधिक भरा जाता है, फिर मूल आयाम तक मशीन या ग्राइंड किया जाता है। पुर्ज़ा ठंडा रहता है, अतः विकृति नहीं (नोट्स Sec 11 – उपयोग)।<br>अन्य उपयोग: पुल, टैंक व जहाज़ के ढाँचे की जस्ते या एल्युमिनियम से <b>संक्षारण सुरक्षा</b>; हार्ड-फ़ेसिंग; ऊष्मा- व घिसाव-रोधी परतें।<br><b>अन्य क्यों नहीं:</b> (a) कोर कठोर करना ऊष्मा उपचार है – स्प्रे केवल सतह को छूता है; (c) पपड़ी पिकलिंग या शॉट ब्लास्टिंग से हटती है; (d) प्लेटें जोड़ना वेल्डिंग है – स्प्रे परत है, जोड़ नहीं।<br><b>समान मरम्मत विचार:</b> हार्ड क्रोम प्लेटिंग भी घिसे शाफ़्ट ठीक करती है (सेट 4)।"
+  }
+ },
+ {
+  "ans": 0,
+  "lv": "p",
+  "tag": {
+   "en": "Arc spraying",
+   "hi": "आर्क स्प्रेइंग"
+  },
+  "en": {
+   "q": "In arc spraying, the coating metal is melted by:",
+   "o": [
+    "an arc between two wire tips",
+    "an oxy-acetylene flame",
+    "a plasma jet in a copper gun",
+    "induction heating of the job"
+   ],
+   "e": "In <b>arc spraying</b> two <b>consumable metal wires</b>, given opposite electrical charges, are fed so that their tips meet in the gun. An <b>electric arc</b> struck between the tips melts them, and a jet of compressed air atomises the molten metal and blows it onto the job (notes Sec 11: arc spraying – two wires melted by an electric arc; high deposition, cheap).<br>No fuel gas is needed, the deposition rate is high and running cost is low – it is widely used for zinc and aluminium coatings on bridges and steel structures.<br><b>Why not the others:</b> (b) an oxy-acetylene flame melts the wire in <b>flame</b> (wire) spraying; (c) a plasma jet is <b>plasma</b> spraying; (d) the job is not heated – only the wires melt.<br><b>Summary:</b> flame – wire or powder in a gas flame · arc – two wires in an arc · plasma – powder in a plasma jet."
+  },
+  "hi": {
+   "q": "आर्क स्प्रेइंग में कोटिंग धातु किससे पिघलती है?",
+   "o": [
+    "दो तारों की नोकों के बीच आर्क",
+    "ऑक्सी-एसिटिलीन ज्वाला",
+    "ताँबे की गन में प्लाज़्मा जेट",
+    "जॉब का प्रेरण तापन"
+   ],
+   "e": "<b>आर्क स्प्रेइंग</b> में विपरीत विद्युत आवेश वाले दो <b>उपभोज्य धातु तार</b> ऐसे डाले जाते हैं कि उनकी नोकें गन में मिलें। नोकों के बीच बना <b>विद्युत आर्क</b> उन्हें पिघलाता है, और संपीड़ित हवा की धार पिघली धातु को परमाणुकृत कर जॉब पर फेंकती है (नोट्स Sec 11: आर्क स्प्रेइंग – विद्युत आर्क से दो तार पिघलते हैं; अधिक जमाव, सस्ता)।<br>ईंधन गैस नहीं चाहिए, जमाव दर अधिक व खर्च कम – पुलों व स्टील संरचनाओं पर जस्ते व एल्युमिनियम परतों हेतु व्यापक रूप से प्रयुक्त।<br><b>अन्य क्यों नहीं:</b> (b) ऑक्सी-एसिटिलीन ज्वाला <b>फ़्लेम</b> (वायर) स्प्रेइंग में तार पिघलाती है; (c) प्लाज़्मा जेट <b>प्लाज़्मा</b> स्प्रेइंग है; (d) जॉब गर्म नहीं होता – केवल तार पिघलते हैं।<br><b>सार:</b> फ़्लेम – गैस ज्वाला में तार या पाउडर · आर्क – आर्क में दो तार · प्लाज़्मा – प्लाज़्मा जेट में पाउडर।"
+  }
+ },
+ {
+  "ans": 2,
+  "lv": "h",
+  "tag": {
+   "en": "Metal spraying · statements",
+   "hi": "मेटल स्प्रेइंग · कथन"
+  },
+  "en": {
+   "q": "Consider these statements about metal spraying:<br>I. The job must be heated to the melting point of the coating metal.<br>II. Metal spraying can coat non-metals such as wood or glass.<br>III. Sprayed coatings are porous to some extent.<br>Which of these are correct?",
+   "o": [
+    "I only",
+    "I and II only",
+    "II and III only",
+    "all three statements"
+   ],
+   "e": "<b>I – wrong:</b> only the coating material is melted, in the flame, arc or plasma. The job stays <b>below about 100 °C</b> – heating it to the coating's melting point would distort it and is never done (notes Sec 11).<br><b>II – correct:</b> because the job stays cool and the bond is mechanical, sprayed coatings can be applied on <b>metals and non-metals</b> – wood, glass, plastics, concrete, paper.<br><b>III – correct:</b> the coating is built of overlapping splats with small voids and oxide films between them, so it is <b>somewhat porous</b>. For corrosion service the pores are often <b>sealed</b> with a paint or sealer; on bearing surfaces the pores can hold oil.<br><b>Exam tip:</b> in statement questions, test each line alone – here the first statement is the false one."
+  },
+  "hi": {
+   "q": "मेटल स्प्रेइंग के बारे में निम्न कथनों पर विचार करें:<br>I. जॉब को कोटिंग धातु के गलनांक तक गर्म करना पड़ता है।<br>II. मेटल स्प्रेइंग लकड़ी या काँच जैसे अधातुओं पर भी परत चढ़ा सकती है।<br>III. स्प्रे की गई परतें कुछ हद तक सरंध्र होती हैं।<br>इनमें से कौन-से सही हैं?",
+   "o": [
+    "केवल I",
+    "केवल I और II",
+    "केवल II और III",
+    "तीनों कथन"
+   ],
+   "e": "<b>I – गलत:</b> केवल कोटिंग पदार्थ ज्वाला, आर्क या प्लाज़्मा में पिघलता है। जॉब <b>लगभग 100 °C से नीचे</b> रहता है – उसे कोटिंग के गलनांक तक गर्म करने से वह विकृत होगा, ऐसा कभी नहीं किया जाता (नोट्स Sec 11)।<br><b>II – सही:</b> जॉब ठंडा रहने और जुड़ाव यांत्रिक होने से स्प्रे परत <b>धातुओं व अधातुओं</b> – लकड़ी, काँच, प्लास्टिक, कंक्रीट, कागज़ – पर लग सकती है।<br><b>III – सही:</b> परत एक-दूसरे पर चढ़े स्प्लैट से बनती है जिनके बीच छोटे रिक्त स्थान व ऑक्साइड परतें होती हैं, अतः यह <b>कुछ सरंध्र</b> होती है। संक्षारण कार्य हेतु छिद्र प्रायः पेंट या सीलर से <b>सील</b> किए जाते हैं; बेयरिंग सतहों पर छिद्र तेल रखते हैं।<br><b>परीक्षा सुझाव:</b> कथन प्रश्नों में हर पंक्ति अलग जाँचें – यहाँ पहला कथन गलत है।"
+  }
+ },
+ {
+  "ans": 3,
+  "lv": "p",
+  "tag": {
+   "en": "Paint components · match",
+   "hi": "पेंट के घटक · मिलान"
+  },
+  "en": {
+   "q": "Match each paint component (List-I) with its role (List-II):<br>P. Pigment<br>Q. Solvent or thinner<br>R. Drier<br>S. Extender<br>1. gives colour and opacity<br>2. lowers viscosity, then evaporates<br>3. speeds up oxidation of the drying oil<br>4. adds bulk and cuts cost",
+   "o": [
+    "P-2  Q-1  R-3  S-4",
+    "P-1  Q-3  R-2  S-4",
+    "P-1  Q-2  R-4  S-3",
+    "P-1  Q-2  R-3  S-4"
+   ],
+   "e": "<b>P – 1: Pigment</b> – fine powder giving <b>colour and opacity</b>; some also resist corrosion (red lead, zinc chromate, zinc phosphate). White – TiO₂, lithopone; blue – Prussian blue.<br><b>Q – 2: Solvent / thinner</b> – turpentine, petroleum spirit, naphtha; <b>lowers viscosity</b> for easy spreading and then <b>evaporates</b> (RRB-CBT2 Jun'25: the component that evaporates is the solvent).<br><b>R – 3: Drier</b> – litharge, lead, manganese or cobalt salts; a catalyst that <b>speeds up oxidation</b> of the drying oil.<br><b>S – 4: Extender (filler)</b> – chalk, gypsum, barytes, silica; inert – <b>adds bulk and cuts cost</b>.<br><b>Missing piece:</b> the <b>binder / vehicle</b> (linseed oil, alkyd, epoxy) forms the film and gives adhesion.<br><b>Traps:</b> (a) swaps pigment and solvent; (b) swaps solvent and drier; (c) swaps drier and extender."
+  },
+  "hi": {
+   "q": "पेंट के प्रत्येक घटक (सूची-I) का उसकी भूमिका (सूची-II) से मिलान करें:<br>P. पिगमेंट<br>Q. विलायक या थिनर<br>R. ड्रायर<br>S. एक्सटेंडर<br>1. रंग व अपारदर्शिता देता है<br>2. श्यानता घटाकर फिर वाष्पित हो जाता है<br>3. सुखाने वाले तेल का ऑक्सीकरण तेज़ करता है<br>4. मात्रा बढ़ाता व लागत घटाता है",
+   "o": [
+    "P-2  Q-1  R-3  S-4",
+    "P-1  Q-3  R-2  S-4",
+    "P-1  Q-2  R-4  S-3",
+    "P-1  Q-2  R-3  S-4"
+   ],
+   "e": "<b>P – 1: पिगमेंट</b> – महीन पाउडर जो <b>रंग व अपारदर्शिता</b> देता है; कुछ संक्षारण भी रोकते हैं (रेड लेड, ज़िंक क्रोमेट, ज़िंक फ़ॉस्फ़ेट)। सफ़ेद – TiO₂, लिथोपोन; नीला – प्रशियन ब्लू।<br><b>Q – 2: विलायक / थिनर</b> – तारपीन, पेट्रोलियम स्पिरिट, नैफ़्था; आसानी से फैलाने हेतु <b>श्यानता घटाता</b> और फिर <b>वाष्पित</b> होता है (RRB-CBT2 Jun'25: वाष्पित होने वाला घटक विलायक है)।<br><b>R – 3: ड्रायर</b> – लिथार्ज, लेड, मैंगनीज़ या कोबाल्ट लवण; उत्प्रेरक जो सुखाने वाले तेल का <b>ऑक्सीकरण तेज़</b> करता है।<br><b>S – 4: एक्सटेंडर (फ़िलर)</b> – चॉक, जिप्सम, बैराइट्स, सिलिका; निष्क्रिय – <b>मात्रा बढ़ाता व लागत घटाता</b> है।<br><b>छूटा भाग:</b> <b>बाइंडर / वाहक</b> (अलसी तेल, एल्किड, एपॉक्सी) फ़िल्म बनाता व आसंजन देता है।<br><b>चालें:</b> (a) पिगमेंट व विलायक उलटे; (b) विलायक व ड्रायर उलटे; (c) ड्रायर व एक्सटेंडर उलटे।"
+  }
+ },
+ {
+  "ans": 1,
+  "lv": "e",
+  "tag": {
+   "en": "Paint – binder",
+   "hi": "पेंट – बाइंडर"
+  },
+  "en": {
+   "q": "The paint component that forms the continuous film and makes it stick to the surface is the:",
+   "o": [
+    "pigment",
+    "binder",
+    "solvent",
+    "extender"
+   ],
+   "e": "The <b>binder</b> (film former, resin or vehicle) – drying oils such as linseed oil, or resins such as alkyd, epoxy, polyurethane and acrylic – is the part that turns into a <b>continuous solid film</b>, holds the pigment particles together and gives <b>adhesion</b> to the surface (Old Railway JE/SSE: binder / film former – adhesion).<br><b>Why not the others:</b> (a) pigment gives colour, opacity and sometimes corrosion protection, but it cannot form a film by itself; (c) the solvent only carries the paint and then evaporates – it leaves nothing behind; (d) the extender is an inert filler for bulk and cost.<br><b>HOOK:</b> Binder = Bond · Pigment = Paint colour · Solvent = Spreads, then goes."
+  },
+  "hi": {
+   "q": "पेंट का वह घटक जो सतत फ़िल्म बनाता है और उसे सतह से चिपकाता है:",
+   "o": [
+    "पिगमेंट",
+    "बाइंडर",
+    "विलायक",
+    "एक्सटेंडर"
+   ],
+   "e": "<b>बाइंडर</b> (फ़िल्म फ़ॉर्मर, रेज़िन या वाहक) – अलसी जैसे सुखाने वाले तेल, या एल्किड, एपॉक्सी, पॉलीयूरेथेन व एक्रिलिक जैसे रेज़िन – वह भाग है जो <b>सतत ठोस फ़िल्म</b> बनता है, पिगमेंट कणों को जोड़े रखता है और सतह से <b>आसंजन</b> देता है (पुराना रेलवे JE/SSE: बाइंडर / फ़िल्म फ़ॉर्मर – आसंजन)।<br><b>अन्य क्यों नहीं:</b> (a) पिगमेंट रंग, अपारदर्शिता व कभी-कभी संक्षारण सुरक्षा देता है, पर स्वयं फ़िल्म नहीं बना सकता; (c) विलायक केवल पेंट को ले जाता है और फिर वाष्पित हो जाता है – कुछ नहीं छोड़ता; (d) एक्सटेंडर मात्रा व लागत हेतु निष्क्रिय फ़िलर है।<br><b>याद रखें:</b> बाइंडर = जोड़ · पिगमेंट = रंग · विलायक = फैलाकर उड़ जाता है।"
+  }
+ },
+ {
+  "ans": 2,
+  "lv": "p",
+  "tag": {
+   "en": "Metal spraying – names",
+   "hi": "मेटल स्प्रेइंग – नाम"
+  },
+  "en": {
+   "q": "The wire process of metal spraying is also known as:",
+   "o": [
+    "powder metallizing",
+    "plasma coating",
+    "spray metallizing",
+    "electro-galvanizing"
+   ],
+   "e": "Metal spraying is often called <b>metallizing</b>. The <b>wire process</b> – wire melted in an oxy-acetylene flame and atomised by compressed air – is known as <b>spray metallizing</b> (notes Sec 11; Old Railway JE/SSE: wire process = spray metallizing).<br><b>Why not the others:</b> (a) <b>powder metallizing</b> is the powder process – metal or ceramic powder fed through the flame or plasma (Old Railway JE/SSE); (b) plasma coating uses powder melted in a plasma jet; (d) electro-galvanizing is zinc <b>electroplating</b> – no spraying at all.<br><b>Typical wire metals:</b> zinc, aluminium, steel, bronze."
+  },
+  "hi": {
+   "q": "मेटल स्प्रेइंग की वायर प्रक्रिया को और किस नाम से जाना जाता है?",
+   "o": [
+    "पाउडर मेटलाइज़िंग",
+    "प्लाज़्मा कोटिंग",
+    "स्प्रे मेटलाइज़िंग",
+    "इलेक्ट्रो-गैल्वनाइज़िंग"
+   ],
+   "e": "मेटल स्प्रेइंग को प्रायः <b>मेटलाइज़िंग</b> कहते हैं। <b>वायर प्रक्रिया</b> – ऑक्सी-एसिटिलीन ज्वाला में पिघला तार, संपीड़ित हवा से परमाणुकृत – <b>स्प्रे मेटलाइज़िंग</b> कहलाती है (नोट्स Sec 11; पुराना रेलवे JE/SSE: वायर प्रक्रिया = स्प्रे मेटलाइज़िंग)।<br><b>अन्य क्यों नहीं:</b> (a) <b>पाउडर मेटलाइज़िंग</b> पाउडर प्रक्रिया है – ज्वाला या प्लाज़्मा से धातु या सिरेमिक पाउडर (पुराना रेलवे JE/SSE); (b) प्लाज़्मा कोटिंग में पाउडर प्लाज़्मा जेट में पिघलता है; (d) इलेक्ट्रो-गैल्वनाइज़िंग जस्ते की <b>इलेक्ट्रोप्लेटिंग</b> है – स्प्रे बिल्कुल नहीं।<br><b>सामान्य तार धातुएँ:</b> जस्ता, एल्युमिनियम, स्टील, काँसा।"
+  }
+ },
+ {
+  "ans": 0,
+  "lv": "e",
+  "tag": {
+   "en": "Paint – vehicle",
+   "hi": "पेंट – वाहक"
+  },
+  "en": {
+   "q": "The most common drying oil, or vehicle, in oil paints is:",
+   "o": [
+    "linseed oil",
+    "kerosene",
+    "turpentine",
+    "lard oil"
+   ],
+   "e": "<b>Linseed oil</b> (from flax seed) is the most common <b>vehicle</b> or drying oil. It carries the pigment and, on exposure to air, <b>absorbs oxygen and hardens</b> into a tough, elastic film (notes Sec 12 – vehicle: linseed oil most common; dehydrated castor oil and fish oil also used).<br><b>Why not the others:</b> (b) kerosene does not dry to a film – it is a cleaning fluid and a lapping or machining fluid; (c) <b>turpentine</b> is the classic <b>solvent / thinner</b> – it evaporates, it does not form the film; (d) lard oil is a cutting-oil additive.<br><b>PYQ concept:</b> 'paint = oil + pigment' (Old Railway JE/SSE)."
+  },
+  "hi": {
+   "q": "ऑयल पेंट में सबसे सामान्य सुखाने वाला तेल, या वाहक, है:",
+   "o": [
+    "अलसी का तेल",
+    "केरोसिन",
+    "तारपीन",
+    "लार्ड तेल"
+   ],
+   "e": "<b>अलसी का तेल</b> (लिनसीड) सबसे सामान्य <b>वाहक</b> या सुखाने वाला तेल है। यह पिगमेंट को ले जाता है और हवा के संपर्क में <b>ऑक्सीजन सोखकर कठोर</b> होकर मज़बूत, लचीली फ़िल्म बनाता है (नोट्स Sec 12 – वाहक: अलसी तेल सबसे सामान्य; डीहाइड्रेटेड अरंडी तेल व मछली तेल भी)।<br><b>अन्य क्यों नहीं:</b> (b) केरोसिन सूखकर फ़िल्म नहीं बनाता – सफ़ाई द्रव व लैपिंग या मशीनिंग फ़्लूइड है; (c) <b>तारपीन</b> पारंपरिक <b>विलायक / थिनर</b> है – वाष्पित होता है, फ़िल्म नहीं बनाता; (d) लार्ड तेल कटिंग-ऑयल योजक है।<br><b>PYQ कॉन्सेप्ट:</b> 'पेंट = तेल + पिगमेंट' (पुराना रेलवे JE/SSE)।"
+  }
+ },
+ {
+  "ans": 3,
+  "lv": "p",
+  "tag": {
+   "en": "Paint – pigments",
+   "hi": "पेंट – पिगमेंट"
+  },
+  "en": {
+   "q": "Which pigment is used mainly for corrosion protection in steel primers?",
+   "o": [
+    "titanium dioxide",
+    "lithopone",
+    "Prussian blue",
+    "zinc chromate"
+   ],
+   "e": "<b>Corrosion-inhibiting pigments</b> slowly release ions that passivate the steel surface under the paint. Common ones: <b>zinc chromate</b> (yellow), <b>red lead</b>, and today mostly <b>zinc phosphate</b> (less toxic) (notes Sec 12; RRB-CBT2 Jun'25: zinc phosphate protects against corrosion).<br><b>Why not the others:</b> (a) <b>titanium dioxide</b> is the main <b>white</b> pigment – for colour and opacity; (b) <b>lithopone</b> is a cheaper white pigment / filler; (c) <b>Prussian blue</b> is a blue colouring pigment.<br><b>TRAP (notes):</b> lithopone, barium metaborate and limestone are fillers or white pigments – not the corrosion-protection answer.<br><b>Where used:</b> primers on steel structures, car bodies and aircraft (chromate primers on aluminium)."
+  },
+  "hi": {
+   "q": "स्टील प्राइमर में मुख्यतः संक्षारण सुरक्षा हेतु कौन-सा पिगमेंट प्रयुक्त होता है?",
+   "o": [
+    "टाइटेनियम डाइऑक्साइड",
+    "लिथोपोन",
+    "प्रशियन ब्लू",
+    "ज़िंक क्रोमेट"
+   ],
+   "e": "<b>संक्षारण-रोधी पिगमेंट</b> धीरे-धीरे आयन छोड़ते हैं जो पेंट के नीचे स्टील सतह को निष्क्रिय करते हैं। सामान्य: <b>ज़िंक क्रोमेट</b> (पीला), <b>रेड लेड</b>, और आजकल अधिकतर <b>ज़िंक फ़ॉस्फ़ेट</b> (कम विषैला) (नोट्स Sec 12; RRB-CBT2 Jun'25: ज़िंक फ़ॉस्फ़ेट संक्षारण से बचाता है)।<br><b>अन्य क्यों नहीं:</b> (a) <b>टाइटेनियम डाइऑक्साइड</b> मुख्य <b>सफ़ेद</b> पिगमेंट है – रंग व अपारदर्शिता हेतु; (b) <b>लिथोपोन</b> सस्ता सफ़ेद पिगमेंट / फ़िलर है; (c) <b>प्रशियन ब्लू</b> नीला रंग देने वाला पिगमेंट है।<br><b>चाल (नोट्स):</b> लिथोपोन, बेरियम मेटाबोरेट व चूना पत्थर फ़िलर या सफ़ेद पिगमेंट हैं – संक्षारण सुरक्षा का उत्तर नहीं।<br><b>कहाँ प्रयुक्त:</b> स्टील संरचनाओं, कार बॉडी व विमानों के प्राइमर (एल्युमिनियम पर क्रोमेट प्राइमर)।"
+  }
+ },
+ {
+  "ans": 3,
+  "lv": "p",
+  "tag": {
+   "en": "Paint – additives",
+   "hi": "पेंट – योजक"
+  },
+  "en": {
+   "q": "Plasticisers are added to a paint mainly to:",
+   "o": [
+    "speed up drying of the oil",
+    "add colour and opacity",
+    "raise the viscosity for brushing",
+    "keep the film flexible"
+   ],
+   "e": "<b>Plasticisers</b> keep the dried paint film <b>flexible</b>, so it can bend and expand with the surface without cracking or flaking – important on sheet metal, wood that swells and shrinks, and parts that flex (notes Sec 12 – additives: plasticisers → flexibility).<br><b>Other additives (notes):</b> <b>driers</b> – speed up oil oxidation; <b>colloidal stabilisers</b> – keep the pigment dispersed and stable (RRB-CBT2 Apr'25-II); <b>cure additives</b> – catalysts that speed the cure reaction (RRB-CBT2 Apr'25-I); <b>UV stabilisers</b> – outdoor durability.<br><b>Why not the others:</b> (a) that is the drier; (b) that is the pigment; (c) viscosity is <b>lowered</b> by the solvent/thinner for easy brushing."
+  },
+  "hi": {
+   "q": "पेंट में प्लास्टिसाइज़र मुख्यतः किस हेतु मिलाए जाते हैं?",
+   "o": [
+    "तेल का सूखना तेज़ करने",
+    "रंग व अपारदर्शिता देने",
+    "ब्रश हेतु श्यानता बढ़ाने",
+    "फ़िल्म को लचीला रखने"
+   ],
+   "e": "<b>प्लास्टिसाइज़र</b> सूखी पेंट फ़िल्म को <b>लचीला</b> रखते हैं, ताकि वह सतह के साथ मुड़ और फैल सके, बिना चटके या उखड़े – शीट धातु, फूलने-सिकुड़ने वाली लकड़ी और मुड़ने वाले पुर्ज़ों पर महत्वपूर्ण (नोट्स Sec 12 – योजक: प्लास्टिसाइज़र → लचीलापन)।<br><b>अन्य योजक (नोट्स):</b> <b>ड्रायर</b> – तेल का ऑक्सीकरण तेज़; <b>कोलॉइडल स्टेबलाइज़र</b> – पिगमेंट को फैला व स्थिर रखते हैं (RRB-CBT2 Apr'25-II); <b>क्योर योजक</b> – क्योर क्रिया तेज़ करने वाले उत्प्रेरक (RRB-CBT2 Apr'25-I); <b>UV स्टेबलाइज़र</b> – बाहरी टिकाऊपन।<br><b>अन्य क्यों नहीं:</b> (a) यह ड्रायर है; (b) यह पिगमेंट है; (c) आसानी से ब्रश हेतु विलायक/थिनर श्यानता <b>घटाता</b> है।"
+  }
+ },
+ {
+  "ans": 3,
+  "lv": "h",
+  "tag": {
+   "en": "Drying of paints · assertion–reason",
+   "hi": "पेंट का सूखना · कथन–कारण"
+  },
+  "en": {
+   "q": "Assertion (A): Oil-base paints dry faster than lacquers.<br>Reason (R): Lacquers harden mainly by evaporation of their solvent.",
+   "o": [
+    "Both A and R are true and R explains A",
+    "Both are true but R does not explain A",
+    "A is true but R is false",
+    "A is false but R is true"
+   ],
+   "e": "<b>R is true:</b> a <b>lacquer</b> is a resin (nitrocellulose or acrylic) dissolved in a volatile solvent – it hardens as soon as the solvent <b>evaporates</b>, so it dries <b>very fast</b> (notes Sec 12; Old Railway JE/SSE).<br><b>A is false:</b> an <b>oil-base paint</b> dries by <b>oxidation</b> of its drying oil with oxygen from the air – a slow chemical change taking hours to a day. So oil paints dry <b>slower</b>, not faster, than lacquers.<br><b>So the answer is (d)</b>.<br><b>Drying mechanisms (notes):</b> evaporation (lacquers), oxidation (oil paints, alkyds), polymerization (epoxy, polyurethane – chemical cure).<br><b>Exam tip:</b> if A is false, options (a), (b) and (c) are all ruled out."
+  },
+  "hi": {
+   "q": "कथन (A): ऑयल-बेस पेंट लैकर से तेज़ सूखते हैं।<br>कारण (R): लैकर मुख्यतः अपने विलायक के वाष्पन से कठोर होते हैं।",
+   "o": [
+    "A व R दोनों सत्य और R से A की व्याख्या होती है",
+    "दोनों सत्य पर R से A की व्याख्या नहीं होती",
+    "A सत्य है पर R असत्य है",
+    "A असत्य है पर R सत्य है"
+   ],
+   "e": "<b>R सत्य:</b> <b>लैकर</b> वाष्पशील विलायक में घुला रेज़िन (नाइट्रोसेल्युलोज़ या एक्रिलिक) है – विलायक <b>वाष्पित</b> होते ही कठोर हो जाता है, अतः <b>बहुत तेज़</b> सूखता है (नोट्स Sec 12; पुराना रेलवे JE/SSE)।<br><b>A असत्य:</b> <b>ऑयल-बेस पेंट</b> अपने सुखाने वाले तेल के हवा की ऑक्सीजन से <b>ऑक्सीकरण</b> द्वारा सूखता है – घंटों से एक दिन तक चलने वाला धीमा रासायनिक परिवर्तन। अतः ऑयल पेंट लैकर से तेज़ नहीं, <b>धीमे</b> सूखते हैं।<br><b>अतः उत्तर (d)</b>।<br><b>सूखने की क्रियाविधियाँ (नोट्स):</b> वाष्पन (लैकर), ऑक्सीकरण (ऑयल पेंट, एल्किड), बहुलकीकरण (एपॉक्सी, पॉलीयूरेथेन – रासायनिक क्योर)।<br><b>परीक्षा सुझाव:</b> A असत्य हो तो (a), (b) व (c) सभी हट जाते हैं।"
+  }
+ },
+ {
+  "ans": 2,
+  "lv": "p",
+  "tag": {
+   "en": "Vitreous enamel",
+   "hi": "विट्रियस एनामेल"
+  },
+  "en": {
+   "q": "Vitreous enamel on bath-tubs and cookware is:",
+   "o": [
+    "a lacquer film dried in open air",
+    "a flexible rubber-based coating",
+    "glass fused on metal by firing",
+    "an electroplated metal layer"
+   ],
+   "e": "<b>Vitreous (porcelain) enamel</b> is a <b>glass composition</b> (frit) applied as a powder or slip to steel or cast iron and <b>fired at about 750–850 °C</b>, so that it fuses into a hard, glossy, glass-like layer bonded to the metal (notes Sec 12: vitreous enamel = glass composition fused on metal – Old Railway JE/SSE).<br>It is hard, scratch- and heat-resistant, hygienic, easy to clean and does not fade – used for bath-tubs, sinks, cookware, cooker panels, signboards and chemical vessels.<br><b>Why not the others:</b> (a) lacquer is an organic film dried by solvent evaporation; (b) rubber-base coatings are flexible organic coats; (d) electroplating deposits a metal, not glass.<br><b>Note:</b> enamel <b>paint</b> = paint + varnish, giving a hard glossy organic film – a different thing."
+  },
+  "hi": {
+   "q": "बाथ-टब और कुकवेयर पर विट्रियस एनामेल है:",
+   "o": [
+    "खुली हवा में सूखी लैकर फ़िल्म",
+    "लचीली रबर-आधारित कोटिंग",
+    "पकाकर धातु पर जोड़ा काँच",
+    "इलेक्ट्रोप्लेटेड धातु परत"
+   ],
+   "e": "<b>विट्रियस (पोर्सिलेन) एनामेल</b> एक <b>काँच संरचना</b> (फ़्रिट) है जिसे पाउडर या स्लिप के रूप में स्टील या कास्ट आयरन पर लगाकर <b>लगभग 750–850 °C पर पकाया</b> जाता है, ताकि यह पिघलकर धातु से जुड़ी कठोर, चमकदार, काँच-जैसी परत बने (नोट्स Sec 12: विट्रियस एनामेल = धातु पर पिघलाई काँच संरचना – पुराना रेलवे JE/SSE)।<br>यह कठोर, खरोंच- व ऊष्मा-रोधी, स्वच्छ, आसानी से साफ़ होने वाली व फीकी न पड़ने वाली है – बाथ-टब, सिंक, कुकवेयर, कुकर पैनल, साइनबोर्ड व रासायनिक पात्रों हेतु।<br><b>अन्य क्यों नहीं:</b> (a) लैकर विलायक के वाष्पन से सूखी कार्बनिक फ़िल्म है; (b) रबर-बेस कोटिंग लचीली कार्बनिक परत है; (d) इलेक्ट्रोप्लेटिंग धातु जमाती है, काँच नहीं।<br><b>नोट:</b> एनामेल <b>पेंट</b> = पेंट + वार्निश, कठोर चमकदार कार्बनिक फ़िल्म – अलग चीज़।"
+  }
+ },
+ {
+  "ans": 1,
+  "lv": "p",
+  "tag": {
+   "en": "Varnish",
+   "hi": "वार्निश"
+  },
+  "en": {
+   "q": "A varnish differs from a paint mainly because it:",
+   "o": [
+    "dries only when heated in an oven",
+    "has little pigment so the film is clear",
+    "contains no binder or resin at all",
+    "can be applied only by spray gun"
+   ],
+   "e": "A <b>varnish</b> is a solution of <b>resin in oil</b> (oil varnish) or of resin or lac in a volatile solvent (spirit varnish, e.g. <b>shellac in alcohol</b>). It contains <b>little or no pigment</b>, so it dries to a <b>transparent, glossy film</b> that protects the surface while letting the grain or colour show through – wood furniture, floors, electrical insulation (notes Sec 12: varnish – resin + oil; transparent film, little or no pigment – Old Railway JE/SSE).<br><b>Why not the others:</b> (a) varnishes dry in air by oxidation or evaporation – no heating needed; (c) the resin <b>is</b> the binder – a varnish is almost all binder; (d) varnish is usually brushed.<br><b>Linked:</b> enamel paint = paint + varnish (glossy, hard)."
+  },
+  "hi": {
+   "q": "वार्निश पेंट से मुख्यतः इसलिए भिन्न है क्योंकि यह:",
+   "o": [
+    "केवल ओवन में गर्म करने पर सूखता है",
+    "में पिगमेंट कम अतः फ़िल्म पारदर्शी",
+    "में बाइंडर या रेज़िन बिल्कुल नहीं होता",
+    "केवल स्प्रे गन से ही लगाया जाता है"
+   ],
+   "e": "<b>वार्निश</b> <b>तेल में रेज़िन</b> (ऑयल वार्निश) या वाष्पशील विलायक में रेज़िन या लाख का घोल (स्पिरिट वार्निश, जैसे <b>अल्कोहल में शेलैक</b>) है। इसमें <b>बहुत कम या कोई पिगमेंट नहीं</b> होता, अतः यह <b>पारदर्शी, चमकदार फ़िल्म</b> में सूखता है जो सतह की रक्षा करते हुए लकड़ी के रेशे या रंग को दिखने देती है – लकड़ी का फ़र्नीचर, फ़र्श, विद्युत इन्सुलेशन (नोट्स Sec 12: वार्निश – रेज़िन + तेल; पारदर्शी फ़िल्म, बहुत कम या कोई पिगमेंट नहीं – पुराना रेलवे JE/SSE)।<br><b>अन्य क्यों नहीं:</b> (a) वार्निश हवा में ऑक्सीकरण या वाष्पन से सूखते हैं – गर्म करने की ज़रूरत नहीं; (c) रेज़िन <b>ही</b> बाइंडर है – वार्निश लगभग पूरा बाइंडर है; (d) वार्निश प्रायः ब्रश से लगता है।<br><b>संबंधित:</b> एनामेल पेंट = पेंट + वार्निश (चमकदार, कठोर)।"
+  }
+ },
+ {
+  "ans": 3,
+  "lv": "p",
+  "tag": {
+   "en": "Bituminous paint · scenario",
+   "hi": "बिटुमिनस पेंट · परिस्थिति"
+  },
+  "en": {
+   "q": "Buried water pipes and the insides of steel water tanks need a cheap, waterproof coat that resists acids and alkalis. The coating used is:",
+   "o": [
+    "lacquer",
+    "emulsion paint",
+    "varnish",
+    "bituminous paint"
+   ],
+   "e": "<b>Bituminous paint</b> – bitumen or coal tar dissolved in mineral spirit or naphtha – forms a thick, black, <b>waterproof and vapour-proof</b> film that <b>resists acids and alkalis</b> and is cheap (notes Sec 12; Old Railway JE/SSE).<br><b>Uses:</b> water structures, tanks, buried pipes, underground steel, ironwork exposed to damp – where colour and sunlight resistance do not matter.<br><b>Why not the others:</b> (a) lacquer is a thin, fast-drying decorative film for cars and furniture; (b) emulsion paint is water-based and washable – for walls, not for immersion; (c) varnish is a clear film for wood.<br><b>Limit:</b> bitumen softens in heat and degrades in strong sunlight."
+  },
+  "hi": {
+   "q": "ज़मीन में दबे पानी के पाइप और स्टील पानी टंकियों के अंदर सस्ती, जलरोधी परत चाहिए जो अम्ल व क्षार का प्रतिरोध करे। प्रयुक्त कोटिंग है:",
+   "o": [
+    "लैकर",
+    "इमल्शन पेंट",
+    "वार्निश",
+    "बिटुमिनस पेंट"
+   ],
+   "e": "<b>बिटुमिनस पेंट</b> – खनिज स्पिरिट या नैफ़्था में घुला बिटुमेन या कोलतार – मोटी, काली, <b>जलरोधी व वाष्परोधी</b> फ़िल्म बनाता है जो <b>अम्ल व क्षार का प्रतिरोध</b> करती है और सस्ती है (नोट्स Sec 12; पुराना रेलवे JE/SSE)।<br><b>उपयोग:</b> जल संरचनाएँ, टंकियाँ, दबे पाइप, भूमिगत स्टील, नमी में लोहे का काम – जहाँ रंग व धूप-प्रतिरोध मायने नहीं रखते।<br><b>अन्य क्यों नहीं:</b> (a) लैकर कार व फ़र्नीचर हेतु पतली, तेज़ सूखने वाली सजावटी फ़िल्म है; (b) इमल्शन पेंट पानी-आधारित व धुलने योग्य है – दीवारों हेतु, डूबे रहने हेतु नहीं; (c) वार्निश लकड़ी हेतु पारदर्शी फ़िल्म है।<br><b>सीमा:</b> बिटुमेन गर्मी में नरम होता है और तेज़ धूप में बिगड़ता है।"
+  }
+ },
+ {
+  "ans": 1,
+  "lv": "h",
+  "tag": {
+   "en": "Rubber-base coating · scenario",
+   "hi": "रबर-बेस कोटिंग · परिस्थिति"
+  },
+  "en": {
+   "q": "Pipework in a chemical plant vibrates constantly, and brittle coats keep cracking. The most suitable coating is:",
+   "o": [
+    "vitreous enamel",
+    "chlorinated rubber coating",
+    "nitrocellulose lacquer",
+    "oil-base paint"
+   ],
+   "e": "<b>Rubber-base coatings</b> – <b>chlorinated rubber, neoprene</b>, also EPDM, butyl, Hypalon – stay <b>flexible</b>, so they do not crack under vibration, flexing or thermal movement, and they have good <b>chemical resistance</b> (notes Sec 12: rubber-base – flexible, no cracking under vibration, chemical resistant – RRB-CBT2 Jul'26).<br><b>Uses:</b> industrial steel pipes, chemical plants, tank linings, marine structures.<br><b>Why not the others:</b> (a) vitreous enamel is glass – rigid and brittle, it would chip under vibration; (c) nitrocellulose lacquer is a thin, brittle decorative film with poor chemical resistance; (d) oil-base paint becomes hard and brittle as it ages and has limited chemical resistance."
+  },
+  "hi": {
+   "q": "एक रासायनिक संयंत्र की पाइपलाइन लगातार कंपन करती है, और भंगुर परतें बार-बार चटकती हैं। सबसे उपयुक्त कोटिंग है:",
+   "o": [
+    "विट्रियस एनामेल",
+    "क्लोरीनेटेड रबर कोटिंग",
+    "नाइट्रोसेल्युलोज़ लैकर",
+    "ऑयल-बेस पेंट"
+   ],
+   "e": "<b>रबर-बेस कोटिंग</b> – <b>क्लोरीनेटेड रबर, नियोप्रीन</b>, साथ ही EPDM, ब्यूटाइल, हाइपालोन – <b>लचीली</b> रहती हैं, अतः कंपन, मुड़ने या तापीय गति से नहीं चटकतीं, और इनका <b>रासायनिक प्रतिरोध</b> अच्छा है (नोट्स Sec 12: रबर-बेस – लचीली, कंपन में नहीं चटकती, रसायन-रोधी – RRB-CBT2 Jul'26)।<br><b>उपयोग:</b> औद्योगिक स्टील पाइप, रासायनिक संयंत्र, टैंक लाइनिंग, समुद्री संरचनाएँ।<br><b>अन्य क्यों नहीं:</b> (a) विट्रियस एनामेल काँच है – दृढ़ व भंगुर, कंपन में टूटेगा; (c) नाइट्रोसेल्युलोज़ लैकर पतली, भंगुर सजावटी फ़िल्म है, रासायनिक प्रतिरोध कम; (d) ऑयल-बेस पेंट पुराना होकर कठोर व भंगुर होता है, रासायनिक प्रतिरोध सीमित।"
+  }
+ },
+ {
+  "ans": 2,
+  "lv": "p",
+  "tag": {
+   "en": "Epoxy coatings",
+   "hi": "एपॉक्सी कोटिंग"
+  },
+  "en": {
+   "q": "Epoxy coatings are excellent for tanks and floors but less suited as outdoor top coats because they:",
+   "o": [
+    "do not stick well to steel",
+    "dry far too slowly in air",
+    "chalk and fade in sunlight",
+    "dissolve slowly in rainwater"
+   ],
+   "e": "<b>Epoxy</b> coatings cure by chemical reaction (resin + hardener) into a tough film with <b>excellent adhesion and chemical resistance</b> – ideal for tank linings, floors, pipes and primers (notes Sec 12: epoxy – excellent adhesion and chemical resistance; poor in sunlight).<br>But ultraviolet light in <b>sunlight</b> attacks the epoxy film: the surface <b>breaks down into a powdery 'chalk'</b>, loses gloss and fades. So outdoors an epoxy primer or intermediate coat is usually covered by a <b>polyurethane top coat</b>, which is UV- and weather-resistant.<br><b>Why not the others:</b> (a) adhesion is epoxy's strongest point; (b) curing takes hours, which is normal; (d) cured epoxy is water-resistant.<br><b>PYQ concept:</b> outdoor steel structure → coating with strong adhesion and high UV resistance (RRB-CBT2 Jul'26)."
+  },
+  "hi": {
+   "q": "एपॉक्सी कोटिंग टंकियों व फ़र्श हेतु उत्कृष्ट हैं, पर बाहरी टॉप कोट हेतु कम उपयुक्त हैं, क्योंकि वे:",
+   "o": [
+    "स्टील से अच्छी तरह नहीं चिपकतीं",
+    "बहुत ही धीरे सूखती हैं",
+    "धूप में टूटकर चॉकी हो जाती हैं",
+    "पानी में धीरे-धीरे घुल जाती हैं"
+   ],
+   "e": "<b>एपॉक्सी</b> कोटिंग रासायनिक क्रिया (रेज़िन + हार्डनर) से क्योर होकर <b>उत्कृष्ट आसंजन व रासायनिक प्रतिरोध</b> वाली मज़बूत फ़िल्म बनाती हैं – टैंक लाइनिंग, फ़र्श, पाइप व प्राइमर हेतु आदर्श (नोट्स Sec 12: एपॉक्सी – उत्कृष्ट आसंजन व रासायनिक प्रतिरोध; धूप में खराब)।<br>पर <b>धूप</b> का पराबैंगनी प्रकाश एपॉक्सी फ़िल्म पर हमला करता है: सतह <b>टूटकर पाउडर जैसी 'चॉक'</b> बनती है, चमक खोती व फीकी पड़ती है। अतः बाहर एपॉक्सी प्राइमर या मध्य परत के ऊपर प्रायः UV- व मौसम-रोधी <b>पॉलीयूरेथेन टॉप कोट</b> लगाया जाता है।<br><b>अन्य क्यों नहीं:</b> (a) आसंजन एपॉक्सी की सबसे बड़ी ताकत है; (b) क्योर में घंटे लगते हैं, जो सामान्य है; (d) क्योर एपॉक्सी जल-रोधी है।<br><b>PYQ कॉन्सेप्ट:</b> बाहरी स्टील संरचना → मज़बूत आसंजन व उच्च UV प्रतिरोध वाली कोटिंग (RRB-CBT2 Jul'26)।"
+  }
+ },
+ {
+  "ans": 0,
+  "lv": "p",
+  "tag": {
+   "en": "Modern organic coatings · match",
+   "hi": "आधुनिक कार्बनिक कोटिंग · मिलान"
+  },
+  "en": {
+   "q": "Match each coating (List-I) with its typical property or use (List-II):<br>P. Epoxy<br>Q. Polyurethane<br>R. Alkyd<br>S. Emulsion paint<br>1. cheap, decorative, cures with air<br>2. water-based, quick-drying, washable<br>3. chemical-resistant tank lining<br>4. weather- and abrasion-resistant top coat",
+   "o": [
+    "P-3  Q-4  R-1  S-2",
+    "P-4  Q-3  R-1  S-2",
+    "P-3  Q-4  R-2  S-1",
+    "P-1  Q-4  R-3  S-2"
+   ],
+   "e": "<b>P – 3: Epoxy</b> – excellent adhesion and <b>chemical resistance</b> – tank linings, floors, primers; poor in sunlight.<br><b>Q – 4: Polyurethane</b> – <b>abrasion-, chemical- and weather-resistant</b> – the usual outdoor <b>top coat</b> (also primer or intermediate coat).<br><b>R – 1: Alkyd</b> – <b>cheap, decorative</b>; oil-modified resin that cures slowly with oxygen from the air – general enamel paints.<br><b>S – 2: Emulsion paint</b> – PVA or acrylic dispersed in <b>water</b> – quick-drying, low odour, <b>washable</b> – walls and ceilings (notes Sec 12 – modern organic coatings).<br><b>Traps:</b> (b) swaps epoxy and polyurethane – the most common confusion (epoxy = chemicals indoors, PU = weather outdoors); (c) swaps alkyd and emulsion; (d) swaps epoxy and alkyd."
+  },
+  "hi": {
+   "q": "प्रत्येक कोटिंग (सूची-I) का उसके सामान्य गुण या उपयोग (सूची-II) से मिलान करें:<br>P. एपॉक्सी<br>Q. पॉलीयूरेथेन<br>R. एल्किड<br>S. इमल्शन पेंट<br>1. सस्ता, सजावटी, हवा से क्योर<br>2. पानी-आधारित, जल्दी सूखने वाला, धुलने योग्य<br>3. रसायन-रोधी टैंक लाइनिंग<br>4. मौसम- व घर्षण-रोधी टॉप कोट",
+   "o": [
+    "P-3  Q-4  R-1  S-2",
+    "P-4  Q-3  R-1  S-2",
+    "P-3  Q-4  R-2  S-1",
+    "P-1  Q-4  R-3  S-2"
+   ],
+   "e": "<b>P – 3: एपॉक्सी</b> – उत्कृष्ट आसंजन व <b>रासायनिक प्रतिरोध</b> – टैंक लाइनिंग, फ़र्श, प्राइमर; धूप में खराब।<br><b>Q – 4: पॉलीयूरेथेन</b> – <b>घर्षण-, रसायन- व मौसम-रोधी</b> – सामान्य बाहरी <b>टॉप कोट</b> (प्राइमर या मध्य परत भी)।<br><b>R – 1: एल्किड</b> – <b>सस्ता, सजावटी</b>; तेल-संशोधित रेज़िन जो हवा की ऑक्सीजन से धीरे क्योर होता है – सामान्य एनामेल पेंट।<br><b>S – 2: इमल्शन पेंट</b> – <b>पानी</b> में बिखरा PVA या एक्रिलिक – जल्दी सूखने वाला, कम गंध, <b>धुलने योग्य</b> – दीवार व छत (नोट्स Sec 12 – आधुनिक कार्बनिक कोटिंग)।<br><b>चालें:</b> (b) एपॉक्सी व पॉलीयूरेथेन उलटे – सबसे आम भ्रम (एपॉक्सी = अंदर रसायन, PU = बाहर मौसम); (c) एल्किड व इमल्शन उलटे; (d) एपॉक्सी व एल्किड उलटे।"
+  }
+ },
+ {
+  "ans": 3,
+  "lv": "p",
+  "tag": {
+   "en": "Paint system sequence",
+   "hi": "पेंट प्रणाली क्रम"
+  },
+  "en": {
+   "q": "The correct sequence of a paint system on steel is:",
+   "o": [
+    "top coat → primer → phosphate",
+    "primer → phosphate → top coat",
+    "phosphate → top coat → primer",
+    "phosphate → primer → top coat"
+   ],
+   "e": "A typical protective system on steel (notes Sec 12): <b>surface preparation</b> (cleaning, blasting or pickling) → <b>phosphate treatment</b> – a conversion coat that gives a rust-resisting, paint-holding base (Set 5) → <b>primer</b> – carries corrosion-inhibiting pigment such as zinc phosphate and grips the base → <b>intermediate coat</b> (build) → <b>top coat</b> – colour, gloss and weather/UV resistance.<br>Where there is a metallic coat (e.g. galvanizing), it comes first: metallic coat → phosphate → primer → top coat.<br><b>Why not the others:</b> (a) is completely reversed; (b) puts primer before phosphating – phosphate must be on the bare metal; (c) puts the top coat under the primer – the primer must touch the base.<br><b>Example:</b> car bodies – phosphate (bonderizing) → electro-coat primer → base coat → clear coat."
+  },
+  "hi": {
+   "q": "स्टील पर पेंट प्रणाली का सही क्रम है:",
+   "o": [
+    "टॉप कोट → प्राइमर → फ़ॉस्फ़ेट",
+    "प्राइमर → फ़ॉस्फ़ेट → टॉप कोट",
+    "फ़ॉस्फ़ेट → टॉप कोट → प्राइमर",
+    "फ़ॉस्फ़ेट → प्राइमर → टॉप कोट"
+   ],
+   "e": "स्टील पर सामान्य सुरक्षात्मक प्रणाली (नोट्स Sec 12): <b>सतह तैयारी</b> (सफ़ाई, ब्लास्टिंग या पिकलिंग) → <b>फ़ॉस्फ़ेट उपचार</b> – जंग-रोधी, पेंट पकड़ने वाला रूपांतरण आधार (सेट 5) → <b>प्राइमर</b> – ज़िंक फ़ॉस्फ़ेट जैसे संक्षारण-रोधी पिगमेंट सहित, आधार को पकड़ता है → <b>मध्य परत</b> (मोटाई) → <b>टॉप कोट</b> – रंग, चमक व मौसम/UV प्रतिरोध।<br>जहाँ धात्विक परत (जैसे गैल्वनाइज़िंग) हो, वह पहले: धात्विक परत → फ़ॉस्फ़ेट → प्राइमर → टॉप कोट।<br><b>अन्य क्यों नहीं:</b> (a) पूरी तरह उल्टा; (b) फ़ॉस्फ़ेटिंग से पहले प्राइमर – फ़ॉस्फ़ेट खुली धातु पर होना चाहिए; (c) टॉप कोट प्राइमर के नीचे – प्राइमर को आधार को छूना चाहिए।<br><b>उदाहरण:</b> कार बॉडी – फ़ॉस्फ़ेट (बॉन्डराइज़िंग) → इलेक्ट्रो-कोट प्राइमर → बेस कोट → क्लियर कोट।"
+  }
+ },
+ {
+  "ans": 0,
+  "lv": "e",
+  "tag": {
+   "en": "Drying mechanisms",
+   "hi": "सूखने की क्रियाविधियाँ"
+  },
+  "en": {
+   "q": "Which of these is NOT a way in which paints dry or cure?",
+   "o": [
+    "sublimation",
+    "evaporation",
+    "oxidation",
+    "polymerization"
+   ],
+   "e": "Paints dry or cure by three mechanisms (notes Sec 12; Old Railway JE/SSE):<br>• <b>Evaporation</b> – the solvent leaves and the resin film remains – lacquers, shellac.<br>• <b>Oxidation</b> – the drying oil absorbs oxygen and hardens – oil paints, alkyds.<br>• <b>Polymerization</b> – a chemical reaction links resin molecules – epoxy, polyurethane (two-pack, baked or catalysed coats).<br><b>Sublimation</b> – a solid turning directly into vapour – has nothing to do with paint drying.<br><b>Linked:</b> driers speed up oxidation; cure additives (catalysts) speed up polymerization (RRB-CBT2 Apr'25-I)."
+  },
+  "hi": {
+   "q": "इनमें से कौन-सा पेंट के सूखने या क्योर होने का तरीका नहीं है?",
+   "o": [
+    "ऊर्ध्वपातन",
+    "वाष्पन",
+    "ऑक्सीकरण",
+    "बहुलकीकरण"
+   ],
+   "e": "पेंट तीन क्रियाविधियों से सूखते या क्योर होते हैं (नोट्स Sec 12; पुराना रेलवे JE/SSE):<br>• <b>वाष्पन</b> – विलायक उड़ता है और रेज़िन फ़िल्म रहती है – लैकर, शेलैक।<br>• <b>ऑक्सीकरण</b> – सुखाने वाला तेल ऑक्सीजन सोखकर कठोर होता है – ऑयल पेंट, एल्किड।<br>• <b>बहुलकीकरण</b> – रासायनिक क्रिया से रेज़िन अणु जुड़ते हैं – एपॉक्सी, पॉलीयूरेथेन (दो-भाग, बेक्ड या उत्प्रेरित परतें)।<br><b>ऊर्ध्वपातन</b> – ठोस का सीधे वाष्प बनना – पेंट सूखने से इसका कोई संबंध नहीं।<br><b>संबंधित:</b> ड्रायर ऑक्सीकरण तेज़ करते हैं; क्योर योजक (उत्प्रेरक) बहुलकीकरण तेज़ करते हैं (RRB-CBT2 Apr'25-I)।"
+  }
+ },
+ {
+  "ans": 0,
+  "lv": "p",
+  "tag": {
+   "en": "Organic coatings – protection",
+   "hi": "कार्बनिक कोटिंग – सुरक्षा"
+  },
+  "en": {
+   "q": "Paints protect steel against corrosion mainly by:",
+   "o": [
+    "blocking moisture and oxygen",
+    "corroding in place of the steel",
+    "hardening the surface of the steel",
+    "making the steel act as the anode"
+   ],
+   "e": "Rusting needs <b>moisture and oxygen</b> to reach the steel. A continuous, well-bonded paint film acts as a <b>barrier</b>, keeping them (and salts and gases) away from the metal (notes Sec 12: organic coatings = barrier against corrosion and oxidation – Old Railway JE/SSE). Inhibiting pigments in the primer add a second line of defence at any pinhole.<br><b>Why not the others:</b> (b) corroding in place of the steel is <b>sacrificial</b> protection by zinc (galvanizing, zinc-rich paints are the exception); (c) paint does not change the steel's hardness; (d) making the steel the anode would make it corrode <b>faster</b> – protection aims to make steel the cathode.<br><b>So:</b> film continuity matters most – a scratch or holiday in the paint is where rust starts."
+  },
+  "hi": {
+   "q": "पेंट स्टील को संक्षारण से मुख्यतः किस प्रकार बचाते हैं?",
+   "o": [
+    "नमी व ऑक्सीजन के लिए अवरोध बनकर",
+    "स्टील की जगह स्वयं संक्षारित होकर",
+    "स्टील की सतह कठोर करके",
+    "स्टील को एनोड बनाकर"
+   ],
+   "e": "जंग लगने हेतु <b>नमी व ऑक्सीजन</b> का स्टील तक पहुँचना ज़रूरी है। सतत, अच्छी तरह जुड़ी पेंट फ़िल्म <b>अवरोध</b> बनकर इन्हें (और लवण व गैसों को) धातु से दूर रखती है (नोट्स Sec 12: कार्बनिक कोटिंग = संक्षारण व ऑक्सीकरण के विरुद्ध अवरोध – पुराना रेलवे JE/SSE)। प्राइमर के अवरोधक पिगमेंट किसी भी पिनहोल पर दूसरी सुरक्षा देते हैं।<br><b>अन्य क्यों नहीं:</b> (b) स्टील की जगह संक्षारित होना जस्ते की <b>बलिदानी</b> सुरक्षा है (गैल्वनाइज़िंग; ज़िंक-रिच पेंट अपवाद हैं); (c) पेंट स्टील की कठोरता नहीं बदलता; (d) स्टील को एनोड बनाना उसे <b>तेज़ी से</b> संक्षारित करेगा – सुरक्षा का लक्ष्य स्टील को कैथोड बनाना है।<br><b>अतः:</b> फ़िल्म की निरंतरता सबसे ज़रूरी – पेंट में खरोंच या छूटा स्थान ही जंग की शुरुआत है।"
+  }
+ },
+ {
+  "ans": 2,
+  "lv": "p",
+  "tag": {
+   "en": "Powder coating",
+   "hi": "पाउडर कोटिंग"
+  },
+  "en": {
+   "q": "In electrostatic powder coating, the dry powder sticks to the job because:",
+   "o": [
+    "the job is first coated with glue",
+    "the powder is wetted by a solvent",
+    "charged powder is drawn to the earthed job",
+    "the powder is melted in a gas flame"
+   ],
+   "e": "In <b>electrostatic powder coating</b> a dry resin powder (epoxy, polyester, polyurethane) is sprayed from a gun that gives the particles an <b>electric charge</b>. The job is <b>earthed</b>, so the charged particles are <b>attracted</b> to it and cling evenly – even around edges ('wrap-around'). The coated job is then <b>baked</b> (about 160–200 °C), where the powder melts, flows and cures into a tough film (notes Sec 12 – application: electrostatic and powder coating).<br>Advantages: no solvent (no VOC), little waste – overspray is collected and reused, thick tough coats in one pass.<br><b>Why not the others:</b> (a) no glue is used; (b) powder coating is solvent-free; (d) the powder is melted in an <b>oven after</b> application – melting it in a flame is flame spraying."
+  },
+  "hi": {
+   "q": "इलेक्ट्रोस्टैटिक पाउडर कोटिंग में सूखा पाउडर जॉब पर इसलिए चिपकता है क्योंकि:",
+   "o": [
+    "जॉब पर पहले गोंद लगाया जाता है",
+    "पाउडर विलायक से गीला किया जाता है",
+    "आवेशित पाउडर अर्थ जॉब की ओर खिंचता",
+    "पाउडर गैस ज्वाला में पिघलाया जाता है"
+   ],
+   "e": "<b>इलेक्ट्रोस्टैटिक पाउडर कोटिंग</b> में सूखा रेज़िन पाउडर (एपॉक्सी, पॉलिएस्टर, पॉलीयूरेथेन) ऐसी गन से स्प्रे होता है जो कणों को <b>विद्युत आवेश</b> देती है। जॉब <b>अर्थ</b> किया होता है, अतः आवेशित कण उसकी ओर <b>आकर्षित</b> होकर समान रूप से चिपकते हैं – किनारों के चारों ओर भी ('रैप-अराउंड')। फिर लेपित जॉब को <b>बेक</b> (लगभग 160–200 °C) किया जाता है, जहाँ पाउडर पिघलकर बहता व क्योर होकर मज़बूत फ़िल्म बनता है (नोट्स Sec 12 – प्रयोग: इलेक्ट्रोस्टैटिक व पाउडर कोटिंग)।<br>लाभ: विलायक नहीं (VOC नहीं), कम बर्बादी – अतिरिक्त स्प्रे एकत्र कर पुनः प्रयोग, एक पास में मोटी मज़बूत परत।<br><b>अन्य क्यों नहीं:</b> (a) गोंद प्रयुक्त नहीं; (b) पाउडर कोटिंग विलायक-मुक्त है; (d) पाउडर लगाने के <b>बाद ओवन में</b> पिघलता है – ज्वाला में पिघलाना फ़्लेम स्प्रेइंग है।"
+  }
+ },
+ {
+  "ans": 1,
+  "lv": "p",
+  "num": 1,
+  "tag": {
+   "en": "Numerical – paint quantity",
+   "hi": "न्यूमेरिकल – पेंट की मात्रा"
+  },
+  "en": {
+   "q": "A steel surface of 30 m² is to get two coats of a paint whose spreading rate is 12 m² per litre per coat. The paint needed is:",
+   "o": [
+    "2.5 litres",
+    "5 litres",
+    "0.4 litres",
+    "720 litres"
+   ],
+   "e": "Total area to be covered = area × number of coats = 30 × 2 = 60 m².<br>Paint needed = total area ÷ spreading rate = 60 ÷ 12 = <b>5 litres</b>.<br><b>Distractor check:</b> (a) 2.5 litres – only one coat counted (30 ÷ 12); (c) 0.4 litres – the ratio inverted (12 ÷ 30); (d) 720 litres – multiplied instead of divided (30 × 2 × 12).<br><b>Practical note:</b> real jobs add 10–20% for losses (brush, overspray, rough surfaces) – spray painting wastes more than brushing, and electrostatic powder coating the least.<br><b>Linked idea:</b> the dry film is thinner than the wet film because the solvent evaporates (Q8)."
+  },
+  "hi": {
+   "q": "30 m² की स्टील सतह पर ऐसे पेंट के दो कोट लगाने हैं जिसकी फैलाव दर 12 m² प्रति लीटर प्रति कोट है। आवश्यक पेंट है:",
+   "o": [
+    "2.5 लीटर",
+    "5 लीटर",
+    "0.4 लीटर",
+    "720 लीटर"
+   ],
+   "e": "ढकने हेतु कुल क्षेत्र = क्षेत्रफल × कोट की संख्या = 30 × 2 = 60 m²।<br>आवश्यक पेंट = कुल क्षेत्र ÷ फैलाव दर = 60 ÷ 12 = <b>5 लीटर</b>।<br><b>गलत विकल्प कैसे बने:</b> (a) 2.5 लीटर – केवल एक कोट गिना (30 ÷ 12); (c) 0.4 लीटर – अनुपात उल्टा (12 ÷ 30); (d) 720 लीटर – भाग की जगह गुणा (30 × 2 × 12)।<br><b>व्यावहारिक नोट:</b> वास्तविक कार्य में 10–20% हानि जोड़ी जाती है (ब्रश, अतिरिक्त स्प्रे, खुरदरी सतह) – स्प्रे पेंटिंग में ब्रश से अधिक, और इलेक्ट्रोस्टैटिक पाउडर कोटिंग में सबसे कम बर्बादी।<br><b>संबंधित विचार:</b> विलायक उड़ने से सूखी फ़िल्म गीली फ़िल्म से पतली होती है (Q8)।"
+  }
+ }
+];
+
+const LIMIT = 20*60;
+let lang = "en";
+let mode = "test";
+let picked = new Array(Q.length).fill(null);
+let showAll = false;
+let submitted = false;
+let autoSub = false;
+let left = LIMIT;
+let tick = null;
+const L = ["a","b","c","d"];
+const $ = id => document.getElementById(id);
+
+function fmt(t){ const m=Math.floor(t/60), s=t%60; return String(m).padStart(2,"0")+":"+String(s).padStart(2,"0"); }
+
+function startTimer(){
+  stopTimer();
+  if(mode!=="test" || submitted) return;
+  tick = setInterval(()=>{
+    left--;
+    if(left<=0){ left=0; autoSub=true; doSubmit(); return; }
+    paintTimer();
+  },1000);
+}
+function stopTimer(){ if(tick){clearInterval(tick); tick=null;} }
+function paintTimer(){
+  const t=$("timer"), u=UI[lang];
+  if(mode!=="test"){ t.classList.add("hidden"); return; }
+  t.classList.remove("hidden");
+  t.textContent = submitted ? u.taken+": "+fmt(LIMIT-left) : u.time+": "+fmt(left);
+  t.classList.toggle("low", !submitted && left<=120);
+}
+
+function isRevealed(i){ return mode==="practice" ? (picked[i]!==null || showAll) : submitted; }
+
+function render(){
+  const u = UI[lang];
+  document.documentElement.lang = lang;
+  $("title").textContent = u.title;
+  $("subtitle").textContent = u.sub;
+  $("rules").textContent = mode==="test" ? u.rules : u.rulesP;
+  $("foot").textContent = u.foot;
+  $("mTest").textContent = u.test; $("mPrac").textContent = u.prac;
+  $("mTest").setAttribute("aria-pressed", mode==="test");
+  $("mPrac").setAttribute("aria-pressed", mode==="practice");
+  $("bSubmit").textContent = u.submit;
+  $("bSubmit").classList.toggle("hidden", !(mode==="test" && !submitted));
+  $("bShow").textContent = showAll ? u.hide : u.show;
+  $("bShow").classList.toggle("hidden", mode!=="practice");
+  $("bReset").textContent = u.reset;
+  $("bEn").setAttribute("aria-pressed", lang==="en");
+  $("bHi").setAttribute("aria-pressed", lang==="hi");
+
+  let html = "";
+  Q.forEach((q,i)=>{
+    if(q.num && i>0 && !Q[i-1].num) html += `<div class="sec">${u.num}</div>`;
+    const d = q[lang], p = picked[i], rev = isRevealed(i);
+    const lvClass = q.lv==="t" ? "lv-t" : q.lv==="h" ? "lv-h" : "";
+    html += `<article class="q" id="q${i}">
+      <div class="qhead"><span class="qno">Q${i+1}.</span><span class="chip">${q.tag[lang]}</span><span class="chip ${lvClass}">${u.lv[q.lv]}</span></div>
+      <div class="qtext">${d.q}</div><div class="opts">`;
+    d.o.forEach((o,j)=>{
+      let cls = "opt";
+      if(rev && j===q.ans) cls += " right";
+      if(rev && p===j && p!==q.ans) cls += " wrong";
+      if(!rev && p===j) cls += " sel";
+      html += `<button class="${cls}" data-q="${i}" data-o="${j}" ${rev?"disabled":""} aria-pressed="${p===j}"><span class="l">(${L[j]})</span><span>${o}</span></button>`;
+    });
+    html += `</div>`;
+    if(rev){
+      let v = "";
+      if(p!==null) v = p===q.ans ? `<div>${u.right}</div>` : `<div class="verdict-bad">${u.yours}</div>`;
+      else if(mode==="test") v = `<div class="verdict-bad">${u.un}</div>`;
+      html += `<div class="ex">${v}<div class="ans">${u.ans}: (${L[q.ans]})</div>${d.e}</div>`;
+    }
+    html += `</article>`;
+  });
+  $("list").innerHTML = html;
+  stats(); paintTimer(); result();
+}
+
+function counts(){
+  let c=0,w=0,a=0;
+  picked.forEach((p,i)=>{ if(p!==null){a++; if(p===Q[i].ans)c++; else w++;} });
+  return {c,w,a,s:(c-w/3).toFixed(2)};
+}
+
+function stats(){
+  const u = UI[lang], k = counts();
+  const hide = mode==="test" && !submitted;
+  $("sAtt").textContent = `${u.att}: ${k.a}/${Q.length}`;
+  $("sC").textContent = `${u.c}: ${k.c}`;
+  $("sW").textContent = `${u.w}: ${k.w}`;
+  $("sS").textContent = `${u.s}: ${k.s}`;
+  ["sC","sW","sS"].forEach(id=>$(id).classList.toggle("hidden", hide));
+}
+
+function result(){
+  const box = $("result");
+  if(!(mode==="test" && submitted)){ box.innerHTML=""; return; }
+  const u = UI[lang], k = counts();
+  const acc = k.a ? Math.round(k.c*100/k.a) : 0;
+  box.innerHTML = `<section class="result" aria-live="polite">
+    <h2>${u.res}: ${k.s} / ${Q.length}</h2>
+    <div class="rgrid">
+      <div>${u.c}<b>${k.c}</b></div><div>${u.w}<b>${k.w}</b></div>
+      <div>${u.un}<b>${Q.length-k.a}</b></div><div>${u.acc}<b>${acc}%</b></div>
+      <div>${u.taken}<b>${fmt(LIMIT-left)}</b></div>
+    </div>
+    <p>${autoSub ? u.auto+" " : ""}${u.resNote}</p></section>`;
+}
+
+function doSubmit(){
+  submitted = true; stopTimer(); render();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function resetAll(){
+  picked = new Array(Q.length).fill(null);
+  showAll=false; submitted=false; autoSub=false; left=LIMIT;
+  render(); startTimer(); window.scrollTo({top:0});
+}
+
+$("list").addEventListener("click", e=>{
+  const b = e.target.closest(".opt");
+  if(!b || b.disabled) return;
+  const i = +b.dataset.q, j = +b.dataset.o;
+  if(mode==="test"){ picked[i] = picked[i]===j ? null : j; }
+  else { if(picked[i]!==null) return; picked[i] = j; }
+  render();
+  const btn = document.querySelector(`#q${i} .opt[data-o="${j}"]`) || document.querySelector(`#q${i} .opt`);
+  if(btn) btn.focus({preventScroll:true});
+});
+$("bEn").onclick = ()=>{ lang="en"; render(); };
+$("bHi").onclick = ()=>{ lang="hi"; render(); };
+function setMode(m){
+  if(m===mode) return;
+  const dirty = picked.some(p=>p!==null) || submitted;
+  if(dirty && !confirm(UI[lang].cMode)) return;
+  mode = m; resetAll();
+}
+$("mTest").onclick = ()=>setMode("test");
+$("mPrac").onclick = ()=>setMode("practice");
+$("bSubmit").onclick = ()=>{ if(confirm(UI[lang].cSub)) doSubmit(); };
+$("bShow").onclick = ()=>{ showAll=!showAll; render(); };
+$("bReset").onclick = resetAll;
+
+function paintStart(){
+  const u=UI[lang];
+  $("stTitle").textContent=u.title;
+  $("stSub").textContent=u.stSub;
+  $("stTest").innerHTML=u.stT+"<small>"+u.stTs+"</small>";
+  $("stPrac").innerHTML=u.stP+"<small>"+u.stPs+"</small>";
+  $("stEn").setAttribute("aria-pressed",lang==="en");
+  $("stHi").setAttribute("aria-pressed",lang==="hi");
+}
+function begin(m){ mode=m; $("start").classList.add("hidden"); resetAll(); }
+$("stTest").onclick=()=>begin("test");
+$("stPrac").onclick=()=>begin("practice");
+$("stEn").onclick=()=>{ lang="en"; render(); paintStart(); };
+$("stHi").onclick=()=>{ lang="hi"; render(); paintStart(); };
+$("bEn").addEventListener("click",paintStart);
+$("bHi").addEventListener("click",paintStart);
+render(); paintStart(); $("stTest").focus();
+</script>
+</body>
+</html>
