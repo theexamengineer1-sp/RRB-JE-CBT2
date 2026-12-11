@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Metrology Smart MCQ Set 1 – Basics, Linear Measurement &amp; Slip Gauges | THE EXAM ENGINEER</title>
+<style>
+:root{
+  --navy:#12306b; --navy-deep:#0c2350; --orange:#f07f1a;
+  --bg:#f3f6fb; --card:#ffffff; --text:#16213a; --muted:#5b6782;
+  --line:#d9e0ec; --opt:#f7f9fd; --opt-hover:#eaf0fa;
+  --ok:#17803d; --ok-bg:#e6f6ec; --bad:#c0272d; --bad-bg:#fdecec;
+  --ex-bg:#fff7ee; --ex-line:#f3c58f; --chip:#e9eef8;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --navy:#2b4f9a; --navy-deep:#16264a; --orange:#ff9a3d;
+    --bg:#0f1524; --card:#18213a; --text:#e8edf8; --muted:#a3aec6;
+    --line:#2c3857; --opt:#1e2944; --opt-hover:#26345a;
+    --ok:#4cd17e; --ok-bg:#163a26; --bad:#ff6b70; --bad-bg:#3d1a1e;
+    --ex-bg:#2a2216; --ex-line:#6b4b22; --chip:#25304d;
+    color-scheme: dark;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:"Segoe UI","Noto Sans","Nirmala UI","Mangal",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  line-height:1.6;font-size:16px}
+header{background:var(--navy-deep);color:#fff;padding:22px 16px 18px}
+.wrap{max-width:860px;margin:0 auto}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand a{color:var(--orange);font-weight:700;text-decoration:none}
+.brand a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.channel{font-weight:800;letter-spacing:.5px}
+h1{margin:14px 0 4px;font-size:clamp(1.4rem,4.5vw,2rem);line-height:1.2}
+.sub{margin:0;color:#c9d5ee;font-size:.95rem}
+.rules{margin-top:10px;font-size:.88rem;color:#c9d5ee}
+.bar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:3px solid var(--orange);
+  box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 16px}
+.seg{display:inline-flex;border:2px solid var(--navy);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:transparent;color:var(--text);padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.stats{display:flex;gap:12px;flex-wrap:wrap;font-size:.9rem;font-weight:600}
+.stats .c{color:var(--ok)} .stats .w{color:var(--bad)} .stats .s{color:var(--orange)}
+.tools button{border:1px solid var(--line);background:var(--opt);color:var(--text);border-radius:8px;
+  padding:6px 10px;font:inherit;font-size:.85rem;cursor:pointer}
+.tools button:hover{background:var(--opt-hover)}
+button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+main{padding:18px 16px 40px}
+.q{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--navy);
+  border-radius:10px;padding:16px 16px 14px;margin:0 0 16px}
+.qhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.qno{font-weight:800;color:var(--navy)}
+@media (prefers-color-scheme: dark){.qno{color:#8fb0f5}}
+.chip{background:var(--chip);color:var(--muted);font-size:.75rem;font-weight:700;padding:2px 9px;border-radius:999px}
+.chip.lv-t{background:var(--bad-bg);color:var(--bad)}
+.chip.lv-h{background:var(--ex-bg);color:var(--orange)}
+.qtext{font-weight:600;margin:4px 0 12px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;border:1.5px solid var(--line);
+  background:var(--opt);color:var(--text);border-radius:8px;padding:9px 12px;font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){background:var(--opt-hover)}
+.opt:disabled{cursor:default}
+.opt .l{font-weight:800;min-width:1.8em;color:var(--muted)}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.opt.right .l{color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt.wrong .l{color:var(--bad)}
+.opt.sel{border-color:var(--navy);background:var(--opt-hover);box-shadow:inset 0 0 0 1px var(--navy)}
+.opt.sel .l{color:var(--navy)}
+@media (prefers-color-scheme: dark){.opt.sel .l{color:#8fb0f5}.opt.sel{border-color:#8fb0f5;box-shadow:inset 0 0 0 1px #8fb0f5}}
+.timer{font-variant-numeric:tabular-nums;font-weight:800}
+.timer.low{color:var(--bad)}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+.tools button.primary{background:var(--orange);border-color:var(--orange);color:#fff;font-weight:700}
+.tools button.primary:hover{filter:brightness(1.05);background:var(--orange)}
+.hidden{display:none !important}
+.result{background:var(--card);border:2px solid var(--orange);border-radius:12px;padding:16px;margin-bottom:18px}
+.result h2{margin:0 0 10px;font-size:1.2rem;color:var(--orange)}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.rgrid div{background:var(--opt);border-radius:8px;padding:8px 10px}
+.rgrid b{display:block;font-size:1.3rem}
+.result p{margin:10px 0 0;color:var(--muted);font-size:.9rem}
+.start{position:fixed;inset:0;z-index:20;background:rgba(8,18,40,.78);display:flex;align-items:center;justify-content:center;padding:16px}
+.start .card{background:var(--card);color:var(--text);border-top:6px solid var(--orange);border-radius:14px;max-width:440px;width:100%;padding:22px 20px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.start h2{margin:0 0 6px;font-size:1.3rem;color:var(--navy)}
+@media (prefers-color-scheme: dark){.start h2{color:#8fb0f5}}
+.start p{margin:0 0 16px;color:var(--muted);font-size:.92rem}
+.start .big{display:block;width:100%;margin:10px 0;padding:14px;border-radius:10px;font:inherit;font-size:1.05rem;font-weight:800;cursor:pointer;border:2px solid var(--navy);background:var(--opt);color:var(--text)}
+.start .big.primary{background:var(--orange);border-color:var(--orange);color:#fff}
+.start .big small{display:block;font-weight:500;font-size:.82rem;opacity:.9;margin-top:2px}
+.start .seg{margin-top:10px}
+.ex{margin-top:12px;background:var(--ex-bg);border:1px solid var(--ex-line);border-radius:8px;padding:12px 14px;font-size:.95rem}
+.ex .ans{font-weight:800;color:var(--ok);margin-bottom:4px}
+.ex .verdict-bad{color:var(--bad)}
+.sec{margin:24px 0 12px;font-weight:800;color:var(--orange);font-size:1.05rem;border-bottom:2px solid var(--line);padding-bottom:4px}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:10px 16px 30px}
+footer a{color:var(--orange)}
+@media (prefers-reduced-motion: no-preference){.ex{animation:show .25s ease-out}
+  @keyframes show{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<div class="start" id="start" role="dialog" aria-modal="true" aria-labelledby="stTitle">
+  <div class="card">
+    <h2 id="stTitle"></h2>
+    <p id="stSub"></p>
+    <button class="big primary" id="stTest"></button>
+    <button class="big" id="stPrac"></button>
+    <div class="seg" role="group" aria-label="Language">
+      <button id="stEn" aria-pressed="true">English</button>
+      <button id="stHi" aria-pressed="false">हिंदी</button>
+    </div>
+  </div>
+</div>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <span class="channel">THE EXAM ENGINEER</span>
+      <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a>
+    </div>
+    <h1 id="title"></h1>
+    <p class="sub" id="subtitle"></p>
+    <p class="rules" id="rules"></p>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="seg" role="group" aria-label="Language">
+      <button id="bEn" aria-pressed="true">English</button>
+      <button id="bHi" aria-pressed="false">हिंदी</button>
+    </div>
+    <div class="seg" role="group" aria-label="Mode">
+      <button id="mTest" aria-pressed="true"></button>
+      <button id="mPrac" aria-pressed="false"></button>
+    </div>
+    <div class="stats" aria-live="polite">
+      <span class="timer" id="timer"></span>
+      <span id="sAtt"></span><span class="c" id="sC"></span><span class="w" id="sW"></span><span class="s" id="sS"></span>
+    </div>
+    <div class="tools">
+      <button id="bSubmit" class="primary"></button>
+      <button id="bShow"></button>
+      <button id="bReset"></button>
+    </div>
+  </div>
+</div>
+
+<main><div class="wrap"><div id="result"></div><div id="list"></div></div></main>
+
+<footer>
+  <div id="foot"></div>
+  <div>© 2026 THE EXAM ENGINEER · <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a> · theexamengineer1@gmail.com</div>
+  <div>SSC JE AIR 14 · RRB JE 2025 (DMS)</div>
+</footer>
+
+<script>
+const UI = {
+  en:{title:"Metrology Smart MCQ – Set 1",
+      sub:"Basics, Linear Measurement & Slip Gauges · RRB JE CBT-2 (Mechanical & Allied) · RRB JE PYQ based",
+      rules:"25 questions · 20 minutes (RRB CBT-2 pace: 150 Qs in 120 min) · +1 correct, −1/3 wrong",
+      stT:"Start Test",stTs:"20 minutes · timer · submit · full result",stP:"Practice Mode",stPs:"no timer · answer and explanation instantly",stSub:"Choose how you want to attempt this set",
+      rulesP:"Practice mode · no timer · tap an option to see the answer with full explanation instantly",
+      test:"Test",prac:"Practice",submit:"Submit test",time:"Time left",
+      cSub:"Submit the test now? You cannot change answers after submitting.",
+      cMode:"Switching mode will reset your current attempt. Continue?",
+      res:"Your result",un:"Not attempted",taken:"Time taken",acc:"Accuracy",auto:"Time over – test submitted automatically.",
+      resNote:"Answers and full explanations are now shown below each question. Read the explanation of every wrong and unattempted question.",
+      att:"Attempted",c:"Correct",w:"Wrong",s:"Score",show:"Show all answers",hide:"Hide unattempted answers",reset:"Reset",
+      ans:"Correct answer",yours:"Your answer is wrong.",right:"Your answer is correct.",num:"Simple numericals",
+      lv:{e:"Easy",p:"PYQ level",h:"Higher",t:"Tough"},
+      foot:"Original work, free for personal study. Share as it is with the channel link – no re-branding."},
+  hi:{title:"मेट्रोलॉजी स्मार्ट MCQ – सेट 1",
+      sub:"मूल बातें, रेखीय मापन एवं स्लिप गेज · RRB JE CBT-2 (मैकेनिकल एवं संबद्ध) · RRB JE PYQ आधारित",
+      rules:"25 प्रश्न · 20 मिनट (RRB CBT-2 गति: 120 मिनट में 150 प्रश्न) · सही +1, गलत −1/3",
+      stT:"टेस्ट शुरू करें",stTs:"20 मिनट · टाइमर · सबमिट · पूरा परिणाम",stP:"प्रैक्टिस मोड",stPs:"कोई टाइमर नहीं · उत्तर व व्याख्या तुरंत",stSub:"यह सेट कैसे हल करना है, चुनें",
+      rulesP:"प्रैक्टिस मोड · कोई टाइमर नहीं · विकल्प पर टैप करें, उत्तर और पूरी व्याख्या तुरंत दिखेगी",
+      test:"टेस्ट",prac:"प्रैक्टिस",submit:"टेस्ट सबमिट करें",time:"शेष समय",
+      cSub:"क्या अभी टेस्ट सबमिट करें? सबमिट के बाद उत्तर नहीं बदल सकेंगे।",
+      cMode:"मोड बदलने पर आपका वर्तमान प्रयास रीसेट हो जाएगा। जारी रखें?",
+      res:"आपका परिणाम",un:"बिना प्रयास",taken:"लिया गया समय",acc:"सटीकता",auto:"समय समाप्त – टेस्ट स्वतः सबमिट हो गया।",
+      resNote:"अब हर प्रश्न के नीचे उत्तर और पूरी व्याख्या दिख रही है। हर गलत और बिना प्रयास वाले प्रश्न की व्याख्या ज़रूर पढ़ें।",
+      att:"प्रयास",c:"सही",w:"गलत",s:"स्कोर",show:"सभी उत्तर दिखाएँ",hide:"बिना प्रयास वाले उत्तर छिपाएँ",reset:"रीसेट",
+      ans:"सही उत्तर",yours:"आपका उत्तर गलत है।",right:"आपका उत्तर सही है।",num:"सरल न्यूमेरिकल",
+      lv:{e:"आसान",p:"PYQ स्तर",h:"उच्च",t:"कठिन"},
+      foot:"मौलिक कार्य, व्यक्तिगत अध्ययन हेतु निःशुल्क। चैनल लिंक सहित जैसा है वैसा ही शेयर करें – री-ब्रांडिंग नहीं।"}
+};
+
+const Q = [
+/* 1 */ {ans:1, lv:"p", tag:{en:"Accuracy & precision",hi:"शुद्धता व परिशुद्धता"},
+en:{q:"Ten repeated readings of a gauge block agree with each other within 1 µm, but all are 20 µm away from its true size. The instrument is:",
+o:["accurate but not precise","precise but not accurate","both accurate and precise","neither accurate nor precise"],
+e:"<b>Precision</b> = repeatability – how closely repeated readings agree with each other. <b>Accuracy</b> = closeness of the reading to the <b>true value</b> (notes Sec 1; TNPSC'18, PPSC'16).<br>Here the readings agree within 1 µm → <b>high precision</b>; but all are 20 µm off the true size → <b>poor accuracy</b>. A constant offset like this is a <b>systematic error</b> (e.g. zero error) – it can be removed by calibration.<br><b>Why not the others:</b> (a) is the reverse; (c) the 20 µm offset rules out accuracy; (d) the close agreement shows good precision.<br><b>Linked PYQ:</b> 'a set of readings with a wide range indicates → low precision' (TSPSC'20)."},
+hi:{q:"एक गेज ब्लॉक की दस बार ली गई रीडिंग आपस में 1 µm के भीतर मिलती हैं, पर सभी उसके वास्तविक आकार से 20 µm दूर हैं। उपकरण है:",
+o:["शुद्ध पर परिशुद्ध नहीं","परिशुद्ध पर शुद्ध नहीं","शुद्ध और परिशुद्ध दोनों","न शुद्ध न परिशुद्ध"],
+e:"<b>परिशुद्धता (प्रिसिज़न)</b> = दोहराव क्षमता – बार-बार ली गई रीडिंग आपस में कितनी मिलती हैं। <b>शुद्धता (एक्यूरेसी)</b> = रीडिंग का <b>वास्तविक मान</b> से निकट होना (नोट्स Sec 1; TNPSC'18, PPSC'16)।<br>यहाँ रीडिंग 1 µm में मिलती हैं → <b>उच्च परिशुद्धता</b>; पर सभी 20 µm दूर हैं → <b>कम शुद्धता</b>। ऐसा स्थिर अंतर <b>व्यवस्थित (सिस्टेमैटिक) त्रुटि</b> है (जैसे ज़ीरो त्रुटि) – कैलिब्रेशन से हटती है।<br><b>अन्य क्यों नहीं:</b> (a) उल्टा है; (c) 20 µm का अंतर शुद्धता को नकारता है; (d) निकट मिलान अच्छी परिशुद्धता दिखाता है।<br><b>संबंधित PYQ:</b> 'रीडिंग का बड़ा फैलाव दर्शाता है → कम परिशुद्धता' (TSPSC'20)।"}},
+
+/* 2 */ {ans:0, lv:"p", tag:{en:"Errors",hi:"त्रुटियाँ"},
+en:{q:"A micrometer shows +0.02 mm when its anvil and spindle touch. Every reading taken with it is therefore 0.02 mm too large. This is a:",
+o:["systematic error","random error","gross error","parallax error only"],
+e:"An error that is <b>regular and repeats with the same sign and size</b> is a <b>systematic (fixed) error</b>. A <b>zero error</b> is the classic example – it can be found and corrected: correction = −error, so subtract 0.02 mm from each reading (notes Sec 1).<br>Other systematic causes: calibration error, temperature (gauges are referred to 20 °C), loading.<br><b>Why not the others:</b> (b) <b>random</b> errors vary in size and sign (friction, backlash, observer) and are reduced by averaging many readings (TNPSC'07: inevitable); (c) <b>gross</b> errors are blunders in reading or recording; (d) parallax is a reading error that changes with the viewing angle, not a constant offset."},
+hi:{q:"एक माइक्रोमीटर, एनविल और स्पिंडल के मिलने पर +0.02 mm दिखाता है। अतः इससे ली गई हर रीडिंग 0.02 mm अधिक आती है। यह है:",
+o:["व्यवस्थित त्रुटि","यादृच्छिक त्रुटि","स्थूल त्रुटि","केवल पैरेलैक्स त्रुटि"],
+e:"जो त्रुटि <b>नियमित हो और एक ही चिह्न व आकार में दोहराए</b>, वह <b>व्यवस्थित (स्थिर) त्रुटि</b> है। <b>ज़ीरो त्रुटि</b> इसका क्लासिक उदाहरण है – इसे जानकर सुधारा जा सकता है: सुधार = −त्रुटि, अर्थात हर रीडिंग से 0.02 mm घटाएँ (नोट्स Sec 1)।<br>अन्य व्यवस्थित कारण: कैलिब्रेशन त्रुटि, ताप (गेज 20 °C पर संदर्भित), लोडिंग।<br><b>अन्य क्यों नहीं:</b> (b) <b>यादृच्छिक</b> त्रुटियाँ आकार व चिह्न में बदलती हैं (घर्षण, बैकलैश, प्रेक्षक) और कई रीडिंग के औसत से घटती हैं (TNPSC'07: अपरिहार्य); (c) <b>स्थूल</b> त्रुटियाँ पढ़ने या लिखने की भूल हैं; (d) पैरेलैक्स देखने के कोण से बदलती है, स्थिर अंतर नहीं।"}},
+
+/* 3 */ {ans:3, lv:"h", tag:{en:"Abbe's principle",hi:"एबे का सिद्धांत"},
+en:{q:"Which instrument follows Abbe's principle, with its scale axis in line with the dimension being measured?",
+o:["vernier calliper","vernier height gauge","combination set","outside micrometer"],
+e:"<b>Abbe's principle:</b> the axis of the measuring scale must <b>coincide with the axis of the dimension</b> being measured. Then any small tilt of the moving jaw causes only a negligible (cosine) error (notes Sec 1).<br>In an <b>outside micrometer</b> the spindle screw (the 'scale') lies exactly along the line of measurement between anvil and spindle – it <b>obeys</b> Abbe's principle.<br><b>Why not the others:</b> (a) in a <b>vernier calliper</b> the scale is offset from the jaws – a slight play of the sliding jaw gives an Abbe (sine) error, so it does <b>not</b> obey the principle; (b) the height gauge has the same offset scale; (c) a combination set is a layout tool, not a precision length instrument.<br><b>Linked:</b> that is one reason a micrometer (LC 0.01 mm) is more accurate than a vernier calliper (LC 0.02 mm)."},
+hi:{q:"कौन-सा उपकरण एबे के सिद्धांत का पालन करता है, जिसमें स्केल की धुरी मापे जा रहे आयाम की सीध में होती है?",
+o:["वर्नियर कैलिपर","वर्नियर ऊँचाई गेज","कॉम्बिनेशन सेट","बाहरी माइक्रोमीटर"],
+e:"<b>एबे का सिद्धांत:</b> मापन स्केल की धुरी मापे जा रहे <b>आयाम की धुरी से मेल</b> खानी चाहिए। तब चलते जॉ का हल्का झुकाव नगण्य (कोसाइन) त्रुटि देता है (नोट्स Sec 1)।<br><b>बाहरी माइक्रोमीटर</b> में स्पिंडल स्क्रू ('स्केल') एनविल व स्पिंडल के बीच मापन रेखा पर ही होता है – यह सिद्धांत का <b>पालन</b> करता है।<br><b>अन्य क्यों नहीं:</b> (a) <b>वर्नियर कैलिपर</b> में स्केल जॉ से हटकर होता है – फिसलते जॉ के हल्के ढीलेपन से एबे (साइन) त्रुटि आती है, अतः यह पालन <b>नहीं</b> करता; (b) ऊँचाई गेज में भी स्केल हटकर है; (c) कॉम्बिनेशन सेट लेआउट टूल है, परिशुद्ध लंबाई उपकरण नहीं।<br><b>संबंधित:</b> इसी कारण माइक्रोमीटर (LC 0.01 mm) वर्नियर कैलिपर (LC 0.02 mm) से अधिक शुद्ध है।"}},
+
+/* 4 */ {ans:2, lv:"e", tag:{en:"Standards",hi:"मानक"},
+en:{q:"Gauge blocks and precision gauges are calibrated and used at a standard reference temperature of:",
+o:["0 °C","15 °C","20 °C","27 °C"],
+e:"The internationally agreed <b>reference temperature</b> for dimensional measurement is <b>20 °C</b>. Gauges, slip gauges and precision parts are calibrated at 20 °C and standards rooms are held at this temperature, because steel expands about 11.5 µm per metre per °C – a few degrees change would swamp micron-level accuracy (notes Sec 1; Rly SSE'10, Rly SSE'08).<br><b>Why not the others:</b> 0 °C, 15 °C and 27 °C are not the metrology reference – 27 °C is often used as a room-temperature value in other subjects, which is the trap.<br><b>Linked:</b> length is the most important parameter in metrology (DMRC'18)."},
+hi:{q:"गेज ब्लॉक व परिशुद्ध गेज किस मानक संदर्भ ताप पर कैलिब्रेट व प्रयुक्त किए जाते हैं?",
+o:["0 °C","15 °C","20 °C","27 °C"],
+e:"आयामी मापन का अंतरराष्ट्रीय रूप से मान्य <b>संदर्भ ताप 20 °C</b> है। गेज, स्लिप गेज व परिशुद्ध पुर्ज़े 20 °C पर कैलिब्रेट होते हैं और मानक कक्ष इसी ताप पर रखे जाते हैं, क्योंकि स्टील लगभग 11.5 µm प्रति मीटर प्रति °C फैलता है – कुछ डिग्री का बदलाव माइक्रॉन-स्तर की शुद्धता बिगाड़ देगा (नोट्स Sec 1; Rly SSE'10, Rly SSE'08)।<br><b>अन्य क्यों नहीं:</b> 0 °C, 15 °C व 27 °C मेट्रोलॉजी संदर्भ नहीं – 27 °C अन्य विषयों में कमरे का ताप माना जाता है, यही चाल है।<br><b>संबंधित:</b> मेट्रोलॉजी में सबसे महत्वपूर्ण पैरामीटर लंबाई है (DMRC'18)।"}},
+
+/* 5 */ {ans:0, lv:"p", tag:{en:"Line & end standards",hi:"लाइन व एंड मानक"},
+en:{q:"A slip gauge is an example of an end standard because its length is defined by:",
+o:["the gap between its two flat end faces","two fine lines engraved on its surface","the wavelength of krypton-86 light","a graduated scale fixed on its side"],
+e:"<b>End standard</b> – the length is the distance between two <b>flat, parallel end faces</b>: slip gauges, end bars, micrometer anvils. <b>Line standard</b> – the length is the distance between two <b>engraved lines</b>: steel rule, imperial standard yard, international prototype metre (notes Sec 1).<br>End standards are <b>more accurate</b> in use – the job is measured by contact with the faces, with no line-reading or parallax error.<br><b>Why not the others:</b> (b) describes a line standard; (c) the <b>wavelength standard</b> (1960: 1 m = 1 650 763.73 λ of Kr-86; now defined by the speed of light) is how the metre itself is defined; (d) slip gauges carry no scale."},
+hi:{q:"स्लिप गेज एंड मानक का उदाहरण है, क्योंकि इसकी लंबाई तय होती है:",
+o:["दोनों समतल सिरों की दूरी से","सतह पर खुदी दो महीन रेखाओं से","क्रिप्टॉन-86 प्रकाश की तरंगदैर्ध्य से","किनारे पर लगे अंकित स्केल से"],
+e:"<b>एंड मानक</b> – लंबाई दो <b>समतल, समानांतर सिरों</b> के बीच की दूरी: स्लिप गेज, एंड बार, माइक्रोमीटर एनविल। <b>लाइन मानक</b> – लंबाई दो <b>खुदी रेखाओं</b> के बीच की दूरी: स्टील रूल, इंपीरियल स्टैंडर्ड यार्ड, अंतरराष्ट्रीय प्रोटोटाइप मीटर (नोट्स Sec 1)।<br>एंड मानक प्रयोग में <b>अधिक शुद्ध</b> हैं – जॉब सिरों के संपर्क से मापा जाता है, रेखा पढ़ने या पैरेलैक्स की त्रुटि नहीं।<br><b>अन्य क्यों नहीं:</b> (b) लाइन मानक का वर्णन; (c) <b>तरंगदैर्ध्य मानक</b> (1960: 1 m = Kr-86 की 1 650 763.73 λ; अब प्रकाश की चाल से) मीटर की परिभाषा है; (d) स्लिप गेज पर कोई स्केल नहीं।"}},
+
+/* 6 */ {ans:3, lv:"p", tag:{en:"Taylor's principle",hi:"टेलर का सिद्धांत"},
+en:{q:"According to Taylor's principle of gauging, a GO gauge should:",
+o:["check only one feature at a time","carry no wear allowance at all","be made to the least-material limit","check all features of the part together"],
+e:"<b>Taylor's principle:</b> the <b>GO gauge</b> should check the <b>maximum-material limit</b> of <b>all related features at once</b> – it should have the <b>full form</b> of the mating part (a full-length plug for a hole), so that a part with a size, form or straightness error will not enter. The <b>NO-GO gauge</b> should check <b>only one feature at a time</b> at the least-material limit – e.g. a short pin or a gap gauge (notes Sec 1; Rly SSE'12, Rly JE'02).<br><b>Why not the others:</b> (a) that is the NO-GO gauge; (b) the GO gauge is the one that <b>does</b> carry the wear allowance, since it rubs through every good part (Rly SSE'08); (c) least-material limit is the NO-GO side.<br><b>Linked PYQ:</b> 'Taylor's principle is concerned with → gauging' (Rly SSE'10)."},
+hi:{q:"गेजिंग के टेलर सिद्धांत के अनुसार GO गेज को:",
+o:["एक समय में केवल एक विशेषता जाँचनी चाहिए","में कोई घिसाव छूट नहीं होनी चाहिए","न्यूनतम-पदार्थ सीमा पर बनना चाहिए","पुर्ज़े की सभी विशेषताएँ एक साथ जाँचनी चाहिए"],
+e:"<b>टेलर का सिद्धांत:</b> <b>GO गेज</b> को <b>अधिकतम-पदार्थ सीमा</b> पर <b>सभी संबंधित विशेषताएँ एक साथ</b> जाँचनी चाहिए – उसमें मिलने वाले पुर्ज़े का <b>पूरा रूप</b> हो (छेद हेतु पूरी लंबाई का प्लग), ताकि आकार, रूप या सीधेपन की त्रुटि वाला पुर्ज़ा अंदर न जाए। <b>NO-GO गेज</b> न्यूनतम-पदार्थ सीमा पर <b>एक समय में केवल एक विशेषता</b> जाँचे – जैसे छोटी पिन या गैप गेज (नोट्स Sec 1; Rly SSE'12, Rly JE'02)।<br><b>अन्य क्यों नहीं:</b> (a) यह NO-GO गेज है; (b) घिसाव छूट GO गेज पर <b>ही</b> होती है, क्योंकि वह हर सही पुर्ज़े से रगड़ता है (Rly SSE'08); (c) न्यूनतम-पदार्थ सीमा NO-GO पक्ष है।<br><b>संबंधित PYQ:</b> 'टेलर सिद्धांत संबंधित है → गेजिंग से' (Rly SSE'10)।"}},
+
+/* 7 */ {ans:1, lv:"p", num:1, tag:{en:"Numerical – vernier least count",hi:"न्यूमेरिकल – वर्नियर अल्पतमांक"},
+en:{q:"On a vernier calliper, one main-scale division is 0.5 mm and 25 vernier divisions span 24 main-scale divisions. Its least count is:",
+o:["0.04 mm","0.02 mm","0.2 mm","0.05 mm"],
+e:"Least count = 1 MSD − 1 VSD.<br>25 VSD = 24 MSD → 1 VSD = 24/25 MSD.<br><b>LC = 1 MSD − 24/25 MSD = MSD/25 = 0.5/25 = 0.02 mm</b> (notes Sec 2: LC = value of smallest main-scale division ÷ number of vernier divisions).<br><b>Distractor check:</b> (a) 0.04 mm = 1/25 – the MSD taken as 1 mm; (c) 0.2 mm – a decimal slip; (d) 0.05 mm = 0.5/10 – wrong number of divisions.<br><b>Reading rule:</b> reading = main-scale reading + LC × coinciding vernier division – e.g. MSR 24.5 mm, 13th division coinciding → 24.5 + 13 × 0.02 = 24.76 mm.<br><b>Similar:</b> 1 mm MSD with 10 VSD = 9 mm → LC 0.1 mm (notes M1)."},
+hi:{q:"एक वर्नियर कैलिपर पर मुख्य स्केल का एक भाग 0.5 mm है और 25 वर्नियर भाग, 24 मुख्य स्केल भागों के बराबर हैं। इसका अल्पतमांक है:",
+o:["0.04 mm","0.02 mm","0.2 mm","0.05 mm"],
+e:"अल्पतमांक = 1 MSD − 1 VSD।<br>25 VSD = 24 MSD → 1 VSD = 24/25 MSD।<br><b>LC = 1 MSD − 24/25 MSD = MSD/25 = 0.5/25 = 0.02 mm</b> (नोट्स Sec 2: LC = मुख्य स्केल का सबसे छोटा भाग ÷ वर्नियर भागों की संख्या)।<br><b>गलत विकल्प कैसे बने:</b> (a) 0.04 mm = 1/25 – MSD को 1 mm मान लिया; (c) 0.2 mm – दशमलव की गलती; (d) 0.05 mm = 0.5/10 – भागों की गलत संख्या।<br><b>पढ़ने का नियम:</b> रीडिंग = मुख्य स्केल रीडिंग + LC × मिलने वाला वर्नियर भाग – जैसे MSR 24.5 mm, 13वाँ भाग मिले → 24.5 + 13 × 0.02 = 24.76 mm।<br><b>समान:</b> 1 mm MSD, 10 VSD = 9 mm → LC 0.1 mm (नोट्स M1)।"}},
+
+/* 8 */ {ans:2, lv:"p", num:1, tag:{en:"Numerical – micrometer reading",hi:"न्यूमेरिकल – माइक्रोमीटर रीडिंग"},
+en:{q:"A micrometer has a screw pitch of 0.5 mm and 50 thimble divisions. The sleeve shows 7.5 mm and the 36th thimble division lines up with the datum. The reading is:",
+o:["8.22 mm","7.536 mm","7.86 mm","7.68 mm"],
+e:"Least count = pitch ÷ thimble divisions = 0.5 / 50 = <b>0.01 mm</b> (one full turn moves the spindle 0.5 mm; two turns = 1 mm – KRCL'15).<br>Reading = sleeve reading + thimble division × LC = 7.5 + 36 × 0.01 = 7.5 + 0.36 = <b>7.86 mm</b> (notes M2).<br><b>Distractor check:</b> (a) 8.22 = 7.5 + 36 × 0.02 – the vernier calliper LC used; (b) 7.536 = 7.5 + 36 × 0.001 – the LC of a vernier micrometer used; (d) 7.68 = 7.5 + 18 × 0.01 – the thimble reading halved.<br><b>Parts link:</b> circular scale is on the thimble (Rly JE'09); the job is held between anvil and spindle (Rly SSE'09)."},
+hi:{q:"एक माइक्रोमीटर की पिच 0.5 mm और थिम्बल पर 50 भाग हैं। स्लीव 7.5 mm दिखाती है और थिम्बल का 36वाँ भाग डेटम रेखा से मिलता है। रीडिंग है:",
+o:["8.22 mm","7.536 mm","7.86 mm","7.68 mm"],
+e:"अल्पतमांक = पिच ÷ थिम्बल भाग = 0.5 / 50 = <b>0.01 mm</b> (एक पूरा चक्कर स्पिंडल को 0.5 mm चलाता है; दो चक्कर = 1 mm – KRCL'15)।<br>रीडिंग = स्लीव रीडिंग + थिम्बल भाग × LC = 7.5 + 36 × 0.01 = 7.5 + 0.36 = <b>7.86 mm</b> (नोट्स M2)।<br><b>गलत विकल्प कैसे बने:</b> (a) 8.22 = 7.5 + 36 × 0.02 – वर्नियर कैलिपर का LC लिया; (b) 7.536 = 7.5 + 36 × 0.001 – वर्नियर माइक्रोमीटर का LC लिया; (d) 7.68 = 7.5 + 18 × 0.01 – थिम्बल रीडिंग आधी कर दी।<br><b>भाग संबंध:</b> वृत्तीय स्केल थिम्बल पर होता है (Rly JE'09); जॉब एनविल व स्पिंडल के बीच पकड़ा जाता है (Rly SSE'09)।"}},
+
+/* 9 */ {ans:3, lv:"h", tag:{en:"Micrometer – ratchet",hi:"माइक्रोमीटर – रैचेट"},
+en:{q:"Two inspectors measure the same pin with one micrometer and get different readings, because one turns the thimble much harder than the other. The micrometer part meant to prevent this is the:",
+o:["lock nut","U-shaped frame","graduated sleeve","ratchet stop"],
+e:"Turning the thimble harder squeezes the job and springs the frame, so readings depend on the operator's force. The <b>ratchet stop</b> at the end of the thimble <b>slips once a set torque is reached</b>, so every measurement is taken at the same, <b>uniform measuring pressure</b> (notes Sec 2; Rly SSE'12).<br><b>Why not the others:</b> (a) the lock nut <b>locks the spindle</b> to hold a reading – it does not control pressure; (b) the frame holds anvil and spindle rigidly; (c) the sleeve carries the main scale.<br><b>Linked:</b> the vernier calliper has no ratchet – 'NOT a part of a vernier calliper → ratchet' (Rly JE'09); lost motion of the spindle on reversing = <b>backlash</b> (Rly JE'09)."},
+hi:{q:"दो निरीक्षक एक ही माइक्रोमीटर से एक ही पिन मापते हैं और अलग रीडिंग पाते हैं, क्योंकि एक थिम्बल को दूसरे से बहुत ज़ोर से घुमाता है। इसे रोकने हेतु माइक्रोमीटर का भाग है:",
+o:["लॉक नट","U-आकार का फ़्रेम","अंकित स्लीव","रैचेट स्टॉप"],
+e:"थिम्बल ज़ोर से घुमाने पर जॉब दबता है और फ़्रेम झुकता है, अतः रीडिंग ऑपरेटर के बल पर निर्भर हो जाती है। थिम्बल के सिरे पर लगा <b>रैचेट स्टॉप</b> <b>निश्चित टॉर्क पर फिसल जाता</b> है, अतः हर माप एक समान <b>मापन दबाव</b> पर होता है (नोट्स Sec 2; Rly SSE'12)।<br><b>अन्य क्यों नहीं:</b> (a) लॉक नट रीडिंग रोकने हेतु <b>स्पिंडल को लॉक</b> करता है – दबाव नियंत्रित नहीं करता; (b) फ़्रेम एनविल व स्पिंडल को दृढ़ता से पकड़ता है; (c) स्लीव पर मुख्य स्केल होता है।<br><b>संबंधित:</b> वर्नियर कैलिपर में रैचेट नहीं होता – 'वर्नियर कैलिपर का भाग नहीं → रैचेट' (Rly JE'09); दिशा बदलने पर स्पिंडल की खोई गति = <b>बैकलैश</b> (Rly JE'09)।"}},
+
+/* 10 */ {ans:0, lv:"p", tag:{en:"Errors – backlash",hi:"त्रुटि – बैकलैश"},
+en:{q:"When the direction of thimble rotation is reversed, the spindle does not move for a small part of a turn. This lost motion is called:",
+o:["backlash","hysteresis drift","parallax","zero error"],
+e:"<b>Backlash</b> is the <b>lost motion</b> in a screw-and-nut (or gear) drive – the small free play that must be taken up before the driven part moves when the direction is reversed (notes Sec 2; Rly JE'09: lost motion of the micrometer spindle = backlash; Rly SSE'10: spindle not moving on turning the thimble = backlash error).<br>Good practice: always approach the final reading in the <b>same direction</b>.<br><b>Why not the others:</b> (b) hysteresis is the difference between readings for increasing and decreasing input – backlash is one cause of it, but the lost motion itself is called backlash; (c) parallax is an error of viewing angle; (d) zero error is a fixed offset when the faces touch."},
+hi:{q:"थिम्बल घूमने की दिशा उलटने पर स्पिंडल एक चक्कर के छोटे भाग तक नहीं चलता। इस खोई गति को कहते हैं:",
+o:["बैकलैश","हिस्टेरेसिस ड्रिफ़्ट","पैरेलैक्स","ज़ीरो त्रुटि"],
+e:"<b>बैकलैश</b> स्क्रू-नट (या गियर) ड्राइव की <b>खोई गति</b> है – दिशा उलटने पर चालित भाग के चलने से पहले भरनी पड़ने वाली छोटी ढील (नोट्स Sec 2; Rly JE'09: माइक्रोमीटर स्पिंडल की खोई गति = बैकलैश; Rly SSE'10: थिम्बल घुमाने पर स्पिंडल न चले = बैकलैश त्रुटि)।<br>अच्छा तरीका: अंतिम रीडिंग तक सदा <b>एक ही दिशा</b> से पहुँचें।<br><b>अन्य क्यों नहीं:</b> (b) हिस्टेरेसिस बढ़ते व घटते इनपुट की रीडिंग का अंतर है – बैकलैश इसका एक कारण है, पर खोई गति स्वयं बैकलैश कहलाती है; (c) पैरेलैक्स देखने के कोण की त्रुटि है; (d) ज़ीरो त्रुटि सिरों के मिलने पर स्थिर अंतर है।"}},
+
+/* 11 */ {ans:2, lv:"h", tag:{en:"Limit gauges · statements",hi:"लिमिट गेज · कथन"},
+en:{q:"Consider these statements about limit gauges:<br>I. A GO gauge checks the maximum-material limit.<br>II. Wear allowance is given on the NO-GO gauge.<br>III. A NO-GO gauge checks only one feature at a time.<br>Which of these are correct?",
+o:["I only","I and II only","I and III only","all three statements"],
+e:"<b>I – correct:</b> GO gauge = <b>maximum-material limit</b> (smallest hole, largest shaft) – a good part must accept it.<br><b>II – wrong:</b> wear allowance is given only on the <b>GO gauge</b> (about 10% of gauge tolerance) because the GO gauge rubs through every good part, while a NO-GO gauge rarely enters a part (Rly SSE'08).<br><b>III – correct:</b> by Taylor's principle the NO-GO gauge checks <b>one feature at a time</b> at the least-material limit (Rly SSE'12).<br><b>So the answer is 'I and III only'</b>.<br><b>Also remember:</b> limit gauges only <b>accept or reject</b> – they do not give the actual size (TSPSC'20: limit gauges check if a dimension lies within limits)."},
+hi:{q:"लिमिट गेज के बारे में निम्न कथनों पर विचार करें:<br>I. GO गेज अधिकतम-पदार्थ सीमा जाँचता है।<br>II. घिसाव छूट NO-GO गेज पर दी जाती है।<br>III. NO-GO गेज एक समय में केवल एक विशेषता जाँचता है।<br>इनमें से कौन-से सही हैं?",
+o:["केवल I","केवल I और II","केवल I और III","तीनों कथन"],
+e:"<b>I – सही:</b> GO गेज = <b>अधिकतम-पदार्थ सीमा</b> (सबसे छोटा छेद, सबसे बड़ा शाफ़्ट) – सही पुर्ज़ा इसे स्वीकार करे।<br><b>II – गलत:</b> घिसाव छूट केवल <b>GO गेज</b> पर (गेज सहनशीलता का लगभग 10%) होती है, क्योंकि GO गेज हर सही पुर्ज़े से रगड़ता है, जबकि NO-GO गेज शायद ही पुर्ज़े में जाता है (Rly SSE'08)।<br><b>III – सही:</b> टेलर सिद्धांत से NO-GO गेज न्यूनतम-पदार्थ सीमा पर <b>एक समय में एक विशेषता</b> जाँचता है (Rly SSE'12)।<br><b>अतः उत्तर 'केवल I और III'</b>।<br><b>याद रखें:</b> लिमिट गेज केवल <b>स्वीकार या अस्वीकार</b> करते हैं – वास्तविक आकार नहीं देते (TSPSC'20)।"}},
+
+/* 12 */ {ans:3, lv:"p", tag:{en:"Gauges · match",hi:"गेज · मिलान"},
+en:{q:"Match each gauge (List-I) with its use (List-II):<br>P. Plug gauge<br>Q. Snap gauge<br>R. Feeler gauge<br>S. Radius gauge<br>1. diameter of holes<br>2. shaft diameter checked quickly<br>3. gap or clearance between parts<br>4. inside and outside fillet radii",
+o:["P-2 Q-1 R-3 S-4","P-1 Q-2 R-4 S-3","P-1 Q-3 R-2 S-4","P-1 Q-2 R-3 S-4"],
+e:"<b>P – 1: Plug gauge</b> – GO/NO-GO check of <b>hole diameters</b> (RRB-CBT2'19; KRCL'17).<br><b>Q – 2: Snap gauge</b> – a C-shaped gap gauge that checks a <b>shaft diameter quickly</b> (Rly SSE'09). A ring gauge also checks outside diameter, but not roundness (DMRC'13).<br><b>R – 3: Feeler gauge</b> – thin leaves of known thickness for <b>gaps and clearances</b> – bearing clearance, spark-plug gap, tappet clearance (RRB-CBT2'19; Rly JE'10).<br><b>S – 4: Radius gauge</b> – also called a <b>fillet gauge</b>, checks inside and outside radii (RRB-CBT2'19).<br><b>Traps:</b> (a) swaps plug and snap; (b) swaps feeler and radius; (c) swaps snap and feeler.<br><b>Others:</b> screw-pitch gauge – thread pitch; wire gauge – wire diameter; progressive gauge – GO and NO-GO on one end (Rly SSE'12)."},
+hi:{q:"प्रत्येक गेज (सूची-I) का उसके उपयोग (सूची-II) से मिलान करें:<br>P. प्लग गेज<br>Q. स्नैप गेज<br>R. फ़ीलर गेज<br>S. रेडियस गेज<br>1. छेदों का व्यास<br>2. शाफ़्ट का व्यास जल्दी जाँचना<br>3. पुर्ज़ों के बीच गैप या क्लीयरेंस<br>4. भीतरी व बाहरी फ़िलेट त्रिज्या",
+o:["P-2 Q-1 R-3 S-4","P-1 Q-2 R-4 S-3","P-1 Q-3 R-2 S-4","P-1 Q-2 R-3 S-4"],
+e:"<b>P – 1: प्लग गेज</b> – <b>छेद के व्यास</b> की GO/NO-GO जाँच (RRB-CBT2'19; KRCL'17)।<br><b>Q – 2: स्नैप गेज</b> – C-आकार का गैप गेज जो <b>शाफ़्ट व्यास जल्दी</b> जाँचता है (Rly SSE'09)। रिंग गेज भी बाहरी व्यास जाँचता है, पर गोलाई नहीं (DMRC'13)।<br><b>R – 3: फ़ीलर गेज</b> – ज्ञात मोटाई की पतली पत्तियाँ, <b>गैप व क्लीयरेंस</b> हेतु – बेयरिंग क्लीयरेंस, स्पार्क-प्लग गैप, टैपेट क्लीयरेंस (RRB-CBT2'19; Rly JE'10)।<br><b>S – 4: रेडियस गेज</b> – इसे <b>फ़िलेट गेज</b> भी कहते हैं, भीतरी व बाहरी त्रिज्या जाँचता है (RRB-CBT2'19)।<br><b>चालें:</b> (a) प्लग व स्नैप उलटे; (b) फ़ीलर व रेडियस उलटे; (c) स्नैप व फ़ीलर उलटे।<br><b>अन्य:</b> स्क्रू-पिच गेज – थ्रेड पिच; वायर गेज – तार का व्यास; प्रोग्रेसिव गेज – एक ही सिरे पर GO व NO-GO (Rly SSE'12)।"}},
+
+/* 13 */ {ans:1, lv:"p", tag:{en:"Master gauge",hi:"मास्टर गेज"},
+en:{q:"In a factory, the GO and NO-GO gauges used on the shop floor are themselves checked from time to time against:",
+o:["a steel rule","master gauges","the parts they inspect","feeler gauges"],
+e:"Working gauges wear with use, so they are periodically checked against <b>master gauges</b> (reference gauges) – more accurate gauges kept only for <b>verifying the accuracy of shop-floor gauges</b> (notes Sec 2; Rly JE'10). Master gauges are in turn checked against slip gauges or a standards-room comparator.<br><b>Hierarchy of standards:</b> primary (national) → secondary → tertiary (reference) → working standards (notes Sec 1).<br><b>Why not the others:</b> (a) a steel rule (LC 0.5 mm) is far too coarse; (c) checking a gauge against the parts it inspects is circular; (d) feeler gauges measure gaps, not gauge sizes.<br><b>Similar idea:</b> a reference (master) set of slip gauges is preserved and not put into general use (Rly SSE'10)."},
+hi:{q:"एक कारखाने में शॉप फ़्लोर पर प्रयुक्त GO व NO-GO गेज समय-समय पर किसके विरुद्ध जाँचे जाते हैं?",
+o:["स्टील रूल","मास्टर गेज","जिन पुर्ज़ों को वे जाँचते हैं","फ़ीलर गेज"],
+e:"कार्य गेज उपयोग से घिसते हैं, अतः समय-समय पर <b>मास्टर गेज</b> (संदर्भ गेज) से जाँचे जाते हैं – अधिक शुद्ध गेज जो केवल <b>शॉप-फ़्लोर गेज की शुद्धता जाँचने</b> हेतु रखे जाते हैं (नोट्स Sec 2; Rly JE'10)। मास्टर गेज फिर स्लिप गेज या मानक-कक्ष कंपेरेटर से जाँचे जाते हैं।<br><b>मानकों का क्रम:</b> प्राथमिक (राष्ट्रीय) → द्वितीयक → तृतीयक (संदर्भ) → कार्य मानक (नोट्स Sec 1)।<br><b>अन्य क्यों नहीं:</b> (a) स्टील रूल (LC 0.5 mm) बहुत मोटा है; (c) गेज को उन्हीं पुर्ज़ों से जाँचना चक्रीय है; (d) फ़ीलर गेज गैप मापते हैं, गेज आकार नहीं।<br><b>समान विचार:</b> स्लिप गेज का संदर्भ (मास्टर) सेट सुरक्षित रखा जाता है, सामान्य उपयोग में नहीं (Rly SSE'10)।"}},
+
+/* 14 */ {ans:0, lv:"p", tag:{en:"Progressive gauge",hi:"प्रोग्रेसिव गेज"},
+en:{q:"A plug gauge has its GO and NO-GO sections one after the other on the same end, so a hole can be checked in a single push. It is called a:",
+o:["progressive gauge","double-ended gauge","taper plug gauge","master plug gauge"],
+e:"In a <b>progressive gauge</b> the GO step and the NO-GO step are <b>on the same end</b>, one behind the other. The gauge is pushed in once: the GO portion must enter and the NO-GO portion must stop at the mouth. It saves time in inspection, especially for through holes (notes Sec 2; Rly SSE'12: gauge with gauging sections combined on one end).<br><b>Why not the others:</b> (b) a double-ended gauge has GO on one end and NO-GO on the other – the gauge must be reversed; (c) a taper plug gauge checks tapered holes; (d) a master gauge is used to check working gauges.<br><b>Note:</b> the NO-GO section is usually shorter and often marked red."},
+hi:{q:"एक प्लग गेज में GO व NO-GO भाग एक ही सिरे पर आगे-पीछे होते हैं, अतः छेद एक ही धक्के में जाँचा जाता है। इसे कहते हैं:",
+o:["प्रोग्रेसिव गेज","डबल-एंडेड गेज","टेपर प्लग गेज","मास्टर प्लग गेज"],
+e:"<b>प्रोग्रेसिव गेज</b> में GO भाग व NO-GO भाग <b>एक ही सिरे पर</b> आगे-पीछे होते हैं। गेज एक बार अंदर धकेला जाता है: GO भाग अंदर जाना चाहिए और NO-GO भाग मुँह पर रुक जाना चाहिए। इससे निरीक्षण में समय बचता है, विशेषकर आर-पार छेदों में (नोट्स Sec 2; Rly SSE'12: एक ही सिरे पर गेजिंग भाग वाला गेज)।<br><b>अन्य क्यों नहीं:</b> (b) डबल-एंडेड गेज में GO एक सिरे पर व NO-GO दूसरे पर – गेज पलटना पड़ता है; (c) टेपर प्लग गेज टेपर छेद जाँचता है; (d) मास्टर गेज कार्य गेज जाँचता है।<br><b>नोट:</b> NO-GO भाग प्रायः छोटा और अक्सर लाल रंग से चिह्नित होता है।"}},
+
+/* 15 */ {ans:3, lv:"h", num:1, tag:{en:"Numerical – gauge design",hi:"न्यूमेरिकल – गेज डिज़ाइन"},
+en:{q:"A hole has a work tolerance of 0.05 mm. Using the usual rules of gauge design, the wear allowance on its GO gauge is about:",
+o:["0.005 mm","0.05 mm","0.0025 mm","0.0005 mm"],
+e:"Usual rules (notes Sec 11):<br>• <b>gauge tolerance ≈ 10% of work tolerance</b> = 0.1 × 0.05 = 0.005 mm;<br>• <b>wear allowance ≈ 10% of gauge tolerance</b> = 0.1 × 0.005 = <b>0.0005 mm</b> (= 1% of work tolerance), given on the <b>GO gauge only</b>.<br><b>Distractor check:</b> (a) 0.005 mm is the gauge tolerance, not the wear allowance – one step missed; (b) 0.05 mm is the work tolerance itself; (c) 0.0025 mm = 5% of the gauge tolerance – wrong percentage.<br><b>Why on GO only:</b> the GO gauge rubs through every good part and wears; the NO-GO gauge rarely enters (Rly SSE'08)."},
+hi:{q:"एक छेद की कार्य सहनशीलता 0.05 mm है। गेज डिज़ाइन के सामान्य नियमों से उसके GO गेज पर घिसाव छूट लगभग है:",
+o:["0.005 mm","0.05 mm","0.0025 mm","0.0005 mm"],
+e:"सामान्य नियम (नोट्स Sec 11):<br>• <b>गेज सहनशीलता ≈ कार्य सहनशीलता का 10%</b> = 0.1 × 0.05 = 0.005 mm;<br>• <b>घिसाव छूट ≈ गेज सहनशीलता का 10%</b> = 0.1 × 0.005 = <b>0.0005 mm</b> (= कार्य सहनशीलता का 1%), केवल <b>GO गेज</b> पर।<br><b>गलत विकल्प कैसे बने:</b> (a) 0.005 mm गेज सहनशीलता है, घिसाव छूट नहीं – एक चरण छूटा; (b) 0.05 mm स्वयं कार्य सहनशीलता है; (c) 0.0025 mm = गेज सहनशीलता का 5% – गलत प्रतिशत।<br><b>केवल GO पर क्यों:</b> GO गेज हर सही पुर्ज़े से रगड़कर घिसता है; NO-GO शायद ही अंदर जाता है (Rly SSE'08)।"}},
+
+/* 16 */ {ans:1, lv:"p", tag:{en:"Slip gauges – wringing",hi:"स्लिप गेज – रिंगिंग"},
+en:{q:"Two slip gauges, slid and twisted together, stick firmly enough to be lifted as one block. They are held mainly by:",
+o:["magnetic attraction between the faces","molecular adhesion of a thin film","outside atmospheric pressure alone","a thin layer of special glue"],
+e:"Joining slip gauges by sliding and twisting is called <b>wringing</b> (Rly SSE'12; TNPSC'16). Their faces are lapped extremely flat and smooth; when wrung, a very thin film of oil or moisture (a fraction of a micron) remains, and the blocks are held by <b>molecular adhesion</b> together with the surface tension of the film (notes Sec 2; Rly SSE'12: wringing due to molecular adhesion).<br><b>Why not the others:</b> (a) slip gauges are not magnetised; (c) air pressure adds a little, but is not the main cause; (d) no glue is used – that would add thickness and spoil accuracy.<br><b>Linked:</b> slip gauges were invented by C. E. Johansson – hence 'Johansson gauges' (Rly JE'08; RRB-CBT2'19)."},
+hi:{q:"दो स्लिप गेज, फिसलाकर व घुमाकर जोड़ने पर इतनी मज़बूती से चिपकते हैं कि एक ब्लॉक की तरह उठ जाएँ। वे मुख्यतः किससे जुड़े रहते हैं?",
+o:["सतहों के आपसी चुंबकीय आकर्षण से","पतली परत के आणविक आसंजन से","केवल बाहरी वायुमंडलीय दबाव से","विशेष गोंद की पतली परत से"],
+e:"स्लिप गेज को फिसलाकर व घुमाकर जोड़ना <b>रिंगिंग</b> कहलाता है (Rly SSE'12; TNPSC'16)। इनकी सतहें अत्यंत समतल व चिकनी लैप की होती हैं; रिंगिंग पर तेल या नमी की बहुत पतली परत (माइक्रॉन का अंश) रहती है, और ब्लॉक <b>आणविक आसंजन</b> व परत के पृष्ठ तनाव से जुड़े रहते हैं (नोट्स Sec 2; Rly SSE'12: रिंगिंग आणविक आसंजन से)।<br><b>अन्य क्यों नहीं:</b> (a) स्लिप गेज चुंबकित नहीं होते; (c) वायु दबाव थोड़ा योगदान देता है, मुख्य कारण नहीं; (d) गोंद प्रयुक्त नहीं – वह मोटाई बढ़ाकर शुद्धता बिगाड़ेगा।<br><b>संबंधित:</b> स्लिप गेज के आविष्कारक सी. ई. जोहानसन – अतः 'जोहानसन गेज' (Rly JE'08; RRB-CBT2'19)।"}},
+
+/* 17 */ {ans:0, lv:"h", tag:{en:"Slip gauges – building a size",hi:"स्लिप गेज – आकार बनाना"},
+en:{q:"A size of 41.125 mm is to be built from an M-87 slip gauge set with the fewest blocks. The first block to be chosen is:",
+o:["1.005 mm","1.125 mm","1.12 mm","40 mm"],
+e:"Rule: use the <b>minimum number of blocks</b> and <b>start from the last decimal place</b> (notes Sec 2).<br>41.125 → the third decimal is 5, so the first block is <b>1.005</b> → remainder 40.120.<br>40.120 → second decimal: <b>1.12</b> → remainder 39.000.<br>39.000 → <b>9</b> → remainder 30 → <b>30</b>. So 1.005 + 1.12 + 9 + 30 = 41.125 mm – four blocks.<br><b>Why not the others:</b> (b) an M-87 set has no 1.125 block (its 1.01–1.49 series steps by 0.01); (c) 1.12 is the <b>second</b> block – picking it first leaves the 0.005 unclear; (d) starting from the largest block wastes blocks and does not remove the last decimal.<br><b>Why fewest blocks:</b> each wrung joint adds a tiny error."},
+hi:{q:"M-87 स्लिप गेज सेट से न्यूनतम ब्लॉकों द्वारा 41.125 mm आकार बनाना है। पहला चुना जाने वाला ब्लॉक है:",
+o:["1.005 mm","1.125 mm","1.12 mm","40 mm"],
+e:"नियम: <b>न्यूनतम ब्लॉक</b> प्रयोग करें और <b>अंतिम दशमलव स्थान से शुरू</b> करें (नोट्स Sec 2)।<br>41.125 → तीसरा दशमलव 5 है, अतः पहला ब्लॉक <b>1.005</b> → शेष 40.120।<br>40.120 → दूसरा दशमलव: <b>1.12</b> → शेष 39.000।<br>39.000 → <b>9</b> → शेष 30 → <b>30</b>। अतः 1.005 + 1.12 + 9 + 30 = 41.125 mm – चार ब्लॉक।<br><b>अन्य क्यों नहीं:</b> (b) M-87 सेट में 1.125 ब्लॉक नहीं (इसकी 1.01–1.49 श्रृंखला 0.01 के अंतर पर है); (c) 1.12 <b>दूसरा</b> ब्लॉक है – पहले चुनने पर 0.005 बचा रहता है; (d) सबसे बड़े ब्लॉक से शुरू करने पर ब्लॉक व्यर्थ होते हैं और अंतिम दशमलव नहीं हटता।<br><b>न्यूनतम ब्लॉक क्यों:</b> हर रिंग जोड़ थोड़ी त्रुटि जोड़ता है।"}},
+
+/* 18 */ {ans:2, lv:"p", tag:{en:"Slip gauges – grades",hi:"स्लिप गेज – ग्रेड"},
+en:{q:"Slip gauges kept in a standards room only to check the accuracy of other slip gauges belong to the:",
+o:["workshop grade 2","workshop grade 1","calibration grade","inspection grade 0"],
+e:"Slip-gauge grades in order of accuracy (notes Sec 2; Rly SSE'09, Rly JE'12):<br>• <b>Reference grade</b> – the most accurate, used to check calibration grade;<br>• <b>Calibration grade</b> – used to <b>calibrate other slip gauges</b> and instruments in a standards room;<br>• <b>Inspection grade (0, 00)</b> – for inspecting gauges and precision work (Rly SSE'12: inspection → 00);<br>• <b>Workshop grades (1, 2)</b> – setting tools and machines on the shop floor.<br><b>Why not the others:</b> (a) and (b) workshop grades are the least accurate; (d) inspection grade is for checking gauges and parts, not for calibrating slip gauges.<br><b>Uses of slip gauges:</b> calibrating micrometers and dials (Assam'21), setting comparators and sine bars."},
+hi:{q:"मानक कक्ष में केवल अन्य स्लिप गेज की शुद्धता जाँचने हेतु रखे स्लिप गेज किस ग्रेड के होते हैं?",
+o:["वर्कशॉप ग्रेड 2","वर्कशॉप ग्रेड 1","कैलिब्रेशन ग्रेड","इंस्पेक्शन ग्रेड 0"],
+e:"शुद्धता के क्रम में स्लिप-गेज ग्रेड (नोट्स Sec 2; Rly SSE'09, Rly JE'12):<br>• <b>रेफ़रेंस ग्रेड</b> – सबसे शुद्ध, कैलिब्रेशन ग्रेड जाँचने हेतु;<br>• <b>कैलिब्रेशन ग्रेड</b> – मानक कक्ष में <b>अन्य स्लिप गेज</b> व उपकरण कैलिब्रेट करने हेतु;<br>• <b>इंस्पेक्शन ग्रेड (0, 00)</b> – गेज व परिशुद्ध कार्य के निरीक्षण हेतु (Rly SSE'12: इंस्पेक्शन → 00);<br>• <b>वर्कशॉप ग्रेड (1, 2)</b> – शॉप फ़्लोर पर टूल व मशीन सेट करने हेतु।<br><b>अन्य क्यों नहीं:</b> (a) व (b) वर्कशॉप ग्रेड सबसे कम शुद्ध; (d) इंस्पेक्शन ग्रेड गेज व पुर्ज़े जाँचने हेतु, स्लिप गेज कैलिब्रेट करने हेतु नहीं।<br><b>स्लिप गेज के उपयोग:</b> माइक्रोमीटर व डायल कैलिब्रेट करना (Assam'21), कंपेरेटर व साइन बार सेट करना।"}},
+
+/* 19 */ {ans:3, lv:"p", tag:{en:"Slip gauges – material",hi:"स्लिप गेज – पदार्थ"},
+en:{q:"Ceramic slip gauges are often preferred to steel slip gauges mainly because they:",
+o:["are much cheaper to make","need no wringing at all","can be read with a scale","resist wear far better"],
+e:"Slip gauges are usually made of <b>hardened, stabilised alloy steel</b>, about 30 × 9 mm in section (notes Sec 2). <b>Ceramic</b> (e.g. zirconia) slip gauges are harder and <b>resist wear much better</b>, do not rust and are less affected by burrs – so they hold their size longer (APPSC'20: ceramic slip gauges better due to resistance to wear).<br><b>Why not the others:</b> (a) ceramic gauges are costlier; (b) they are still wrung together in the same way; (c) slip gauges are end standards – they carry no scale.<br><b>Care of slip gauges:</b> handle with gloves or tongs, wring and unwring by sliding, clean and oil after use, keep at 20 °C."},
+hi:{q:"सिरेमिक स्लिप गेज प्रायः स्टील स्लिप गेज से मुख्यतः इसलिए पसंद किए जाते हैं क्योंकि वे:",
+o:["बनाने में कहीं अधिक सस्ते हैं","को रिंगिंग की कोई ज़रूरत नहीं","को स्केल से सीधे पढ़ा जा सकता है","घिसाव का बेहतर प्रतिरोध करते हैं"],
+e:"स्लिप गेज प्रायः <b>कठोर, स्थिरीकृत मिश्र स्टील</b> के, लगभग 30 × 9 mm अनुप्रस्थ काट के होते हैं (नोट्स Sec 2)। <b>सिरेमिक</b> (जैसे ज़िरकोनिया) स्लिप गेज अधिक कठोर हैं और <b>घिसाव का कहीं बेहतर प्रतिरोध</b> करते हैं, जंग नहीं लगती और बर से कम प्रभावित होते हैं – अतः अधिक समय तक आकार बनाए रखते हैं (APPSC'20: घिसाव प्रतिरोध के कारण सिरेमिक स्लिप गेज बेहतर)।<br><b>अन्य क्यों नहीं:</b> (a) सिरेमिक गेज महँगे हैं; (b) इन्हें भी उसी तरह रिंग किया जाता है; (c) स्लिप गेज एंड मानक हैं – इन पर स्केल नहीं।<br><b>स्लिप गेज की देखभाल:</b> दस्ताने या चिमटी से पकड़ें, फिसलाकर रिंग/अलग करें, उपयोग के बाद साफ़ कर तेल लगाएँ, 20 °C पर रखें।"}},
+
+/* 20 */ {ans:1, lv:"p", tag:{en:"Dial indicator",hi:"डायल इंडिकेटर"},
+en:{q:"In a plunger-type dial indicator, the small movement of the plunger is magnified onto the pointer mainly by a:",
+o:["lever and mirror","rack with pinion and gears","twisted metal strip","column of compressed air"],
+e:"In a plunger-type <b>dial indicator</b>, the plunger carries a <b>rack</b>; it turns a <b>pinion</b>, and a <b>gear train</b> magnifies the motion onto the pointer – usually 0.01 mm per division, 1 mm per revolution (notes Sec 2). A hair-spring takes up backlash.<br><b>Uses:</b> flatness, parallelism, run-out, centring work in a four-jaw chuck (Rly SSE'10), and as a <b>mechanical comparator</b> (GPSC'19). A <b>lever (test) type</b> dial uses a lever for small contacts.<br><b>Why not the others:</b> (a) lever and mirror is an optical comparator; (c) a twisted strip is the Johansson Mikrokator; (d) compressed air is a pneumatic comparator."},
+hi:{q:"प्लंजर-प्रकार डायल इंडिकेटर में प्लंजर की छोटी गति मुख्यतः किससे पॉइंटर पर आवर्धित होती है?",
+o:["लीवर व दर्पण","रैक-पिनियन व गियर ट्रेन","मुड़ी धातु पट्टी","संपीड़ित हवा का स्तंभ"],
+e:"प्लंजर-प्रकार <b>डायल इंडिकेटर</b> में प्लंजर पर <b>रैक</b> होता है; यह <b>पिनियन</b> घुमाता है, और <b>गियर ट्रेन</b> गति को पॉइंटर पर आवर्धित करती है – प्रायः 0.01 mm प्रति भाग, 1 mm प्रति चक्कर (नोट्स Sec 2)। हेयर-स्प्रिंग बैकलैश हटाती है।<br><b>उपयोग:</b> समतलता, समानांतरता, रन-आउट, चार-जॉ चक में जॉब केंद्रित करना (Rly SSE'10), और <b>यांत्रिक कंपेरेटर</b> के रूप में (GPSC'19)। <b>लीवर (टेस्ट) प्रकार</b> डायल छोटे संपर्क हेतु लीवर प्रयोग करता है।<br><b>अन्य क्यों नहीं:</b> (a) लीवर व दर्पण ऑप्टिकल कंपेरेटर है; (c) मुड़ी पट्टी जोहानसन मिक्रोकेटर है; (d) संपीड़ित हवा न्यूमैटिक कंपेरेटर है।"}},
+
+/* 21 */ {ans:2, lv:"p", tag:{en:"Gear-tooth vernier",hi:"गियर-टूथ वर्नियर"},
+en:{q:"A gear-tooth vernier calliper is used to measure the:",
+o:["circular pitch of the gear teeth","outside diameter of the gear blank","tooth thickness at the pitch line","depth of the keyway in the gear"],
+e:"A <b>gear-tooth vernier</b> has two vernier scales at right angles: the vertical scale sets the tongue to the <b>chordal addendum</b>, and the horizontal scale then reads the <b>chordal thickness of the tooth at the pitch line</b> (notes Sec 2; Rly JE'09; NPSC'17).<br><b>Why not the others:</b> (a) tooth spacing (pitch) is checked on a toolmaker's microscope, projector or pitch-measuring machine; (b) the outside diameter is measured with an ordinary micrometer or calliper; (d) keyway depth uses a depth gauge.<br><b>Linked:</b> the Parkinson gear tester checks composite gear errors by meshing with a master gear (VIZAG'21)."},
+hi:{q:"गियर-टूथ वर्नियर कैलिपर किसे मापने हेतु प्रयुक्त होता है?",
+o:["गियर दाँतों की वृत्तीय पिच","गियर ब्लैंक का बाहरी व्यास","पिच रेखा पर दाँत की मोटाई","गियर में की-वे की गहराई"],
+e:"<b>गियर-टूथ वर्नियर</b> में दो लंबवत वर्नियर स्केल होते हैं: ऊर्ध्वाधर स्केल जीभ को <b>कॉर्डल एडेंडम</b> पर सेट करता है, फिर क्षैतिज स्केल <b>पिच रेखा पर दाँत की कॉर्डल मोटाई</b> पढ़ता है (नोट्स Sec 2; Rly JE'09; NPSC'17)।<br><b>अन्य क्यों नहीं:</b> (a) दाँतों की दूरी (पिच) टूलमेकर माइक्रोस्कोप, प्रोजेक्टर या पिच-मापन मशीन से; (b) बाहरी व्यास साधारण माइक्रोमीटर या कैलिपर से; (d) की-वे गहराई डेप्थ गेज से।<br><b>संबंधित:</b> पार्किंसन गियर टेस्टर मास्टर गियर से मिलाकर संयुक्त त्रुटियाँ जाँचता है (VIZAG'21)।"}},
+
+/* 22 */ {ans:0, lv:"p", tag:{en:"Height & depth gauges",hi:"ऊँचाई व गहराई गेज"},
+en:{q:"Lines at a set height are to be scribed on a casting resting on a surface plate. The instrument used is a:",
+o:["vernier height gauge","vernier depth gauge","outside micrometer","feeler gauge"],
+e:"A <b>vernier height gauge</b> stands on a surface plate; its sliding jaw carries a <b>scriber</b> that can be set to a height with vernier accuracy (LC 0.02 mm). It is used for <b>marking out</b> lines at set heights and for measuring heights above the plate (notes Sec 2).<br><b>Why not the others:</b> (b) a <b>vernier depth gauge</b> measures depths of holes, slots and recesses (RRB-CBT2'19); (c) a micrometer measures size between anvil and spindle – it cannot mark; (d) a feeler gauge measures gaps.<br><b>Other marking tools:</b> surface gauge (scribing block) for layout (Rly SSE'12); hermaphrodite calliper to scribe lines parallel to an edge (Metro'19)."},
+hi:{q:"सरफ़ेस प्लेट पर रखी कास्टिंग पर निश्चित ऊँचाई पर रेखाएँ खींचनी हैं। प्रयुक्त उपकरण है:",
+o:["वर्नियर ऊँचाई गेज","वर्नियर गहराई गेज","बाहरी माइक्रोमीटर","फ़ीलर गेज"],
+e:"<b>वर्नियर ऊँचाई गेज</b> सरफ़ेस प्लेट पर खड़ा होता है; इसके फिसलने वाले जॉ पर <b>स्क्राइबर</b> होता है जिसे वर्नियर शुद्धता (LC 0.02 mm) से ऊँचाई पर सेट किया जा सकता है। यह निश्चित ऊँचाई पर <b>मार्किंग</b> व प्लेट से ऊँचाई मापने हेतु है (नोट्स Sec 2)।<br><b>अन्य क्यों नहीं:</b> (b) <b>वर्नियर गहराई गेज</b> छेद, स्लॉट व गड्ढों की गहराई मापता है (RRB-CBT2'19); (c) माइक्रोमीटर एनविल व स्पिंडल के बीच आकार मापता है – मार्क नहीं करता; (d) फ़ीलर गेज गैप मापता है।<br><b>अन्य मार्किंग टूल:</b> लेआउट हेतु सरफ़ेस गेज (Rly SSE'12); किनारे के समानांतर रेखा हेतु हर्माफ़्रोडाइट कैलिपर (Metro'19)।"}},
+
+/* 23 */ {ans:2, lv:"h", tag:{en:"Standards · assertion–reason",hi:"मानक · कथन–कारण"},
+en:{q:"Assertion (A): End standards give more accurate length measurement than line standards.<br>Reason (R): In an end standard the length is the distance between two lines engraved on a bar.",
+o:["Both A and R are true and R explains A","Both are true but R does not explain A","A is true but R is false","A is false but R is true"],
+e:"<b>A is true:</b> end standards (slip gauges, end bars) are more accurate in use – the job is measured by direct contact with flat faces, with no line-reading or parallax error (notes Sec 1).<br><b>R is false:</b> it describes a <b>line standard</b> (steel rule, imperial standard yard, prototype metre) – there the length is between engraved lines. In an <b>end standard</b> the length is between <b>two flat end faces</b>.<br><b>So the answer is (c)</b>.<br><b>Exam tip:</b> a reason that swaps the definitions of two look-alike terms is a common way the examiner makes R false."},
+hi:{q:"कथन (A): एंड मानक, लाइन मानकों से अधिक शुद्ध लंबाई मापन देते हैं।<br>कारण (R): एंड मानक में लंबाई एक छड़ पर खुदी दो रेखाओं के बीच की दूरी होती है।",
+o:["A व R दोनों सत्य और R से A की व्याख्या होती है","दोनों सत्य पर R से A की व्याख्या नहीं होती","A सत्य है पर R असत्य है","A असत्य है पर R सत्य है"],
+e:"<b>A सत्य:</b> एंड मानक (स्लिप गेज, एंड बार) प्रयोग में अधिक शुद्ध हैं – जॉब समतल सिरों के सीधे संपर्क से मापा जाता है, रेखा पढ़ने या पैरेलैक्स की त्रुटि नहीं (नोट्स Sec 1)।<br><b>R असत्य:</b> यह <b>लाइन मानक</b> (स्टील रूल, इंपीरियल यार्ड, प्रोटोटाइप मीटर) का वर्णन है – वहाँ लंबाई खुदी रेखाओं के बीच होती है। <b>एंड मानक</b> में लंबाई <b>दो समतल सिरों</b> के बीच होती है।<br><b>अतः उत्तर (c)</b>।<br><b>परीक्षा सुझाव:</b> दो मिलते-जुलते पदों की परिभाषा उलटकर R को असत्य बनाना परीक्षक की आम चाल है।"}},
+
+/* 24 */ {ans:3, lv:"p", tag:{en:"Instrument terms",hi:"उपकरण पद"},
+en:{q:"An instrument gives a slightly different reading for the same input when the input is increasing than when it is decreasing, because of friction and backlash. This is called:",
+o:["drift","threshold","sensitivity","hysteresis"],
+e:"<b>Hysteresis</b> = the difference in output for the <b>same input</b> when the input is <b>increasing</b> versus <b>decreasing</b> – caused by friction, backlash and elastic effects in moving parts (notes Sec 1).<br><b>Why not the others:</b> (a) <b>drift</b> is a slow change of reading with time at a constant input; (b) <b>threshold</b> is the minimum input needed to start any response; (c) <b>sensitivity</b> is the smallest change in input that gives a detectable output (TNPSC'11).<br><b>Linked:</b> pneumatic comparators have <b>no hysteresis</b> because nothing touches the work (RRB-CBT2 Jun'25 – Set 3)."},
+hi:{q:"घर्षण व बैकलैश के कारण एक उपकरण एक ही इनपुट के लिए बढ़ते इनपुट पर, घटते इनपुट की तुलना में थोड़ी अलग रीडिंग देता है। इसे कहते हैं:",
+o:["ड्रिफ़्ट","थ्रेशोल्ड","संवेदनशीलता","हिस्टेरेसिस"],
+e:"<b>हिस्टेरेसिस</b> = <b>एक ही इनपुट</b> हेतु इनपुट <b>बढ़ते</b> व <b>घटते</b> समय आउटपुट का अंतर – चलते भागों में घर्षण, बैकलैश व प्रत्यास्थ प्रभाव से (नोट्स Sec 1)।<br><b>अन्य क्यों नहीं:</b> (a) <b>ड्रिफ़्ट</b> स्थिर इनपुट पर समय के साथ रीडिंग का धीमा बदलाव है; (b) <b>थ्रेशोल्ड</b> कोई भी प्रतिक्रिया शुरू करने हेतु न्यूनतम इनपुट है; (c) <b>संवेदनशीलता</b> इनपुट का सबसे छोटा बदलाव है जो पहचानने योग्य आउटपुट दे (TNPSC'11)।<br><b>संबंधित:</b> न्यूमैटिक कंपेरेटर में <b>हिस्टेरेसिस नहीं</b> होता क्योंकि कुछ भी जॉब को नहीं छूता (RRB-CBT2 Jun'25 – सेट 3)।"}},
+
+/* 25 */ {ans:1, lv:"e", tag:{en:"Calibration",hi:"कैलिब्रेशन"},
+en:{q:"The accuracy of micrometers and dial indicators is usually checked against:",
+o:["a steel rule","slip gauges","a feeler gauge set","a combination set"],
+e:"<b>Calibration</b> means checking an instrument against a known, more accurate standard. Micrometers, callipers and dial indicators are calibrated against <b>slip gauges</b> – end standards accurate to fractions of a micron, built up to any size (notes Sec 1–2; Assam'21).<br><b>Why not the others:</b> (a) a steel rule reads only to 0.5 mm; (c) feeler gauges are for gaps and are not accurate enough; (d) a combination set is a layout and angle tool.<br><b>Rule of thumb:</b> the standard used for calibration should be about <b>ten times more accurate</b> than the instrument being checked."},
+hi:{q:"माइक्रोमीटर व डायल इंडिकेटर की शुद्धता सामान्यतः किसके विरुद्ध जाँची जाती है?",
+o:["स्टील रूल","स्लिप गेज","फ़ीलर गेज सेट","कॉम्बिनेशन सेट"],
+e:"<b>कैलिब्रेशन</b> का अर्थ है उपकरण को ज्ञात, अधिक शुद्ध मानक से जाँचना। माइक्रोमीटर, कैलिपर व डायल इंडिकेटर <b>स्लिप गेज</b> से कैलिब्रेट होते हैं – माइक्रॉन के अंश तक शुद्ध एंड मानक, किसी भी आकार में जोड़े जा सकते हैं (नोट्स Sec 1–2; Assam'21)।<br><b>अन्य क्यों नहीं:</b> (a) स्टील रूल केवल 0.5 mm तक पढ़ता है; (c) फ़ीलर गेज गैप हेतु हैं, पर्याप्त शुद्ध नहीं; (d) कॉम्बिनेशन सेट लेआउट व कोण टूल है।<br><b>मोटा नियम:</b> कैलिब्रेशन का मानक जाँचे जाने वाले उपकरण से लगभग <b>दस गुना अधिक शुद्ध</b> होना चाहिए।"}}
+];
+
+const LIMIT = 20*60;
+let lang = "en";
+let mode = "test";
+let picked = new Array(Q.length).fill(null);
+let showAll = false;
+let submitted = false;
+let autoSub = false;
+let left = LIMIT;
+let tick = null;
+const L = ["a","b","c","d"];
+const $ = id => document.getElementById(id);
+
+function fmt(t){ const m=Math.floor(t/60), s=t%60; return String(m).padStart(2,"0")+":"+String(s).padStart(2,"0"); }
+
+function startTimer(){
+  stopTimer();
+  if(mode!=="test" || submitted) return;
+  tick = setInterval(()=>{
+    left--;
+    if(left<=0){ left=0; autoSub=true; doSubmit(); return; }
+    paintTimer();
+  },1000);
+}
+function stopTimer(){ if(tick){clearInterval(tick); tick=null;} }
+function paintTimer(){
+  const t=$("timer"), u=UI[lang];
+  if(mode!=="test"){ t.classList.add("hidden"); return; }
+  t.classList.remove("hidden");
+  t.textContent = submitted ? u.taken+": "+fmt(LIMIT-left) : u.time+": "+fmt(left);
+  t.classList.toggle("low", !submitted && left<=120);
+}
+
+function isRevealed(i){ return mode==="practice" ? (picked[i]!==null || showAll) : submitted; }
+
+function render(){
+  const u = UI[lang];
+  document.documentElement.lang = lang;
+  $("title").textContent = u.title;
+  $("subtitle").textContent = u.sub;
+  $("rules").textContent = mode==="test" ? u.rules : u.rulesP;
+  $("foot").textContent = u.foot;
+  $("mTest").textContent = u.test; $("mPrac").textContent = u.prac;
+  $("mTest").setAttribute("aria-pressed", mode==="test");
+  $("mPrac").setAttribute("aria-pressed", mode==="practice");
+  $("bSubmit").textContent = u.submit;
+  $("bSubmit").classList.toggle("hidden", !(mode==="test" && !submitted));
+  $("bShow").textContent = showAll ? u.hide : u.show;
+  $("bShow").classList.toggle("hidden", mode!=="practice");
+  $("bReset").textContent = u.reset;
+  $("bEn").setAttribute("aria-pressed", lang==="en");
+  $("bHi").setAttribute("aria-pressed", lang==="hi");
+
+  let html = "";
+  Q.forEach((q,i)=>{
+    if(q.num && i>0 && !Q[i-1].num) html += `<div class="sec">${u.num}</div>`;
+    const d = q[lang], p = picked[i], rev = isRevealed(i);
+    const lvClass = q.lv==="t" ? "lv-t" : q.lv==="h" ? "lv-h" : "";
+    html += `<article class="q" id="q${i}">
+      <div class="qhead"><span class="qno">Q${i+1}.</span><span class="chip">${q.tag[lang]}</span><span class="chip ${lvClass}">${u.lv[q.lv]}</span></div>
+      <div class="qtext">${d.q}</div><div class="opts">`;
+    d.o.forEach((o,j)=>{
+      let cls = "opt";
+      if(rev && j===q.ans) cls += " right";
+      if(rev && p===j && p!==q.ans) cls += " wrong";
+      if(!rev && p===j) cls += " sel";
+      html += `<button class="${cls}" data-q="${i}" data-o="${j}" ${rev?"disabled":""} aria-pressed="${p===j}"><span class="l">(${L[j]})</span><span>${o}</span></button>`;
+    });
+    html += `</div>`;
+    if(rev){
+      let v = "";
+      if(p!==null) v = p===q.ans ? `<div>${u.right}</div>` : `<div class="verdict-bad">${u.yours}</div>`;
+      else if(mode==="test") v = `<div class="verdict-bad">${u.un}</div>`;
+      html += `<div class="ex">${v}<div class="ans">${u.ans}: (${L[q.ans]})</div>${d.e}</div>`;
+    }
+    html += `</article>`;
+  });
+  $("list").innerHTML = html;
+  stats(); paintTimer(); result();
+}
+
+function counts(){
+  let c=0,w=0,a=0;
+  picked.forEach((p,i)=>{ if(p!==null){a++; if(p===Q[i].ans)c++; else w++;} });
+  return {c,w,a,s:(c-w/3).toFixed(2)};
+}
+
+function stats(){
+  const u = UI[lang], k = counts();
+  const hide = mode==="test" && !submitted;
+  $("sAtt").textContent = `${u.att}: ${k.a}/${Q.length}`;
+  $("sC").textContent = `${u.c}: ${k.c}`;
+  $("sW").textContent = `${u.w}: ${k.w}`;
+  $("sS").textContent = `${u.s}: ${k.s}`;
+  ["sC","sW","sS"].forEach(id=>$(id).classList.toggle("hidden", hide));
+}
+
+function result(){
+  const box = $("result");
+  if(!(mode==="test" && submitted)){ box.innerHTML=""; return; }
+  const u = UI[lang], k = counts();
+  const acc = k.a ? Math.round(k.c*100/k.a) : 0;
+  box.innerHTML = `<section class="result" aria-live="polite">
+    <h2>${u.res}: ${k.s} / ${Q.length}</h2>
+    <div class="rgrid">
+      <div>${u.c}<b>${k.c}</b></div><div>${u.w}<b>${k.w}</b></div>
+      <div>${u.un}<b>${Q.length-k.a}</b></div><div>${u.acc}<b>${acc}%</b></div>
+      <div>${u.taken}<b>${fmt(LIMIT-left)}</b></div>
+    </div>
+    <p>${autoSub ? u.auto+" " : ""}${u.resNote}</p></section>`;
+}
+
+function doSubmit(){
+  submitted = true; stopTimer(); render();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function resetAll(){
+  picked = new Array(Q.length).fill(null);
+  showAll=false; submitted=false; autoSub=false; left=LIMIT;
+  render(); startTimer(); window.scrollTo({top:0});
+}
+
+$("list").addEventListener("click", e=>{
+  const b = e.target.closest(".opt");
+  if(!b || b.disabled) return;
+  const i = +b.dataset.q, j = +b.dataset.o;
+  if(mode==="test"){ picked[i] = picked[i]===j ? null : j; }
+  else { if(picked[i]!==null) return; picked[i] = j; }
+  render();
+  const btn = document.querySelector(`#q${i} .opt[data-o="${j}"]`) || document.querySelector(`#q${i} .opt`);
+  if(btn) btn.focus({preventScroll:true});
+});
+$("bEn").onclick = ()=>{ lang="en"; render(); };
+$("bHi").onclick = ()=>{ lang="hi"; render(); };
+function setMode(m){
+  if(m===mode) return;
+  const dirty = picked.some(p=>p!==null) || submitted;
+  if(dirty && !confirm(UI[lang].cMode)) return;
+  mode = m; resetAll();
+}
+$("mTest").onclick = ()=>setMode("test");
+$("mPrac").onclick = ()=>setMode("practice");
+$("bSubmit").onclick = ()=>{ if(confirm(UI[lang].cSub)) doSubmit(); };
+$("bShow").onclick = ()=>{ showAll=!showAll; render(); };
+$("bReset").onclick = resetAll;
+
+function paintStart(){
+  const u=UI[lang];
+  $("stTitle").textContent=u.title;
+  $("stSub").textContent=u.stSub;
+  $("stTest").innerHTML=u.stT+"<small>"+u.stTs+"</small>";
+  $("stPrac").innerHTML=u.stP+"<small>"+u.stPs+"</small>";
+  $("stEn").setAttribute("aria-pressed",lang==="en");
+  $("stHi").setAttribute("aria-pressed",lang==="hi");
+}
+function begin(m){ mode=m; $("start").classList.add("hidden"); resetAll(); }
+$("stTest").onclick=()=>begin("test");
+$("stPrac").onclick=()=>begin("practice");
+$("stEn").onclick=()=>{ lang="en"; render(); paintStart(); };
+$("stHi").onclick=()=>{ lang="hi"; render(); paintStart(); };
+$("bEn").addEventListener("click",paintStart);
+$("bHi").addEventListener("click",paintStart);
+render(); paintStart(); $("stTest").focus();
+</script>
+</body>
+</html>
