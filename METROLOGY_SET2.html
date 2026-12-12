@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Metrology Smart MCQ Set 2 – Angular Measurement | THE EXAM ENGINEER</title>
+<style>
+:root{
+  --navy:#12306b; --navy-deep:#0c2350; --orange:#f07f1a;
+  --bg:#f3f6fb; --card:#ffffff; --text:#16213a; --muted:#5b6782;
+  --line:#d9e0ec; --opt:#f7f9fd; --opt-hover:#eaf0fa;
+  --ok:#17803d; --ok-bg:#e6f6ec; --bad:#c0272d; --bad-bg:#fdecec;
+  --ex-bg:#fff7ee; --ex-line:#f3c58f; --chip:#e9eef8;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --navy:#2b4f9a; --navy-deep:#16264a; --orange:#ff9a3d;
+    --bg:#0f1524; --card:#18213a; --text:#e8edf8; --muted:#a3aec6;
+    --line:#2c3857; --opt:#1e2944; --opt-hover:#26345a;
+    --ok:#4cd17e; --ok-bg:#163a26; --bad:#ff6b70; --bad-bg:#3d1a1e;
+    --ex-bg:#2a2216; --ex-line:#6b4b22; --chip:#25304d;
+    color-scheme: dark;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:"Segoe UI","Noto Sans","Nirmala UI","Mangal",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  line-height:1.6;font-size:16px}
+header{background:var(--navy-deep);color:#fff;padding:22px 16px 18px}
+.wrap{max-width:860px;margin:0 auto}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand a{color:var(--orange);font-weight:700;text-decoration:none}
+.brand a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.channel{font-weight:800;letter-spacing:.5px}
+h1{margin:14px 0 4px;font-size:clamp(1.4rem,4.5vw,2rem);line-height:1.2}
+.sub{margin:0;color:#c9d5ee;font-size:.95rem}
+.rules{margin-top:10px;font-size:.88rem;color:#c9d5ee}
+.bar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:3px solid var(--orange);
+  box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 16px}
+.seg{display:inline-flex;border:2px solid var(--navy);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:transparent;color:var(--text);padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.stats{display:flex;gap:12px;flex-wrap:wrap;font-size:.9rem;font-weight:600}
+.stats .c{color:var(--ok)} .stats .w{color:var(--bad)} .stats .s{color:var(--orange)}
+.tools button{border:1px solid var(--line);background:var(--opt);color:var(--text);border-radius:8px;
+  padding:6px 10px;font:inherit;font-size:.85rem;cursor:pointer}
+.tools button:hover{background:var(--opt-hover)}
+button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+main{padding:18px 16px 40px}
+.q{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--navy);
+  border-radius:10px;padding:16px 16px 14px;margin:0 0 16px}
+.qhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.qno{font-weight:800;color:var(--navy)}
+@media (prefers-color-scheme: dark){.qno{color:#8fb0f5}}
+.chip{background:var(--chip);color:var(--muted);font-size:.75rem;font-weight:700;padding:2px 9px;border-radius:999px}
+.chip.lv-t{background:var(--bad-bg);color:var(--bad)}
+.chip.lv-h{background:var(--ex-bg);color:var(--orange)}
+.qtext{font-weight:600;margin:4px 0 12px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;border:1.5px solid var(--line);
+  background:var(--opt);color:var(--text);border-radius:8px;padding:9px 12px;font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){background:var(--opt-hover)}
+.opt:disabled{cursor:default}
+.opt .l{font-weight:800;min-width:1.8em;color:var(--muted)}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.opt.right .l{color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt.wrong .l{color:var(--bad)}
+.opt.sel{border-color:var(--navy);background:var(--opt-hover);box-shadow:inset 0 0 0 1px var(--navy)}
+.opt.sel .l{color:var(--navy)}
+@media (prefers-color-scheme: dark){.opt.sel .l{color:#8fb0f5}.opt.sel{border-color:#8fb0f5;box-shadow:inset 0 0 0 1px #8fb0f5}}
+.timer{font-variant-numeric:tabular-nums;font-weight:800}
+.timer.low{color:var(--bad)}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+.tools button.primary{background:var(--orange);border-color:var(--orange);color:#fff;font-weight:700}
+.tools button.primary:hover{filter:brightness(1.05);background:var(--orange)}
+.hidden{display:none !important}
+.result{background:var(--card);border:2px solid var(--orange);border-radius:12px;padding:16px;margin-bottom:18px}
+.result h2{margin:0 0 10px;font-size:1.2rem;color:var(--orange)}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.rgrid div{background:var(--opt);border-radius:8px;padding:8px 10px}
+.rgrid b{display:block;font-size:1.3rem}
+.result p{margin:10px 0 0;color:var(--muted);font-size:.9rem}
+.start{position:fixed;inset:0;z-index:20;background:rgba(8,18,40,.78);display:flex;align-items:center;justify-content:center;padding:16px}
+.start .card{background:var(--card);color:var(--text);border-top:6px solid var(--orange);border-radius:14px;max-width:440px;width:100%;padding:22px 20px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.start h2{margin:0 0 6px;font-size:1.3rem;color:var(--navy)}
+@media (prefers-color-scheme: dark){.start h2{color:#8fb0f5}}
+.start p{margin:0 0 16px;color:var(--muted);font-size:.92rem}
+.start .big{display:block;width:100%;margin:10px 0;padding:14px;border-radius:10px;font:inherit;font-size:1.05rem;font-weight:800;cursor:pointer;border:2px solid var(--navy);background:var(--opt);color:var(--text)}
+.start .big.primary{background:var(--orange);border-color:var(--orange);color:#fff}
+.start .big small{display:block;font-weight:500;font-size:.82rem;opacity:.9;margin-top:2px}
+.start .seg{margin-top:10px}
+.ex{margin-top:12px;background:var(--ex-bg);border:1px solid var(--ex-line);border-radius:8px;padding:12px 14px;font-size:.95rem}
+.ex .ans{font-weight:800;color:var(--ok);margin-bottom:4px}
+.ex .verdict-bad{color:var(--bad)}
+.sec{margin:24px 0 12px;font-weight:800;color:var(--orange);font-size:1.05rem;border-bottom:2px solid var(--line);padding-bottom:4px}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:10px 16px 30px}
+footer a{color:var(--orange)}
+@media (prefers-reduced-motion: no-preference){.ex{animation:show .25s ease-out}
+  @keyframes show{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<div class="start" id="start" role="dialog" aria-modal="true" aria-labelledby="stTitle">
+  <div class="card">
+    <h2 id="stTitle"></h2>
+    <p id="stSub"></p>
+    <button class="big primary" id="stTest"></button>
+    <button class="big" id="stPrac"></button>
+    <div class="seg" role="group" aria-label="Language">
+      <button id="stEn" aria-pressed="true">English</button>
+      <button id="stHi" aria-pressed="false">हिंदी</button>
+    </div>
+  </div>
+</div>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <span class="channel">THE EXAM ENGINEER</span>
+      <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a>
+    </div>
+    <h1 id="title"></h1>
+    <p class="sub" id="subtitle"></p>
+    <p class="rules" id="rules"></p>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="seg" role="group" aria-label="Language">
+      <button id="bEn" aria-pressed="true">English</button>
+      <button id="bHi" aria-pressed="false">हिंदी</button>
+    </div>
+    <div class="seg" role="group" aria-label="Mode">
+      <button id="mTest" aria-pressed="true"></button>
+      <button id="mPrac" aria-pressed="false"></button>
+    </div>
+    <div class="stats" aria-live="polite">
+      <span class="timer" id="timer"></span>
+      <span id="sAtt"></span><span class="c" id="sC"></span><span class="w" id="sW"></span><span class="s" id="sS"></span>
+    </div>
+    <div class="tools">
+      <button id="bSubmit" class="primary"></button>
+      <button id="bShow"></button>
+      <button id="bReset"></button>
+    </div>
+  </div>
+</div>
+
+<main><div class="wrap"><div id="result"></div><div id="list"></div></div></main>
+
+<footer>
+  <div id="foot"></div>
+  <div>© 2026 THE EXAM ENGINEER · <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a> · theexamengineer1@gmail.com</div>
+  <div>SSC JE AIR 14 · RRB JE 2025 (DMS)</div>
+</footer>
+
+<script>
+const UI = {
+  en:{title:"Metrology Smart MCQ – Set 2",
+      sub:"Bevel Protractor, Sine Bar, Angle Gauges & Spirit Level · RRB JE CBT-2 (Mechanical & Allied) · RRB JE PYQ based",
+      rules:"25 questions · 20 minutes (RRB CBT-2 pace: 150 Qs in 120 min) · +1 correct, −1/3 wrong",
+      stT:"Start Test",stTs:"20 minutes · timer · submit · full result",stP:"Practice Mode",stPs:"no timer · answer and explanation instantly",stSub:"Choose how you want to attempt this set",
+      rulesP:"Practice mode · no timer · tap an option to see the answer with full explanation instantly",
+      test:"Test",prac:"Practice",submit:"Submit test",time:"Time left",
+      cSub:"Submit the test now? You cannot change answers after submitting.",
+      cMode:"Switching mode will reset your current attempt. Continue?",
+      res:"Your result",un:"Not attempted",taken:"Time taken",acc:"Accuracy",auto:"Time over – test submitted automatically.",
+      resNote:"Answers and full explanations are now shown below each question. Read the explanation of every wrong and unattempted question.",
+      att:"Attempted",c:"Correct",w:"Wrong",s:"Score",show:"Show all answers",hide:"Hide unattempted answers",reset:"Reset",
+      ans:"Correct answer",yours:"Your answer is wrong.",right:"Your answer is correct.",num:"Simple numericals",
+      lv:{e:"Easy",p:"PYQ level",h:"Higher",t:"Tough"},
+      foot:"Original work, free for personal study. Share as it is with the channel link – no re-branding."},
+  hi:{title:"मेट्रोलॉजी स्मार्ट MCQ – सेट 2",
+      sub:"बेवल प्रोट्रैक्टर, साइन बार, एंगल गेज एवं स्पिरिट लेवल · RRB JE CBT-2 (मैकेनिकल एवं संबद्ध) · RRB JE PYQ आधारित",
+      rules:"25 प्रश्न · 20 मिनट (RRB CBT-2 गति: 120 मिनट में 150 प्रश्न) · सही +1, गलत −1/3",
+      stT:"टेस्ट शुरू करें",stTs:"20 मिनट · टाइमर · सबमिट · पूरा परिणाम",stP:"प्रैक्टिस मोड",stPs:"कोई टाइमर नहीं · उत्तर व व्याख्या तुरंत",stSub:"यह सेट कैसे हल करना है, चुनें",
+      rulesP:"प्रैक्टिस मोड · कोई टाइमर नहीं · विकल्प पर टैप करें, उत्तर और पूरी व्याख्या तुरंत दिखेगी",
+      test:"टेस्ट",prac:"प्रैक्टिस",submit:"टेस्ट सबमिट करें",time:"शेष समय",
+      cSub:"क्या अभी टेस्ट सबमिट करें? सबमिट के बाद उत्तर नहीं बदल सकेंगे।",
+      cMode:"मोड बदलने पर आपका वर्तमान प्रयास रीसेट हो जाएगा। जारी रखें?",
+      res:"आपका परिणाम",un:"बिना प्रयास",taken:"लिया गया समय",acc:"सटीकता",auto:"समय समाप्त – टेस्ट स्वतः सबमिट हो गया।",
+      resNote:"अब हर प्रश्न के नीचे उत्तर और पूरी व्याख्या दिख रही है। हर गलत और बिना प्रयास वाले प्रश्न की व्याख्या ज़रूर पढ़ें।",
+      att:"प्रयास",c:"सही",w:"गलत",s:"स्कोर",show:"सभी उत्तर दिखाएँ",hide:"बिना प्रयास वाले उत्तर छिपाएँ",reset:"रीसेट",
+      ans:"सही उत्तर",yours:"आपका उत्तर गलत है।",right:"आपका उत्तर सही है।",num:"सरल न्यूमेरिकल",
+      lv:{e:"आसान",p:"PYQ स्तर",h:"उच्च",t:"कठिन"},
+      foot:"मौलिक कार्य, व्यक्तिगत अध्ययन हेतु निःशुल्क। चैनल लिंक सहित जैसा है वैसा ही शेयर करें – री-ब्रांडिंग नहीं।"}
+};
+
+const Q = [
+/* 1 */ {ans:2, lv:"e", tag:{en:"Sine bar – principle",hi:"साइन बार – सिद्धांत"},
+en:{q:"A sine bar sets an accurate angle by using the:",
+o:["arc length read on a graduated dial","reflection of a narrow light beam","ratio of gauge height to roller span","position of a bubble in a curved vial"],
+e:"A <b>sine bar</b> is a hardened, ground steel bar on two equal rollers. One roller rests on the surface plate and the other on a stack of <b>slip gauges</b> of height h. With L = centre distance between the rollers, <b>sin θ = h / L</b> – its working principle is <b>trigonometry</b> (notes Sec 3; Rly SSE'12).<br><b>Why not the others:</b> (a) a graduated dial is the bevel protractor; (b) reflection of light is the autocollimator or optical comparator; (d) a bubble in a curved vial is the spirit level or clinometer.<br><b>Used with:</b> slip gauges, dial gauge and surface plate (PPSC'21)."},
+hi:{q:"साइन बार शुद्ध कोण किसके उपयोग से सेट करता है?",
+o:["अंकित डायल पर पढ़ी चाप लंबाई","पतली प्रकाश किरण का परावर्तन","गेज ऊँचाई व रोलर दूरी का अनुपात","घुमावदार वायल में बुलबुले की स्थिति"],
+e:"<b>साइन बार</b> दो समान रोलरों पर कठोर, ग्राइंड की स्टील पट्टी है। एक रोलर सरफ़ेस प्लेट पर और दूसरा h ऊँचाई के <b>स्लिप गेज</b> ढेर पर टिकता है। L = रोलरों के बीच केंद्र-दूरी, तो <b>sin θ = h / L</b> – इसका कार्य सिद्धांत <b>त्रिकोणमिति</b> है (नोट्स Sec 3; Rly SSE'12)।<br><b>अन्य क्यों नहीं:</b> (a) अंकित डायल बेवल प्रोट्रैक्टर है; (b) प्रकाश परावर्तन ऑटोकोलिमेटर या ऑप्टिकल कंपेरेटर है; (d) घुमावदार वायल में बुलबुला स्पिरिट लेवल या क्लाइनोमीटर है।<br><b>साथ में प्रयुक्त:</b> स्लिप गेज, डायल गेज व सरफ़ेस प्लेट (PPSC'21)।"}},
+
+/* 2 */ {ans:0, lv:"p", num:1, tag:{en:"Numerical – sine bar angle",hi:"न्यूमेरिकल – साइन बार कोण"},
+en:{q:"A 200 mm sine bar is raised on a 100 mm stack of slip gauges under one roller. The angle set is:",
+o:["30°","60°","45°","26.6°"],
+e:"sin θ = h / L = 100 / 200 = 0.5 → <b>θ = 30°</b> (notes Sec 3 and M3).<br><b>Distractor check:</b> (b) 60° = cos⁻¹ 0.5 – cosine used instead of sine; (c) 45° – assuming h/L = 0.5 means half of 90°; (d) 26.6° = tan⁻¹ 0.5 – tangent used.<br><b>Size of a sine bar</b> = centre distance between the rollers – 100, 200, 250 or 300 mm (Rly SSE'10).<br><b>PYQ concept:</b> height 30 with roller distance 60 → 30° (RRB-CBT2 Jun'25); 5.00″ bar raised 2.50″ → 30° (RRB-CBT2'19)."},
+hi:{q:"200 mm के साइन बार के एक रोलर के नीचे 100 mm का स्लिप गेज ढेर रखा है। सेट हुआ कोण है:",
+o:["30°","60°","45°","26.6°"],
+e:"sin θ = h / L = 100 / 200 = 0.5 → <b>θ = 30°</b> (नोट्स Sec 3 व M3)।<br><b>गलत विकल्प कैसे बने:</b> (b) 60° = cos⁻¹ 0.5 – साइन की जगह कोसाइन; (c) 45° – h/L = 0.5 को 90° का आधा मान लिया; (d) 26.6° = tan⁻¹ 0.5 – टैन्जेंट लिया।<br><b>साइन बार का आकार</b> = रोलरों के बीच केंद्र-दूरी – 100, 200, 250 या 300 mm (Rly SSE'10)।<br><b>PYQ कॉन्सेप्ट:</b> ऊँचाई 30, रोलर दूरी 60 → 30° (RRB-CBT2 Jun'25); 5.00″ बार 2.50″ उठा → 30° (RRB-CBT2'19)।"}},
+
+/* 3 */ {ans:2, lv:"h", tag:{en:"Sine bar – limit",hi:"साइन बार – सीमा"},
+en:{q:"A sine bar is generally not used for angles above about 45° because at steep angles:",
+o:["the rollers lift off the surface plate","slip gauges cannot be wrung so high","a small height error gives a big angle error","the bar bends under its own heavy weight"],
+e:"From sin θ = h/L, differentiating: <b>dθ = tan θ × (dh / h)</b> (notes Sec 11). The error in angle grows with <b>tan θ</b>: at 45° tan θ = 1, at 60° it is 1.73 and at 75° it is 3.73. So the same slip-gauge or roller error gives a much <b>larger angular error</b> at steep angles – the accuracy of setting falls sharply (Rly SSE'09; RRB-CBT2 Jun'25: maximum angle ≈ 45°).<br><b>Why not the others:</b> (a) the rollers stay on their supports; (b) slip-gauge stacks can be built tall – height is not the limit; (d) the bar is short and rigid.<br><b>For steep angles:</b> set the complement on the sine bar using an angle plate, or use angle gauges."},
+hi:{q:"साइन बार सामान्यतः लगभग 45° से अधिक कोणों हेतु प्रयुक्त नहीं होता, क्योंकि तीखे कोणों पर:",
+o:["रोलर सरफ़ेस प्लेट से ऊपर उठ जाते हैं","स्लिप गेज इतने ऊँचे रिंग नहीं हो पाते","छोटी ऊँचाई त्रुटि से कोण त्रुटि बड़ी","पट्टी अपने भारी भार से मुड़ जाती है"],
+e:"sin θ = h/L का अवकलन: <b>dθ = tan θ × (dh / h)</b> (नोट्स Sec 11)। कोण की त्रुटि <b>tan θ</b> के साथ बढ़ती है: 45° पर tan θ = 1, 60° पर 1.73 और 75° पर 3.73। अतः वही स्लिप-गेज या रोलर त्रुटि तीखे कोणों पर कहीं <b>अधिक कोणीय त्रुटि</b> देती है – सेटिंग की शुद्धता तेज़ी से घटती है (Rly SSE'09; RRB-CBT2 Jun'25: अधिकतम कोण ≈ 45°)।<br><b>अन्य क्यों नहीं:</b> (a) रोलर अपने आधार पर टिके रहते हैं; (b) स्लिप गेज के ऊँचे ढेर बन सकते हैं – ऊँचाई सीमा नहीं; (d) पट्टी छोटी व दृढ़ है।<br><b>तीखे कोणों हेतु:</b> एंगल प्लेट से पूरक कोण सेट करें, या एंगल गेज प्रयोग करें।"}},
+
+/* 4 */ {ans:3, lv:"p", num:1, tag:{en:"Numerical – slip-gauge height",hi:"न्यूमेरिकल – स्लिप-गेज ऊँचाई"},
+en:{q:"A 100 mm sine bar is to be set at 20°. The height of slip gauges needed is about:",
+o:["93.97 mm","36.40 mm","20.00 mm","34.20 mm"],
+e:"h = L sin θ = 100 × sin 20° = 100 × 0.3420 = <b>34.20 mm</b> (notes Sec 3; same idea as M4: elevation for 30° with a 5″ bar = 2.5″).<br><b>Distractor check:</b> (a) 93.97 = 100 cos 20° – cosine used; (b) 36.40 = 100 tan 20° – tangent used; (c) 20.00 – the angle in degrees taken as millimetres.<br><b>Building the stack:</b> 34.20 → start with the last decimal: 1.20 + 3 + 30 – fewest blocks (Set 1).<br><b>Accuracy:</b> the error in θ grows with tan θ, so a sine bar is used up to about 45° (RRB-CBT2 Jun'25)."},
+hi:{q:"100 mm के साइन बार को 20° पर सेट करना है। आवश्यक स्लिप गेज ऊँचाई लगभग है:",
+o:["93.97 mm","36.40 mm","20.00 mm","34.20 mm"],
+e:"h = L sin θ = 100 × sin 20° = 100 × 0.3420 = <b>34.20 mm</b> (नोट्स Sec 3; M4 जैसा: 5″ बार से 30° हेतु ऊँचाई = 2.5″)।<br><b>गलत विकल्प कैसे बने:</b> (a) 93.97 = 100 cos 20° – कोसाइन लिया; (b) 36.40 = 100 tan 20° – टैन्जेंट लिया; (c) 20.00 – डिग्री को mm मान लिया।<br><b>ढेर बनाना:</b> 34.20 → अंतिम दशमलव से शुरू: 1.20 + 3 + 30 – न्यूनतम ब्लॉक (सेट 1)।<br><b>शुद्धता:</b> θ की त्रुटि tan θ के साथ बढ़ती है, अतः साइन बार लगभग 45° तक प्रयुक्त होता है (RRB-CBT2 Jun'25)।"}},
+
+/* 5 */ {ans:3, lv:"p", tag:{en:"Bevel protractor – range",hi:"बेवल प्रोट्रैक्टर – परास"},
+en:{q:"A universal bevel protractor, with its blade and acute-angle attachment, can measure angles over a range of:",
+o:["0° to 45° only","0° to 90° only","0° to 180° only","0° to 360°"],
+e:"The <b>universal bevel protractor</b> has a stock, a dial with the main scale and a vernier, an adjustable blade (150 or 300 mm) and an <b>acute-angle attachment</b>. The dial can be turned through a full circle, and the main scale is graduated in four 0–90–0 quadrants, so with the blade and attachment it can measure <b>any angle from 0° to 360°</b> to 5′ (notes Sec 3).<br>The <b>acute-angle attachment</b> lets it measure angles less than 90° (RRB-CBT2 Jul'26).<br><b>Why not the others:</b> (a) 45° is the practical limit of the <b>sine bar</b>, not the protractor; (b) and (c) understate its range.<br><b>Trade-off:</b> quick and versatile, but less accurate than a sine bar with slip gauges."},
+hi:{q:"यूनिवर्सल बेवल प्रोट्रैक्टर, अपने ब्लेड व एक्यूट-एंगल अटैचमेंट के साथ, किस परास में कोण माप सकता है?",
+o:["केवल 0° से 45°","केवल 0° से 90°","केवल 0° से 180°","0° से 360°"],
+e:"<b>यूनिवर्सल बेवल प्रोट्रैक्टर</b> में स्टॉक, मुख्य स्केल व वर्नियर सहित डायल, समायोज्य ब्लेड (150 या 300 mm) व <b>एक्यूट-एंगल अटैचमेंट</b> होता है। डायल पूरा घूम सकता है और मुख्य स्केल चार 0–90–0 चतुर्थांशों में अंकित है, अतः ब्लेड व अटैचमेंट से यह <b>0° से 360° तक कोई भी कोण</b> 5′ तक माप सकता है (नोट्स Sec 3)।<br><b>एक्यूट-एंगल अटैचमेंट</b> 90° से छोटे कोण मापने देता है (RRB-CBT2 Jul'26)।<br><b>अन्य क्यों नहीं:</b> (a) 45° <b>साइन बार</b> की व्यावहारिक सीमा है, प्रोट्रैक्टर की नहीं; (b) व (c) इसकी परास कम बताते हैं।<br><b>तुलना:</b> तेज़ व बहुउपयोगी, पर स्लिप गेज सहित साइन बार से कम शुद्ध।"}},
+
+/* 6 */ {ans:1, lv:"h", num:1, tag:{en:"Numerical – bevel protractor LC",hi:"न्यूमेरिकल – बेवल प्रोट्रैक्टर LC"},
+en:{q:"On a vernier bevel protractor, 12 vernier divisions span 23° of the main scale. The least count is:",
+o:["2°","5 minutes","1.9°","12 minutes"],
+e:"1 vernier division = 23°/12 = 1° 55′. The main scale is read with 2 main divisions (2°) against 1 vernier division, so:<br><b>LC = 2° − 23°/12 = 1/12° = 5′</b> (notes Sec 3 and Sec 11: LC = 1° − 23°/12 written for one main division per 1/12°).<br>The vernier has 12 divisions <b>on each side of zero</b> – 24 in all – so it can read angles clockwise or anticlockwise (RRB-CBT2 Apr'25-I).<br><b>Distractor check:</b> (a) 2° is the span of two main divisions; (c) 1.9° ≈ 23°/12 – the value of one vernier division, not the least count; (d) 12′ – the number of divisions taken as minutes.<br><b>PYQ concept:</b> accuracy of the universal bevel protractor = 5′ (RRB-CBT2 Jul'26; Jun'25)."},
+hi:{q:"एक वर्नियर बेवल प्रोट्रैक्टर पर 12 वर्नियर भाग मुख्य स्केल के 23° के बराबर हैं। अल्पतमांक है:",
+o:["2°","5 मिनट","1.9°","12 मिनट"],
+e:"1 वर्नियर भाग = 23°/12 = 1° 55′। मुख्य स्केल के 2 भाग (2°) एक वर्नियर भाग के सामने पढ़े जाते हैं, अतः:<br><b>LC = 2° − 23°/12 = 1/12° = 5′</b> (नोट्स Sec 3 व Sec 11)।<br>वर्नियर पर <b>शून्य के दोनों ओर 12 भाग</b> – कुल 24 – होते हैं, ताकि घड़ी की दिशा या विपरीत दोनों ओर कोण पढ़े जा सकें (RRB-CBT2 Apr'25-I)।<br><b>गलत विकल्प कैसे बने:</b> (a) 2° दो मुख्य भागों का विस्तार है; (c) 1.9° ≈ 23°/12 – एक वर्नियर भाग का मान, अल्पतमांक नहीं; (d) 12′ – भागों की संख्या को मिनट मान लिया।<br><b>PYQ कॉन्सेप्ट:</b> यूनिवर्सल बेवल प्रोट्रैक्टर की शुद्धता = 5′ (RRB-CBT2 Jul'26; Jun'25)।"}},
+
+/* 7 */ {ans:0, lv:"p", tag:{en:"Sine bar – size",hi:"साइन बार – आकार"},
+en:{q:"The size of a sine bar, such as a 200 mm sine bar, refers to the:",
+o:["centre distance of its two rollers","overall length of the steel bar","diameter of each of its rollers","height of the bar above the plate"],
+e:"A sine bar is specified by the <b>centre distance between its two rollers</b> – the length L in sin θ = h/L. Standard sizes are 100, 200, 250 and 300 mm, or 5″ and 10″ (notes Sec 3; Rly SSE'10, TSPSC'11).<br>The rollers are of <b>equal diameter</b> and their axes are parallel to the top face, so that when both rest at the same height the top face is parallel to the plate.<br><b>Why not the others:</b> (b) the overall length is a little more than the centre distance and is not used in the formula; (c) roller diameter is listed with the size but does not define it; (d) the height varies with the angle set."},
+hi:{q:"साइन बार का आकार, जैसे 200 mm साइन बार, किसे दर्शाता है?",
+o:["दोनों रोलरों की केंद्र-दूरी","स्टील पट्टी की कुल लंबाई","हर रोलर का व्यास","प्लेट से पट्टी की ऊँचाई"],
+e:"साइन बार <b>दोनों रोलरों के बीच केंद्र-दूरी</b> से निर्दिष्ट होता है – sin θ = h/L में लंबाई L। मानक आकार 100, 200, 250 व 300 mm, या 5″ व 10″ (नोट्स Sec 3; Rly SSE'10, TSPSC'11)।<br>रोलर <b>समान व्यास</b> के होते हैं और उनकी धुरियाँ ऊपरी सतह के समानांतर, ताकि दोनों समान ऊँचाई पर हों तो ऊपरी सतह प्लेट के समानांतर रहे।<br><b>अन्य क्यों नहीं:</b> (b) कुल लंबाई केंद्र-दूरी से थोड़ी अधिक होती है, सूत्र में प्रयुक्त नहीं; (c) रोलर व्यास आकार के साथ लिखा जाता है पर उसे परिभाषित नहीं करता; (d) ऊँचाई सेट किए कोण के साथ बदलती है।"}},
+
+/* 8 */ {ans:0, lv:"p", tag:{en:"Angle gauge set",hi:"एंगल गेज सेट"},
+en:{q:"In a standard 13-piece Tomlinson angle gauge set, the blocks graduated in degrees are:",
+o:["1 / 3 / 9 / 27 / 41","1 / 2 / 5 / 10 / 45","5 / 10 / 15 / 30 / 45","1 / 5 / 15 / 30 / 60"],
+e:"A Tomlinson set (notes Sec 3 – NOTE box):<br>• <b>degrees:</b> 1°, 3°, 9°, 27°, 41°;<br>• <b>minutes:</b> 1′, 3′, 9′, 27′;<br>• <b>seconds:</b> 3″, 6″, 18″, 30″;<br>• plus a <b>square block</b> for 90°.<br>The 1–3–9–27 series (each three times the last) lets any whole number of degrees up to 40 be made by adding and subtracting; 41° extends the range up to 81°, and the square block takes it to 90° and beyond.<br><b>Why not the others:</b> they are made-up series – (b), (c) and (d) look like common angles but are not the standard set.<br><b>Uses:</b> setting and checking angles quickly where a sine bar would be slow."},
+hi:{q:"मानक 13-टुकड़े टॉमलिंसन एंगल गेज सेट में डिग्री में अंकित ब्लॉक हैं:",
+o:["1 / 3 / 9 / 27 / 41","1 / 2 / 5 / 10 / 45","5 / 10 / 15 / 30 / 45","1 / 5 / 15 / 30 / 60"],
+e:"टॉमलिंसन सेट (नोट्स Sec 3 – NOTE बॉक्स):<br>• <b>डिग्री:</b> 1°, 3°, 9°, 27°, 41°;<br>• <b>मिनट:</b> 1′, 3′, 9′, 27′;<br>• <b>सेकंड:</b> 3″, 6″, 18″, 30″;<br>• साथ में 90° हेतु एक <b>वर्गाकार ब्लॉक</b>।<br>1–3–9–27 श्रृंखला (हर एक पिछले का तीन गुना) से जोड़-घटाकर 40 तक कोई भी पूर्ण डिग्री बनती है; 41° परास को 81° तक और वर्गाकार ब्लॉक 90° व आगे तक ले जाता है।<br><b>अन्य क्यों नहीं:</b> ये बनाई गई श्रृंखलाएँ हैं – (b), (c) व (d) सामान्य कोण लगते हैं पर मानक सेट नहीं।<br><b>उपयोग:</b> जहाँ साइन बार धीमा हो, वहाँ कोण जल्दी सेट करना व जाँचना।"}},
+
+/* 9 */ {ans:1, lv:"h", tag:{en:"Angle gauges",hi:"एंगल गेज"},
+en:{q:"With only 13 angle gauge blocks, angles to 3 seconds can be built because the blocks can be:",
+o:["ground to any angle on site","added or subtracted by reversing them","heated to change their angle","stacked only in increasing order"],
+e:"<b>Tomlinson angle gauges</b> are hardened-steel blocks (about 75 × 16 mm) whose two working faces are inclined at a fixed angle. Wrung with the angles in the <b>same direction they add</b>; wrung with one block <b>reversed they subtract</b>. With degree blocks 1, 3, 9, 27, 41, minute blocks 1, 3, 9, 27 and second blocks 3, 6, 18, 30 plus a square block, any angle can be built to 3″ (notes Sec 3).<br>Example: 33° = 27° + 9° − 3° (the 3° block reversed).<br><b>Why not the others:</b> (a) gauges are never reground on site; (c) heating would ruin their accuracy; (d) order does not matter – direction does.<br><b>PYQ concept:</b> angle gauges are made of hardened steel (RRB-CBT2 Apr'25-II); angle slip gauges can be more accurate than a sine bar (Rly SSE'12)."},
+hi:{q:"केवल 13 एंगल गेज ब्लॉकों से 3 सेकंड तक के कोण बन सकते हैं, क्योंकि ब्लॉक:",
+o:["को साइट पर किसी भी कोण पर घिसा जा सकता है","को उलटकर जोड़ा या घटाया जा सकता है","को गर्म करके कोण बदला जा सकता है","केवल बढ़ते क्रम में रखे जा सकते हैं"],
+e:"<b>टॉमलिंसन एंगल गेज</b> कठोर-स्टील ब्लॉक (लगभग 75 × 16 mm) हैं जिनकी दो कार्य सतहें निश्चित कोण पर झुकी होती हैं। कोण <b>एक ही दिशा में रिंग करने पर जुड़ते</b> हैं; एक ब्लॉक <b>उलटकर रिंग करने पर घटता</b> है। डिग्री ब्लॉक 1, 3, 9, 27, 41, मिनट ब्लॉक 1, 3, 9, 27 और सेकंड ब्लॉक 3, 6, 18, 30 व एक वर्गाकार ब्लॉक से कोई भी कोण 3″ तक बनता है (नोट्स Sec 3)।<br>उदाहरण: 33° = 27° + 9° − 3° (3° ब्लॉक उलटा)।<br><b>अन्य क्यों नहीं:</b> (a) गेज साइट पर कभी नहीं घिसे जाते; (c) गर्म करने से शुद्धता नष्ट होगी; (d) क्रम नहीं – दिशा मायने रखती है।<br><b>PYQ कॉन्सेप्ट:</b> एंगल गेज कठोर स्टील के (RRB-CBT2 Apr'25-II); एंगल स्लिप गेज साइन बार से अधिक शुद्ध हो सकते हैं (Rly SSE'12)।"}},
+
+/* 10 */ {ans:3, lv:"p", tag:{en:"Clinometer · scenario",hi:"क्लाइनोमीटर · परिस्थिति"},
+en:{q:"The angle of an inclined face on a large machine casting has to be measured directly. The instrument suited to this is a:",
+o:["sine bar","toolmaker's microscope","vernier height gauge","clinometer"],
+e:"A <b>clinometer</b> is a special <b>spirit level mounted on a rotating body</b> with a circular scale. It is placed on the inclined face and the body is rotated until the bubble is central; the scale then reads the <b>angle of the face</b> to the horizontal (notes Sec 3; RRB-CBT2 Apr'25-II: special case of a spirit level; HPPSC'21: angles of inclined faces).<br>It suits large, heavy work that cannot be brought to a surface plate.<br><b>Why not the others:</b> (a) a sine bar needs the work on a surface plate and is limited to small parts; (b) a toolmaker's microscope is for small parts on its stage; (c) a height gauge measures heights, not angles.<br><b>Linked:</b> a clinometer is called a sensitive angle-measuring device (Rly JE'12)."},
+hi:{q:"एक बड़ी मशीन कास्टिंग पर झुकी सतह का कोण सीधे मापना है। इस हेतु उपयुक्त उपकरण है:",
+o:["साइन बार","टूलमेकर माइक्रोस्कोप","वर्नियर ऊँचाई गेज","क्लाइनोमीटर"],
+e:"<b>क्लाइनोमीटर</b> वृत्तीय स्केल सहित <b>घूमने वाले बॉडी पर लगा विशेष स्पिरिट लेवल</b> है। इसे झुकी सतह पर रखकर बॉडी तब तक घुमाते हैं जब तक बुलबुला केंद्र में न आए; तब स्केल क्षैतिज से <b>सतह का कोण</b> पढ़ता है (नोट्स Sec 3; RRB-CBT2 Apr'25-II: स्पिरिट लेवल का विशेष रूप; HPPSC'21: झुकी सतहों के कोण)।<br>यह बड़े, भारी जॉब हेतु उपयुक्त है जिन्हें सरफ़ेस प्लेट पर नहीं लाया जा सकता।<br><b>अन्य क्यों नहीं:</b> (a) साइन बार को सरफ़ेस प्लेट पर जॉब चाहिए और यह छोटे पुर्ज़ों तक सीमित है; (b) टूलमेकर माइक्रोस्कोप स्टेज पर छोटे पुर्ज़ों हेतु; (c) ऊँचाई गेज ऊँचाई मापता है, कोण नहीं।<br><b>संबंधित:</b> क्लाइनोमीटर को संवेदनशील कोण-मापन उपकरण कहा जाता है (Rly JE'12)।"}},
+
+/* 11 */ {ans:2, lv:"p", tag:{en:"Spirit level",hi:"स्पिरिट लेवल"},
+en:{q:"A spirit level is placed on a surface that is slightly tilted. The bubble moves towards the:",
+o:["lower end of the vial","centre of the vial","higher end of the vial","end nearer the operator"],
+e:"A spirit level is a glass vial, curved slightly along its length (a large radius), almost filled with alcohol and leaving a small air bubble. The bubble, being lighter, always rises to the <b>highest point</b> of the curved vial – so on a tilted surface it moves towards the <b>higher end</b>. When the surface is level the bubble rests at the <b>centre</b> (RRB-CBT2'19).<br>The larger the radius of the vial, the more the bubble moves for a given tilt – the more sensitive the level.<br><b>Uses:</b> levelling, flatness and straightness of beds, alignment, small angles (RRB-CBT2 Apr'25-II) – but <b>not</b> surface roughness.<br><b>Why not the others:</b> (a) the liquid flows to the lower end, the bubble goes up; (b) centre means level; (d) the operator's position has no effect."},
+hi:{q:"हल्की झुकी सतह पर स्पिरिट लेवल रखा जाता है। बुलबुला किस ओर जाता है?",
+o:["वायल के निचले सिरे की ओर","वायल के केंद्र की ओर","वायल के ऊँचे सिरे की ओर","ऑपरेटर के पास वाले सिरे की ओर"],
+e:"स्पिरिट लेवल एक काँच की वायल है, लंबाई में हल्की घुमावदार (बड़ी त्रिज्या), लगभग अल्कोहल से भरी, छोटा हवा का बुलबुला छोड़कर। हल्का होने से बुलबुला सदा घुमावदार वायल के <b>सबसे ऊँचे बिंदु</b> पर चढ़ता है – अतः झुकी सतह पर <b>ऊँचे सिरे</b> की ओर जाता है। सतह समतल हो तो बुलबुला <b>केंद्र</b> में रहता है (RRB-CBT2'19)।<br>वायल की त्रिज्या जितनी बड़ी, उतने झुकाव पर बुलबुला उतना अधिक खिसकता है – लेवल अधिक संवेदनशील।<br><b>उपयोग:</b> लेवलिंग, बेड की समतलता व सीधापन, संरेखण, छोटे कोण (RRB-CBT2 Apr'25-II) – पर सतह खुरदरापन <b>नहीं</b>।<br><b>अन्य क्यों नहीं:</b> (a) द्रव निचले सिरे जाता है, बुलबुला ऊपर; (b) केंद्र = समतल; (d) ऑपरेटर की स्थिति का प्रभाव नहीं।"}},
+
+/* 12 */ {ans:0, lv:"p", tag:{en:"Sine centre",hi:"साइन सेंटर"},
+en:{q:"The taper angle of a conical part held between centres is best checked on a:",
+o:["sine centre","sine table","bevel gauge","combination set"],
+e:"A <b>sine centre</b> is a sine bar fitted with two <b>centres</b>, so a conical or tapered part can be held between them. The bar is set with slip gauges to the nominal half-angle and a dial indicator run along the top of the cone shows any taper error (notes Sec 3: sine centre – sine bar with centres for conical work).<br><b>Why not the others:</b> (b) a <b>sine table</b> (compound sine table) is a sine bar with a wide table for <b>heavy work</b> or compound angles; (c) a bevel gauge only transfers an angle, it does not measure it; (d) a combination set reads only to about 1°.<br><b>PYQ concept:</b> external taper is measured accurately with a sine bar and slip gauges (Rly JE'09)."},
+hi:{q:"सेंटरों के बीच पकड़े शंक्वाकार पुर्ज़े का टेपर कोण सबसे अच्छी तरह किस पर जाँचा जाता है?",
+o:["साइन सेंटर","साइन टेबल","बेवल गेज","कॉम्बिनेशन सेट"],
+e:"<b>साइन सेंटर</b> दो <b>सेंटर</b> लगा साइन बार है, जिससे शंक्वाकार या टेपर पुर्ज़ा उनके बीच पकड़ा जा सके। बार को स्लिप गेज से नाममात्र अर्ध-कोण पर सेट करते हैं और शंकु के ऊपर चलाया डायल इंडिकेटर टेपर त्रुटि दिखाता है (नोट्स Sec 3: साइन सेंटर – शंक्वाकार कार्य हेतु सेंटर सहित साइन बार)।<br><b>अन्य क्यों नहीं:</b> (b) <b>साइन टेबल</b> (कंपाउंड साइन टेबल) <b>भारी कार्य</b> या संयुक्त कोणों हेतु चौड़ी टेबल वाला साइन बार है; (c) बेवल गेज केवल कोण स्थानांतरित करता है, मापता नहीं; (d) कॉम्बिनेशन सेट केवल लगभग 1° तक पढ़ता है।<br><b>PYQ कॉन्सेप्ट:</b> बाहरी टेपर साइन बार व स्लिप गेज से शुद्धता से मापा जाता है (Rly JE'09)।"}},
+
+/* 13 */ {ans:1, lv:"p", tag:{en:"Combination set",hi:"कॉम्बिनेशन सेट"},
+en:{q:"The centre head of a combination set is mainly used to:",
+o:["check the squareness of two faces","find the centre of a round bar end","measure any angle to 5 minutes","check the depth of a narrow slot"],
+e:"A <b>combination set</b> = a steel rule with three heads that slide on it: <b>square head</b> (try-square and 45° mitre, with a spirit level and scriber), <b>protractor head</b> (bevel protractor reading to about 1°) and <b>centre head</b> (notes Sec 3; Metro'17: has the features of try-square, bevel protractor, rule and scriber).<br>The <b>centre head</b> has a V whose bisector lies along the rule's edge. Placed on the end of a round bar, it lets a line through the centre be scribed; two such lines cross at the <b>centre of the bar</b>.<br><b>Why not the others:</b> (a) squareness is checked with the square head; (c) 5′ is the vernier bevel protractor; (d) depth is read with the rule and square head, or a depth gauge."},
+hi:{q:"कॉम्बिनेशन सेट का सेंटर हेड मुख्यतः किस हेतु प्रयुक्त होता है?",
+o:["दो सतहों की लंबवतता जाँचना","गोल छड़ के सिरे का केंद्र ढूँढना","कोई भी कोण 5 मिनट तक मापना","पतले स्लॉट की गहराई जाँचना"],
+e:"<b>कॉम्बिनेशन सेट</b> = स्टील रूल और उस पर फिसलने वाले तीन हेड: <b>स्क्वेयर हेड</b> (ट्राई-स्क्वेयर व 45° मीटर, स्पिरिट लेवल व स्क्राइबर सहित), <b>प्रोट्रैक्टर हेड</b> (लगभग 1° तक पढ़ने वाला बेवल प्रोट्रैक्टर) व <b>सेंटर हेड</b> (नोट्स Sec 3; Metro'17: ट्राई-स्क्वेयर, बेवल प्रोट्रैक्टर, रूल व स्क्राइबर की विशेषताएँ)।<br><b>सेंटर हेड</b> में V होता है जिसका समद्विभाजक रूल के किनारे पर पड़ता है। गोल छड़ के सिरे पर रखकर केंद्र से गुज़रती रेखा खींची जाती है; ऐसी दो रेखाएँ <b>छड़ के केंद्र</b> पर कटती हैं।<br><b>अन्य क्यों नहीं:</b> (a) लंबवतता स्क्वेयर हेड से; (c) 5′ वर्नियर बेवल प्रोट्रैक्टर है; (d) गहराई रूल व स्क्वेयर हेड या डेप्थ गेज से।"}},
+
+/* 14 */ {ans:1, lv:"h", tag:{en:"Sine bar · statements",hi:"साइन बार · कथन"},
+en:{q:"Consider these statements about a sine bar:<br>I. It gives its best accuracy at angles of about 60° to 75°.<br>II. It is used together with slip gauges and a dial indicator on a surface plate.<br>III. Its two rollers are of equal diameter.<br>Which of these are correct?",
+o:["I only","II and III only","I and II only","all three statements"],
+e:"<b>I – wrong:</b> the error in angle grows with tan θ, so the sine bar is accurate only up to about <b>45°</b>; accuracy falls sharply at steep angles (RRB-CBT2 Jun'25; Rly SSE'09).<br><b>II – correct:</b> a sine bar is set on a surface plate with <b>slip gauges</b> under one roller, and a <b>dial indicator</b> is run over the work to check it (PPSC'21).<br><b>III – correct:</b> the rollers are of <b>equal diameter</b> with parallel axes – otherwise the bar would be tilted even with equal support heights.<br><b>So the answer is 'II and III only'</b>.<br><b>Exam tip:</b> the first statement is the false one here – always test each statement on its own."},
+hi:{q:"साइन बार के बारे में निम्न कथनों पर विचार करें:<br>I. यह लगभग 60° से 75° के कोणों पर सबसे अच्छी शुद्धता देता है।<br>II. यह सरफ़ेस प्लेट पर स्लिप गेज व डायल इंडिकेटर के साथ प्रयुक्त होता है।<br>III. इसके दोनों रोलर समान व्यास के होते हैं।<br>इनमें से कौन-से सही हैं?",
+o:["केवल I","केवल II और III","केवल I और II","तीनों कथन"],
+e:"<b>I – गलत:</b> कोण की त्रुटि tan θ के साथ बढ़ती है, अतः साइन बार केवल लगभग <b>45°</b> तक शुद्ध है; तीखे कोणों पर शुद्धता तेज़ी से घटती है (RRB-CBT2 Jun'25; Rly SSE'09)।<br><b>II – सही:</b> साइन बार सरफ़ेस प्लेट पर एक रोलर के नीचे <b>स्लिप गेज</b> रखकर सेट होता है, और जॉब पर <b>डायल इंडिकेटर</b> चलाकर जाँच होती है (PPSC'21)।<br><b>III – सही:</b> रोलर <b>समान व्यास</b> के व समानांतर धुरी वाले होते हैं – अन्यथा समान ऊँचाई पर भी पट्टी झुकी रहेगी।<br><b>अतः उत्तर 'केवल II और III'</b>।<br><b>परीक्षा सुझाव:</b> यहाँ पहला कथन गलत है – हर कथन को अलग से जाँचें।"}},
+
+/* 15 */ {ans:2, lv:"p", tag:{en:"Angular devices",hi:"कोणीय उपकरण"},
+en:{q:"Which of these instruments can NOT be used to measure an angle?",
+o:["clinometer","angle dekkor","vernier height gauge","sine centre"],
+e:"A <b>vernier height gauge</b> measures and marks <b>heights</b> above a surface plate – a linear dimension, not an angle (notes Sec 2).<br><b>Why the others do measure angles:</b> (a) <b>clinometer</b> – a spirit level on a rotating body that reads the angle of inclined faces; (b) <b>angle dekkor</b> – a type of autocollimator that reads small angular differences (Rly SSE'10); (d) <b>sine centre</b> – a sine bar with centres for tapered work.<br><b>Other non-angular devices often used as traps:</b> micrometer or digital micrometer (RRB-CBT2 Apr'25-I), slip gauge, feeler gauge, depth gauge, angle plate (notes Sec 3 TRAP)."},
+hi:{q:"इनमें से कौन-सा उपकरण कोण मापने हेतु प्रयुक्त नहीं हो सकता?",
+o:["क्लाइनोमीटर","एंगल डेकर","वर्नियर ऊँचाई गेज","साइन सेंटर"],
+e:"<b>वर्नियर ऊँचाई गेज</b> सरफ़ेस प्लेट से <b>ऊँचाई</b> मापता व मार्क करता है – रेखीय आयाम, कोण नहीं (नोट्स Sec 2)।<br><b>अन्य कोण क्यों मापते हैं:</b> (a) <b>क्लाइनोमीटर</b> – घूमने वाले बॉडी पर स्पिरिट लेवल, झुकी सतहों का कोण पढ़ता है; (b) <b>एंगल डेकर</b> – ऑटोकोलिमेटर का एक प्रकार, छोटे कोणीय अंतर पढ़ता है (Rly SSE'10); (d) <b>साइन सेंटर</b> – टेपर कार्य हेतु सेंटर सहित साइन बार।<br><b>चाल के रूप में अन्य अकोणीय उपकरण:</b> माइक्रोमीटर या डिजिटल माइक्रोमीटर (RRB-CBT2 Apr'25-I), स्लिप गेज, फ़ीलर गेज, डेप्थ गेज, एंगल प्लेट (नोट्स Sec 3 TRAP)।"}},
+
+/* 16 */ {ans:3, lv:"p", tag:{en:"Sine table",hi:"साइन टेबल"},
+en:{q:"A heavy fixture has to be tilted to an accurate compound angle for inspection. The suitable device is a:",
+o:["pocket sine bar","bevel protractor","spirit level","compound sine table"],
+e:"A <b>sine table</b> is a sine bar built as a wide, strong table hinged on one roller and raised on slip gauges at the other – it carries <b>heavy work</b>. A <b>compound sine table</b> has two tables at right angles, so a part can be tilted about two axes for <b>compound angles</b> (notes Sec 3: compound sine table for heavy work).<br><b>Why not the others:</b> (a) a small sine bar cannot safely support heavy fixtures; (b) a bevel protractor measures an angle but cannot hold work tilted; (c) a spirit level checks level, it does not set compound angles.<br><b>Principle:</b> still sin θ = h / L – the same trigonometry as the sine bar."},
+hi:{q:"निरीक्षण हेतु एक भारी फ़िक्स्चर को शुद्ध संयुक्त कोण पर झुकाना है। उपयुक्त उपकरण है:",
+o:["छोटा पॉकेट साइन बार","बेवल प्रोट्रैक्टर","स्पिरिट लेवल","कंपाउंड साइन टेबल"],
+e:"<b>साइन टेबल</b> चौड़ी, मज़बूत टेबल के रूप में बना साइन बार है जो एक रोलर पर कब्ज़ेदार और दूसरे पर स्लिप गेज से उठाया जाता है – यह <b>भारी कार्य</b> उठाता है। <b>कंपाउंड साइन टेबल</b> में दो लंबवत टेबल होती हैं, जिससे पुर्ज़ा दो धुरियों पर <b>संयुक्त कोणों</b> हेतु झुकाया जा सके (नोट्स Sec 3: भारी कार्य हेतु कंपाउंड साइन टेबल)।<br><b>अन्य क्यों नहीं:</b> (a) छोटा साइन बार भारी फ़िक्स्चर सुरक्षित नहीं उठा सकता; (b) बेवल प्रोट्रैक्टर कोण मापता है पर जॉब को झुकाकर नहीं रखता; (c) स्पिरिट लेवल समतलता जाँचता है, संयुक्त कोण सेट नहीं करता।<br><b>सिद्धांत:</b> वही sin θ = h / L – साइन बार जैसी त्रिकोणमिति।"}},
+
+/* 17 */ {ans:0, lv:"p", tag:{en:"Angular instruments · match",hi:"कोणीय उपकरण · मिलान"},
+en:{q:"Match each instrument (List-I) with its typical feature (List-II):<br>P. Vernier bevel protractor<br>Q. Sine bar<br>R. Clinometer<br>S. Angle gauges<br>1. quick reading of any angle to 5 minutes<br>2. precise angles with slip gauges up to about 45°<br>3. angle of inclined faces using a bubble<br>4. blocks combined to build an angle to 3 seconds",
+o:["P-1 Q-2 R-3 S-4","P-2 Q-1 R-3 S-4","P-1 Q-2 R-4 S-3","P-1 Q-3 R-2 S-4"],
+e:"<b>P – 1: Vernier bevel protractor</b> – LC 5′, quick, measures any angle 0–360° (RRB-CBT2 Jul'26).<br><b>Q – 2: Sine bar</b> – with slip gauges, precise angles; accurate up to about 45° (RRB-CBT2 Jun'25).<br><b>R – 3: Clinometer</b> – a spirit level on a rotating body; reads the angle of inclined faces from the bubble (RRB-CBT2 Apr'25-II).<br><b>S – 4: Angle gauges</b> – hardened-steel blocks added or subtracted to build angles to 3″ (RRB-CBT2 Apr'25-II).<br><b>Traps:</b> (b) swaps the protractor and the sine bar – the classic confusion (notes Sec 12: sine bar = precise ≤ 45°, bevel protractor = LC 5′ quick); (c) swaps clinometer and angle gauges; (d) swaps sine bar and clinometer."},
+hi:{q:"प्रत्येक उपकरण (सूची-I) का उसकी विशेषता (सूची-II) से मिलान करें:<br>P. वर्नियर बेवल प्रोट्रैक्टर<br>Q. साइन बार<br>R. क्लाइनोमीटर<br>S. एंगल गेज<br>1. कोई भी कोण 5 मिनट तक जल्दी पढ़ना<br>2. स्लिप गेज सहित लगभग 45° तक परिशुद्ध कोण<br>3. बुलबुले से झुकी सतहों का कोण<br>4. ब्लॉक जोड़कर 3 सेकंड तक कोण बनाना",
+o:["P-1 Q-2 R-3 S-4","P-2 Q-1 R-3 S-4","P-1 Q-2 R-4 S-3","P-1 Q-3 R-2 S-4"],
+e:"<b>P – 1: वर्नियर बेवल प्रोट्रैक्टर</b> – LC 5′, तेज़, 0–360° तक कोई भी कोण (RRB-CBT2 Jul'26)।<br><b>Q – 2: साइन बार</b> – स्लिप गेज सहित परिशुद्ध कोण; लगभग 45° तक शुद्ध (RRB-CBT2 Jun'25)।<br><b>R – 3: क्लाइनोमीटर</b> – घूमने वाले बॉडी पर स्पिरिट लेवल; बुलबुले से झुकी सतहों का कोण (RRB-CBT2 Apr'25-II)।<br><b>S – 4: एंगल गेज</b> – कठोर-स्टील ब्लॉक, जोड़-घटाकर 3″ तक कोण (RRB-CBT2 Apr'25-II)।<br><b>चालें:</b> (b) प्रोट्रैक्टर व साइन बार उलटे – क्लासिक भ्रम (नोट्स Sec 12: साइन बार = परिशुद्ध ≤ 45°, बेवल प्रोट्रैक्टर = LC 5′ तेज़); (c) क्लाइनोमीटर व एंगल गेज उलटे; (d) साइन बार व क्लाइनोमीटर उलटे।"}},
+
+/* 18 */ {ans:1, lv:"h", tag:{en:"Sine bar · assertion–reason",hi:"साइन बार · कथन–कारण"},
+en:{q:"Assertion (A): A sine bar with slip gauges and a dial indicator can check the taper angle of a plug gauge.<br>Reason (R): Sine bars are made of hardened and stabilised steel.",
+o:["Both A and R are true and R explains A","Both are true but R does not explain A","A is true but R is false","A is false but R is true"],
+e:"<b>A is true:</b> the sine bar is set to the nominal angle with slip gauges, the plug gauge is clamped on it, and a dial indicator run along the top shows any taper error – sine bars are used for the tapers of plug gauges (notes Sec 3; Rly JE'09).<br><b>R is true:</b> sine bars are made of hardened, ground and stabilised steel so that they keep their accuracy.<br><b>But R does not explain A:</b> the material explains why the bar stays accurate; A works because of the <b>trigonometric set-up – sin θ = h/L</b> – with slip gauges and the dial.<br><b>So the answer is (b)</b>.<br><b>Exam tip:</b> ask 'does R tell <i>how</i> or <i>why</i> A happens?' – here it only describes the bar."},
+hi:{q:"कथन (A): स्लिप गेज व डायल इंडिकेटर सहित साइन बार प्लग गेज का टेपर कोण जाँच सकता है।<br>कारण (R): साइन बार कठोर व स्थिरीकृत स्टील के बने होते हैं।",
+o:["A व R दोनों सत्य और R से A की व्याख्या होती है","दोनों सत्य पर R से A की व्याख्या नहीं होती","A सत्य है पर R असत्य है","A असत्य है पर R सत्य है"],
+e:"<b>A सत्य:</b> साइन बार स्लिप गेज से नाममात्र कोण पर सेट होता है, प्लग गेज उस पर कसा जाता है और ऊपर चलाया डायल इंडिकेटर टेपर त्रुटि दिखाता है – प्लग गेज के टेपर हेतु साइन बार प्रयुक्त होते हैं (नोट्स Sec 3; Rly JE'09)।<br><b>R सत्य:</b> साइन बार कठोर, ग्राइंड व स्थिरीकृत स्टील के बनते हैं ताकि शुद्धता बनी रहे।<br><b>पर R से A की व्याख्या नहीं होती:</b> पदार्थ बताता है कि पट्टी शुद्ध क्यों रहती है; A <b>त्रिकोणमितीय व्यवस्था – sin θ = h/L</b> – स्लिप गेज व डायल से संभव होता है।<br><b>अतः उत्तर (b)</b>।<br><b>परीक्षा सुझाव:</b> पूछें 'क्या R बताता है कि A <i>कैसे</i> या <i>क्यों</i> होता है?' – यहाँ यह केवल पट्टी का वर्णन है।"}},
+
+/* 19 */ {ans:3, lv:"p", num:1, tag:{en:"Numerical – protractor reading",hi:"न्यूमेरिकल – प्रोट्रैक्टर रीडिंग"},
+en:{q:"On a vernier bevel protractor with a least count of 5 minutes, the main scale reads just past 42° and the 7th vernier division coincides. The angle is:",
+o:["42° 7′","43° 10′","42° 14′","42° 35′"],
+e:"Reading = main-scale reading + coinciding vernier division × LC = 42° + 7 × 5′ = 42° + <b>35′ = 42° 35′</b> (notes Sec 3 and Sec 11 – same rule as the vernier calliper).<br><b>Distractor check:</b> (a) 42° 7′ – the division number added directly as minutes; (b) 43° 10′ = 42° + 70′ – each division taken as 10′; (c) 42° 14′ – each division taken as 2′.<br><b>Remember:</b> read the vernier on the <b>same side of zero</b> as the main-scale reading is increasing; the vernier has 12 divisions on each side, 24 in all (RRB-CBT2 Apr'25-I)."},
+hi:{q:"5 मिनट अल्पतमांक वाले वर्नियर बेवल प्रोट्रैक्टर पर मुख्य स्केल 42° से ठीक आगे है और 7वाँ वर्नियर भाग मिलता है। कोण है:",
+o:["42° 7′","43° 10′","42° 14′","42° 35′"],
+e:"रीडिंग = मुख्य स्केल रीडिंग + मिलने वाला वर्नियर भाग × LC = 42° + 7 × 5′ = 42° + <b>35′ = 42° 35′</b> (नोट्स Sec 3 व Sec 11 – वर्नियर कैलिपर जैसा नियम)।<br><b>गलत विकल्प कैसे बने:</b> (a) 42° 7′ – भाग संख्या सीधे मिनट में जोड़ी; (b) 43° 10′ = 42° + 70′ – हर भाग को 10′ माना; (c) 42° 14′ – हर भाग को 2′ माना।<br><b>याद रखें:</b> वर्नियर को शून्य के <b>उसी ओर</b> पढ़ें जिधर मुख्य स्केल रीडिंग बढ़ रही है; वर्नियर पर हर ओर 12, कुल 24 भाग (RRB-CBT2 Apr'25-I)।"}},
+
+/* 20 */ {ans:2, lv:"p", tag:{en:"Taper measurement · scenario",hi:"टेपर मापन · परिस्थिति"},
+en:{q:"An inspector must check the taper angle of a tool shank to within one minute of arc. The most suitable set-up is:",
+o:["a combination set protractor head","a bevel gauge and a steel rule","a sine bar with slip gauges and a dial","a spirit level laid on the shank"],
+e:"For an accuracy of about <b>1′</b>, use a <b>sine bar with slip gauges and a dial indicator</b> on a surface plate: the bar is set to the nominal angle (sin θ = h/L), the shank is clamped on it, and the dial is run along the top – any difference in reading at the two ends gives the taper error. A sine bar gives about 1′ (notes Sec 2 LC table: sine bar ≈ 1′; Rly JE'09: external taper – sine bar and slip gauges).<br><b>Why not the others:</b> (a) the protractor head of a combination set reads only to about 1°; (b) a bevel gauge just transfers an angle – it has no scale; (d) a spirit level checks level, not the taper of a small shank.<br><b>Finer still:</b> angle gauges (3″) or an autocollimator (fractions of a second)."},
+hi:{q:"एक निरीक्षक को टूल शैंक का टेपर कोण एक मिनट के भीतर जाँचना है। सबसे उपयुक्त व्यवस्था है:",
+o:["कॉम्बिनेशन सेट का प्रोट्रैक्टर हेड","बेवल गेज और स्टील रूल","स्लिप गेज व डायल सहित साइन बार","शैंक पर रखा स्पिरिट लेवल"],
+e:"लगभग <b>1′</b> शुद्धता हेतु सरफ़ेस प्लेट पर <b>स्लिप गेज व डायल इंडिकेटर सहित साइन बार</b> प्रयोग करें: बार नाममात्र कोण पर सेट होता है (sin θ = h/L), शैंक उस पर कसा जाता है, और डायल ऊपर चलाया जाता है – दोनों सिरों पर रीडिंग का अंतर टेपर त्रुटि देता है। साइन बार लगभग 1′ देता है (नोट्स Sec 2 LC तालिका: साइन बार ≈ 1′; Rly JE'09: बाहरी टेपर – साइन बार व स्लिप गेज)।<br><b>अन्य क्यों नहीं:</b> (a) कॉम्बिनेशन सेट का प्रोट्रैक्टर हेड केवल लगभग 1° तक पढ़ता है; (b) बेवल गेज केवल कोण स्थानांतरित करता है – इस पर स्केल नहीं; (d) स्पिरिट लेवल समतलता जाँचता है, छोटे शैंक का टेपर नहीं।<br><b>और अधिक महीन:</b> एंगल गेज (3″) या ऑटोकोलिमेटर (सेकंड के अंश)।"}},
+
+/* 21 */ {ans:2, lv:"p", tag:{en:"Bevel protractor – parts",hi:"बेवल प्रोट्रैक्टर – भाग"},
+en:{q:"When an angle is measured with a bevel protractor, the part laid flat against the reference face of the job is the:",
+o:["blade","acute-angle attachment","stock","vernier plate"],
+e:"Parts of a universal bevel protractor (notes Sec 3): the <b>stock</b> (base) is placed against the <b>reference face</b> of the job; the <b>blade</b> (150 or 300 mm) is swung to lie along the <b>other face</b>; the <b>dial</b> carries the main scale and the <b>vernier</b>, which together read the angle between stock and blade to 5′; the <b>acute-angle attachment</b> fits on the stock for angles below 90° (RRB-CBT2 Jul'26).<br><b>Why not the others:</b> (a) the blade goes along the inclined face; (b) the attachment is fitted only for acute angles; (d) the vernier only gives the reading.<br><b>Lock:</b> a clamp nut locks the blade and dial once set."},
+hi:{q:"बेवल प्रोट्रैक्टर से कोण मापते समय जॉब की संदर्भ सतह के सामने समतल रखा जाने वाला भाग है:",
+o:["ब्लेड","एक्यूट-एंगल अटैचमेंट","स्टॉक","वर्नियर प्लेट"],
+e:"यूनिवर्सल बेवल प्रोट्रैक्टर के भाग (नोट्स Sec 3): <b>स्टॉक</b> (आधार) जॉब की <b>संदर्भ सतह</b> से लगाया जाता है; <b>ब्लेड</b> (150 या 300 mm) <b>दूसरी सतह</b> के साथ घुमाया जाता है; <b>डायल</b> पर मुख्य स्केल व <b>वर्नियर</b> होते हैं, जो स्टॉक व ब्लेड के बीच कोण 5′ तक पढ़ते हैं; <b>एक्यूट-एंगल अटैचमेंट</b> 90° से छोटे कोणों हेतु स्टॉक पर लगता है (RRB-CBT2 Jul'26)।<br><b>अन्य क्यों नहीं:</b> (a) ब्लेड झुकी सतह के साथ जाता है; (b) अटैचमेंट केवल न्यून कोणों हेतु; (d) वर्नियर केवल रीडिंग देता है।<br><b>लॉक:</b> सेट होने पर क्लैम्प नट ब्लेड व डायल को लॉक करता है।"}},
+
+/* 22 */ {ans:0, lv:"e", tag:{en:"Spirit level – use",hi:"स्पिरिट लेवल – उपयोग"},
+en:{q:"Before precision work, the bed of a lathe is checked to see that it is truly horizontal. The simple instrument used is a:",
+o:["spirit level","feeler gauge","plug gauge","ring gauge"],
+e:"A <b>spirit level</b> checks whether a surface is truly <b>horizontal (level)</b> – the bubble rests at the centre of the vial when it is. Precision spirit levels are graduated so that each division equals a small tilt, so they also check <b>straightness and flatness</b> of machine beds and slideways by moving the level step by step along the bed (notes Sec 3; RRB-CBT2'19: spirit level tests straightness of horizontal and vertical surfaces).<br><b>Why not the others:</b> (b) a feeler gauge measures gaps; (c) a plug gauge checks holes; (d) a ring gauge checks outside diameters.<br><b>Not a spirit-level job:</b> surface roughness (RRB-CBT2 Apr'25-II)."},
+hi:{q:"परिशुद्ध कार्य से पहले लेथ का बेड पूर्णतः क्षैतिज है या नहीं, यह जाँचा जाता है। प्रयुक्त सरल उपकरण है:",
+o:["स्पिरिट लेवल","फ़ीलर गेज","प्लग गेज","रिंग गेज"],
+e:"<b>स्पिरिट लेवल</b> जाँचता है कि सतह पूर्णतः <b>क्षैतिज (समतल)</b> है या नहीं – ऐसा होने पर बुलबुला वायल के केंद्र में रहता है। परिशुद्ध स्पिरिट लेवल ऐसे अंकित होते हैं कि हर भाग छोटे झुकाव के बराबर हो, अतः बेड पर लेवल को चरणबद्ध खिसकाकर मशीन बेड व स्लाइडवे का <b>सीधापन व समतलता</b> भी जाँचते हैं (नोट्स Sec 3; RRB-CBT2'19: स्पिरिट लेवल क्षैतिज व ऊर्ध्वाधर सतहों का सीधापन जाँचता है)।<br><b>अन्य क्यों नहीं:</b> (b) फ़ीलर गेज गैप मापता है; (c) प्लग गेज छेद जाँचता है; (d) रिंग गेज बाहरी व्यास जाँचता है।<br><b>स्पिरिट लेवल का काम नहीं:</b> सतह खुरदरापन (RRB-CBT2 Apr'25-II)।"}},
+
+/* 23 */ {ans:1, lv:"e", tag:{en:"Combination set",hi:"कॉम्बिनेशन सेट"},
+en:{q:"The protractor head of a combination set is graduated to read angles to about:",
+o:["5 seconds","1 degree","5 minutes","1 minute"],
+e:"The <b>protractor head</b> of a combination set is a simple revolving turret graduated in <b>degrees</b> – it reads angles to about <b>1°</b>, enough for layout work and rough checking. It often has a small spirit level too (notes Sec 3; Rly JE'09: combination set checks angular surfaces).<br><b>Why not the others:</b> (c) 5′ is the <b>vernier</b> bevel protractor; (d) about 1′ is the sine bar; (a) seconds are read by angle gauges or an autocollimator.<br><b>Combination set:</b> rule + square head + protractor head + centre head – it does the work of a try-square, protractor, rule and scriber (Metro'17)."},
+hi:{q:"कॉम्बिनेशन सेट का प्रोट्रैक्टर हेड लगभग किस मान तक कोण पढ़ने हेतु अंकित होता है?",
+o:["5 सेकंड","1 डिग्री","5 मिनट","1 मिनट"],
+e:"कॉम्बिनेशन सेट का <b>प्रोट्रैक्टर हेड</b> <b>डिग्री</b> में अंकित सरल घूमने वाला टरेट है – यह लगभग <b>1°</b> तक कोण पढ़ता है, लेआउट व मोटी जाँच हेतु पर्याप्त। इसमें प्रायः छोटा स्पिरिट लेवल भी होता है (नोट्स Sec 3; Rly JE'09: कॉम्बिनेशन सेट कोणीय सतह जाँचता है)।<br><b>अन्य क्यों नहीं:</b> (c) 5′ <b>वर्नियर</b> बेवल प्रोट्रैक्टर है; (d) लगभग 1′ साइन बार है; (a) सेकंड एंगल गेज या ऑटोकोलिमेटर पढ़ते हैं।<br><b>कॉम्बिनेशन सेट:</b> रूल + स्क्वेयर हेड + प्रोट्रैक्टर हेड + सेंटर हेड – ट्राई-स्क्वेयर, प्रोट्रैक्टर, रूल व स्क्राइबर का काम (Metro'17)।"}},
+
+/* 24 */ {ans:3, lv:"h", tag:{en:"Angular resolution",hi:"कोणीय विभेदन"},
+en:{q:"Which of these can read the smallest angular difference?",
+o:["vernier bevel protractor","combination set protractor head","sine bar with slip gauges","autocollimator"],
+e:"Approximate least counts (notes Sec 2 and Sec 7):<br>• combination set protractor head – about <b>1°</b>;<br>• vernier bevel protractor – <b>5′</b>;<br>• sine bar with slip gauges – about <b>1′</b>;<br>• angle gauges – <b>3″</b>;<br>• <b>autocollimator</b> – fractions of a <b>second</b> (≈ 0.5″) – it reads very small angular deviations optically (Old Rly JE/SSE; KRCL'15: small angular differences).<br>So the autocollimator gives the finest angular reading.<br><b>Why not the others:</b> each is far coarser, as listed above.<br><b>Uses of the autocollimator:</b> angular measurement (RRB-CBT2 Jun'25), straightness and flatness of machine beds – Set 5."},
+hi:{q:"इनमें से कौन सबसे छोटा कोणीय अंतर पढ़ सकता है?",
+o:["वर्नियर बेवल प्रोट्रैक्टर","कॉम्बिनेशन सेट प्रोट्रैक्टर हेड","स्लिप गेज सहित साइन बार","ऑटोकोलिमेटर"],
+e:"अनुमानित अल्पतमांक (नोट्स Sec 2 व Sec 7):<br>• कॉम्बिनेशन सेट प्रोट्रैक्टर हेड – लगभग <b>1°</b>;<br>• वर्नियर बेवल प्रोट्रैक्टर – <b>5′</b>;<br>• स्लिप गेज सहित साइन बार – लगभग <b>1′</b>;<br>• एंगल गेज – <b>3″</b>;<br>• <b>ऑटोकोलिमेटर</b> – <b>सेकंड</b> के अंश (≈ 0.5″) – यह प्रकाशिक रूप से बहुत छोटे कोणीय विचलन पढ़ता है (पुराना रेलवे JE/SSE; KRCL'15: छोटे कोणीय अंतर)।<br>अतः ऑटोकोलिमेटर सबसे महीन कोणीय रीडिंग देता है।<br><b>अन्य क्यों नहीं:</b> ऊपर दिए अनुसार सभी कहीं मोटे हैं।<br><b>ऑटोकोलिमेटर के उपयोग:</b> कोणीय मापन (RRB-CBT2 Jun'25), मशीन बेड का सीधापन व समतलता – सेट 5।"}},
+
+/* 25 */ {ans:3, lv:"h", tag:{en:"Sine bar – construction",hi:"साइन बार – निर्माण"},
+en:{q:"The two rollers of a sine bar must be of exactly equal diameter because, if they differ:",
+o:["the slip gauges cannot be wrung","the bar cannot be clamped to the job","the dial indicator will not read","the bar is tilted even with no slip gauges"],
+e:"The sine bar formula sin θ = h/L assumes that when both rollers rest on the same surface, the <b>top face is parallel</b> to it (θ = 0). If one roller is larger, the bar is already <b>tilted</b> with no slip gauges – every angle set will carry this built-in error. So the rollers are made of <b>equal diameter</b>, with their axes parallel to each other and to the top face, at the exact centre distance L (notes Sec 3).<br><b>Why not the others:</b> (a) wringing depends on the slip-gauge faces, not the rollers; (b) clamping is unaffected; (c) the dial still reads – but it reads an error.<br><b>Linked:</b> size of a sine bar = roller centre distance; specification also gives roller diameter (Rly SSE'10, Rly JE'16)."},
+hi:{q:"साइन बार के दोनों रोलर बिल्कुल समान व्यास के होने चाहिए, क्योंकि यदि वे भिन्न हों तो:",
+o:["स्लिप गेज रिंग नहीं हो सकते","पट्टी जॉब से कसी नहीं जा सकती","डायल इंडिकेटर नहीं पढ़ेगा","बिना स्लिप गेज भी पट्टी झुकी रहेगी"],
+e:"साइन बार सूत्र sin θ = h/L मानता है कि दोनों रोलर एक ही सतह पर हों तो <b>ऊपरी सतह उसके समानांतर</b> (θ = 0) हो। एक रोलर बड़ा हो तो बिना स्लिप गेज भी पट्टी <b>झुकी</b> रहेगी – हर सेट कोण में यह अंतर्निहित त्रुटि होगी। अतः रोलर <b>समान व्यास</b> के, धुरियाँ आपस में व ऊपरी सतह के समानांतर, सटीक केंद्र-दूरी L पर बनाए जाते हैं (नोट्स Sec 3)।<br><b>अन्य क्यों नहीं:</b> (a) रिंगिंग स्लिप-गेज सतहों पर निर्भर है, रोलर पर नहीं; (b) कसना अप्रभावित है; (c) डायल पढ़ेगा – पर त्रुटि पढ़ेगा।<br><b>संबंधित:</b> साइन बार का आकार = रोलर केंद्र-दूरी; विनिर्देश में रोलर व्यास भी (Rly SSE'10, Rly JE'16)।"}}
+];
+
+const LIMIT = 20*60;
+let lang = "en";
+let mode = "test";
+let picked = new Array(Q.length).fill(null);
+let showAll = false;
+let submitted = false;
+let autoSub = false;
+let left = LIMIT;
+let tick = null;
+const L = ["a","b","c","d"];
+const $ = id => document.getElementById(id);
+
+function fmt(t){ const m=Math.floor(t/60), s=t%60; return String(m).padStart(2,"0")+":"+String(s).padStart(2,"0"); }
+
+function startTimer(){
+  stopTimer();
+  if(mode!=="test" || submitted) return;
+  tick = setInterval(()=>{
+    left--;
+    if(left<=0){ left=0; autoSub=true; doSubmit(); return; }
+    paintTimer();
+  },1000);
+}
+function stopTimer(){ if(tick){clearInterval(tick); tick=null;} }
+function paintTimer(){
+  const t=$("timer"), u=UI[lang];
+  if(mode!=="test"){ t.classList.add("hidden"); return; }
+  t.classList.remove("hidden");
+  t.textContent = submitted ? u.taken+": "+fmt(LIMIT-left) : u.time+": "+fmt(left);
+  t.classList.toggle("low", !submitted && left<=120);
+}
+
+function isRevealed(i){ return mode==="practice" ? (picked[i]!==null || showAll) : submitted; }
+
+function render(){
+  const u = UI[lang];
+  document.documentElement.lang = lang;
+  $("title").textContent = u.title;
+  $("subtitle").textContent = u.sub;
+  $("rules").textContent = mode==="test" ? u.rules : u.rulesP;
+  $("foot").textContent = u.foot;
+  $("mTest").textContent = u.test; $("mPrac").textContent = u.prac;
+  $("mTest").setAttribute("aria-pressed", mode==="test");
+  $("mPrac").setAttribute("aria-pressed", mode==="practice");
+  $("bSubmit").textContent = u.submit;
+  $("bSubmit").classList.toggle("hidden", !(mode==="test" && !submitted));
+  $("bShow").textContent = showAll ? u.hide : u.show;
+  $("bShow").classList.toggle("hidden", mode!=="practice");
+  $("bReset").textContent = u.reset;
+  $("bEn").setAttribute("aria-pressed", lang==="en");
+  $("bHi").setAttribute("aria-pressed", lang==="hi");
+
+  let html = "";
+  Q.forEach((q,i)=>{
+    if(q.num && i>0 && !Q[i-1].num) html += `<div class="sec">${u.num}</div>`;
+    const d = q[lang], p = picked[i], rev = isRevealed(i);
+    const lvClass = q.lv==="t" ? "lv-t" : q.lv==="h" ? "lv-h" : "";
+    html += `<article class="q" id="q${i}">
+      <div class="qhead"><span class="qno">Q${i+1}.</span><span class="chip">${q.tag[lang]}</span><span class="chip ${lvClass}">${u.lv[q.lv]}</span></div>
+      <div class="qtext">${d.q}</div><div class="opts">`;
+    d.o.forEach((o,j)=>{
+      let cls = "opt";
+      if(rev && j===q.ans) cls += " right";
+      if(rev && p===j && p!==q.ans) cls += " wrong";
+      if(!rev && p===j) cls += " sel";
+      html += `<button class="${cls}" data-q="${i}" data-o="${j}" ${rev?"disabled":""} aria-pressed="${p===j}"><span class="l">(${L[j]})</span><span>${o}</span></button>`;
+    });
+    html += `</div>`;
+    if(rev){
+      let v = "";
+      if(p!==null) v = p===q.ans ? `<div>${u.right}</div>` : `<div class="verdict-bad">${u.yours}</div>`;
+      else if(mode==="test") v = `<div class="verdict-bad">${u.un}</div>`;
+      html += `<div class="ex">${v}<div class="ans">${u.ans}: (${L[q.ans]})</div>${d.e}</div>`;
+    }
+    html += `</article>`;
+  });
+  $("list").innerHTML = html;
+  stats(); paintTimer(); result();
+}
+
+function counts(){
+  let c=0,w=0,a=0;
+  picked.forEach((p,i)=>{ if(p!==null){a++; if(p===Q[i].ans)c++; else w++;} });
+  return {c,w,a,s:(c-w/3).toFixed(2)};
+}
+
+function stats(){
+  const u = UI[lang], k = counts();
+  const hide = mode==="test" && !submitted;
+  $("sAtt").textContent = `${u.att}: ${k.a}/${Q.length}`;
+  $("sC").textContent = `${u.c}: ${k.c}`;
+  $("sW").textContent = `${u.w}: ${k.w}`;
+  $("sS").textContent = `${u.s}: ${k.s}`;
+  ["sC","sW","sS"].forEach(id=>$(id).classList.toggle("hidden", hide));
+}
+
+function result(){
+  const box = $("result");
+  if(!(mode==="test" && submitted)){ box.innerHTML=""; return; }
+  const u = UI[lang], k = counts();
+  const acc = k.a ? Math.round(k.c*100/k.a) : 0;
+  box.innerHTML = `<section class="result" aria-live="polite">
+    <h2>${u.res}: ${k.s} / ${Q.length}</h2>
+    <div class="rgrid">
+      <div>${u.c}<b>${k.c}</b></div><div>${u.w}<b>${k.w}</b></div>
+      <div>${u.un}<b>${Q.length-k.a}</b></div><div>${u.acc}<b>${acc}%</b></div>
+      <div>${u.taken}<b>${fmt(LIMIT-left)}</b></div>
+    </div>
+    <p>${autoSub ? u.auto+" " : ""}${u.resNote}</p></section>`;
+}
+
+function doSubmit(){
+  submitted = true; stopTimer(); render();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function resetAll(){
+  picked = new Array(Q.length).fill(null);
+  showAll=false; submitted=false; autoSub=false; left=LIMIT;
+  render(); startTimer(); window.scrollTo({top:0});
+}
+
+$("list").addEventListener("click", e=>{
+  const b = e.target.closest(".opt");
+  if(!b || b.disabled) return;
+  const i = +b.dataset.q, j = +b.dataset.o;
+  if(mode==="test"){ picked[i] = picked[i]===j ? null : j; }
+  else { if(picked[i]!==null) return; picked[i] = j; }
+  render();
+  const btn = document.querySelector(`#q${i} .opt[data-o="${j}"]`) || document.querySelector(`#q${i} .opt`);
+  if(btn) btn.focus({preventScroll:true});
+});
+$("bEn").onclick = ()=>{ lang="en"; render(); };
+$("bHi").onclick = ()=>{ lang="hi"; render(); };
+function setMode(m){
+  if(m===mode) return;
+  const dirty = picked.some(p=>p!==null) || submitted;
+  if(dirty && !confirm(UI[lang].cMode)) return;
+  mode = m; resetAll();
+}
+$("mTest").onclick = ()=>setMode("test");
+$("mPrac").onclick = ()=>setMode("practice");
+$("bSubmit").onclick = ()=>{ if(confirm(UI[lang].cSub)) doSubmit(); };
+$("bShow").onclick = ()=>{ showAll=!showAll; render(); };
+$("bReset").onclick = resetAll;
+
+function paintStart(){
+  const u=UI[lang];
+  $("stTitle").textContent=u.title;
+  $("stSub").textContent=u.stSub;
+  $("stTest").innerHTML=u.stT+"<small>"+u.stTs+"</small>";
+  $("stPrac").innerHTML=u.stP+"<small>"+u.stPs+"</small>";
+  $("stEn").setAttribute("aria-pressed",lang==="en");
+  $("stHi").setAttribute("aria-pressed",lang==="hi");
+}
+function begin(m){ mode=m; $("start").classList.add("hidden"); resetAll(); }
+$("stTest").onclick=()=>begin("test");
+$("stPrac").onclick=()=>begin("practice");
+$("stEn").onclick=()=>{ lang="en"; render(); paintStart(); };
+$("stHi").onclick=()=>{ lang="hi"; render(); paintStart(); };
+$("bEn").addEventListener("click",paintStart);
+$("bHi").addEventListener("click",paintStart);
+render(); paintStart(); $("stTest").focus();
+</script>
+</body>
+</html>
