@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Metrology Smart MCQ Set 3 – Comparators | THE EXAM ENGINEER</title>
+<style>
+:root{
+  --navy:#12306b; --navy-deep:#0c2350; --orange:#f07f1a;
+  --bg:#f3f6fb; --card:#ffffff; --text:#16213a; --muted:#5b6782;
+  --line:#d9e0ec; --opt:#f7f9fd; --opt-hover:#eaf0fa;
+  --ok:#17803d; --ok-bg:#e6f6ec; --bad:#c0272d; --bad-bg:#fdecec;
+  --ex-bg:#fff7ee; --ex-line:#f3c58f; --chip:#e9eef8;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --navy:#2b4f9a; --navy-deep:#16264a; --orange:#ff9a3d;
+    --bg:#0f1524; --card:#18213a; --text:#e8edf8; --muted:#a3aec6;
+    --line:#2c3857; --opt:#1e2944; --opt-hover:#26345a;
+    --ok:#4cd17e; --ok-bg:#163a26; --bad:#ff6b70; --bad-bg:#3d1a1e;
+    --ex-bg:#2a2216; --ex-line:#6b4b22; --chip:#25304d;
+    color-scheme: dark;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:"Segoe UI","Noto Sans","Nirmala UI","Mangal",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  line-height:1.6;font-size:16px}
+header{background:var(--navy-deep);color:#fff;padding:22px 16px 18px}
+.wrap{max-width:860px;margin:0 auto}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand a{color:var(--orange);font-weight:700;text-decoration:none}
+.brand a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.channel{font-weight:800;letter-spacing:.5px}
+h1{margin:14px 0 4px;font-size:clamp(1.4rem,4.5vw,2rem);line-height:1.2}
+.sub{margin:0;color:#c9d5ee;font-size:.95rem}
+.rules{margin-top:10px;font-size:.88rem;color:#c9d5ee}
+.bar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:3px solid var(--orange);
+  box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 16px}
+.seg{display:inline-flex;border:2px solid var(--navy);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:transparent;color:var(--text);padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.stats{display:flex;gap:12px;flex-wrap:wrap;font-size:.9rem;font-weight:600}
+.stats .c{color:var(--ok)} .stats .w{color:var(--bad)} .stats .s{color:var(--orange)}
+.tools button{border:1px solid var(--line);background:var(--opt);color:var(--text);border-radius:8px;
+  padding:6px 10px;font:inherit;font-size:.85rem;cursor:pointer}
+.tools button:hover{background:var(--opt-hover)}
+button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+main{padding:18px 16px 40px}
+.q{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--navy);
+  border-radius:10px;padding:16px 16px 14px;margin:0 0 16px}
+.qhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.qno{font-weight:800;color:var(--navy)}
+@media (prefers-color-scheme: dark){.qno{color:#8fb0f5}}
+.chip{background:var(--chip);color:var(--muted);font-size:.75rem;font-weight:700;padding:2px 9px;border-radius:999px}
+.chip.lv-t{background:var(--bad-bg);color:var(--bad)}
+.chip.lv-h{background:var(--ex-bg);color:var(--orange)}
+.qtext{font-weight:600;margin:4px 0 12px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;border:1.5px solid var(--line);
+  background:var(--opt);color:var(--text);border-radius:8px;padding:9px 12px;font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){background:var(--opt-hover)}
+.opt:disabled{cursor:default}
+.opt .l{font-weight:800;min-width:1.8em;color:var(--muted)}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.opt.right .l{color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt.wrong .l{color:var(--bad)}
+.opt.sel{border-color:var(--navy);background:var(--opt-hover);box-shadow:inset 0 0 0 1px var(--navy)}
+.opt.sel .l{color:var(--navy)}
+@media (prefers-color-scheme: dark){.opt.sel .l{color:#8fb0f5}.opt.sel{border-color:#8fb0f5;box-shadow:inset 0 0 0 1px #8fb0f5}}
+.timer{font-variant-numeric:tabular-nums;font-weight:800}
+.timer.low{color:var(--bad)}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+.tools button.primary{background:var(--orange);border-color:var(--orange);color:#fff;font-weight:700}
+.tools button.primary:hover{filter:brightness(1.05);background:var(--orange)}
+.hidden{display:none !important}
+.result{background:var(--card);border:2px solid var(--orange);border-radius:12px;padding:16px;margin-bottom:18px}
+.result h2{margin:0 0 10px;font-size:1.2rem;color:var(--orange)}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.rgrid div{background:var(--opt);border-radius:8px;padding:8px 10px}
+.rgrid b{display:block;font-size:1.3rem}
+.result p{margin:10px 0 0;color:var(--muted);font-size:.9rem}
+.start{position:fixed;inset:0;z-index:20;background:rgba(8,18,40,.78);display:flex;align-items:center;justify-content:center;padding:16px}
+.start .card{background:var(--card);color:var(--text);border-top:6px solid var(--orange);border-radius:14px;max-width:440px;width:100%;padding:22px 20px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.start h2{margin:0 0 6px;font-size:1.3rem;color:var(--navy)}
+@media (prefers-color-scheme: dark){.start h2{color:#8fb0f5}}
+.start p{margin:0 0 16px;color:var(--muted);font-size:.92rem}
+.start .big{display:block;width:100%;margin:10px 0;padding:14px;border-radius:10px;font:inherit;font-size:1.05rem;font-weight:800;cursor:pointer;border:2px solid var(--navy);background:var(--opt);color:var(--text)}
+.start .big.primary{background:var(--orange);border-color:var(--orange);color:#fff}
+.start .big small{display:block;font-weight:500;font-size:.82rem;opacity:.9;margin-top:2px}
+.start .seg{margin-top:10px}
+.ex{margin-top:12px;background:var(--ex-bg);border:1px solid var(--ex-line);border-radius:8px;padding:12px 14px;font-size:.95rem}
+.ex .ans{font-weight:800;color:var(--ok);margin-bottom:4px}
+.ex .verdict-bad{color:var(--bad)}
+.sec{margin:24px 0 12px;font-weight:800;color:var(--orange);font-size:1.05rem;border-bottom:2px solid var(--line);padding-bottom:4px}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:10px 16px 30px}
+footer a{color:var(--orange)}
+@media (prefers-reduced-motion: no-preference){.ex{animation:show .25s ease-out}
+  @keyframes show{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<div class="start" id="start" role="dialog" aria-modal="true" aria-labelledby="stTitle">
+  <div class="card">
+    <h2 id="stTitle"></h2>
+    <p id="stSub"></p>
+    <button class="big primary" id="stTest"></button>
+    <button class="big" id="stPrac"></button>
+    <div class="seg" role="group" aria-label="Language">
+      <button id="stEn" aria-pressed="true">English</button>
+      <button id="stHi" aria-pressed="false">हिंदी</button>
+    </div>
+  </div>
+</div>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <span class="channel">THE EXAM ENGINEER</span>
+      <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a>
+    </div>
+    <h1 id="title"></h1>
+    <p class="sub" id="subtitle"></p>
+    <p class="rules" id="rules"></p>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="seg" role="group" aria-label="Language">
+      <button id="bEn" aria-pressed="true">English</button>
+      <button id="bHi" aria-pressed="false">हिंदी</button>
+    </div>
+    <div class="seg" role="group" aria-label="Mode">
+      <button id="mTest" aria-pressed="true"></button>
+      <button id="mPrac" aria-pressed="false"></button>
+    </div>
+    <div class="stats" aria-live="polite">
+      <span class="timer" id="timer"></span>
+      <span id="sAtt"></span><span class="c" id="sC"></span><span class="w" id="sW"></span><span class="s" id="sS"></span>
+    </div>
+    <div class="tools">
+      <button id="bSubmit" class="primary"></button>
+      <button id="bShow"></button>
+      <button id="bReset"></button>
+    </div>
+  </div>
+</div>
+
+<main><div class="wrap"><div id="result"></div><div id="list"></div></div></main>
+
+<footer>
+  <div id="foot"></div>
+  <div>© 2026 THE EXAM ENGINEER · <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a> · theexamengineer1@gmail.com</div>
+  <div>SSC JE AIR 14 · RRB JE 2025 (DMS)</div>
+</footer>
+
+<script>
+const UI = {
+  en:{title:"Metrology Smart MCQ – Set 3",
+      sub:"Mechanical, Electrical, Optical & Pneumatic Comparators · RRB JE CBT-2 (Mechanical & Allied) · RRB JE PYQ based",
+      rules:"25 questions · 20 minutes (RRB CBT-2 pace: 150 Qs in 120 min) · +1 correct, −1/3 wrong",
+      stT:"Start Test",stTs:"20 minutes · timer · submit · full result",stP:"Practice Mode",stPs:"no timer · answer and explanation instantly",stSub:"Choose how you want to attempt this set",
+      rulesP:"Practice mode · no timer · tap an option to see the answer with full explanation instantly",
+      test:"Test",prac:"Practice",submit:"Submit test",time:"Time left",
+      cSub:"Submit the test now? You cannot change answers after submitting.",
+      cMode:"Switching mode will reset your current attempt. Continue?",
+      res:"Your result",un:"Not attempted",taken:"Time taken",acc:"Accuracy",auto:"Time over – test submitted automatically.",
+      resNote:"Answers and full explanations are now shown below each question. Read the explanation of every wrong and unattempted question.",
+      att:"Attempted",c:"Correct",w:"Wrong",s:"Score",show:"Show all answers",hide:"Hide unattempted answers",reset:"Reset",
+      ans:"Correct answer",yours:"Your answer is wrong.",right:"Your answer is correct.",num:"Simple numericals",
+      lv:{e:"Easy",p:"PYQ level",h:"Higher",t:"Tough"},
+      foot:"Original work, free for personal study. Share as it is with the channel link – no re-branding."},
+  hi:{title:"मेट्रोलॉजी स्मार्ट MCQ – सेट 3",
+      sub:"यांत्रिक, विद्युत, ऑप्टिकल एवं न्यूमैटिक कंपेरेटर · RRB JE CBT-2 (मैकेनिकल एवं संबद्ध) · RRB JE PYQ आधारित",
+      rules:"25 प्रश्न · 20 मिनट (RRB CBT-2 गति: 120 मिनट में 150 प्रश्न) · सही +1, गलत −1/3",
+      stT:"टेस्ट शुरू करें",stTs:"20 मिनट · टाइमर · सबमिट · पूरा परिणाम",stP:"प्रैक्टिस मोड",stPs:"कोई टाइमर नहीं · उत्तर व व्याख्या तुरंत",stSub:"यह सेट कैसे हल करना है, चुनें",
+      rulesP:"प्रैक्टिस मोड · कोई टाइमर नहीं · विकल्प पर टैप करें, उत्तर और पूरी व्याख्या तुरंत दिखेगी",
+      test:"टेस्ट",prac:"प्रैक्टिस",submit:"टेस्ट सबमिट करें",time:"शेष समय",
+      cSub:"क्या अभी टेस्ट सबमिट करें? सबमिट के बाद उत्तर नहीं बदल सकेंगे।",
+      cMode:"मोड बदलने पर आपका वर्तमान प्रयास रीसेट हो जाएगा। जारी रखें?",
+      res:"आपका परिणाम",un:"बिना प्रयास",taken:"लिया गया समय",acc:"सटीकता",auto:"समय समाप्त – टेस्ट स्वतः सबमिट हो गया।",
+      resNote:"अब हर प्रश्न के नीचे उत्तर और पूरी व्याख्या दिख रही है। हर गलत और बिना प्रयास वाले प्रश्न की व्याख्या ज़रूर पढ़ें।",
+      att:"प्रयास",c:"सही",w:"गलत",s:"स्कोर",show:"सभी उत्तर दिखाएँ",hide:"बिना प्रयास वाले उत्तर छिपाएँ",reset:"रीसेट",
+      ans:"सही उत्तर",yours:"आपका उत्तर गलत है।",right:"आपका उत्तर सही है।",num:"सरल न्यूमेरिकल",
+      lv:{e:"आसान",p:"PYQ स्तर",h:"उच्च",t:"कठिन"},
+      foot:"मौलिक कार्य, व्यक्तिगत अध्ययन हेतु निःशुल्क। चैनल लिंक सहित जैसा है वैसा ही शेयर करें – री-ब्रांडिंग नहीं।"}
+};
+
+const Q = [
+/* 1 */ {ans:0, lv:"e", tag:{en:"Comparator – basics",hi:"कंपेरेटर – मूल"},
+en:{q:"After being set to zero on a stack of slip gauges, the pointer of a comparator shows:",
+o:["the deviation from the standard","the full size of the job directly","the surface roughness of the job","the hardness of the job material"],
+e:"A <b>comparator</b> is first set to zero on a <b>known standard</b> – usually a stack of slip gauges equal to the nominal size – and then the job is put in its place. The pointer shows only the <b>difference (±) from the standard</b>; the actual size = standard + reading. This is <b>relative (comparative) measurement</b>, not absolute (notes Sec 4; RRB-CBT2 Jul'26).<br><b>Why not the others:</b> (b) an absolute instrument such as a micrometer reads the full size; (c) roughness needs a stylus instrument; (d) hardness needs a hardness tester.<br><b>Needs of a good comparator:</b> high magnification, low inertia, linear scale, quick response, robust, no backlash."},
+hi:{q:"स्लिप गेज ढेर पर शून्य सेट करने के बाद कंपेरेटर का पॉइंटर दर्शाता है:",
+o:["मानक से विचलन","सीधे जॉब का पूरा आकार","जॉब का सतह खुरदरापन","जॉब पदार्थ की कठोरता"],
+e:"<b>कंपेरेटर</b> पहले <b>ज्ञात मानक</b> – प्रायः नाममात्र आकार के बराबर स्लिप गेज ढेर – पर शून्य सेट होता है, फिर उसकी जगह जॉब रखा जाता है। पॉइंटर केवल <b>मानक से अंतर (±)</b> दिखाता है; वास्तविक आकार = मानक + रीडिंग। यह <b>सापेक्ष (तुलनात्मक) मापन</b> है, निरपेक्ष नहीं (नोट्स Sec 4; RRB-CBT2 Jul'26)।<br><b>अन्य क्यों नहीं:</b> (b) माइक्रोमीटर जैसा निरपेक्ष उपकरण पूरा आकार पढ़ता है; (c) खुरदरापन हेतु स्टाइलस उपकरण; (d) कठोरता हेतु कठोरता परीक्षक।<br><b>अच्छे कंपेरेटर की ज़रूरतें:</b> अधिक आवर्धन, कम जड़त्व, रेखीय स्केल, तेज़ प्रतिक्रिया, मज़बूती, बैकलैश नहीं।"}},
+
+/* 2 */ {ans:2, lv:"h", tag:{en:"Johansson Mikrokator",hi:"जोहानसन मिक्रोकेटर"},
+en:{q:"In the Johansson Mikrokator, the small plunger movement is magnified by:",
+o:["a rack and pinion with a gear train","two mirrors reflecting a light beam","a twisted strip that turns as it stretches","air escaping through a measuring jet"],
+e:"The <b>Johansson Mikrokator</b> is a mechanical comparator using a thin metal strip <b>twisted</b> to the left and right of its centre. When the plunger pulls one end through a bell-crank lever, the strip stretches and its <b>centre rotates</b>, turning a light pointer fixed there. Its principle is often compared with a <b>button spinning on a loop of string</b> (notes Sec 4; RRB-CBT2'19: Mikrokator is a mechanical comparator; Rly JE'08).<br>No friction pivots – good sensitivity.<br><b>Why not the others:</b> (a) rack and pinion is the dial indicator; (b) two mirrors is the Zeiss ultra-optimeter; (d) air through a jet is the pneumatic comparator."},
+hi:{q:"जोहानसन मिक्रोकेटर में प्लंजर की छोटी गति किससे आवर्धित होती है?",
+o:["गियर ट्रेन सहित रैक व पिनियन","प्रकाश किरण परावर्तित करते दो दर्पण","खिंचने पर घूमती मुड़ी पट्टी","मापन जेट से बाहर निकलती हवा"],
+e:"<b>जोहानसन मिक्रोकेटर</b> यांत्रिक कंपेरेटर है जिसमें पतली धातु पट्टी अपने केंद्र के बाएँ व दाएँ <b>मुड़ी</b> होती है। प्लंजर बेल-क्रैंक लीवर से एक सिरा खींचता है तो पट्टी खिंचती है और उसका <b>केंद्र घूमता</b> है, जिससे वहाँ लगा हल्का पॉइंटर घूमता है। इसके सिद्धांत की तुलना प्रायः <b>धागे के लूप पर घूमते बटन</b> से की जाती है (नोट्स Sec 4; RRB-CBT2'19: मिक्रोकेटर यांत्रिक कंपेरेटर; Rly JE'08)।<br>घर्षण वाले पिवट नहीं – अच्छी संवेदनशीलता।<br><b>अन्य क्यों नहीं:</b> (a) रैक-पिनियन डायल इंडिकेटर है; (b) दो दर्पण ज़ाइस अल्ट्रा-ऑप्टिमीटर है; (d) जेट से हवा न्यूमैटिक कंपेरेटर है।"}},
+
+/* 3 */ {ans:1, lv:"p", num:1, tag:{en:"Numerical – magnification",hi:"न्यूमेरिकल – आवर्धन"},
+en:{q:"When the plunger of a mechanical comparator moves by 0.012 mm, the pointer tip moves 12 mm along the scale. The magnification of the comparator is:",
+o:["100","1000","10000","144"],
+e:"<b>Magnification = output displacement ÷ input displacement</b> (notes Sec 1) = 12 mm ÷ 0.012 mm = <b>1000</b>.<br>This is within the usual range for mechanical comparators – <b>250 to 1000</b> (Rly SSE'09).<br><b>Distractor check:</b> (a) 100 – one zero lost in the division; (c) 10000 – one zero added; (d) 144 = 12 × 12 – multiplied instead of divided.<br><b>Compare:</b> flow-type pneumatic comparators give 500–5000 and up to about 30 000 (DMRC'13)."},
+hi:{q:"एक यांत्रिक कंपेरेटर का प्लंजर 0.012 mm चलने पर पॉइंटर की नोक स्केल पर 12 mm चलती है। कंपेरेटर का आवर्धन है:",
+o:["100","1000","10000","144"],
+e:"<b>आवर्धन = आउटपुट विस्थापन ÷ इनपुट विस्थापन</b> (नोट्स Sec 1) = 12 mm ÷ 0.012 mm = <b>1000</b>।<br>यह यांत्रिक कंपेरेटर की सामान्य सीमा <b>250 से 1000</b> में है (Rly SSE'09)।<br><b>गलत विकल्प कैसे बने:</b> (a) 100 – भाग में एक शून्य छूटा; (c) 10000 – एक शून्य अधिक; (d) 144 = 12 × 12 – भाग की जगह गुणा।<br><b>तुलना:</b> फ़्लो-प्रकार न्यूमैटिक कंपेरेटर 500–5000 और लगभग 30 000 तक देते हैं (DMRC'13)।"}},
+
+/* 4 */ {ans:3, lv:"p", tag:{en:"Comparators · match",hi:"कंपेरेटर · मिलान"},
+en:{q:"Match each comparator (List-I) with its working principle (List-II):<br>P. Johansson Mikrokator<br>Q. Sigma comparator<br>R. LVDT<br>S. Zeiss ultra-optimeter<br>1. twisted metal strip<br>2. cross-strip hinge and drum<br>3. iron core moving between coils<br>4. double reflection from two mirrors",
+o:["P-2 Q-1 R-3 S-4","P-1 Q-2 R-4 S-3","P-1 Q-3 R-2 S-4","P-1 Q-2 R-3 S-4"],
+e:"<b>P – 1: Johansson Mikrokator</b> – twisted strip – mechanical (RRB-CBT2'19).<br><b>Q – 2: Sigma comparator</b> – cross-strip hinge, forked arm and drum, bold scale – mechanical (Rly SSE'12).<br><b>R – 3: LVDT</b> – Linear Variable Differential Transformer; an iron core moving between a primary and two secondary coils changes the induced voltage – electrical (RRB-CBT2 Jul'26, Apr'25-I).<br><b>S – 4: Zeiss ultra-optimeter</b> – optical; <b>two mirrors</b> give double reflection (RRB-CBT2 Apr'25-II; TSPSC'20).<br><b>Traps:</b> (a) swaps the two mechanical types; (b) swaps LVDT and ultra-optimeter; (c) swaps Sigma and LVDT.<br><b>HOOK (notes):</b> LVDT – electrical · Mikrokator – mechanical · ultra-optimeter – optical."},
+hi:{q:"प्रत्येक कंपेरेटर (सूची-I) का उसके कार्य सिद्धांत (सूची-II) से मिलान करें:<br>P. जोहानसन मिक्रोकेटर<br>Q. सिग्मा कंपेरेटर<br>R. LVDT<br>S. ज़ाइस अल्ट्रा-ऑप्टिमीटर<br>1. मुड़ी धातु पट्टी<br>2. क्रॉस-स्ट्रिप हिंज व ड्रम<br>3. कुंडलियों के बीच चलता लौह कोर<br>4. दो दर्पणों से दोहरा परावर्तन",
+o:["P-2 Q-1 R-3 S-4","P-1 Q-2 R-4 S-3","P-1 Q-3 R-2 S-4","P-1 Q-2 R-3 S-4"],
+e:"<b>P – 1: जोहानसन मिक्रोकेटर</b> – मुड़ी पट्टी – यांत्रिक (RRB-CBT2'19)।<br><b>Q – 2: सिग्मा कंपेरेटर</b> – क्रॉस-स्ट्रिप हिंज, काँटेदार भुजा व ड्रम, मोटा स्केल – यांत्रिक (Rly SSE'12)।<br><b>R – 3: LVDT</b> – लीनियर वेरिएबल डिफ़रेंशियल ट्रांसफ़ॉर्मर; प्राथमिक व दो द्वितीयक कुंडलियों के बीच चलता लौह कोर प्रेरित वोल्टेज बदलता है – विद्युत (RRB-CBT2 Jul'26, Apr'25-I)।<br><b>S – 4: ज़ाइस अल्ट्रा-ऑप्टिमीटर</b> – ऑप्टिकल; <b>दो दर्पण</b> दोहरा परावर्तन देते हैं (RRB-CBT2 Apr'25-II; TSPSC'20)।<br><b>चालें:</b> (a) दोनों यांत्रिक प्रकार उलटे; (b) LVDT व अल्ट्रा-ऑप्टिमीटर उलटे; (c) सिग्मा व LVDT उलटे।<br><b>याद रखें (नोट्स):</b> LVDT – विद्युत · मिक्रोकेटर – यांत्रिक · अल्ट्रा-ऑप्टिमीटर – ऑप्टिकल।"}},
+
+/* 5 */ {ans:2, lv:"p", num:1, tag:{en:"Numerical – comparator reading",hi:"न्यूमेरिकल – कंपेरेटर रीडिंग"},
+en:{q:"A dial comparator is set to zero on a 40 mm stack of slip gauges. A shaft placed under it gives a reading of −0.03 mm. The diameter of the shaft is:",
+o:["40.03 mm","0.03 mm","39.97 mm","39.70 mm"],
+e:"Comparator gives the deviation from the standard it was set on:<br><b>size = standard + reading</b> = 40.00 + (−0.03) = <b>39.97 mm</b> (notes Sec 4 notebook: set dial to zero on 50 mm, job shows +0.2 → 50.2 mm).<br><b>Distractor check:</b> (a) 40.03 mm – the sign of the reading ignored; (b) 0.03 mm – the deviation taken as the size; (d) 39.70 mm – a decimal slip (−0.3 instead of −0.03).<br><b>Note:</b> a minus reading means the job is <b>smaller</b> than the standard."},
+hi:{q:"एक डायल कंपेरेटर 40 mm स्लिप गेज ढेर पर शून्य सेट है। उसके नीचे रखा शाफ़्ट −0.03 mm रीडिंग देता है। शाफ़्ट का व्यास है:",
+o:["40.03 mm","0.03 mm","39.97 mm","39.70 mm"],
+e:"कंपेरेटर, जिस मानक पर सेट हुआ, उससे विचलन देता है:<br><b>आकार = मानक + रीडिंग</b> = 40.00 + (−0.03) = <b>39.97 mm</b> (नोट्स Sec 4 नोटबुक: 50 mm पर शून्य, जॉब +0.2 → 50.2 mm)।<br><b>गलत विकल्प कैसे बने:</b> (a) 40.03 mm – रीडिंग का चिह्न छोड़ा; (b) 0.03 mm – विचलन को आकार मान लिया; (d) 39.70 mm – दशमलव की गलती (−0.03 की जगह −0.3)।<br><b>नोट:</b> ऋण रीडिंग का अर्थ जॉब मानक से <b>छोटा</b> है।"}},
+
+/* 6 */ {ans:3, lv:"h", tag:{en:"Optical lever",hi:"ऑप्टिकल लीवर"},
+en:{q:"In an optical comparator, the plunger tilts a mirror through a small angle θ. The reflected light beam then turns through:",
+o:["θ / 2","θ","3θ","2θ"],
+e:"By the law of reflection, when a mirror turns through an angle θ, the <b>reflected ray turns through 2θ</b> – the angle of incidence and the angle of reflection both change by θ. This doubling, together with a long light path to the scale, gives the <b>optical lever</b> its high magnification (notes Sec 4: optical comparator – reflection of light, Rly SSE'12).<br>The <b>Zeiss ultra-optimeter</b> uses <b>two mirrors</b> (double reflection) to magnify even more (RRB-CBT2 Apr'25-II).<br><b>Why not the others:</b> (a) and (b) understate the effect; (c) 3θ has no basis.<br><b>Merits:</b> high magnification, few moving parts. <b>Limits:</b> needs a light source, a darkened viewing area, and is bulky."},
+hi:{q:"एक ऑप्टिकल कंपेरेटर में प्लंजर दर्पण को छोटे कोण θ से झुकाता है। तब परावर्तित प्रकाश किरण घूमती है:",
+o:["θ / 2","θ","3θ","2θ"],
+e:"परावर्तन के नियम से, दर्पण θ कोण घूमे तो <b>परावर्तित किरण 2θ घूमती</b> है – आपतन कोण व परावर्तन कोण दोनों θ से बदलते हैं। यह दोगुना होना, स्केल तक लंबे प्रकाश पथ के साथ, <b>ऑप्टिकल लीवर</b> को अधिक आवर्धन देता है (नोट्स Sec 4: ऑप्टिकल कंपेरेटर – प्रकाश परावर्तन, Rly SSE'12)।<br><b>ज़ाइस अल्ट्रा-ऑप्टिमीटर</b> और अधिक आवर्धन हेतु <b>दो दर्पण</b> (दोहरा परावर्तन) प्रयोग करता है (RRB-CBT2 Apr'25-II)।<br><b>अन्य क्यों नहीं:</b> (a) व (b) प्रभाव कम बताते हैं; (c) 3θ का कोई आधार नहीं।<br><b>लाभ:</b> अधिक आवर्धन, कम चलते भाग। <b>सीमाएँ:</b> प्रकाश स्रोत, अँधेरा देखने का स्थान चाहिए, भारी।"}},
+
+/* 7 */ {ans:0, lv:"h", tag:{en:"Mechanical comparator – limits",hi:"यांत्रिक कंपेरेटर – सीमाएँ"},
+en:{q:"A mechanical comparator responds sluggishly when parts are passed under it rapidly. The main reason is the:",
+o:["inertia of its moving parts","lack of an electric supply","high air pressure it needs","heat produced by its lamp"],
+e:"In a mechanical comparator the small plunger movement is magnified through <b>levers, gears, reeds or strips</b>. These moving parts have <b>mass (inertia)</b> and friction, so the pointer lags and may oscillate when parts are checked quickly – a known limitation, together with <b>wear of moving parts</b> (RRB-CBT2 Jul'26), friction and backlash (notes Sec 4).<br><b>Why not the others:</b> (b) mechanical comparators need <b>no</b> external power – that is an advantage (Rly SSE'09); (c) air pressure is for pneumatic comparators; (d) a lamp belongs to optical comparators.<br><b>Merits:</b> cheap, robust, portable, linear scale, no power needed."},
+hi:{q:"जॉब तेज़ी से नीचे से गुज़ारने पर यांत्रिक कंपेरेटर धीमी प्रतिक्रिया देता है। मुख्य कारण है:",
+o:["इसके चलते भागों का जड़त्व","विद्युत आपूर्ति का अभाव","इसे चाहिए उच्च वायु दबाव","इसके लैंप से बनी ऊष्मा"],
+e:"यांत्रिक कंपेरेटर में प्लंजर की छोटी गति <b>लीवर, गियर, रीड या पट्टियों</b> से आवर्धित होती है। इन चलते भागों में <b>द्रव्यमान (जड़त्व)</b> व घर्षण होता है, अतः जल्दी जाँच पर पॉइंटर पिछड़ता व दोलन कर सकता है – एक ज्ञात सीमा, साथ में <b>चलते भागों का घिसाव</b> (RRB-CBT2 Jul'26), घर्षण व बैकलैश (नोट्स Sec 4)।<br><b>अन्य क्यों नहीं:</b> (b) यांत्रिक कंपेरेटर को बाहरी शक्ति <b>नहीं</b> चाहिए – यह लाभ है (Rly SSE'09); (c) वायु दबाव न्यूमैटिक कंपेरेटर हेतु; (d) लैंप ऑप्टिकल कंपेरेटर का भाग है।<br><b>लाभ:</b> सस्ता, मज़बूत, पोर्टेबल, रेखीय स्केल, शक्ति नहीं चाहिए।"}},
+
+/* 8 */ {ans:0, lv:"h", tag:{en:"LVDT – principle",hi:"LVDT – सिद्धांत"},
+en:{q:"In an LVDT used as an electrical comparator, the output signal is produced because:",
+o:["core motion alters voltages in two coils","the plunger presses on a piezo-electric crystal","air pressure at a jet changes with the gap","a small mirror tilts and moves a light spot"],
+e:"An <b>LVDT</b> (Linear Variable Differential Transformer) has one <b>primary coil</b> fed with AC and two <b>secondary coils</b> on either side, connected in series opposition. A soft-iron <b>core</b>, moved by the plunger, changes how much flux links each secondary. The <b>difference of the two induced voltages</b> is the output – proportional to the core displacement, with its phase showing the direction (notes Sec 4; RRB-CBT2 Jul'26: core movement changes induced voltage).<br><b>Why not the others:</b> (b) piezo-electric crystals measure force or pressure (Rly SSE'12); (c) air pressure change is the pneumatic comparator; (d) a tilting mirror is the optical comparator.<br><b>Merits:</b> very high magnification, remote reading, no friction contact; needs a power supply."},
+hi:{q:"विद्युत कंपेरेटर के रूप में प्रयुक्त LVDT में आउटपुट सिग्नल इसलिए बनता है क्योंकि:",
+o:["कोर गति दो कुंडलियों का वोल्टेज बदलती","प्लंजर एक पीज़ो-विद्युत क्रिस्टल को दबाता है","जेट पर वायु दबाव गैप के साथ बदलता है","छोटा दर्पण झुककर प्रकाश बिंदु खिसकाता है"],
+e:"<b>LVDT</b> (लीनियर वेरिएबल डिफ़रेंशियल ट्रांसफ़ॉर्मर) में AC से पोषित एक <b>प्राथमिक कुंडली</b> और दोनों ओर श्रेणी-विरोध में जुड़ी दो <b>द्वितीयक कुंडलियाँ</b> होती हैं। प्लंजर से चलने वाला नरम-लौह <b>कोर</b> हर द्वितीयक से जुड़ने वाले फ़्लक्स को बदलता है। <b>दोनों प्रेरित वोल्टेज का अंतर</b> आउटपुट है – कोर विस्थापन के समानुपाती, कला से दिशा पता चलती है (नोट्स Sec 4; RRB-CBT2 Jul'26: कोर गति प्रेरित वोल्टेज बदलती है)।<br><b>अन्य क्यों नहीं:</b> (b) पीज़ो-विद्युत क्रिस्टल बल या दबाव मापते हैं (Rly SSE'12); (c) वायु दबाव बदलना न्यूमैटिक कंपेरेटर है; (d) झुकता दर्पण ऑप्टिकल कंपेरेटर है।<br><b>लाभ:</b> बहुत अधिक आवर्धन, दूर से रीडिंग, घर्षण संपर्क नहीं; विद्युत आपूर्ति चाहिए।"}},
+
+/* 9 */ {ans:3, lv:"p", tag:{en:"Comparator – requirements",hi:"कंपेरेटर – आवश्यकताएँ"},
+en:{q:"Which of these is NOT a desirable feature of a good comparator?",
+o:["high magnification of input","quick and steady response","a linear and uniform scale","high inertia of moving parts"],
+e:"A good comparator should have (notes Sec 4): <b>high magnification</b>, <b>minimum inertia</b> of moving parts, a <b>linear scale</b>, <b>quick response</b> without oscillation, robust design, freedom from <b>backlash</b> and wear, and easy setting.<br><b>High inertia</b> is undesirable – heavy moving parts respond slowly, overshoot and keep swinging, and cause errors when parts are checked quickly in mass production.<br><b>Why not the others:</b> (a), (b) and (c) are all wanted features.<br><b>PYQ concept:</b> mechanical comparators usually have a <b>linear scale</b> (Rly SSE'09)."},
+hi:{q:"इनमें से कौन-सा अच्छे कंपेरेटर का वांछित गुण नहीं है?",
+o:["इनपुट का अधिक आवर्धन","तेज़ व स्थिर प्रतिक्रिया","एक रेखीय स्केल","चलते भागों का अधिक जड़त्व"],
+e:"अच्छे कंपेरेटर में होना चाहिए (नोट्स Sec 4): <b>अधिक आवर्धन</b>, चलते भागों का <b>न्यूनतम जड़त्व</b>, <b>रेखीय स्केल</b>, बिना दोलन के <b>तेज़ प्रतिक्रिया</b>, मज़बूत बनावट, <b>बैकलैश</b> व घिसाव से मुक्ति, और आसान सेटिंग।<br><b>अधिक जड़त्व</b> अवांछित है – भारी चलते भाग धीमी प्रतिक्रिया देते हैं, आगे निकल जाते व झूलते रहते हैं, और बड़े उत्पादन में जल्दी जाँच पर त्रुटि देते हैं।<br><b>अन्य क्यों नहीं:</b> (a), (b) व (c) सभी वांछित गुण हैं।<br><b>PYQ कॉन्सेप्ट:</b> यांत्रिक कंपेरेटर में प्रायः <b>रेखीय स्केल</b> होता है (Rly SSE'09)।"}},
+
+/* 10 */ {ans:2, lv:"p", tag:{en:"Pneumatic comparator · scenario",hi:"न्यूमैटिक कंपेरेटर · परिस्थिति"},
+en:{q:"In mass production, the diameters of many small, finely finished bores must be checked quickly without any contact that could scratch them. The best choice is a:",
+o:["dial indicator","Sigma comparator","pneumatic comparator","vernier calliper"],
+e:"A <b>pneumatic (air) comparator</b> blows air from small jets in a plug placed in the bore; the escaping flow or back pressure depends on the gap between jets and bore wall. There is <b>no contact</b>, so <b>no wear</b> and no scratching; it has <b>very high magnification</b>, is quick, suits <b>bores and internal dimensions</b>, and the air even cleans the surface (notes Sec 4 – pneumatic merits).<br><b>Why not the others:</b> (a) and (b) are contact mechanical comparators – they touch and wear; (d) a vernier calliper is far too coarse (LC 0.02 mm).<br><b>Limits:</b> needs clean, regulated air; small measuring range; not for rough surfaces."},
+hi:{q:"बड़े उत्पादन में कई छोटे, महीन फ़िनिश वाले छेदों के व्यास जल्दी, बिना किसी खरोंचने वाले संपर्क के जाँचने हैं। सर्वोत्तम विकल्प है:",
+o:["डायल इंडिकेटर","सिग्मा कंपेरेटर","न्यूमैटिक कंपेरेटर","वर्नियर कैलिपर"],
+e:"<b>न्यूमैटिक (वायु) कंपेरेटर</b> छेद में रखे प्लग के छोटे जेटों से हवा फूँकता है; निकलता प्रवाह या बैक-प्रेशर जेट व छेद की दीवार के गैप पर निर्भर करता है। <b>कोई संपर्क नहीं</b>, अतः <b>घिसाव नहीं</b> व खरोंच नहीं; <b>बहुत अधिक आवर्धन</b>, तेज़, <b>छेदों व आंतरिक आयामों</b> हेतु उपयुक्त, और हवा सतह भी साफ़ करती है (नोट्स Sec 4 – न्यूमैटिक लाभ)।<br><b>अन्य क्यों नहीं:</b> (a) व (b) संपर्क यांत्रिक कंपेरेटर हैं – छूते व घिसते हैं; (d) वर्नियर कैलिपर बहुत मोटा है (LC 0.02 mm)।<br><b>सीमाएँ:</b> साफ़, नियंत्रित हवा चाहिए; छोटी मापन सीमा; खुरदरी सतहों हेतु नहीं।"}},
+
+/* 11 */ {ans:1, lv:"p", tag:{en:"Sigma comparator",hi:"सिग्मा कंपेरेटर"},
+en:{q:"A mechanical comparator with a cross-strip hinge, a forked arm driving a drum, and a large bold scale with a long pointer is the:",
+o:["reed comparator","Sigma comparator","Zeiss ultra-optimeter","flow-type air gauge"],
+e:"The <b>Sigma comparator</b> is a mechanical comparator: the plunger moves a block mounted on a <b>cross-strip hinge</b>; a forked (Y) arm on the block carries a phosphor-bronze band wrapped round a small <b>drum</b> on the pointer spindle, so a tiny plunger movement turns the pointer through a large arc. It has a <b>bold scale and a large pointer</b>, easy to read (notes Sec 4; RRB-CBT2'19 and Rly SSE'12: Sigma is mechanical; Rly SSE'09: bold scale and large pointer).<br><b>Why not the others:</b> (a) the reed comparator uses reeds for small spindle movements; (c) the Zeiss ultra-optimeter is optical; (d) the air gauge is pneumatic."},
+hi:{q:"क्रॉस-स्ट्रिप हिंज, ड्रम चलाने वाली काँटेदार भुजा, और लंबे पॉइंटर सहित बड़े मोटे स्केल वाला यांत्रिक कंपेरेटर है:",
+o:["रीड कंपेरेटर","सिग्मा कंपेरेटर","ज़ाइस अल्ट्रा-ऑप्टिमीटर","फ़्लो-प्रकार एयर गेज"],
+e:"<b>सिग्मा कंपेरेटर</b> यांत्रिक कंपेरेटर है: प्लंजर <b>क्रॉस-स्ट्रिप हिंज</b> पर लगे ब्लॉक को चलाता है; ब्लॉक पर काँटेदार (Y) भुजा में फ़ॉस्फ़र-ब्रॉन्ज़ पट्टी पॉइंटर स्पिंडल के छोटे <b>ड्रम</b> पर लिपटी होती है, अतः प्लंजर की छोटी गति पॉइंटर को बड़े चाप में घुमाती है। इसमें <b>मोटा स्केल व बड़ा पॉइंटर</b> होता है, पढ़ने में आसान (नोट्स Sec 4; RRB-CBT2'19 व Rly SSE'12: सिग्मा यांत्रिक; Rly SSE'09: मोटा स्केल व बड़ा पॉइंटर)।<br><b>अन्य क्यों नहीं:</b> (a) रीड कंपेरेटर छोटी स्पिंडल गति हेतु रीड प्रयोग करता है; (c) ज़ाइस अल्ट्रा-ऑप्टिमीटर ऑप्टिकल है; (d) एयर गेज न्यूमैटिक है।"}},
+
+/* 12 */ {ans:1, lv:"p", tag:{en:"Electrical comparator – limits",hi:"विद्युत कंपेरेटर – सीमाएँ"},
+en:{q:"A main limitation of electrical and electronic comparators compared with mechanical ones is that they:",
+o:["give only a very low magnification","need power and drift with heat","have many gears that wear quickly","cannot give any remote reading"],
+e:"<b>Electrical / electronic comparators</b> (LVDT, strain-gauge and capacitive types) give <b>very high magnification</b>, <b>remote reading</b> and have few moving parts. Their limitations: they need an external <b>power supply</b>, and heating of coils and electronics can cause <b>drift</b> of the zero (notes Sec 4 – comparator table).<br><b>Why not the others:</b> (a) they give the <b>highest</b> magnifications among contact comparators; (c) gears and wear are problems of <b>mechanical</b> comparators (RRB-CBT2 Jul'26); (d) remote and digital readout is one of their main advantages.<br><b>Linked:</b> strain-gauge and dummy-gauge pairs compensate temperature effects (notes Sec 4)."},
+hi:{q:"यांत्रिक की तुलना में विद्युत व इलेक्ट्रॉनिक कंपेरेटर की एक मुख्य सीमा है कि वे:",
+o:["केवल बहुत कम आवर्धन देते हैं","को बिजली चाहिए व ऊष्मा से ड्रिफ़्ट","में कई गियर हैं जो जल्दी घिसते","दूर से कोई रीडिंग नहीं दे सकते"],
+e:"<b>विद्युत / इलेक्ट्रॉनिक कंपेरेटर</b> (LVDT, स्ट्रेन-गेज व कैपेसिटिव प्रकार) <b>बहुत अधिक आवर्धन</b>, <b>दूर से रीडिंग</b> देते हैं और इनमें कम चलते भाग होते हैं। सीमाएँ: इन्हें बाहरी <b>विद्युत आपूर्ति</b> चाहिए, और कुंडलियों व इलेक्ट्रॉनिक्स के गर्म होने से शून्य में <b>ड्रिफ़्ट</b> हो सकता है (नोट्स Sec 4 – कंपेरेटर तालिका)।<br><b>अन्य क्यों नहीं:</b> (a) ये संपर्क कंपेरेटरों में <b>सबसे अधिक</b> आवर्धन देते हैं; (c) गियर व घिसाव <b>यांत्रिक</b> कंपेरेटर की समस्या है (RRB-CBT2 Jul'26); (d) दूर व डिजिटल रीडआउट इनका मुख्य लाभ है।<br><b>संबंधित:</b> स्ट्रेन-गेज व डमी-गेज युग्म ताप प्रभाव की क्षतिपूर्ति करते हैं (नोट्स Sec 4)।"}},
+
+/* 13 */ {ans:3, lv:"h", tag:{en:"Back-pressure gauge",hi:"बैक-प्रेशर गेज"},
+en:{q:"In a back-pressure pneumatic comparator, if the gap between the measuring jet and the job increases, the back pressure in the system:",
+o:["rises sharply","remains unchanged","first rises then falls","decreases"],
+e:"Air at a constant supply pressure passes through a <b>control orifice</b> into a chamber and escapes through the <b>measuring jet</b>. A <b>larger gap</b> at the jet lets air escape more easily, so the pressure in the chamber – the <b>back pressure</b> – <b>falls</b>; a smaller gap restricts the escape and the back pressure rises. Over its working range the back pressure varies almost <b>linearly</b> with the gap, and a gauge graduated in microns reads it (notes Sec 4).<br><b>Why not the others:</b> (a) is the opposite; (b) the gauge works only because the pressure changes; (c) the curve is steadily falling over the useful range.<br><b>Types used:</b> differential, Venturi and water-column back-pressure gauges – the <b>absolute</b> back-pressure gauge is not used (RRB-CBT2 Jun'25)."},
+hi:{q:"बैक-प्रेशर न्यूमैटिक कंपेरेटर में यदि मापन जेट व जॉब के बीच गैप बढ़े, तो प्रणाली में बैक-प्रेशर:",
+o:["तेज़ी से बढ़ता है","अपरिवर्तित रहता है","पहले बढ़ता फिर घटता है","घटता है"],
+e:"स्थिर आपूर्ति दबाव पर हवा <b>कंट्रोल ओरिफ़िस</b> से कक्ष में जाकर <b>मापन जेट</b> से निकलती है। जेट पर <b>बड़ा गैप</b> हवा को आसानी से निकलने देता है, अतः कक्ष का दबाव – <b>बैक-प्रेशर</b> – <b>घटता</b> है; छोटा गैप निकास रोकता है और बैक-प्रेशर बढ़ता है। कार्य सीमा में बैक-प्रेशर गैप के साथ लगभग <b>रेखीय</b> बदलता है, और माइक्रॉन में अंकित गेज इसे पढ़ता है (नोट्स Sec 4)।<br><b>अन्य क्यों नहीं:</b> (a) उल्टा है; (b) गेज इसीलिए काम करता है कि दबाव बदलता है; (c) उपयोगी सीमा में वक्र लगातार घटता है।<br><b>प्रयुक्त प्रकार:</b> डिफ़रेंशियल, वेंचुरी व वॉटर-कॉलम बैक-प्रेशर गेज – <b>निरपेक्ष</b> बैक-प्रेशर गेज प्रयुक्त नहीं (RRB-CBT2 Jun'25)।"}},
+
+/* 14 */ {ans:2, lv:"p", tag:{en:"LVDT – null position",hi:"LVDT – शून्य स्थिति"},
+en:{q:"When the core of an LVDT is exactly at the centre between its two secondary coils, the net output voltage is ideally:",
+o:["at its maximum value","equal to the supply voltage","zero","twice the secondary voltage"],
+e:"At the <b>central (null) position</b> the core links <b>equal flux</b> with both secondaries, so they induce <b>equal voltages</b>. Since the secondaries are connected in <b>series opposition</b>, the voltages cancel and the net output is <b>zero</b>. Moving the core either way makes one voltage larger than the other – the output rises <b>linearly</b> with displacement, and its <b>phase</b> tells the direction (notes Sec 4).<br><b>Why not the others:</b> (a) maximum output occurs at the ends of the core travel; (b) the output is unrelated to the full supply voltage at null; (d) the voltages subtract, not add.<br><b>Uses:</b> electrical comparator, displacement transducer (HPPSC'16: LVDT measures displacement)."},
+hi:{q:"जब LVDT का कोर दोनों द्वितीयक कुंडलियों के बीच ठीक केंद्र में हो, तो कुल आउटपुट वोल्टेज आदर्श रूप से होता है:",
+o:["अपने अधिकतम मान पर","आपूर्ति वोल्टेज के बराबर","शून्य","द्वितीयक वोल्टेज का दोगुना"],
+e:"<b>केंद्रीय (नल) स्थिति</b> पर कोर दोनों द्वितीयक से <b>बराबर फ़्लक्स</b> जोड़ता है, अतः वे <b>बराबर वोल्टेज</b> प्रेरित करती हैं। द्वितीयक <b>श्रेणी-विरोध</b> में जुड़ी हैं, अतः वोल्टेज कट जाते हैं और कुल आउटपुट <b>शून्य</b> होता है। कोर किसी भी ओर चले तो एक वोल्टेज दूसरे से बड़ा होता है – आउटपुट विस्थापन के साथ <b>रेखीय</b> बढ़ता है, और <b>कला</b> दिशा बताती है (नोट्स Sec 4)।<br><b>अन्य क्यों नहीं:</b> (a) अधिकतम आउटपुट कोर की यात्रा के सिरों पर; (b) नल पर आउटपुट पूरे आपूर्ति वोल्टेज से संबंधित नहीं; (d) वोल्टेज घटते हैं, जुड़ते नहीं।<br><b>उपयोग:</b> विद्युत कंपेरेटर, विस्थापन ट्रांसड्यूसर (HPPSC'16: LVDT विस्थापन मापता है)।"}},
+
+/* 15 */ {ans:0, lv:"p", tag:{en:"Optical comparator – limits",hi:"ऑप्टिकल कंपेरेटर – सीमाएँ"},
+en:{q:"A limitation of optical comparators on the shop floor is that they:",
+o:["need a lamp and dim light to read","wear out very quickly at the plunger tip","cannot give a magnification above ten","work only on non-metallic parts"],
+e:"Optical comparators give <b>high magnification with few moving parts</b>, but they need a <b>light source</b> (lamp), the scale is best read in <b>dim or darkened</b> surroundings, and the instruments are relatively <b>bulky</b> and need electricity for the lamp (notes Sec 4 – comparator table).<br><b>Why not the others:</b> (b) plunger wear is common to all contact comparators and is not specific to optical types; (c) optical comparators give high magnifications – the ultra-optimeter uses two mirrors to multiply it; (d) they measure metal parts perfectly well.<br><b>Linked PYQ:</b> working principle of optical comparators – reflection of light (Rly SSE'12)."},
+hi:{q:"शॉप फ़्लोर पर ऑप्टिकल कंपेरेटर की एक सीमा है कि वे:",
+o:["को लैंप व मंद प्रकाश चाहिए","की प्लंजर नोक बहुत जल्दी घिस जाती है","दस से अधिक आवर्धन नहीं दे सकते","केवल अधात्विक पुर्ज़ों पर काम करते"],
+e:"ऑप्टिकल कंपेरेटर <b>कम चलते भागों के साथ अधिक आवर्धन</b> देते हैं, पर इन्हें <b>प्रकाश स्रोत</b> (लैंप) चाहिए, स्केल <b>मंद या अँधेरे</b> परिवेश में अच्छा पढ़ा जाता है, और उपकरण अपेक्षाकृत <b>भारी</b> होते हैं तथा लैंप हेतु बिजली चाहिए (नोट्स Sec 4 – कंपेरेटर तालिका)।<br><b>अन्य क्यों नहीं:</b> (b) प्लंजर घिसाव सभी संपर्क कंपेरेटरों में सामान्य है, ऑप्टिकल की विशेषता नहीं; (c) ऑप्टिकल कंपेरेटर अधिक आवर्धन देते हैं – अल्ट्रा-ऑप्टिमीटर इसे दो दर्पणों से गुणित करता है; (d) ये धात्विक पुर्ज़े भली-भाँति मापते हैं।<br><b>संबंधित PYQ:</b> ऑप्टिकल कंपेरेटर का सिद्धांत – प्रकाश परावर्तन (Rly SSE'12)।"}},
+
+/* 16 */ {ans:2, lv:"h", tag:{en:"Pneumatic comparator · statements",hi:"न्यूमैटिक कंपेरेटर · कथन"},
+en:{q:"Consider these statements about pneumatic comparators:<br>I. The measuring jet does not touch the job, so there is no wear.<br>II. They are well suited to rough cast surfaces.<br>III. They need a supply of clean, regulated air.<br>Which of these are correct?",
+o:["I only","II and III only","I and III only","all three statements"],
+e:"<b>I – correct:</b> the jet does not touch the job – <b>no contact, no wear</b>, and no hysteresis (RRB-CBT2 Jun'25).<br><b>II – wrong:</b> on a <b>rough surface</b> the air escapes through the peaks and valleys, so the reading reflects roughness, not size – pneumatic comparators are <b>not suited</b> to rough surfaces (notes Sec 4 – limitations).<br><b>III – correct:</b> they need <b>clean, dry, pressure-regulated air</b> – dirt or pressure changes upset the reading.<br><b>So the answer is 'I and III only'</b>.<br><b>Also:</b> small measuring range, so separate gauging heads are made for each size."},
+hi:{q:"न्यूमैटिक कंपेरेटर के बारे में निम्न कथनों पर विचार करें:<br>I. मापन जेट जॉब को नहीं छूता, अतः घिसाव नहीं होता।<br>II. ये खुरदरी ढलवाँ सतहों हेतु बहुत उपयुक्त हैं।<br>III. इन्हें साफ़, नियंत्रित हवा की आपूर्ति चाहिए।<br>इनमें से कौन-से सही हैं?",
+o:["केवल I","केवल II और III","केवल I और III","तीनों कथन"],
+e:"<b>I – सही:</b> जेट जॉब को नहीं छूता – <b>संपर्क नहीं, घिसाव नहीं</b>, और हिस्टेरेसिस नहीं (RRB-CBT2 Jun'25)।<br><b>II – गलत:</b> <b>खुरदरी सतह</b> पर हवा उभारों व गड्ढों से निकल जाती है, अतः रीडिंग आकार नहीं, खुरदरापन दर्शाती है – न्यूमैटिक कंपेरेटर खुरदरी सतहों हेतु <b>उपयुक्त नहीं</b> (नोट्स Sec 4 – सीमाएँ)।<br><b>III – सही:</b> इन्हें <b>साफ़, सूखी, दबाव-नियंत्रित हवा</b> चाहिए – गंदगी या दबाव बदलाव रीडिंग बिगाड़ते हैं।<br><b>अतः उत्तर 'केवल I और III'</b>।<br><b>साथ ही:</b> छोटी मापन सीमा, अतः हर आकार हेतु अलग गेजिंग हेड बनते हैं।"}},
+
+/* 17 */ {ans:1, lv:"p", tag:{en:"Flow-type air gauge",hi:"फ़्लो-प्रकार एयर गेज"},
+en:{q:"In a flow-type pneumatic comparator, the reading is taken from:",
+o:["a pointer driven by a rack","a float rising in a tapered glass tube","a light spot on a ground-glass screen","the deflection of a twisted strip"],
+e:"In a <b>flow (velocity) type</b> pneumatic comparator, all the air that escapes through the measuring jet first passes up a <b>tapered glass tube</b> containing a <b>float</b> – a rotameter. A larger gap lets more air flow, lifting the float higher; the float height against a scale gives the size (notes Sec 4; Metro'19: velocity type senses the rate of air flow). Magnification about <b>500–5000</b> (DMRC'13). A <b>bleed valve</b> is used for zero adjustment (Rly SSE'09).<br><b>Why not the others:</b> (a) a rack-driven pointer is the dial indicator; (c) a light spot is an optical comparator; (d) a twisted strip is the Mikrokator.<br><b>Other type:</b> back-pressure gauges – differential, Venturi and water-column (RRB-CBT2 Jun'25)."},
+hi:{q:"फ़्लो-प्रकार न्यूमैटिक कंपेरेटर में रीडिंग किससे ली जाती है?",
+o:["रैक से चलने वाला पॉइंटर","टेपर काँच नली में उठता फ़्लोट","ग्राउंड-ग्लास स्क्रीन पर प्रकाश बिंदु","मुड़ी पट्टी का विक्षेप"],
+e:"<b>फ़्लो (वेग) प्रकार</b> न्यूमैटिक कंपेरेटर में मापन जेट से निकलने वाली सारी हवा पहले <b>फ़्लोट</b> युक्त <b>टेपर काँच नली</b> – रोटामीटर – से ऊपर गुज़रती है। बड़ा गैप अधिक हवा बहने देता है, जिससे फ़्लोट ऊँचा उठता है; स्केल पर फ़्लोट की ऊँचाई आकार देती है (नोट्स Sec 4; Metro'19: वेग प्रकार वायु प्रवाह की दर संवेदित करता है)। आवर्धन लगभग <b>500–5000</b> (DMRC'13)। शून्य समायोजन हेतु <b>ब्लीड वाल्व</b> (Rly SSE'09)।<br><b>अन्य क्यों नहीं:</b> (a) रैक-चालित पॉइंटर डायल इंडिकेटर है; (c) प्रकाश बिंदु ऑप्टिकल कंपेरेटर है; (d) मुड़ी पट्टी मिक्रोकेटर है।<br><b>दूसरा प्रकार:</b> बैक-प्रेशर गेज – डिफ़रेंशियल, वेंचुरी व वॉटर-कॉलम (RRB-CBT2 Jun'25)।"}},
+
+/* 18 */ {ans:0, lv:"p", tag:{en:"Comparator – uses",hi:"कंपेरेटर – उपयोग"},
+en:{q:"In a factory making thousands of identical pins, comparators are mainly used:",
+o:["as working gauges for fast inspection","to measure the hardness of each pin","to set the cutting speed of the lathe","to replace slip gauges in the standards room"],
+e:"Comparators are ideal for <b>inspection in mass production</b>: set once on a slip-gauge stack of the nominal size, they show at a glance how far each part is from it, so many identical parts can be checked quickly. They are used as <b>working gauges</b> on the shop floor and for calibrating and checking other gauges (notes Sec 4; Rly SSE'12: comparators can be used as working gauges).<br><b>Why not the others:</b> (b) hardness needs a hardness tester; (c) cutting speed is set on the machine, not with a comparator; (d) comparators <b>depend on</b> slip gauges for setting – they do not replace them.<br><b>Not a comparator job:</b> measuring angles (Rly SSE'08)."},
+hi:{q:"हज़ारों एक-जैसी पिन बनाने वाले कारखाने में कंपेरेटर मुख्यतः किस रूप में प्रयुक्त होते हैं?",
+o:["तेज़ निरीक्षण हेतु कार्य गेज के रूप में","हर पिन की कठोरता मापने हेतु","लेथ की कटिंग गति सेट करने हेतु","मानक कक्ष में स्लिप गेज की जगह"],
+e:"कंपेरेटर <b>बड़े उत्पादन में निरीक्षण</b> हेतु आदर्श हैं: नाममात्र आकार के स्लिप-गेज ढेर पर एक बार सेट होकर ये तुरंत बताते हैं कि हर पुर्ज़ा उससे कितना दूर है, अतः कई एक-जैसे पुर्ज़े जल्दी जाँचे जाते हैं। ये शॉप फ़्लोर पर <b>कार्य गेज</b> तथा अन्य गेज कैलिब्रेट व जाँचने हेतु प्रयुक्त होते हैं (नोट्स Sec 4; Rly SSE'12: कंपेरेटर कार्य गेज के रूप में)।<br><b>अन्य क्यों नहीं:</b> (b) कठोरता हेतु कठोरता परीक्षक; (c) कटिंग गति मशीन पर सेट होती है; (d) कंपेरेटर सेटिंग हेतु स्लिप गेज पर <b>निर्भर</b> हैं – उनकी जगह नहीं लेते।<br><b>कंपेरेटर का काम नहीं:</b> कोण मापना (Rly SSE'08)।"}},
+
+/* 19 */ {ans:3, lv:"h", tag:{en:"Comparators · assertion–reason",hi:"कंपेरेटर · कथन–कारण"},
+en:{q:"Assertion (A): An interferometer is a type of comparator.<br>Reason (R): An interferometer measures length in terms of the wavelength of light.",
+o:["Both A and R are true and R explains A","Both are true but R does not explain A","A is true but R is false","A is false but R is true"],
+e:"<b>R is true:</b> an interferometer measures length or flatness from interference fringes – in terms of the <b>wavelength of light</b>, an absolute natural standard (notes Sec 6).<br><b>A is false:</b> a comparator gives only the <b>difference</b> from a standard it is set on (relative measurement). An interferometer gives an <b>absolute</b> (wavelength) measurement, so it is <b>not</b> a comparator (notes Sec 4: interferometer is NOT a comparator; DMRC'18).<br><b>So the answer is (d)</b>.<br><b>Exam tip:</b> once A is false, only option (d) can be correct – no need to test the link."},
+hi:{q:"कथन (A): इंटरफ़ेरोमीटर एक प्रकार का कंपेरेटर है।<br>कारण (R): इंटरफ़ेरोमीटर प्रकाश की तरंगदैर्ध्य के रूप में लंबाई मापता है।",
+o:["A व R दोनों सत्य और R से A की व्याख्या होती है","दोनों सत्य पर R से A की व्याख्या नहीं होती","A सत्य है पर R असत्य है","A असत्य है पर R सत्य है"],
+e:"<b>R सत्य:</b> इंटरफ़ेरोमीटर व्यतिकरण फ्रिंज से लंबाई या समतलता मापता है – <b>प्रकाश की तरंगदैर्ध्य</b> के रूप में, जो निरपेक्ष प्राकृतिक मानक है (नोट्स Sec 6)।<br><b>A असत्य:</b> कंपेरेटर केवल उस मानक से <b>अंतर</b> देता है जिस पर सेट हो (सापेक्ष मापन)। इंटरफ़ेरोमीटर <b>निरपेक्ष</b> (तरंगदैर्ध्य) मापन देता है, अतः यह कंपेरेटर <b>नहीं</b> है (नोट्स Sec 4: इंटरफ़ेरोमीटर कंपेरेटर नहीं; DMRC'18)।<br><b>अतः उत्तर (d)</b>।<br><b>परीक्षा सुझाव:</b> A असत्य हो तो केवल (d) सही हो सकता है – संबंध जाँचने की ज़रूरत नहीं।"}},
+
+/* 20 */ {ans:0, lv:"e", tag:{en:"Dial comparator",hi:"डायल कंपेरेटर"},
+en:{q:"A dial indicator mounted on a stand and set on slip gauges to compare parts with a master works as a:",
+o:["mechanical comparator","pneumatic comparator","optical comparator","electrical comparator"],
+e:"A <b>dial indicator</b> magnifies plunger movement with a <b>rack, pinion and gear train</b> – purely mechanical, needing no power. Mounted on a comparator stand and set to zero on slip gauges, it is the commonest <b>mechanical comparator</b> (notes Sec 4; GPSC'19 and GPSC'21: dial indicator is a comparator).<br><b>Why not the others:</b> (b) pneumatic uses air jets; (c) optical uses mirrors and light; (d) electrical uses an LVDT or strain gauge.<br><b>Other mechanical comparators:</b> Johansson Mikrokator, Sigma, reed type."},
+hi:{q:"स्टैंड पर लगा और स्लिप गेज पर सेट करके पुर्ज़ों की मास्टर से तुलना करने वाला डायल इंडिकेटर किस रूप में कार्य करता है?",
+o:["यांत्रिक कंपेरेटर","न्यूमैटिक कंपेरेटर","ऑप्टिकल कंपेरेटर","विद्युत कंपेरेटर"],
+e:"<b>डायल इंडिकेटर</b> प्लंजर गति को <b>रैक, पिनियन व गियर ट्रेन</b> से आवर्धित करता है – पूर्णतः यांत्रिक, शक्ति नहीं चाहिए। कंपेरेटर स्टैंड पर लगाकर स्लिप गेज पर शून्य सेट करने पर यह सबसे सामान्य <b>यांत्रिक कंपेरेटर</b> है (नोट्स Sec 4; GPSC'19 व GPSC'21: डायल इंडिकेटर कंपेरेटर है)।<br><b>अन्य क्यों नहीं:</b> (b) न्यूमैटिक वायु जेट प्रयोग करता है; (c) ऑप्टिकल दर्पण व प्रकाश; (d) विद्युत LVDT या स्ट्रेन गेज।<br><b>अन्य यांत्रिक कंपेरेटर:</b> जोहानसन मिक्रोकेटर, सिग्मा, रीड प्रकार।"}},
+
+/* 21 */ {ans:1, lv:"p", tag:{en:"Magnification ranges",hi:"आवर्धन सीमाएँ"},
+en:{q:"Which type of comparator can give the highest magnification, of the order of 30 000?",
+o:["dial indicator","pneumatic comparator","Sigma comparator","reed comparator"],
+e:"Typical magnifications (notes Sec 4 and Sec 13 – Numbers Wall):<br>• mechanical comparators (dial, Sigma, reed, Mikrokator) – about <b>250 to 1000</b> (Rly SSE'09);<br>• flow-type pneumatic – <b>500 to 5000</b> (DMRC'13);<br>• back-pressure <b>pneumatic</b> comparators – up to about <b>30 000</b>.<br>Electronic (LVDT) comparators can also reach very high magnifications.<br><b>Why not the others:</b> (a), (c) and (d) are mechanical – limited by levers, gears and inertia to about 1000.<br><b>Bonus:</b> pneumatic comparators get this magnification with no contact and no hysteresis."},
+hi:{q:"किस प्रकार का कंपेरेटर सबसे अधिक, लगभग 30 000 के क्रम का, आवर्धन दे सकता है?",
+o:["डायल इंडिकेटर","न्यूमैटिक कंपेरेटर","सिग्मा कंपेरेटर","रीड कंपेरेटर"],
+e:"सामान्य आवर्धन (नोट्स Sec 4 व Sec 13 – नंबर्स वॉल):<br>• यांत्रिक कंपेरेटर (डायल, सिग्मा, रीड, मिक्रोकेटर) – लगभग <b>250 से 1000</b> (Rly SSE'09);<br>• फ़्लो-प्रकार न्यूमैटिक – <b>500 से 5000</b> (DMRC'13);<br>• बैक-प्रेशर <b>न्यूमैटिक</b> कंपेरेटर – लगभग <b>30 000</b> तक।<br>इलेक्ट्रॉनिक (LVDT) कंपेरेटर भी बहुत अधिक आवर्धन तक पहुँच सकते हैं।<br><b>अन्य क्यों नहीं:</b> (a), (c) व (d) यांत्रिक हैं – लीवर, गियर व जड़त्व से लगभग 1000 तक सीमित।<br><b>अतिरिक्त:</b> न्यूमैटिक कंपेरेटर यह आवर्धन बिना संपर्क व बिना हिस्टेरेसिस के देते हैं।"}},
+
+/* 22 */ {ans:2, lv:"p", num:1, tag:{en:"Numerical – pointer movement",hi:"न्यूमेरिकल – पॉइंटर गति"},
+en:{q:"A comparator with a magnification of 500 is used on a part that is 0.02 mm oversize. The pointer moves along the scale by:",
+o:["0.04 mm","25 mm","10 mm","2.5 mm"],
+e:"Pointer movement = magnification × input deviation = 500 × 0.02 mm = <b>10 mm</b> (notes Sec 1: magnification = output ÷ input).<br><b>Distractor check:</b> (a) 0.04 mm = 0.02 × 2 – magnification ignored; (b) 25 mm = 500 ÷ 20 – divided instead of multiplied, with units mixed; (d) 2.5 mm – a decimal slip.<br><b>Why magnification matters:</b> a 0.02 mm difference is invisible to the eye, but a 10 mm pointer swing is easy to read – that is the whole purpose of a comparator."},
+hi:{q:"500 आवर्धन वाला कंपेरेटर 0.02 mm बड़े आकार वाले पुर्ज़े पर प्रयुक्त होता है। पॉइंटर स्केल पर कितना चलता है?",
+o:["0.04 mm","25 mm","10 mm","2.5 mm"],
+e:"पॉइंटर गति = आवर्धन × इनपुट विचलन = 500 × 0.02 mm = <b>10 mm</b> (नोट्स Sec 1: आवर्धन = आउटपुट ÷ इनपुट)।<br><b>गलत विकल्प कैसे बने:</b> (a) 0.04 mm = 0.02 × 2 – आवर्धन छोड़ा; (b) 25 mm = 500 ÷ 20 – गुणा की जगह भाग, इकाइयाँ मिलाईं; (d) 2.5 mm – दशमलव की गलती।<br><b>आवर्धन क्यों ज़रूरी:</b> 0.02 mm अंतर आँख से नहीं दिखता, पर 10 mm का पॉइंटर झूलना आसानी से पढ़ा जाता है – यही कंपेरेटर का उद्देश्य है।"}},
+
+/* 23 */ {ans:3, lv:"h", tag:{en:"Pneumatic – no hysteresis",hi:"न्यूमैटिक – हिस्टेरेसिस नहीं"},
+en:{q:"Pneumatic comparators show practically no hysteresis mainly because:",
+o:["they use a very high air pressure","their scales are strongly non-linear","they are used only on soft metals","no moving parts rub together"],
+e:"<b>Hysteresis</b> – different readings for increasing and decreasing input – comes mainly from <b>friction, backlash and elastic effects</b> in moving mechanical parts (notes Sec 1). A pneumatic comparator senses the gap with <b>air</b>: the jet does not touch the work and there are no levers or gears to rub or play, so the reading is the same whichever way the size changes – <b>no hysteresis</b> (RRB-CBT2 Jun'25: presence of hysteresis is NOT a feature of pneumatic comparators).<br><b>Why not the others:</b> (a) supply pressure is moderate and regulated – it is not the reason; (b) the scale is nearly linear over the working range; (d) they are used on all metals.<br><b>Other merits:</b> no wear, very high magnification, cleans the surface."},
+hi:{q:"न्यूमैटिक कंपेरेटर में व्यावहारिक रूप से हिस्टेरेसिस नहीं होता, मुख्यतः क्योंकि:",
+o:["वे बहुत उच्च वायु दबाव प्रयोग करते","उनके स्केल बहुत अरेखीय होते हैं","वे केवल नरम धातुओं पर प्रयुक्त होते","कोई चलते भाग आपस में नहीं रगड़ते"],
+e:"<b>हिस्टेरेसिस</b> – बढ़ते व घटते इनपुट पर अलग रीडिंग – मुख्यतः चलते यांत्रिक भागों के <b>घर्षण, बैकलैश व प्रत्यास्थ प्रभावों</b> से आता है (नोट्स Sec 1)। न्यूमैटिक कंपेरेटर गैप को <b>हवा</b> से संवेदित करता है: जेट जॉब को नहीं छूता और रगड़ने या ढील वाले लीवर या गियर नहीं हैं, अतः आकार किसी भी ओर बदले रीडिंग समान – <b>हिस्टेरेसिस नहीं</b> (RRB-CBT2 Jun'25: हिस्टेरेसिस की उपस्थिति न्यूमैटिक कंपेरेटर का गुण नहीं)।<br><b>अन्य क्यों नहीं:</b> (a) आपूर्ति दबाव मध्यम व नियंत्रित है – कारण नहीं; (b) कार्य सीमा में स्केल लगभग रेखीय; (d) ये सभी धातुओं पर प्रयुक्त होते हैं।<br><b>अन्य लाभ:</b> घिसाव नहीं, बहुत अधिक आवर्धन, सतह साफ़ करता है।"}},
+
+/* 24 */ {ans:1, lv:"p", tag:{en:"Reed comparator",hi:"रीड कंपेरेटर"},
+en:{q:"In a reed-type mechanical comparator, friction at the pivots is avoided by using:",
+o:["ball bearings at every joint","thin flexible steel reeds as hinges","an air cushion under the plunger","magnetic levitation of the pointer"],
+e:"A <b>reed comparator</b> uses <b>thin, flexible steel strips (reeds)</b> instead of pivots or knife-edges. One block is fixed and the other moves with the plunger; the reeds joining them bend, and a long pointer attached to the reeds magnifies the small <b>spindle displacement</b>. With no sliding pivots there is no friction or backlash at the hinge (notes Sec 4; RRB-CBT2'19: reed comparator measures small spindle displacements; Rly SSE'09: reed comparator is mechanical).<br><b>Why not the others:</b> (a) ball bearings still have friction and play; (c) an air cushion belongs to pneumatic gauging; (d) magnetic levitation is not used in comparators.<br><b>Linked:</b> the Eden-Rolt reed type is a classic example."},
+hi:{q:"रीड-प्रकार यांत्रिक कंपेरेटर में पिवट पर घर्षण किससे टाला जाता है?",
+o:["हर जोड़ पर बॉल बेयरिंग लगाकर","पतली लचीली स्टील रीड से","प्लंजर के नीचे वायु गद्दी रखकर","पॉइंटर के चुंबकीय उत्तोलन से"],
+e:"<b>रीड कंपेरेटर</b> पिवट या नाइफ़-एज की जगह <b>पतली, लचीली स्टील पट्टियाँ (रीड)</b> प्रयोग करता है। एक ब्लॉक स्थिर और दूसरा प्लंजर के साथ चलता है; उन्हें जोड़ने वाली रीड मुड़ती हैं, और रीड से जुड़ा लंबा पॉइंटर छोटे <b>स्पिंडल विस्थापन</b> को आवर्धित करता है। फिसलने वाले पिवट न होने से कब्ज़े पर घर्षण या बैकलैश नहीं (नोट्स Sec 4; RRB-CBT2'19: रीड कंपेरेटर छोटा स्पिंडल विस्थापन मापता है; Rly SSE'09: रीड कंपेरेटर यांत्रिक)।<br><b>अन्य क्यों नहीं:</b> (a) बॉल बेयरिंग में भी घर्षण व ढील होती है; (c) वायु गद्दी न्यूमैटिक गेजिंग है; (d) कंपेरेटर में चुंबकीय उत्तोलन प्रयुक्त नहीं।<br><b>संबंधित:</b> ईडन-रोल्ट रीड प्रकार क्लासिक उदाहरण है।"}},
+
+/* 25 */ {ans:3, lv:"p", tag:{en:"Comparator – setting",hi:"कंपेरेटर – सेटिंग"},
+en:{q:"Before checking a batch of parts, a comparator is set to zero on a slip-gauge stack of the nominal size so that:",
+o:["the pointer stops oscillating","the plunger tip stays lubricated","the magnification gets doubled","each reading is a deviation from it"],
+e:"Setting on slip gauges gives the comparator its <b>reference</b>. Since a comparator only reads <b>differences</b>, it must first be told what 'correct size' is: a slip-gauge stack equal to the nominal size is placed under the plunger and the scale set to zero. Each part then reads directly as <b>+ or − from the nominal size</b> (notes Sec 4; RRB-CBT2 Jul'26: comparator works by comparison with a known standard such as slip gauges; Rly SSE'12).<br><b>Why not the others:</b> (a) oscillation depends on damping and inertia, not on setting; (b) the tip is never lubricated; (c) magnification is fixed by the mechanism.<br><b>Good practice:</b> re-check the zero on the slip gauges at intervals during a long batch."},
+hi:{q:"पुर्ज़ों का बैच जाँचने से पहले कंपेरेटर को नाममात्र आकार के स्लिप-गेज ढेर पर शून्य सेट किया जाता है, ताकि:",
+o:["पॉइंटर दोलन करना बंद करे","प्लंजर नोक पर स्नेहन हो","आवर्धन दोगुना हो जाए","हर रीडिंग उस आकार से विचलन दिखाए"],
+e:"स्लिप गेज पर सेटिंग कंपेरेटर को उसका <b>संदर्भ</b> देती है। कंपेरेटर केवल <b>अंतर</b> पढ़ता है, अतः पहले उसे 'सही आकार' बताना होता है: नाममात्र आकार के बराबर स्लिप-गेज ढेर प्लंजर के नीचे रखकर स्केल शून्य पर सेट किया जाता है। फिर हर पुर्ज़ा सीधे <b>नाममात्र आकार से + या −</b> पढ़ता है (नोट्स Sec 4; RRB-CBT2 Jul'26: कंपेरेटर स्लिप गेज जैसे ज्ञात मानक से तुलना पर कार्य करता है; Rly SSE'12)।<br><b>अन्य क्यों नहीं:</b> (a) दोलन अवमंदन व जड़त्व पर निर्भर है, सेटिंग पर नहीं; (b) नोक पर कभी स्नेहन नहीं होता; (c) आवर्धन तंत्र से तय होता है।<br><b>अच्छा तरीका:</b> लंबे बैच में बीच-बीच में स्लिप गेज पर शून्य फिर जाँचें।"}}
+];
+
+const LIMIT = 20*60;
+let lang = "en";
+let mode = "test";
+let picked = new Array(Q.length).fill(null);
+let showAll = false;
+let submitted = false;
+let autoSub = false;
+let left = LIMIT;
+let tick = null;
+const L = ["a","b","c","d"];
+const $ = id => document.getElementById(id);
+
+function fmt(t){ const m=Math.floor(t/60), s=t%60; return String(m).padStart(2,"0")+":"+String(s).padStart(2,"0"); }
+
+function startTimer(){
+  stopTimer();
+  if(mode!=="test" || submitted) return;
+  tick = setInterval(()=>{
+    left--;
+    if(left<=0){ left=0; autoSub=true; doSubmit(); return; }
+    paintTimer();
+  },1000);
+}
+function stopTimer(){ if(tick){clearInterval(tick); tick=null;} }
+function paintTimer(){
+  const t=$("timer"), u=UI[lang];
+  if(mode!=="test"){ t.classList.add("hidden"); return; }
+  t.classList.remove("hidden");
+  t.textContent = submitted ? u.taken+": "+fmt(LIMIT-left) : u.time+": "+fmt(left);
+  t.classList.toggle("low", !submitted && left<=120);
+}
+
+function isRevealed(i){ return mode==="practice" ? (picked[i]!==null || showAll) : submitted; }
+
+function render(){
+  const u = UI[lang];
+  document.documentElement.lang = lang;
+  $("title").textContent = u.title;
+  $("subtitle").textContent = u.sub;
+  $("rules").textContent = mode==="test" ? u.rules : u.rulesP;
+  $("foot").textContent = u.foot;
+  $("mTest").textContent = u.test; $("mPrac").textContent = u.prac;
+  $("mTest").setAttribute("aria-pressed", mode==="test");
+  $("mPrac").setAttribute("aria-pressed", mode==="practice");
+  $("bSubmit").textContent = u.submit;
+  $("bSubmit").classList.toggle("hidden", !(mode==="test" && !submitted));
+  $("bShow").textContent = showAll ? u.hide : u.show;
+  $("bShow").classList.toggle("hidden", mode!=="practice");
+  $("bReset").textContent = u.reset;
+  $("bEn").setAttribute("aria-pressed", lang==="en");
+  $("bHi").setAttribute("aria-pressed", lang==="hi");
+
+  let html = "";
+  Q.forEach((q,i)=>{
+    if(q.num && i>0 && !Q[i-1].num) html += `<div class="sec">${u.num}</div>`;
+    const d = q[lang], p = picked[i], rev = isRevealed(i);
+    const lvClass = q.lv==="t" ? "lv-t" : q.lv==="h" ? "lv-h" : "";
+    html += `<article class="q" id="q${i}">
+      <div class="qhead"><span class="qno">Q${i+1}.</span><span class="chip">${q.tag[lang]}</span><span class="chip ${lvClass}">${u.lv[q.lv]}</span></div>
+      <div class="qtext">${d.q}</div><div class="opts">`;
+    d.o.forEach((o,j)=>{
+      let cls = "opt";
+      if(rev && j===q.ans) cls += " right";
+      if(rev && p===j && p!==q.ans) cls += " wrong";
+      if(!rev && p===j) cls += " sel";
+      html += `<button class="${cls}" data-q="${i}" data-o="${j}" ${rev?"disabled":""} aria-pressed="${p===j}"><span class="l">(${L[j]})</span><span>${o}</span></button>`;
+    });
+    html += `</div>`;
+    if(rev){
+      let v = "";
+      if(p!==null) v = p===q.ans ? `<div>${u.right}</div>` : `<div class="verdict-bad">${u.yours}</div>`;
+      else if(mode==="test") v = `<div class="verdict-bad">${u.un}</div>`;
+      html += `<div class="ex">${v}<div class="ans">${u.ans}: (${L[q.ans]})</div>${d.e}</div>`;
+    }
+    html += `</article>`;
+  });
+  $("list").innerHTML = html;
+  stats(); paintTimer(); result();
+}
+
+function counts(){
+  let c=0,w=0,a=0;
+  picked.forEach((p,i)=>{ if(p!==null){a++; if(p===Q[i].ans)c++; else w++;} });
+  return {c,w,a,s:(c-w/3).toFixed(2)};
+}
+
+function stats(){
+  const u = UI[lang], k = counts();
+  const hide = mode==="test" && !submitted;
+  $("sAtt").textContent = `${u.att}: ${k.a}/${Q.length}`;
+  $("sC").textContent = `${u.c}: ${k.c}`;
+  $("sW").textContent = `${u.w}: ${k.w}`;
+  $("sS").textContent = `${u.s}: ${k.s}`;
+  ["sC","sW","sS"].forEach(id=>$(id).classList.toggle("hidden", hide));
+}
+
+function result(){
+  const box = $("result");
+  if(!(mode==="test" && submitted)){ box.innerHTML=""; return; }
+  const u = UI[lang], k = counts();
+  const acc = k.a ? Math.round(k.c*100/k.a) : 0;
+  box.innerHTML = `<section class="result" aria-live="polite">
+    <h2>${u.res}: ${k.s} / ${Q.length}</h2>
+    <div class="rgrid">
+      <div>${u.c}<b>${k.c}</b></div><div>${u.w}<b>${k.w}</b></div>
+      <div>${u.un}<b>${Q.length-k.a}</b></div><div>${u.acc}<b>${acc}%</b></div>
+      <div>${u.taken}<b>${fmt(LIMIT-left)}</b></div>
+    </div>
+    <p>${autoSub ? u.auto+" " : ""}${u.resNote}</p></section>`;
+}
+
+function doSubmit(){
+  submitted = true; stopTimer(); render();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function resetAll(){
+  picked = new Array(Q.length).fill(null);
+  showAll=false; submitted=false; autoSub=false; left=LIMIT;
+  render(); startTimer(); window.scrollTo({top:0});
+}
+
+$("list").addEventListener("click", e=>{
+  const b = e.target.closest(".opt");
+  if(!b || b.disabled) return;
+  const i = +b.dataset.q, j = +b.dataset.o;
+  if(mode==="test"){ picked[i] = picked[i]===j ? null : j; }
+  else { if(picked[i]!==null) return; picked[i] = j; }
+  render();
+  const btn = document.querySelector(`#q${i} .opt[data-o="${j}"]`) || document.querySelector(`#q${i} .opt`);
+  if(btn) btn.focus({preventScroll:true});
+});
+$("bEn").onclick = ()=>{ lang="en"; render(); };
+$("bHi").onclick = ()=>{ lang="hi"; render(); };
+function setMode(m){
+  if(m===mode) return;
+  const dirty = picked.some(p=>p!==null) || submitted;
+  if(dirty && !confirm(UI[lang].cMode)) return;
+  mode = m; resetAll();
+}
+$("mTest").onclick = ()=>setMode("test");
+$("mPrac").onclick = ()=>setMode("practice");
+$("bSubmit").onclick = ()=>{ if(confirm(UI[lang].cSub)) doSubmit(); };
+$("bShow").onclick = ()=>{ showAll=!showAll; render(); };
+$("bReset").onclick = resetAll;
+
+function paintStart(){
+  const u=UI[lang];
+  $("stTitle").textContent=u.title;
+  $("stSub").textContent=u.stSub;
+  $("stTest").innerHTML=u.stT+"<small>"+u.stTs+"</small>";
+  $("stPrac").innerHTML=u.stP+"<small>"+u.stPs+"</small>";
+  $("stEn").setAttribute("aria-pressed",lang==="en");
+  $("stHi").setAttribute("aria-pressed",lang==="hi");
+}
+function begin(m){ mode=m; $("start").classList.add("hidden"); resetAll(); }
+$("stTest").onclick=()=>begin("test");
+$("stPrac").onclick=()=>begin("practice");
+$("stEn").onclick=()=>{ lang="en"; render(); paintStart(); };
+$("stHi").onclick=()=>{ lang="hi"; render(); paintStart(); };
+$("bEn").addEventListener("click",paintStart);
+$("bHi").addEventListener("click",paintStart);
+render(); paintStart(); $("stTest").focus();
+</script>
+</body>
+</html>
