@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Metrology Smart MCQ Set 4 – Surface Roughness &amp; Interferometry | THE EXAM ENGINEER</title>
+<style>
+:root{
+  --navy:#12306b; --navy-deep:#0c2350; --orange:#f07f1a;
+  --bg:#f3f6fb; --card:#ffffff; --text:#16213a; --muted:#5b6782;
+  --line:#d9e0ec; --opt:#f7f9fd; --opt-hover:#eaf0fa;
+  --ok:#17803d; --ok-bg:#e6f6ec; --bad:#c0272d; --bad-bg:#fdecec;
+  --ex-bg:#fff7ee; --ex-line:#f3c58f; --chip:#e9eef8;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --navy:#2b4f9a; --navy-deep:#16264a; --orange:#ff9a3d;
+    --bg:#0f1524; --card:#18213a; --text:#e8edf8; --muted:#a3aec6;
+    --line:#2c3857; --opt:#1e2944; --opt-hover:#26345a;
+    --ok:#4cd17e; --ok-bg:#163a26; --bad:#ff6b70; --bad-bg:#3d1a1e;
+    --ex-bg:#2a2216; --ex-line:#6b4b22; --chip:#25304d;
+    color-scheme: dark;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:"Segoe UI","Noto Sans","Nirmala UI","Mangal",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  line-height:1.6;font-size:16px}
+header{background:var(--navy-deep);color:#fff;padding:22px 16px 18px}
+.wrap{max-width:860px;margin:0 auto}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand a{color:var(--orange);font-weight:700;text-decoration:none}
+.brand a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.channel{font-weight:800;letter-spacing:.5px}
+h1{margin:14px 0 4px;font-size:clamp(1.4rem,4.5vw,2rem);line-height:1.2}
+.sub{margin:0;color:#c9d5ee;font-size:.95rem}
+.rules{margin-top:10px;font-size:.88rem;color:#c9d5ee}
+.bar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:3px solid var(--orange);
+  box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 16px}
+.seg{display:inline-flex;border:2px solid var(--navy);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:transparent;color:var(--text);padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.stats{display:flex;gap:12px;flex-wrap:wrap;font-size:.9rem;font-weight:600}
+.stats .c{color:var(--ok)} .stats .w{color:var(--bad)} .stats .s{color:var(--orange)}
+.tools button{border:1px solid var(--line);background:var(--opt);color:var(--text);border-radius:8px;
+  padding:6px 10px;font:inherit;font-size:.85rem;cursor:pointer}
+.tools button:hover{background:var(--opt-hover)}
+button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+main{padding:18px 16px 40px}
+.q{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--navy);
+  border-radius:10px;padding:16px 16px 14px;margin:0 0 16px}
+.qhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.qno{font-weight:800;color:var(--navy)}
+@media (prefers-color-scheme: dark){.qno{color:#8fb0f5}}
+.chip{background:var(--chip);color:var(--muted);font-size:.75rem;font-weight:700;padding:2px 9px;border-radius:999px}
+.chip.lv-t{background:var(--bad-bg);color:var(--bad)}
+.chip.lv-h{background:var(--ex-bg);color:var(--orange)}
+.qtext{font-weight:600;margin:4px 0 12px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;border:1.5px solid var(--line);
+  background:var(--opt);color:var(--text);border-radius:8px;padding:9px 12px;font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){background:var(--opt-hover)}
+.opt:disabled{cursor:default}
+.opt .l{font-weight:800;min-width:1.8em;color:var(--muted)}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.opt.right .l{color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt.wrong .l{color:var(--bad)}
+.opt.sel{border-color:var(--navy);background:var(--opt-hover);box-shadow:inset 0 0 0 1px var(--navy)}
+.opt.sel .l{color:var(--navy)}
+@media (prefers-color-scheme: dark){.opt.sel .l{color:#8fb0f5}.opt.sel{border-color:#8fb0f5;box-shadow:inset 0 0 0 1px #8fb0f5}}
+.timer{font-variant-numeric:tabular-nums;font-weight:800}
+.timer.low{color:var(--bad)}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+.tools button.primary{background:var(--orange);border-color:var(--orange);color:#fff;font-weight:700}
+.tools button.primary:hover{filter:brightness(1.05);background:var(--orange)}
+.hidden{display:none !important}
+.result{background:var(--card);border:2px solid var(--orange);border-radius:12px;padding:16px;margin-bottom:18px}
+.result h2{margin:0 0 10px;font-size:1.2rem;color:var(--orange)}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.rgrid div{background:var(--opt);border-radius:8px;padding:8px 10px}
+.rgrid b{display:block;font-size:1.3rem}
+.result p{margin:10px 0 0;color:var(--muted);font-size:.9rem}
+.start{position:fixed;inset:0;z-index:20;background:rgba(8,18,40,.78);display:flex;align-items:center;justify-content:center;padding:16px}
+.start .card{background:var(--card);color:var(--text);border-top:6px solid var(--orange);border-radius:14px;max-width:440px;width:100%;padding:22px 20px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.start h2{margin:0 0 6px;font-size:1.3rem;color:var(--navy)}
+@media (prefers-color-scheme: dark){.start h2{color:#8fb0f5}}
+.start p{margin:0 0 16px;color:var(--muted);font-size:.92rem}
+.start .big{display:block;width:100%;margin:10px 0;padding:14px;border-radius:10px;font:inherit;font-size:1.05rem;font-weight:800;cursor:pointer;border:2px solid var(--navy);background:var(--opt);color:var(--text)}
+.start .big.primary{background:var(--orange);border-color:var(--orange);color:#fff}
+.start .big small{display:block;font-weight:500;font-size:.82rem;opacity:.9;margin-top:2px}
+.start .seg{margin-top:10px}
+.ex{margin-top:12px;background:var(--ex-bg);border:1px solid var(--ex-line);border-radius:8px;padding:12px 14px;font-size:.95rem}
+.ex .ans{font-weight:800;color:var(--ok);margin-bottom:4px}
+.ex .verdict-bad{color:var(--bad)}
+.sec{margin:24px 0 12px;font-weight:800;color:var(--orange);font-size:1.05rem;border-bottom:2px solid var(--line);padding-bottom:4px}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:10px 16px 30px}
+footer a{color:var(--orange)}
+@media (prefers-reduced-motion: no-preference){.ex{animation:show .25s ease-out}
+  @keyframes show{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<div class="start" id="start" role="dialog" aria-modal="true" aria-labelledby="stTitle">
+  <div class="card">
+    <h2 id="stTitle"></h2>
+    <p id="stSub"></p>
+    <button class="big primary" id="stTest"></button>
+    <button class="big" id="stPrac"></button>
+    <div class="seg" role="group" aria-label="Language">
+      <button id="stEn" aria-pressed="true">English</button>
+      <button id="stHi" aria-pressed="false">हिंदी</button>
+    </div>
+  </div>
+</div>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <span class="channel">THE EXAM ENGINEER</span>
+      <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a>
+    </div>
+    <h1 id="title"></h1>
+    <p class="sub" id="subtitle"></p>
+    <p class="rules" id="rules"></p>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="seg" role="group" aria-label="Language">
+      <button id="bEn" aria-pressed="true">English</button>
+      <button id="bHi" aria-pressed="false">हिंदी</button>
+    </div>
+    <div class="seg" role="group" aria-label="Mode">
+      <button id="mTest" aria-pressed="true"></button>
+      <button id="mPrac" aria-pressed="false"></button>
+    </div>
+    <div class="stats" aria-live="polite">
+      <span class="timer" id="timer"></span>
+      <span id="sAtt"></span><span class="c" id="sC"></span><span class="w" id="sW"></span><span class="s" id="sS"></span>
+    </div>
+    <div class="tools">
+      <button id="bSubmit" class="primary"></button>
+      <button id="bShow"></button>
+      <button id="bReset"></button>
+    </div>
+  </div>
+</div>
+
+<main><div class="wrap"><div id="result"></div><div id="list"></div></div></main>
+
+<footer>
+  <div id="foot"></div>
+  <div>© 2026 THE EXAM ENGINEER · <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a> · theexamengineer1@gmail.com</div>
+  <div>SSC JE AIR 14 · RRB JE 2025 (DMS)</div>
+</footer>
+
+<script>
+const UI = {
+  en:{title:"Metrology Smart MCQ – Set 4",
+      sub:"Surface Roughness, Form, Interferometry & Optical Flats · RRB JE CBT-2 (Mechanical & Allied) · RRB JE PYQ based",
+      rules:"25 questions · 20 minutes (RRB CBT-2 pace: 150 Qs in 120 min) · +1 correct, −1/3 wrong",
+      stT:"Start Test",stTs:"20 minutes · timer · submit · full result",stP:"Practice Mode",stPs:"no timer · answer and explanation instantly",stSub:"Choose how you want to attempt this set",
+      rulesP:"Practice mode · no timer · tap an option to see the answer with full explanation instantly",
+      test:"Test",prac:"Practice",submit:"Submit test",time:"Time left",
+      cSub:"Submit the test now? You cannot change answers after submitting.",
+      cMode:"Switching mode will reset your current attempt. Continue?",
+      res:"Your result",un:"Not attempted",taken:"Time taken",acc:"Accuracy",auto:"Time over – test submitted automatically.",
+      resNote:"Answers and full explanations are now shown below each question. Read the explanation of every wrong and unattempted question.",
+      att:"Attempted",c:"Correct",w:"Wrong",s:"Score",show:"Show all answers",hide:"Hide unattempted answers",reset:"Reset",
+      ans:"Correct answer",yours:"Your answer is wrong.",right:"Your answer is correct.",num:"Simple numericals",
+      lv:{e:"Easy",p:"PYQ level",h:"Higher",t:"Tough"},
+      foot:"Original work, free for personal study. Share as it is with the channel link – no re-branding."},
+  hi:{title:"मेट्रोलॉजी स्मार्ट MCQ – सेट 4",
+      sub:"सतह खुरदरापन, रूप, इंटरफ़ेरोमेट्री एवं ऑप्टिकल फ़्लैट · RRB JE CBT-2 (मैकेनिकल एवं संबद्ध) · RRB JE PYQ आधारित",
+      rules:"25 प्रश्न · 20 मिनट (RRB CBT-2 गति: 120 मिनट में 150 प्रश्न) · सही +1, गलत −1/3",
+      stT:"टेस्ट शुरू करें",stTs:"20 मिनट · टाइमर · सबमिट · पूरा परिणाम",stP:"प्रैक्टिस मोड",stPs:"कोई टाइमर नहीं · उत्तर व व्याख्या तुरंत",stSub:"यह सेट कैसे हल करना है, चुनें",
+      rulesP:"प्रैक्टिस मोड · कोई टाइमर नहीं · विकल्प पर टैप करें, उत्तर और पूरी व्याख्या तुरंत दिखेगी",
+      test:"टेस्ट",prac:"प्रैक्टिस",submit:"टेस्ट सबमिट करें",time:"शेष समय",
+      cSub:"क्या अभी टेस्ट सबमिट करें? सबमिट के बाद उत्तर नहीं बदल सकेंगे।",
+      cMode:"मोड बदलने पर आपका वर्तमान प्रयास रीसेट हो जाएगा। जारी रखें?",
+      res:"आपका परिणाम",un:"बिना प्रयास",taken:"लिया गया समय",acc:"सटीकता",auto:"समय समाप्त – टेस्ट स्वतः सबमिट हो गया।",
+      resNote:"अब हर प्रश्न के नीचे उत्तर और पूरी व्याख्या दिख रही है। हर गलत और बिना प्रयास वाले प्रश्न की व्याख्या ज़रूर पढ़ें।",
+      att:"प्रयास",c:"सही",w:"गलत",s:"स्कोर",show:"सभी उत्तर दिखाएँ",hide:"बिना प्रयास वाले उत्तर छिपाएँ",reset:"रीसेट",
+      ans:"सही उत्तर",yours:"आपका उत्तर गलत है।",right:"आपका उत्तर सही है।",num:"सरल न्यूमेरिकल",
+      lv:{e:"आसान",p:"PYQ स्तर",h:"उच्च",t:"कठिन"},
+      foot:"मौलिक कार्य, व्यक्तिगत अध्ययन हेतु निःशुल्क। चैनल लिंक सहित जैसा है वैसा ही शेयर करें – री-ब्रांडिंग नहीं।"}
+};
+
+const Q = [
+/* 1 */ {ans:1, lv:"e", tag:{en:"Surface texture",hi:"सतह बनावट"},
+en:{q:"The finely spaced irregularities left on a turned surface by the feed marks of the tool are called:",
+o:["waviness","roughness","lay","form error"],
+e:"<b>Roughness</b> (primary texture) = the <b>finely spaced</b> micro-irregularities produced by the <b>normal action of the tool</b> – feed marks and tool-edge shape (notes Sec 5; KRCL'17; HPPSC'21).<br><b>Why not the others:</b> (a) <b>waviness</b> (secondary texture) is the more <b>widely spaced</b> undulation from vibration, deflection or non-uniform cutting (Rly JE'09); (c) <b>lay</b> is the <b>direction</b> of the predominant surface pattern (Rly SSE'10); (d) <b>form error</b> is the large-scale deviation from the intended shape – out-of-flatness, out-of-roundness.<br><b>HOOK:</b> roughness rides on waviness, which rides on form."},
+hi:{q:"टर्न की गई सतह पर टूल की फ़ीड के निशानों से बनी पास-पास की अनियमितताएँ कहलाती हैं:",
+o:["वेविनेस","रफ़नेस","ले","रूप त्रुटि"],
+e:"<b>रफ़नेस</b> (प्राथमिक बनावट) = <b>टूल की सामान्य क्रिया</b> – फ़ीड निशान व टूल-धार के आकार – से बनी <b>पास-पास</b> की सूक्ष्म अनियमितताएँ (नोट्स Sec 5; KRCL'17; HPPSC'21)।<br><b>अन्य क्यों नहीं:</b> (a) <b>वेविनेस</b> (द्वितीयक बनावट) कंपन, विक्षेप या असमान कटिंग से बनी <b>दूर-दूर</b> की लहरें हैं (Rly JE'09); (c) <b>ले</b> प्रमुख सतह पैटर्न की <b>दिशा</b> है (Rly SSE'10); (d) <b>रूप त्रुटि</b> अभीष्ट आकार से बड़े पैमाने का विचलन है – समतलता या गोलाई की त्रुटि।<br><b>याद रखें:</b> रफ़नेस वेविनेस पर, वेविनेस रूप पर चढ़ी होती है।"}},
+
+/* 2 */ {ans:3, lv:"p", tag:{en:"Waviness · scenario",hi:"वेविनेस · परिस्थिति"},
+en:{q:"A ground shaft shows widely spaced undulations along its length, traced to vibration of the machine and slight deflection of the work. These are:",
+o:["roughness","lay marks","chatter-free feed marks","waviness"],
+e:"<b>Waviness</b> (secondary texture) = <b>widely spaced</b> irregularities caused by <b>machine vibration</b>, deflection of the work or tool, heat treatment and non-uniform cutting (notes Sec 5; Rly JE'09: secondary texture – vibrations and non-uniformity of cutting).<br><b>Why not the others:</b> (a) roughness is finely spaced and comes from the tool's own action; (b) lay is a direction, not an irregularity; (c) feed marks are roughness, not long-wave undulations.<br><b>Measuring note:</b> a <b>skid</b> on a stylus instrument rides over waviness so that only roughness is recorded; a <b>profilometer</b> without a skid records roughness together with waviness (RRB-CBT2 Apr'25-II)."},
+hi:{q:"एक ग्राइंड शाफ़्ट पर लंबाई में दूर-दूर लहरें दिखती हैं, जिनका कारण मशीन का कंपन व जॉब का हल्का विक्षेप है। ये हैं:",
+o:["रफ़नेस","ले निशान","चैटर-रहित फ़ीड निशान","वेविनेस"],
+e:"<b>वेविनेस</b> (द्वितीयक बनावट) = <b>मशीन कंपन</b>, जॉब या टूल के विक्षेप, ऊष्मा उपचार व असमान कटिंग से बनी <b>दूर-दूर</b> की अनियमितताएँ (नोट्स Sec 5; Rly JE'09: द्वितीयक बनावट – कंपन व असमान कटिंग)।<br><b>अन्य क्यों नहीं:</b> (a) रफ़नेस पास-पास होती है और टूल की अपनी क्रिया से; (b) ले दिशा है, अनियमितता नहीं; (c) फ़ीड निशान रफ़नेस हैं, लंबी लहरें नहीं।<br><b>मापन नोट:</b> स्टाइलस उपकरण का <b>स्किड</b> वेविनेस पर चलता है ताकि केवल रफ़नेस रिकॉर्ड हो; बिना स्किड का <b>प्रोफ़ाइलोमीटर</b> रफ़नेस के साथ वेविनेस भी रिकॉर्ड करता है (RRB-CBT2 Apr'25-II)।"}},
+
+/* 3 */ {ans:0, lv:"p", tag:{en:"Ra – CLA value",hi:"Ra – CLA मान"},
+en:{q:"The Ra or CLA value of a surface is the:",
+o:["mean of absolute deviations from the mean line","height from the highest peak to the deepest valley","average height of the five highest peaks only","root-mean-square value of all profile deviations"],
+e:"<b>Ra = CLA (centre-line average)</b> = the <b>arithmetic mean of the absolute deviations</b> of the profile from the <b>mean line</b> over the sampling length (notes Sec 5; Rly SSE'12: CLA is associated with roughness). From a trace, Ra = (sum of areas above and below the mean line) ÷ (length × vertical magnification) – the areas are found with a <b>planimeter</b> (Rly JE'10).<br><b>Why not the others:</b> (b) is <b>Rt / Rmax</b> – peak-to-valley height; (c) only half of <b>Rz</b> – the ten-point height uses five peaks and five valleys; (d) is <b>Rq (RMS)</b>.<br><b>Drawing:</b> roughness is shown by triangles ∇ or the tick symbol with an Ra value (Rly JE'18)."},
+hi:{q:"किसी सतह का Ra या CLA मान है:",
+o:["माध्य रेखा से निरपेक्ष विचलनों का माध्य","सबसे ऊँचे शिखर से सबसे गहरी घाटी तक ऊँचाई","केवल पाँच सबसे ऊँचे शिखरों की औसत ऊँचाई","सभी प्रोफ़ाइल विचलनों का वर्ग-माध्य-मूल मान"],
+e:"<b>Ra = CLA (सेंटर-लाइन एवरेज)</b> = नमूना लंबाई पर <b>माध्य रेखा</b> से प्रोफ़ाइल के <b>निरपेक्ष विचलनों का अंकगणितीय माध्य</b> (नोट्स Sec 5; Rly SSE'12: CLA खुरदरापन से संबंधित)। ट्रेस से, Ra = (माध्य रेखा के ऊपर-नीचे क्षेत्रफलों का योग) ÷ (लंबाई × ऊर्ध्वाधर आवर्धन) – क्षेत्रफल <b>प्लैनीमीटर</b> से (Rly JE'10)।<br><b>अन्य क्यों नहीं:</b> (b) <b>Rt / Rmax</b> – शिखर-से-घाटी ऊँचाई; (c) <b>Rz</b> का केवल आधा – दस-बिंदु ऊँचाई में पाँच शिखर व पाँच घाटियाँ; (d) <b>Rq (RMS)</b> है।<br><b>ड्रॉइंग:</b> खुरदरापन त्रिभुज ∇ या Ra मान सहित टिक चिह्न से (Rly JE'18)।"}},
+
+/* 4 */ {ans:2, lv:"h", num:1, tag:{en:"Numerical – ten-point height",hi:"न्यूमेरिकल – दस-बिंदु ऊँचाई"},
+en:{q:"On a roughness trace, the five highest peaks are 4, 5, 3, 4 and 4 µm above a reference line, and the five deepest valleys are 3, 2, 4, 3 and 3 µm below it. The ten-point height Rz is:",
+o:["35 µm","1 µm","7 µm","3.5 µm"],
+e:"<b>Rz (ten-point height)</b> = average height of the five highest peaks + average depth of the five deepest valleys (notes Sec 5).<br>Sum of peaks = 4 + 5 + 3 + 4 + 4 = 20 µm → average 4 µm.<br>Sum of valleys = 3 + 2 + 4 + 3 + 3 = 15 µm → average 3 µm.<br><b>Rz = (20 + 15) / 5 = 7 µm</b>.<br><b>Distractor check:</b> (a) 35 µm – the sums added but not divided by 5; (b) 1 µm = (20 − 15)/5 – valleys subtracted instead of added; (d) 3.5 µm = 35/10 – divided by ten points instead of five pairs.<br><b>Compare:</b> Ra is an average deviation, Rz a peak-to-valley average, Rt the single largest peak-to-valley."},
+hi:{q:"एक खुरदरापन ट्रेस पर पाँच सबसे ऊँचे शिखर संदर्भ रेखा से 4, 5, 3, 4 व 4 µm ऊपर, और पाँच सबसे गहरी घाटियाँ 3, 2, 4, 3 व 3 µm नीचे हैं। दस-बिंदु ऊँचाई Rz है:",
+o:["35 µm","1 µm","7 µm","3.5 µm"],
+e:"<b>Rz (दस-बिंदु ऊँचाई)</b> = पाँच सबसे ऊँचे शिखरों की औसत ऊँचाई + पाँच सबसे गहरी घाटियों की औसत गहराई (नोट्स Sec 5)।<br>शिखरों का योग = 4 + 5 + 3 + 4 + 4 = 20 µm → औसत 4 µm।<br>घाटियों का योग = 3 + 2 + 4 + 3 + 3 = 15 µm → औसत 3 µm।<br><b>Rz = (20 + 15) / 5 = 7 µm</b>।<br><b>गलत विकल्प कैसे बने:</b> (a) 35 µm – योग किया पर 5 से भाग नहीं; (b) 1 µm = (20 − 15)/5 – घाटियाँ जोड़ने की जगह घटाईं; (d) 3.5 µm = 35/10 – पाँच युग्मों की जगह दस बिंदुओं से भाग।<br><b>तुलना:</b> Ra औसत विचलन, Rz शिखर-घाटी औसत, Rt सबसे बड़ा एकल शिखर-घाटी।"}},
+
+/* 5 */ {ans:1, lv:"p", tag:{en:"Tomlinson surface meter",hi:"टॉमलिंसन सरफ़ेस मीटर"},
+en:{q:"In the Tomlinson surface meter, the magnified profile of the surface is recorded on:",
+o:["a strip of photographic film","a smoked glass plate","a magnetic tape","a computer screen"],
+e:"The <b>Tomlinson surface meter</b> is a <b>mechanical-optical</b> stylus instrument. A <b>diamond stylus</b>, held by springs, rides over the surface; its vertical movement turns a small roller and lever carrying a fine scriber, which draws the magnified profile on a <b>smoked glass plate</b>. The trace is then viewed and measured under an optical projector (notes Sec 5; Old Rly JE/SSE).<br>Its <b>sensing element is the stylus</b> (RRB-CBT2 Apr'25-I).<br><b>Why not the others:</b> (a) photographic film is not used; (c) and (d) are electronic records – those belong to the <b>Talysurf</b> and modern profilometers.<br><b>PYQ concept:</b> the Tomlinson recorder is associated with surface finish (RRB-CBT2'19; DMRC'18)."},
+hi:{q:"टॉमलिंसन सरफ़ेस मीटर में सतह की आवर्धित प्रोफ़ाइल किस पर रिकॉर्ड होती है?",
+o:["फ़ोटोग्राफ़िक फ़िल्म की पट्टी","धुएँ से काली की गई काँच प्लेट","चुंबकीय टेप","कंप्यूटर स्क्रीन"],
+e:"<b>टॉमलिंसन सरफ़ेस मीटर</b> <b>यांत्रिक-प्रकाशिक</b> स्टाइलस उपकरण है। स्प्रिंगों से पकड़ा <b>हीरे का स्टाइलस</b> सतह पर चलता है; इसकी ऊर्ध्वाधर गति एक छोटे रोलर व लीवर को घुमाती है जिस पर महीन स्क्राइबर होता है, जो <b>धुएँ से काली काँच प्लेट</b> पर आवर्धित प्रोफ़ाइल खींचता है। फिर ट्रेस ऑप्टिकल प्रोजेक्टर में देखकर मापा जाता है (नोट्स Sec 5; पुराना रेलवे JE/SSE)।<br>इसका <b>संवेदी तत्व स्टाइलस</b> है (RRB-CBT2 Apr'25-I)।<br><b>अन्य क्यों नहीं:</b> (a) फ़ोटोग्राफ़िक फ़िल्म प्रयुक्त नहीं; (c) व (d) इलेक्ट्रॉनिक रिकॉर्ड हैं – <b>टैलीसर्फ़</b> व आधुनिक प्रोफ़ाइलोमीटर के।<br><b>PYQ कॉन्सेप्ट:</b> टॉमलिंसन रिकॉर्डर सतह फ़िनिश से संबंधित (RRB-CBT2'19; DMRC'18)।"}},
+
+/* 6 */ {ans:3, lv:"p", tag:{en:"Talysurf",hi:"टैलीसर्फ़"},
+en:{q:"The Taylor-Hobson Talysurf differs from the Tomlinson surface meter mainly because it:",
+o:["uses no stylus of any kind at all","works only on flat surfaces","records the trace on smoked glass","amplifies stylus motion electronically"],
+e:"The <b>Taylor-Hobson Talysurf</b> is an <b>electronic stylus instrument</b>. The stylus moves an armature in a <b>carrier-modulating pick-up</b> (an inductance bridge); the change in the carrier signal is <b>amplified electronically</b>, demodulated and shown on a meter or chart, and the Ra value is computed directly. It is the most accurate common instrument for surface smoothness (notes Sec 5; KRCL'17: Talysurf measures smoothness of a metallic surface).<br><b>Why not the others:</b> (a) it is a stylus instrument; (b) it measures curved and flat surfaces; (c) smoked glass is the <b>Tomlinson</b> meter's recording.<br><b>Confusion killer (notes):</b> Tomlinson = mechanical-optical, smoked glass · Talysurf = electronic, most accurate."},
+hi:{q:"टेलर-हॉब्सन टैलीसर्फ़, टॉमलिंसन सरफ़ेस मीटर से मुख्यतः इसलिए भिन्न है क्योंकि यह:",
+o:["किसी भी प्रकार का स्टाइलस नहीं लेता","केवल समतल सतहों पर ही काम करता है","ट्रेस धुएँ वाली काँच पर रिकॉर्ड करता है","स्टाइलस गति इलेक्ट्रॉनिक रूप से बढ़ाता"],
+e:"<b>टेलर-हॉब्सन टैलीसर्फ़</b> <b>इलेक्ट्रॉनिक स्टाइलस उपकरण</b> है। स्टाइलस <b>कैरियर-मॉड्यूलेटिंग पिक-अप</b> (इंडक्टेंस ब्रिज) में आर्मेचर चलाता है; कैरियर सिग्नल का बदलाव <b>इलेक्ट्रॉनिक रूप से आवर्धित</b>, डीमॉड्यूलेट होकर मीटर या चार्ट पर दिखता है, और Ra मान सीधे गणना होता है। यह सतह चिकनाई का सबसे शुद्ध सामान्य उपकरण है (नोट्स Sec 5; KRCL'17: टैलीसर्फ़ धात्विक सतह की चिकनाई मापता है)।<br><b>अन्य क्यों नहीं:</b> (a) यह स्टाइलस उपकरण है; (b) यह घुमावदार व समतल दोनों मापता है; (c) धुएँ वाली काँच <b>टॉमलिंसन</b> मीटर का रिकॉर्ड है।<br><b>भ्रम दूर करें (नोट्स):</b> टॉमलिंसन = यांत्रिक-प्रकाशिक, धुएँ वाली काँच · टैलीसर्फ़ = इलेक्ट्रॉनिक, सबसे शुद्ध।"}},
+
+/* 7 */ {ans:0, lv:"h", tag:{en:"Skid",hi:"स्किड"},
+en:{q:"Many stylus instruments carry a skid that slides on the surface just beside the stylus. Its purpose is to:",
+o:["act as a datum that follows waviness","sharpen the stylus as it moves","press the stylus harder into the valleys","clean the surface ahead of the stylus"],
+e:"A <b>skid (shoe)</b> is a rounded support that slides on the surface next to the stylus. Because it is large compared with the roughness, it rides over the fine peaks but <b>follows the waviness</b>. The stylus movement is measured <b>relative to the skid</b>, so waviness is filtered out and the instrument records <b>only roughness</b> (notes Sec 5: skid gives a datum that follows waviness – stylus records only roughness).<br><b>Why not the others:</b> (b) nothing sharpens the stylus; (c) the stylus force is kept very light; (d) the skid does not clean the surface.<br><b>Linked:</b> stylus instruments may be contact or non-contact (RRB-CBT2 Jun'25); a profilometer measures roughness together with waviness (RRB-CBT2 Apr'25-II)."},
+hi:{q:"कई स्टाइलस उपकरणों में स्टाइलस के ठीक बगल में सतह पर फिसलने वाला स्किड होता है। इसका उद्देश्य है:",
+o:["वेविनेस का अनुसरण करते डेटम का काम करना","चलते समय स्टाइलस को धार देना","स्टाइलस को घाटियों में अधिक दबाना","स्टाइलस से आगे सतह साफ़ करना"],
+e:"<b>स्किड (शू)</b> गोलाकार आधार है जो स्टाइलस के बगल में सतह पर फिसलता है। खुरदरेपन की तुलना में बड़ा होने से यह महीन शिखरों पर से गुज़रता है पर <b>वेविनेस का अनुसरण</b> करता है। स्टाइलस गति <b>स्किड के सापेक्ष</b> मापी जाती है, अतः वेविनेस छन जाती है और उपकरण <b>केवल रफ़नेस</b> रिकॉर्ड करता है (नोट्स Sec 5: स्किड वेविनेस का अनुसरण करता डेटम – स्टाइलस केवल रफ़नेस)।<br><b>अन्य क्यों नहीं:</b> (b) स्टाइलस को कोई धार नहीं देता; (c) स्टाइलस बल बहुत हल्का रखा जाता है; (d) स्किड सतह साफ़ नहीं करता।<br><b>संबंधित:</b> स्टाइलस उपकरण संपर्क या असंपर्क हो सकते हैं (RRB-CBT2 Jun'25); प्रोफ़ाइलोमीटर रफ़नेस के साथ वेविनेस मापता है (RRB-CBT2 Apr'25-II)।"}},
+
+/* 8 */ {ans:3, lv:"p", tag:{en:"Roughness methods",hi:"खुरदरापन विधियाँ"},
+en:{q:"Which of these is a quantitative, direct method of measuring surface roughness?",
+o:["touch inspection with a fingernail","visual comparison with specimens","scratch inspection","stylus tracing of the profile"],
+e:"Methods of assessing roughness (notes Sec 5):<br>• <b>Comparison (qualitative)</b> – visual, touch or fingernail, scratch, microscopic and reflection methods, comparison specimens (Rly SSE'08; Rly JE'12) – they say 'smoother or rougher', not a number;<br>• <b>Direct (quantitative)</b> – <b>stylus tracing</b> instruments: Tomlinson surface meter, Talysurf, profilometer – they give Ra, Rz and other numbers (Rly JE'08: quantitative method using a fine needle → stylus method);<br>• <b>Optical / interference</b> – light-interference microscope for very smooth, soft or thin surfaces.<br><b>Why not the others:</b> (a), (b) and (c) are qualitative comparison methods (Rly SSE'12: scratch method is not quantitative)."},
+hi:{q:"इनमें से कौन-सी सतह खुरदरापन मापने की मात्रात्मक, प्रत्यक्ष विधि है?",
+o:["नाखून से स्पर्श निरीक्षण","नमूनों से दृश्य तुलना","सतह का खरोंच निरीक्षण","स्टाइलस से प्रोफ़ाइल ट्रेसिंग"],
+e:"खुरदरापन आँकने की विधियाँ (नोट्स Sec 5):<br>• <b>तुलना (गुणात्मक)</b> – दृश्य, स्पर्श या नाखून, खरोंच, सूक्ष्मदर्शी व परावर्तन विधियाँ, तुलना नमूने (Rly SSE'08; Rly JE'12) – ये 'चिकना या खुरदरा' बताती हैं, संख्या नहीं;<br>• <b>प्रत्यक्ष (मात्रात्मक)</b> – <b>स्टाइलस ट्रेसिंग</b> उपकरण: टॉमलिंसन सरफ़ेस मीटर, टैलीसर्फ़, प्रोफ़ाइलोमीटर – ये Ra, Rz आदि संख्याएँ देते हैं (Rly JE'08: महीन सुई वाली मात्रात्मक विधि → स्टाइलस विधि);<br>• <b>प्रकाशिक / व्यतिकरण</b> – बहुत चिकनी, नरम या पतली सतहों हेतु प्रकाश-व्यतिकरण सूक्ष्मदर्शी।<br><b>अन्य क्यों नहीं:</b> (a), (b) व (c) गुणात्मक तुलना विधियाँ हैं (Rly SSE'12: खरोंच विधि मात्रात्मक नहीं)।"}},
+
+/* 9 */ {ans:2, lv:"p", tag:{en:"Surface symbols",hi:"सतह चिह्न"},
+en:{q:"On a drawing, a small circle placed inside the V of the surface-texture symbol means that:",
+o:["the surface must be lapped","the lay must be circular","material removal is not permitted","the roughness must be below 1 µm"],
+e:"The basic surface-texture symbol is a <b>V with a tick</b>; the Ra value is written above it. Variations (notes Sec 5):<br>• V closed with a bar – <b>material removal required</b> (machining);<br>• V with a <b>small circle</b> inside – <b>material removal not permitted</b>; the surface must be left as cast, forged or rolled;<br>• lay symbols (=, ⊥, X, M, C, R) are written beside the symbol.<br>Older drawings used triangles ∇ – the more triangles, the finer the finish (Rly JE'09; Rly JE'18).<br><b>Why not the others:</b> (a) a process is written on the extended arm; (b) circular lay is shown by the letter C; (d) the Ra value is written as a number."},
+hi:{q:"ड्रॉइंग पर सतह-बनावट चिह्न के V के अंदर छोटा वृत्त होने का अर्थ है कि:",
+o:["सतह लैप की जानी चाहिए","ले वृत्तीय होनी चाहिए","पदार्थ हटाने की अनुमति नहीं","खुरदरापन 1 µm से कम होना चाहिए"],
+e:"मूल सतह-बनावट चिह्न <b>टिक वाला V</b> है; Ra मान इसके ऊपर लिखा जाता है। भिन्नताएँ (नोट्स Sec 5):<br>• रेखा से बंद V – <b>पदार्थ हटाना आवश्यक</b> (मशीनिंग);<br>• अंदर <b>छोटे वृत्त</b> वाला V – <b>पदार्थ हटाने की अनुमति नहीं</b>; सतह ढली, फ़ोर्ज या रोल रूप में ही रहे;<br>• ले चिह्न (=, ⊥, X, M, C, R) चिह्न के बगल में लिखे जाते हैं।<br>पुरानी ड्रॉइंग में त्रिभुज ∇ – जितने अधिक, उतनी महीन फ़िनिश (Rly JE'09; Rly JE'18)।<br><b>अन्य क्यों नहीं:</b> (a) प्रक्रिया बढ़ी भुजा पर लिखी जाती है; (b) वृत्तीय ले अक्षर C से; (d) Ra मान संख्या के रूप में लिखा जाता है।"}},
+
+/* 10 */ {ans:0, lv:"p", tag:{en:"Typical Ra values",hi:"सामान्य Ra मान"},
+en:{q:"A surface measured at Ra 0.05 µm was most likely finished by:",
+o:["lapping or superfinishing","rough turning on a lathe","green sand casting","shaping on a shaper"],
+e:"Typical Ra ranges (notes Sec 5):<br>• <b>lapping, superfinishing</b> – 0.025 to 0.2 µm;<br>• grinding – 0.1 to 1.6 µm;<br>• turning and milling – 0.8 to 6.3 µm;<br>• casting and forging – 3 to 50 µm.<br>An Ra of <b>0.05 µm</b> lies only in the lapping / superfinishing range – a mirror-like surface.<br><b>Why not the others:</b> (b) rough turning gives a few microns or more; (c) sand casting gives tens of microns; (d) shaping gives coarse feed marks of several microns.<br><b>Roughness grades:</b> N1 = 0.025 µm (finest) to N12 = 50 µm (roughest)."},
+hi:{q:"Ra 0.05 µm मापी गई सतह सबसे अधिक संभावना से किस प्रक्रिया से फ़िनिश हुई?",
+o:["लैपिंग या सुपरफ़िनिशिंग","लेथ पर रफ़ टर्निंग","ग्रीन सैंड कास्टिंग","शेपर पर शेपिंग"],
+e:"सामान्य Ra सीमाएँ (नोट्स Sec 5):<br>• <b>लैपिंग, सुपरफ़िनिशिंग</b> – 0.025 से 0.2 µm;<br>• ग्राइंडिंग – 0.1 से 1.6 µm;<br>• टर्निंग व मिलिंग – 0.8 से 6.3 µm;<br>• कास्टिंग व फ़ोर्जिंग – 3 से 50 µm।<br><b>0.05 µm</b> का Ra केवल लैपिंग / सुपरफ़िनिशिंग सीमा में है – दर्पण जैसी सतह।<br><b>अन्य क्यों नहीं:</b> (b) रफ़ टर्निंग कुछ माइक्रॉन या अधिक देती है; (c) सैंड कास्टिंग दसियों माइक्रॉन; (d) शेपिंग कई माइक्रॉन के मोटे फ़ीड निशान।<br><b>खुरदरापन ग्रेड:</b> N1 = 0.025 µm (सबसे महीन) से N12 = 50 µm (सबसे खुरदरा)।"}},
+
+/* 11 */ {ans:0, lv:"e", tag:{en:"Roughness grades",hi:"खुरदरापन ग्रेड"},
+en:{q:"Between surfaces specified as roughness grade N3 and grade N9, the smoother surface is:",
+o:["N3","N9","both are equally smooth","it depends only on the lay"],
+e:"Roughness grade numbers run from <b>N1 (Ra 0.025 µm – finest)</b> to <b>N12 (Ra 50 µm – roughest)</b>; each step roughly doubles the Ra value (notes Sec 5). So a <b>lower N number = a smoother surface</b>: N3 (Ra ≈ 0.1 µm) is far smoother than N9 (Ra ≈ 6.3 µm).<br><b>Why not the others:</b> (b) N9 is the rougher one; (c) the grades denote different Ra values; (d) lay is the direction of the pattern – it does not decide smoothness.<br><b>HOOK:</b> N goes up → finish goes down."},
+hi:{q:"खुरदरापन ग्रेड N3 और ग्रेड N9 वाली सतहों में अधिक चिकनी सतह है:",
+o:["N3","N9","दोनों समान चिकनी","यह केवल ले पर निर्भर"],
+e:"खुरदरापन ग्रेड संख्या <b>N1 (Ra 0.025 µm – सबसे महीन)</b> से <b>N12 (Ra 50 µm – सबसे खुरदरा)</b> तक है; हर चरण Ra को लगभग दोगुना करता है (नोट्स Sec 5)। अतः <b>कम N संख्या = अधिक चिकनी सतह</b>: N3 (Ra ≈ 0.1 µm), N9 (Ra ≈ 6.3 µm) से कहीं अधिक चिकनी है।<br><b>अन्य क्यों नहीं:</b> (b) N9 अधिक खुरदरी है; (c) ग्रेड अलग Ra मान दर्शाते हैं; (d) ले पैटर्न की दिशा है – चिकनाई तय नहीं करती।<br><b>याद रखें:</b> N बढ़े → फ़िनिश घटे।"}},
+
+/* 12 */ {ans:2, lv:"h", tag:{en:"Optical flats · statements",hi:"ऑप्टिकल फ़्लैट · कथन"},
+en:{q:"Consider these statements about optical flats:<br>I. Optical flats are usually made of hardened cast iron.<br>II. Each fringe represents a change of half a wavelength in the air gap.<br>III. Straight, equally spaced fringes show that the surface is flat.<br>Which of these are correct?",
+o:["I only","I and III only","II and III only","all three statements"],
+e:"<b>I – wrong:</b> optical flats are discs of <b>quartz</b> or optical glass, 25 to 300 mm in diameter, with one or both faces polished optically flat (DMRC'18: quartz; Rly SSE'09: 25–300 mm). Cast iron is not transparent.<br><b>II – correct:</b> successive fringes correspond to a change of <b>λ/2</b> in the air gap between flat and work (Rly SSE'10).<br><b>III – correct:</b> <b>straight, parallel, equally spaced</b> fringes mean the surface is flat; curved fringes show convexity or concavity; concentric rings show a spherical hill or hollow (notes Sec 6 HOOK).<br><b>So the answer is 'II and III only'</b>.<br><b>Light used:</b> monochromatic – sodium or helium."},
+hi:{q:"ऑप्टिकल फ़्लैट के बारे में निम्न कथनों पर विचार करें:<br>I. ऑप्टिकल फ़्लैट प्रायः कठोर कास्ट आयरन के बने होते हैं।<br>II. हर फ्रिंज वायु गैप में आधी तरंगदैर्ध्य का बदलाव दर्शाती है।<br>III. सीधी, समान दूरी की फ्रिंजें दर्शाती हैं कि सतह समतल है।<br>इनमें से कौन-से सही हैं?",
+o:["केवल I","केवल I और III","केवल II और III","तीनों कथन"],
+e:"<b>I – गलत:</b> ऑप्टिकल फ़्लैट <b>क्वार्ट्ज़</b> या ऑप्टिकल काँच की डिस्क हैं, 25 से 300 mm व्यास, एक या दोनों सतहें प्रकाशिक रूप से समतल पॉलिश (DMRC'18: क्वार्ट्ज़; Rly SSE'09: 25–300 mm)। कास्ट आयरन पारदर्शी नहीं।<br><b>II – सही:</b> क्रमिक फ्रिंजें फ़्लैट व जॉब के बीच वायु गैप में <b>λ/2</b> बदलाव दर्शाती हैं (Rly SSE'10)।<br><b>III – सही:</b> <b>सीधी, समानांतर, समान दूरी</b> की फ्रिंजें = समतल सतह; घुमावदार फ्रिंजें उत्तलता या अवतलता; संकेंद्री वलय गोलीय उभार या गड्ढा (नोट्स Sec 6 HOOK)।<br><b>अतः उत्तर 'केवल II और III'</b>।<br><b>प्रकाश:</b> एकवर्णी – सोडियम या हीलियम।"}},
+
+/* 13 */ {ans:3, lv:"p", num:1, tag:{en:"Numerical – flatness from fringes",hi:"न्यूमेरिकल – फ्रिंज से समतलता"},
+en:{q:"An optical flat on a lapped face under helium light, with a wavelength of 0.5875 µm, shows 6 fringes across the face. The flatness error is about:",
+o:["3.53 µm","0.88 µm","10.2 µm","1.76 µm"],
+e:"Each fringe = a change of <b>λ/2</b> in the air gap, so <b>flatness error = n × λ/2</b> (notes Sec 6 and Sec 11).<br>= 6 × 0.5875 / 2 = 6 × 0.29375 ≈ <b>1.76 µm</b>.<br><b>Distractor check:</b> (a) 3.53 µm = 6 × λ – the half missed; (b) 0.88 µm = 6 × λ/4 – halved twice; (c) 10.2 µm = 6 ÷ 0.5875 – divided instead of multiplied.<br><b>Same idea (notes M6):</b> 4 fringes with sodium light (λ = 0.589 µm) → ≈ 1.18 µm."},
+hi:{q:"हीलियम प्रकाश (तरंगदैर्ध्य 0.5875 µm) में लैप की गई सतह पर रखा ऑप्टिकल फ़्लैट सतह पर 6 फ्रिंज दिखाता है। समतलता त्रुटि लगभग है:",
+o:["3.53 µm","0.88 µm","10.2 µm","1.76 µm"],
+e:"हर फ्रिंज = वायु गैप में <b>λ/2</b> बदलाव, अतः <b>समतलता त्रुटि = n × λ/2</b> (नोट्स Sec 6 व Sec 11)।<br>= 6 × 0.5875 / 2 = 6 × 0.29375 ≈ <b>1.76 µm</b>।<br><b>गलत विकल्प कैसे बने:</b> (a) 3.53 µm = 6 × λ – आधा छूटा; (b) 0.88 µm = 6 × λ/4 – दो बार आधा; (c) 10.2 µm = 6 ÷ 0.5875 – गुणा की जगह भाग।<br><b>समान (नोट्स M6):</b> सोडियम प्रकाश (λ = 0.589 µm) में 4 फ्रिंज → ≈ 1.18 µm।"}},
+
+/* 14 */ {ans:1, lv:"p", tag:{en:"Fringe patterns",hi:"फ्रिंज पैटर्न"},
+en:{q:"An optical flat placed on a surface shows a pattern of concentric circular fringes. This indicates that the surface is:",
+o:["perfectly flat","a spherical hill or hollow","flat but tilted","covered with dust"],
+e:"Fringes are lines of <b>equal air-gap thickness</b>, so their shape maps the surface (notes Sec 6 HOOK):<br>• straight, parallel, equally spaced → <b>flat</b>;<br>• curved bands → <b>convex or concave</b>;<br>• <b>concentric rings</b> → a <b>spherical hill or hollow</b> (Rly SSE'10: optical flat resting on a hill → concentric dark and light bands);<br>• no fringes → perfectly wrung contact.<br>Pressing the flat at the edge tells hill from hollow: rings move inwards for one and outwards for the other.<br><b>Why not the others:</b> (a) a flat surface gives straight fringes; (c) a tilted flat surface still gives straight fringes, only more closely spaced; (d) dust gives an irregular wedge, not neat rings.<br><b>Notebook:</b> convex surface – widest fringe at the centre (bull's eye)."},
+hi:{q:"किसी सतह पर रखा ऑप्टिकल फ़्लैट संकेंद्री वृत्ताकार फ्रिंजों का पैटर्न दिखाता है। यह दर्शाता है कि सतह:",
+o:["पूर्णतः समतल है","गोलीय उभार या गड्ढा है","समतल पर झुकी है","धूल से ढकी है"],
+e:"फ्रिंजें <b>समान वायु-गैप मोटाई</b> की रेखाएँ हैं, अतः उनका आकार सतह का मानचित्र है (नोट्स Sec 6 HOOK):<br>• सीधी, समानांतर, समान दूरी → <b>समतल</b>;<br>• घुमावदार पट्टियाँ → <b>उत्तल या अवतल</b>;<br>• <b>संकेंद्री वलय</b> → <b>गोलीय उभार या गड्ढा</b> (Rly SSE'10: उभार पर रखा फ़्लैट → संकेंद्री काली व सफ़ेद पट्टियाँ);<br>• कोई फ्रिंज नहीं → पूर्णतः रिंग संपर्क।<br>फ़्लैट के किनारे को दबाकर उभार व गड्ढा पहचाने जाते हैं: एक में वलय अंदर, दूसरे में बाहर जाते हैं।<br><b>अन्य क्यों नहीं:</b> (a) समतल सतह सीधी फ्रिंजें देती है; (c) झुकी समतल सतह भी सीधी फ्रिंजें देती है, केवल पास-पास; (d) धूल अनियमित वेज देती है, साफ़ वलय नहीं।<br><b>नोटबुक:</b> उत्तल सतह – केंद्र पर सबसे चौड़ी फ्रिंज (बुल्स आई)।"}},
+
+/* 15 */ {ans:2, lv:"p", tag:{en:"Monochromatic light",hi:"एकवर्णी प्रकाश"},
+en:{q:"Optical flats are used with monochromatic light such as sodium or helium light because:",
+o:["white light would damage the quartz disc","monochromatic light is always brighter","one wavelength gives sharp countable fringes","it removes the need for a clean surface"],
+e:"Interference fringes form where the path difference between two beams is a whole or half number of wavelengths. With <b>monochromatic light</b> (one wavelength λ), every fringe corresponds to exactly <b>λ/2</b> of air gap, so the fringes are <b>sharp, evenly spaced and countable</b> (notes Sec 6: principle – interference of light from the same monochromatic source; Rly SSE'09).<br>With white light, each colour forms fringes at different spacings; they overlap into a few coloured bands and cannot be counted.<br><b>Why not the others:</b> (a) white light does not harm quartz; (b) brightness is not the point – sodium light is often dimmer; (d) the surfaces must still be perfectly clean.<br><b>Path difference:</b> dark band when the path difference is an odd half-wavelength (Rly JE'10)."},
+hi:{q:"ऑप्टिकल फ़्लैट सोडियम या हीलियम जैसे एकवर्णी प्रकाश के साथ प्रयुक्त होते हैं, क्योंकि:",
+o:["सफ़ेद प्रकाश क्वार्ट्ज़ डिस्क को हानि देगा","एकवर्णी प्रकाश सदा अधिक चमकीला है","एक तरंगदैर्ध्य से तीखी गिनने योग्य फ्रिंजें","इससे साफ़ सतह की कोई ज़रूरत नहीं रहती"],
+e:"व्यतिकरण फ्रिंजें वहाँ बनती हैं जहाँ दो किरणों का पथांतर तरंगदैर्ध्य का पूर्ण या अर्ध गुणज हो। <b>एकवर्णी प्रकाश</b> (एक तरंगदैर्ध्य λ) में हर फ्रिंज ठीक <b>λ/2</b> वायु गैप दर्शाती है, अतः फ्रिंजें <b>तीखी, समान दूरी पर व गिनने योग्य</b> होती हैं (नोट्स Sec 6: सिद्धांत – एक ही एकवर्णी स्रोत से प्रकाश का व्यतिकरण; Rly SSE'09)।<br>सफ़ेद प्रकाश में हर रंग अलग दूरी पर फ्रिंजें बनाता है; वे मिलकर कुछ रंगीन पट्टियाँ बनती हैं जिन्हें गिना नहीं जा सकता।<br><b>अन्य क्यों नहीं:</b> (a) सफ़ेद प्रकाश क्वार्ट्ज़ को हानि नहीं पहुँचाता; (b) चमक मुद्दा नहीं – सोडियम प्रकाश प्रायः मंद होता है; (d) सतहें फिर भी पूर्णतः साफ़ चाहिए।<br><b>पथांतर:</b> विषम अर्ध-तरंगदैर्ध्य पथांतर पर काली पट्टी (Rly JE'10)।"}},
+
+/* 16 */ {ans:0, lv:"p", tag:{en:"NPL interferometers",hi:"NPL इंटरफ़ेरोमीटर"},
+en:{q:"The absolute length of a slip gauge is measured in a standards laboratory with the:",
+o:["NPL gauge interferometer","NPL flatness interferometer","dial comparator","toolmaker's microscope"],
+e:"The <b>NPL gauge interferometer</b> measures the <b>absolute length of slip gauges</b> directly in terms of the wavelength of light, using the <b>method of exact fractions (fractional coincidence)</b> with several known wavelengths (notes Sec 6; Metro'17; Rly SSE'09: method of fractional coincidences – measurement of end gauges).<br><b>Why not the others:</b> (b) the <b>NPL flatness interferometer</b> checks the <b>flatness</b> of surfaces (Rly SSE'09); (c) a dial comparator gives only the difference from a standard; (d) a toolmaker's microscope is far less accurate.<br><b>Confusion killer (notes):</b> NPL flatness → flatness of surfaces · NPL gauge → absolute length of slip gauges. NPL = National Physical Laboratory (RRB-CBT2'19)."},
+hi:{q:"मानक प्रयोगशाला में स्लिप गेज की निरपेक्ष लंबाई किससे मापी जाती है?",
+o:["NPL गेज इंटरफ़ेरोमीटर","NPL फ़्लैटनेस इंटरफ़ेरोमीटर","डायल कंपेरेटर","टूलमेकर माइक्रोस्कोप"],
+e:"<b>NPL गेज इंटरफ़ेरोमीटर</b> कई ज्ञात तरंगदैर्ध्यों के साथ <b>सटीक भिन्नों (फ़्रैक्शनल कोइन्सिडेंस) की विधि</b> से प्रकाश की तरंगदैर्ध्य के रूप में <b>स्लिप गेज की निरपेक्ष लंबाई</b> सीधे मापता है (नोट्स Sec 6; Metro'17; Rly SSE'09: फ़्रैक्शनल कोइन्सिडेंस – एंड गेज का मापन)।<br><b>अन्य क्यों नहीं:</b> (b) <b>NPL फ़्लैटनेस इंटरफ़ेरोमीटर</b> सतहों की <b>समतलता</b> जाँचता है (Rly SSE'09); (c) डायल कंपेरेटर केवल मानक से अंतर देता है; (d) टूलमेकर माइक्रोस्कोप कहीं कम शुद्ध है।<br><b>भ्रम दूर करें (नोट्स):</b> NPL फ़्लैटनेस → सतह की समतलता · NPL गेज → स्लिप गेज की निरपेक्ष लंबाई। NPL = नेशनल फ़िज़िकल लेबोरेटरी (RRB-CBT2'19)।"}},
+
+/* 17 */ {ans:3, lv:"p", tag:{en:"Laser interferometer",hi:"लेज़र इंटरफ़ेरोमीटर"},
+en:{q:"A laser interferometer is particularly useful in metrology for:",
+o:["checking the hardness of machine beds","measuring the roughness of castings","finding the lay of a ground surface","measuring long travel of machine slides"],
+e:"A <b>laser interferometer</b> uses a <b>helium-neon gas laser</b> (RRB-CBT2 Apr'25-II) – a highly coherent single wavelength that gives clear fringes over <b>long distances</b>. By counting fringes electronically as a reflector moves, it measures <b>length and displacement</b> of CNC and machine-tool slides over metres, and also <b>straightness</b> and angular errors, to fractions of a micron (notes Sec 6).<br><b>Why not the others:</b> (a) hardness needs a hardness tester; (b) castings are far too rough for interferometry – a stylus or comparison is used; (c) lay is seen by eye or on a trace.<br><b>PYQ concept:</b> interferometry is used to inspect machine parts for straightness (RRB-CBT2 Apr'25-II)."},
+hi:{q:"मेट्रोलॉजी में लेज़र इंटरफ़ेरोमीटर विशेष रूप से किस हेतु उपयोगी है?",
+o:["मशीन बेड की कठोरता जाँचना","कास्टिंग का खुरदरापन मापना","ग्राइंड सतह की ले ज्ञात करना","मशीन स्लाइड के लंबे विस्थापन मापना"],
+e:"<b>लेज़र इंटरफ़ेरोमीटर</b> <b>हीलियम-नियॉन गैस लेज़र</b> (RRB-CBT2 Apr'25-II) प्रयोग करता है – अत्यधिक सुसंगत एकल तरंगदैर्ध्य जो <b>लंबी दूरी</b> तक स्पष्ट फ्रिंजें देती है। परावर्तक चलने पर फ्रिंजें इलेक्ट्रॉनिक रूप से गिनकर यह CNC व मशीन-टूल स्लाइड की मीटरों तक <b>लंबाई व विस्थापन</b>, तथा <b>सीधापन</b> व कोणीय त्रुटियाँ माइक्रॉन के अंशों तक मापता है (नोट्स Sec 6)।<br><b>अन्य क्यों नहीं:</b> (a) कठोरता हेतु कठोरता परीक्षक; (b) कास्टिंग व्यतिकरण हेतु बहुत खुरदरी है – स्टाइलस या तुलना प्रयुक्त; (c) ले आँख या ट्रेस से दिखती है।<br><b>PYQ कॉन्सेप्ट:</b> व्यतिकरण से मशीन पुर्ज़ों का सीधापन जाँचा जाता है (RRB-CBT2 Apr'25-II)।"}},
+
+/* 18 */ {ans:1, lv:"h", tag:{en:"Soft surfaces · scenario",hi:"नरम सतह · परिस्थिति"},
+en:{q:"The roughness of a soft, thin plated film has to be measured without damaging it. A stylus instrument is avoided mainly because:",
+o:["stylus instruments cannot read below 1 µm","the stylus may scratch the soft film","stylus instruments need a magnetic surface","the film would be too smooth for a stylus"],
+e:"A contact stylus, though light, presses with a small tip; on <b>soft or thin surfaces</b> it can <b>scratch or plough</b> a groove, damaging the part and giving a false reading. A <b>light-interference microscope</b> (non-contact) is preferred – it measures roughness from interference fringes without touching (notes Sec 5; RRB-CBT2 Jun'25: light interference microscope – soft or thin surfaces).<br><b>Why not the others:</b> (a) stylus instruments read well below 1 µm; (c) no magnetic surface is needed; (d) smoothness is not the problem – damage is.<br><b>Linked:</b> stylus instruments may be contact or non-contact (optical) types (RRB-CBT2 Jun'25); interferometry also gives surface roughness (RRB-CBT2 Jul'26)."},
+hi:{q:"एक नरम, पतली प्लेटेड परत का खुरदरापन उसे हानि पहुँचाए बिना मापना है। स्टाइलस उपकरण मुख्यतः इसलिए टाला जाता है क्योंकि:",
+o:["स्टाइलस उपकरण 1 µm से नीचे नहीं पढ़ते","स्टाइलस नरम परत को खरोंच सकता है","स्टाइलस उपकरण को चुंबकीय सतह चाहिए","परत स्टाइलस हेतु बहुत चिकनी होगी"],
+e:"संपर्क स्टाइलस, हल्का होते हुए भी, छोटी नोक से दबाता है; <b>नरम या पतली सतहों</b> पर यह <b>खरोंच या खाँचा</b> बना सकता है, पुर्ज़ा खराब करता है और गलत रीडिंग देता है। <b>प्रकाश-व्यतिकरण सूक्ष्मदर्शी</b> (असंपर्क) बेहतर है – यह बिना छुए व्यतिकरण फ्रिंजों से खुरदरापन मापता है (नोट्स Sec 5; RRB-CBT2 Jun'25: प्रकाश व्यतिकरण सूक्ष्मदर्शी – नरम या पतली सतहें)।<br><b>अन्य क्यों नहीं:</b> (a) स्टाइलस उपकरण 1 µm से बहुत नीचे पढ़ते हैं; (c) चुंबकीय सतह की ज़रूरत नहीं; (d) चिकनाई समस्या नहीं – हानि है।<br><b>संबंधित:</b> स्टाइलस उपकरण संपर्क या असंपर्क (प्रकाशिक) होते हैं (RRB-CBT2 Jun'25); व्यतिकरण से सतह खुरदरापन भी मिलता है (RRB-CBT2 Jul'26)।"}},
+
+/* 19 */ {ans:2, lv:"h", tag:{en:"Surface texture · assertion–reason",hi:"सतह बनावट · कथन–कारण"},
+en:{q:"Assertion (A): Roughness is the primary texture of a machined surface.<br>Reason (R): Roughness is produced mainly by vibration of the machine and deflection of the work.",
+o:["Both A and R are true and R explains A","Both are true but R does not explain A","A is true but R is false","A is false but R is true"],
+e:"<b>A is true:</b> roughness is the <b>primary texture</b> – the finely spaced irregularities on a machined surface (KRCL'17).<br><b>R is false:</b> roughness comes from the <b>normal action of the tool</b> – feed marks and the shape of the cutting edge. <b>Vibration and deflection</b> produce <b>waviness</b>, the <b>secondary</b> texture (Rly JE'09).<br><b>So the answer is (c)</b>.<br><b>Exam tip:</b> here R swaps the causes of roughness and waviness – a favourite examiner trick (notes Sec 12: roughness = tool feed marks, waviness = vibration / deflection)."},
+hi:{q:"कथन (A): रफ़नेस मशीन की गई सतह की प्राथमिक बनावट है।<br>कारण (R): रफ़नेस मुख्यतः मशीन के कंपन व जॉब के विक्षेप से बनती है।",
+o:["A व R दोनों सत्य और R से A की व्याख्या होती है","दोनों सत्य पर R से A की व्याख्या नहीं होती","A सत्य है पर R असत्य है","A असत्य है पर R सत्य है"],
+e:"<b>A सत्य:</b> रफ़नेस <b>प्राथमिक बनावट</b> है – मशीन की गई सतह की पास-पास की अनियमितताएँ (KRCL'17)।<br><b>R असत्य:</b> रफ़नेस <b>टूल की सामान्य क्रिया</b> – फ़ीड निशान व कटिंग धार के आकार – से बनती है। <b>कंपन व विक्षेप</b> से <b>वेविनेस</b>, <b>द्वितीयक</b> बनावट, बनती है (Rly JE'09)।<br><b>अतः उत्तर (c)</b>।<br><b>परीक्षा सुझाव:</b> यहाँ R रफ़नेस व वेविनेस के कारण उलट देता है – परीक्षक की पसंदीदा चाल (नोट्स Sec 12: रफ़नेस = टूल फ़ीड निशान, वेविनेस = कंपन / विक्षेप)।"}},
+
+/* 20 */ {ans:3, lv:"h", tag:{en:"Rq vs Ra",hi:"Rq बनाम Ra"},
+en:{q:"For the same surface profile, the RMS value Rq compared with the CLA value Ra is:",
+o:["always exactly half of Ra","always a little smaller than Ra","quite unrelated to the Ra value","equal to or a little larger"],
+e:"<b>Ra (CLA)</b> averages the <b>absolute</b> deviations from the mean line; <b>Rq (RMS)</b> takes the <b>square root of the mean of the squared</b> deviations (notes Sec 5; Rly SSE'09: RMS method gives surface roughness).<br>Squaring gives more weight to the larger deviations, so <b>Rq ≥ Ra</b> always – for a sine-wave profile Rq ≈ 1.11 Ra. They are equal only if every deviation has the same size.<br><b>Why not the others:</b> (a) and (b) are the reverse; (c) both are calculated from the same profile, so they are closely related.<br><b>Other parameters:</b> Rt / Rmax – peak to valley; Rz – ten-point height."},
+hi:{q:"एक ही सतह प्रोफ़ाइल हेतु RMS मान Rq, CLA मान Ra की तुलना में है:",
+o:["सदा ठीक Ra का आधा","सदा Ra से छोटा","Ra से असंबंधित","Ra के बराबर या थोड़ा बड़ा"],
+e:"<b>Ra (CLA)</b> माध्य रेखा से <b>निरपेक्ष</b> विचलनों का औसत है; <b>Rq (RMS)</b> विचलनों के <b>वर्गों के माध्य का वर्गमूल</b> है (नोट्स Sec 5; Rly SSE'09: RMS विधि सतह खुरदरापन देती है)।<br>वर्ग करने से बड़े विचलनों को अधिक भार मिलता है, अतः सदा <b>Rq ≥ Ra</b> – साइन-तरंग प्रोफ़ाइल हेतु Rq ≈ 1.11 Ra। ये तभी बराबर होंगे जब हर विचलन समान आकार का हो।<br><b>अन्य क्यों नहीं:</b> (a) व (b) उल्टे हैं; (c) दोनों एक ही प्रोफ़ाइल से गणना होते हैं, अतः निकट संबंधित।<br><b>अन्य पैरामीटर:</b> Rt / Rmax – शिखर से घाटी; Rz – दस-बिंदु ऊँचाई।"}},
+
+/* 21 */ {ans:1, lv:"p", tag:{en:"Lay symbols · match",hi:"ले चिह्न · मिलान"},
+en:{q:"Match each lay symbol (List-I) with its meaning (List-II):<br>P. =<br>Q. ⊥<br>R. X<br>S. M<br>1. lay parallel to the line of the symbol<br>2. lay perpendicular to the line of the symbol<br>3. lay crossed in two oblique directions<br>4. lay multidirectional",
+o:["P-2 Q-1 R-3 S-4","P-1 Q-2 R-3 S-4","P-1 Q-2 R-4 S-3","P-1 Q-3 R-2 S-4"],
+e:"<b>Lay</b> = direction of the predominant surface pattern (Rly SSE'10; GPSC'21). Lay symbols (notes Sec 5):<br><b>P – 1: =</b> parallel to the line on which the symbol stands (e.g. shaping);<br><b>Q – 2: ⊥</b> perpendicular to that line;<br><b>R – 3: X</b> crossed in two oblique directions (e.g. honing);<br><b>S – 4: M</b> multidirectional (e.g. lapping, end milling with a face cutter);<br>also <b>C</b> – approximately circular (facing) and <b>R</b> – approximately radial.<br><b>Traps:</b> (a) swaps parallel and perpendicular; (c) swaps crossed and multidirectional; (d) swaps perpendicular and crossed."},
+hi:{q:"प्रत्येक ले चिह्न (सूची-I) का उसके अर्थ (सूची-II) से मिलान करें:<br>P. =<br>Q. ⊥<br>R. X<br>S. M<br>1. चिह्न की रेखा के समानांतर ले<br>2. चिह्न की रेखा के लंबवत ले<br>3. दो तिरछी दिशाओं में क्रॉस ले<br>4. बहुदिशीय ले",
+o:["P-2 Q-1 R-3 S-4","P-1 Q-2 R-3 S-4","P-1 Q-2 R-4 S-3","P-1 Q-3 R-2 S-4"],
+e:"<b>ले</b> = प्रमुख सतह पैटर्न की दिशा (Rly SSE'10; GPSC'21)। ले चिह्न (नोट्स Sec 5):<br><b>P – 1: =</b> जिस रेखा पर चिह्न है उसके समानांतर (जैसे शेपिंग);<br><b>Q – 2: ⊥</b> उस रेखा के लंबवत;<br><b>R – 3: X</b> दो तिरछी दिशाओं में क्रॉस (जैसे होनिंग);<br><b>S – 4: M</b> बहुदिशीय (जैसे लैपिंग, फ़ेस कटर से एंड मिलिंग);<br>साथ ही <b>C</b> – लगभग वृत्तीय (फ़ेसिंग) व <b>R</b> – लगभग त्रिज्यीय।<br><b>चालें:</b> (a) समानांतर व लंबवत उलटे; (c) क्रॉस व बहुदिशीय उलटे; (d) लंबवत व क्रॉस उलटे।"}},
+
+/* 22 */ {ans:2, lv:"h", tag:{en:"Flatness of large surfaces · scenario",hi:"बड़ी सतह की समतलता · परिस्थिति"},
+en:{q:"The flatness of a 2 m long cast-iron surface plate has to be checked. The suitable method is:",
+o:["a single optical flat laid on it","a light-interference microscope","an autocollimator or level grid","a Tomlinson surface meter trace"],
+e:"Optical flats are only 25–300 mm across and need lapped, reflective faces – they suit <b>small lapped surfaces</b> like slip gauges. For a <b>large surface plate or machine bed</b>, flatness is checked by stepping an <b>autocollimator</b> mirror or a precision <b>spirit level</b> along a grid of lines across the plate and building up the surface profile from the small angle readings (notes Sec 1 notebook correction; notes Sec 5: flatness – spirit level / autocollimator grid for surface plates; GPSC'21: autocollimator measures flatness of a machine bed).<br><b>Why not the others:</b> (a) an optical flat is far too small and needs a lapped surface; (b) an interference microscope views a tiny area; (d) a Tomlinson meter measures roughness, not flatness.<br><b>Confusion killer:</b> autocollimator – long beds · optical flat – small lapped faces."},
+hi:{q:"2 m लंबी कास्ट-आयरन सरफ़ेस प्लेट की समतलता जाँचनी है। उपयुक्त विधि है:",
+o:["उस पर रखा एकल ऑप्टिकल फ़्लैट","प्रकाश-व्यतिकरण सूक्ष्मदर्शी","ऑटोकोलिमेटर या लेवल ग्रिड","टॉमलिंसन सरफ़ेस मीटर ट्रेस"],
+e:"ऑप्टिकल फ़्लैट केवल 25–300 mm के होते हैं और लैप की गई, परावर्ती सतह चाहते हैं – ये स्लिप गेज जैसी <b>छोटी लैप सतहों</b> हेतु हैं। <b>बड़ी सरफ़ेस प्लेट या मशीन बेड</b> की समतलता प्लेट पर रेखाओं के ग्रिड के साथ <b>ऑटोकोलिमेटर</b> दर्पण या परिशुद्ध <b>स्पिरिट लेवल</b> को चरणबद्ध खिसकाकर, छोटी कोण रीडिंग से सतह प्रोफ़ाइल बनाकर जाँची जाती है (नोट्स Sec 1 नोटबुक सुधार; Sec 5: सरफ़ेस प्लेट हेतु स्पिरिट लेवल / ऑटोकोलिमेटर ग्रिड; GPSC'21: ऑटोकोलिमेटर मशीन बेड की समतलता मापता है)।<br><b>अन्य क्यों नहीं:</b> (a) ऑप्टिकल फ़्लैट बहुत छोटा है और लैप सतह चाहता है; (b) व्यतिकरण सूक्ष्मदर्शी बहुत छोटा क्षेत्र देखता है; (d) टॉमलिंसन मीटर खुरदरापन मापता है, समतलता नहीं।<br><b>भ्रम दूर करें:</b> ऑटोकोलिमेटर – लंबे बेड · ऑप्टिकल फ़्लैट – छोटी लैप सतहें।"}},
+
+/* 23 */ {ans:0, lv:"e", tag:{en:"Optical flat – use",hi:"ऑप्टिकल फ़्लैट – उपयोग"},
+en:{q:"The flatness of the lapped measuring face of a slip gauge is best checked with:",
+o:["an optical flat in sodium light","a steel straight edge and feeler","a vernier height gauge on a plate","a precision spirit level"],
+e:"A slip-gauge face is small, lapped and reflective, and must be flat to a fraction of a micron. An <b>optical flat</b> placed on it under <b>monochromatic light</b> shows interference fringes; straight, evenly spaced fringes confirm flatness, and the number of fringes × λ/2 gives the error (notes Sec 1 and 6; RRB-CBT2 Jul'26: interferometry – surface flatness with high precision).<br><b>Why not the others:</b> (b) a straight edge with feelers reads only to a few microns; (c) a height gauge reads only to 0.02 mm; (d) a spirit level checks level and large beds, not micron flatness of a small face.<br><b>Also from interferometry:</b> parallelism, small heights and roughness of very fine surfaces."},
+hi:{q:"स्लिप गेज की लैप की गई मापन सतह की समतलता सबसे अच्छी तरह किससे जाँची जाती है?",
+o:["सोडियम प्रकाश में ऑप्टिकल फ़्लैट","स्टील स्ट्रेट एज व फ़ीलर","प्लेट पर वर्नियर ऊँचाई गेज","परिशुद्ध स्पिरिट लेवल"],
+e:"स्लिप-गेज सतह छोटी, लैप की हुई व परावर्ती होती है और माइक्रॉन के अंश तक समतल होनी चाहिए। <b>एकवर्णी प्रकाश</b> में उस पर रखा <b>ऑप्टिकल फ़्लैट</b> व्यतिकरण फ्रिंजें दिखाता है; सीधी, समान दूरी की फ्रिंजें समतलता की पुष्टि करती हैं, और फ्रिंजों की संख्या × λ/2 त्रुटि देती है (नोट्स Sec 1 व 6; RRB-CBT2 Jul'26: व्यतिकरण – उच्च परिशुद्धता से सतह समतलता)।<br><b>अन्य क्यों नहीं:</b> (b) स्ट्रेट एज व फ़ीलर केवल कुछ माइक्रॉन तक पढ़ते हैं; (c) ऊँचाई गेज केवल 0.02 mm तक; (d) स्पिरिट लेवल समतलता व बड़े बेड जाँचता है, छोटी सतह की माइक्रॉन समतलता नहीं।<br><b>व्यतिकरण से और भी:</b> समानांतरता, छोटी ऊँचाइयाँ व बहुत महीन सतहों का खुरदरापन।"}},
+
+/* 24 */ {ans:1, lv:"p", num:1, tag:{en:"Numerical – fringe spacing",hi:"न्यूमेरिकल – फ्रिंज अंतराल"},
+en:{q:"Light of wavelength 0.6 µm is used with an optical flat. Between one dark band and the next dark band, the air gap under the flat changes by:",
+o:["0.6 µm","0.3 µm","1.2 µm","0.15 µm"],
+e:"Light reflects from both the underside of the flat and the work, so the light travels through the air gap <b>twice</b>. Moving from one dark band to the next, the path difference changes by one wavelength λ, so the <b>air gap changes by λ/2</b> (notes Sec 6; Rly SSE'10: separation between two adjacent similar fringes = λ/2).<br>Air-gap change = 0.6 / 2 = <b>0.3 µm</b>.<br><b>Distractor check:</b> (a) 0.6 µm – this is the change in <b>path difference</b>, not the air gap (Rly SSE'09); (c) 1.2 µm = 2λ – doubled instead of halved; (d) 0.15 µm = λ/4 – the gap between a dark band and the next bright band.<br><b>Linked:</b> path difference between one bright band and the nearest dark band = half a wavelength (HPPSC'19)."},
+hi:{q:"ऑप्टिकल फ़्लैट के साथ 0.6 µm तरंगदैर्ध्य का प्रकाश प्रयुक्त है। एक काली पट्टी से अगली काली पट्टी तक फ़्लैट के नीचे वायु गैप कितना बदलता है?",
+o:["0.6 µm","0.3 µm","1.2 µm","0.15 µm"],
+e:"प्रकाश फ़्लैट की निचली सतह व जॉब दोनों से परावर्तित होता है, अतः वायु गैप <b>दो बार</b> पार करता है। एक काली पट्टी से अगली तक पथांतर एक तरंगदैर्ध्य λ बदलता है, अतः <b>वायु गैप λ/2 बदलता</b> है (नोट्स Sec 6; Rly SSE'10: दो समान पास की फ्रिंजों के बीच अंतर = λ/2)।<br>वायु गैप बदलाव = 0.6 / 2 = <b>0.3 µm</b>।<br><b>गलत विकल्प कैसे बने:</b> (a) 0.6 µm – यह <b>पथांतर</b> का बदलाव है, वायु गैप नहीं (Rly SSE'09); (c) 1.2 µm = 2λ – आधा की जगह दोगुना; (d) 0.15 µm = λ/4 – काली से अगली सफ़ेद पट्टी तक का गैप।<br><b>संबंधित:</b> एक सफ़ेद पट्टी व निकटतम काली पट्टी के बीच पथांतर = आधी तरंगदैर्ध्य (HPPSC'19)।"}},
+
+/* 25 */ {ans:3, lv:"p", tag:{en:"Roughness parameters",hi:"खुरदरापन पैरामीटर"},
+en:{q:"Which of these is NOT a surface-roughness parameter?",
+o:["Ra","Rz","Rq","Rn"],
+e:"Standard roughness parameters (notes Sec 5):<br>• <b>Ra</b> – arithmetic mean deviation (CLA);<br>• <b>Rq</b> – root-mean-square deviation (RMS);<br>• <b>Rz</b> – ten-point height (five highest peaks + five deepest valleys);<br>• <b>Rt / Rmax</b> – maximum peak-to-valley height.<br><b>'Rn' is not a surface-finish term</b> – it is a made-up distractor (notes Sec 5: 'Rn' is not a surface-finish term).<br><b>Also:</b> the <b>M (mean-line)</b> and <b>E (envelope)</b> systems are two ways of assessing roughness (GPSC'21); roughness grades run N1 to N12."},
+hi:{q:"इनमें से कौन-सा सतह-खुरदरापन पैरामीटर नहीं है?",
+o:["Ra","Rz","Rq","Rn"],
+e:"मानक खुरदरापन पैरामीटर (नोट्स Sec 5):<br>• <b>Ra</b> – अंकगणितीय माध्य विचलन (CLA);<br>• <b>Rq</b> – वर्ग-माध्य-मूल विचलन (RMS);<br>• <b>Rz</b> – दस-बिंदु ऊँचाई (पाँच सबसे ऊँचे शिखर + पाँच सबसे गहरी घाटियाँ);<br>• <b>Rt / Rmax</b> – अधिकतम शिखर-से-घाटी ऊँचाई।<br><b>'Rn' सतह-फ़िनिश पद नहीं</b> – यह बनाया गया भ्रामक विकल्प है (नोट्स Sec 5: 'Rn' सतह-फ़िनिश पद नहीं)।<br><b>साथ ही:</b> <b>M (माध्य-रेखा)</b> व <b>E (एनवेलप)</b> प्रणालियाँ खुरदरापन आँकने के दो तरीके हैं (GPSC'21); खुरदरापन ग्रेड N1 से N12।"}}
+];
+
+const LIMIT = 20*60;
+let lang = "en";
+let mode = "test";
+let picked = new Array(Q.length).fill(null);
+let showAll = false;
+let submitted = false;
+let autoSub = false;
+let left = LIMIT;
+let tick = null;
+const L = ["a","b","c","d"];
+const $ = id => document.getElementById(id);
+
+function fmt(t){ const m=Math.floor(t/60), s=t%60; return String(m).padStart(2,"0")+":"+String(s).padStart(2,"0"); }
+
+function startTimer(){
+  stopTimer();
+  if(mode!=="test" || submitted) return;
+  tick = setInterval(()=>{
+    left--;
+    if(left<=0){ left=0; autoSub=true; doSubmit(); return; }
+    paintTimer();
+  },1000);
+}
+function stopTimer(){ if(tick){clearInterval(tick); tick=null;} }
+function paintTimer(){
+  const t=$("timer"), u=UI[lang];
+  if(mode!=="test"){ t.classList.add("hidden"); return; }
+  t.classList.remove("hidden");
+  t.textContent = submitted ? u.taken+": "+fmt(LIMIT-left) : u.time+": "+fmt(left);
+  t.classList.toggle("low", !submitted && left<=120);
+}
+
+function isRevealed(i){ return mode==="practice" ? (picked[i]!==null || showAll) : submitted; }
+
+function render(){
+  const u = UI[lang];
+  document.documentElement.lang = lang;
+  $("title").textContent = u.title;
+  $("subtitle").textContent = u.sub;
+  $("rules").textContent = mode==="test" ? u.rules : u.rulesP;
+  $("foot").textContent = u.foot;
+  $("mTest").textContent = u.test; $("mPrac").textContent = u.prac;
+  $("mTest").setAttribute("aria-pressed", mode==="test");
+  $("mPrac").setAttribute("aria-pressed", mode==="practice");
+  $("bSubmit").textContent = u.submit;
+  $("bSubmit").classList.toggle("hidden", !(mode==="test" && !submitted));
+  $("bShow").textContent = showAll ? u.hide : u.show;
+  $("bShow").classList.toggle("hidden", mode!=="practice");
+  $("bReset").textContent = u.reset;
+  $("bEn").setAttribute("aria-pressed", lang==="en");
+  $("bHi").setAttribute("aria-pressed", lang==="hi");
+
+  let html = "";
+  Q.forEach((q,i)=>{
+    if(q.num && i>0 && !Q[i-1].num) html += `<div class="sec">${u.num}</div>`;
+    const d = q[lang], p = picked[i], rev = isRevealed(i);
+    const lvClass = q.lv==="t" ? "lv-t" : q.lv==="h" ? "lv-h" : "";
+    html += `<article class="q" id="q${i}">
+      <div class="qhead"><span class="qno">Q${i+1}.</span><span class="chip">${q.tag[lang]}</span><span class="chip ${lvClass}">${u.lv[q.lv]}</span></div>
+      <div class="qtext">${d.q}</div><div class="opts">`;
+    d.o.forEach((o,j)=>{
+      let cls = "opt";
+      if(rev && j===q.ans) cls += " right";
+      if(rev && p===j && p!==q.ans) cls += " wrong";
+      if(!rev && p===j) cls += " sel";
+      html += `<button class="${cls}" data-q="${i}" data-o="${j}" ${rev?"disabled":""} aria-pressed="${p===j}"><span class="l">(${L[j]})</span><span>${o}</span></button>`;
+    });
+    html += `</div>`;
+    if(rev){
+      let v = "";
+      if(p!==null) v = p===q.ans ? `<div>${u.right}</div>` : `<div class="verdict-bad">${u.yours}</div>`;
+      else if(mode==="test") v = `<div class="verdict-bad">${u.un}</div>`;
+      html += `<div class="ex">${v}<div class="ans">${u.ans}: (${L[q.ans]})</div>${d.e}</div>`;
+    }
+    html += `</article>`;
+  });
+  $("list").innerHTML = html;
+  stats(); paintTimer(); result();
+}
+
+function counts(){
+  let c=0,w=0,a=0;
+  picked.forEach((p,i)=>{ if(p!==null){a++; if(p===Q[i].ans)c++; else w++;} });
+  return {c,w,a,s:(c-w/3).toFixed(2)};
+}
+
+function stats(){
+  const u = UI[lang], k = counts();
+  const hide = mode==="test" && !submitted;
+  $("sAtt").textContent = `${u.att}: ${k.a}/${Q.length}`;
+  $("sC").textContent = `${u.c}: ${k.c}`;
+  $("sW").textContent = `${u.w}: ${k.w}`;
+  $("sS").textContent = `${u.s}: ${k.s}`;
+  ["sC","sW","sS"].forEach(id=>$(id).classList.toggle("hidden", hide));
+}
+
+function result(){
+  const box = $("result");
+  if(!(mode==="test" && submitted)){ box.innerHTML=""; return; }
+  const u = UI[lang], k = counts();
+  const acc = k.a ? Math.round(k.c*100/k.a) : 0;
+  box.innerHTML = `<section class="result" aria-live="polite">
+    <h2>${u.res}: ${k.s} / ${Q.length}</h2>
+    <div class="rgrid">
+      <div>${u.c}<b>${k.c}</b></div><div>${u.w}<b>${k.w}</b></div>
+      <div>${u.un}<b>${Q.length-k.a}</b></div><div>${u.acc}<b>${acc}%</b></div>
+      <div>${u.taken}<b>${fmt(LIMIT-left)}</b></div>
+    </div>
+    <p>${autoSub ? u.auto+" " : ""}${u.resNote}</p></section>`;
+}
+
+function doSubmit(){
+  submitted = true; stopTimer(); render();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function resetAll(){
+  picked = new Array(Q.length).fill(null);
+  showAll=false; submitted=false; autoSub=false; left=LIMIT;
+  render(); startTimer(); window.scrollTo({top:0});
+}
+
+$("list").addEventListener("click", e=>{
+  const b = e.target.closest(".opt");
+  if(!b || b.disabled) return;
+  const i = +b.dataset.q, j = +b.dataset.o;
+  if(mode==="test"){ picked[i] = picked[i]===j ? null : j; }
+  else { if(picked[i]!==null) return; picked[i] = j; }
+  render();
+  const btn = document.querySelector(`#q${i} .opt[data-o="${j}"]`) || document.querySelector(`#q${i} .opt`);
+  if(btn) btn.focus({preventScroll:true});
+});
+$("bEn").onclick = ()=>{ lang="en"; render(); };
+$("bHi").onclick = ()=>{ lang="hi"; render(); };
+function setMode(m){
+  if(m===mode) return;
+  const dirty = picked.some(p=>p!==null) || submitted;
+  if(dirty && !confirm(UI[lang].cMode)) return;
+  mode = m; resetAll();
+}
+$("mTest").onclick = ()=>setMode("test");
+$("mPrac").onclick = ()=>setMode("practice");
+$("bSubmit").onclick = ()=>{ if(confirm(UI[lang].cSub)) doSubmit(); };
+$("bShow").onclick = ()=>{ showAll=!showAll; render(); };
+$("bReset").onclick = resetAll;
+
+function paintStart(){
+  const u=UI[lang];
+  $("stTitle").textContent=u.title;
+  $("stSub").textContent=u.stSub;
+  $("stTest").innerHTML=u.stT+"<small>"+u.stTs+"</small>";
+  $("stPrac").innerHTML=u.stP+"<small>"+u.stPs+"</small>";
+  $("stEn").setAttribute("aria-pressed",lang==="en");
+  $("stHi").setAttribute("aria-pressed",lang==="hi");
+}
+function begin(m){ mode=m; $("start").classList.add("hidden"); resetAll(); }
+$("stTest").onclick=()=>begin("test");
+$("stPrac").onclick=()=>begin("practice");
+$("stEn").onclick=()=>{ lang="en"; render(); paintStart(); };
+$("stHi").onclick=()=>{ lang="hi"; render(); paintStart(); };
+$("bEn").addEventListener("click",paintStart);
+$("bHi").addEventListener("click",paintStart);
+render(); paintStart(); $("stTest").focus();
+</script>
+</body>
+</html>
