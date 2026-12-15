@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Metrology Smart MCQ Set 5 – Optical Instruments, CMM &amp; Screw Threads | THE EXAM ENGINEER</title>
+<style>
+:root{
+  --navy:#12306b; --navy-deep:#0c2350; --orange:#f07f1a;
+  --bg:#f3f6fb; --card:#ffffff; --text:#16213a; --muted:#5b6782;
+  --line:#d9e0ec; --opt:#f7f9fd; --opt-hover:#eaf0fa;
+  --ok:#17803d; --ok-bg:#e6f6ec; --bad:#c0272d; --bad-bg:#fdecec;
+  --ex-bg:#fff7ee; --ex-line:#f3c58f; --chip:#e9eef8;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --navy:#2b4f9a; --navy-deep:#16264a; --orange:#ff9a3d;
+    --bg:#0f1524; --card:#18213a; --text:#e8edf8; --muted:#a3aec6;
+    --line:#2c3857; --opt:#1e2944; --opt-hover:#26345a;
+    --ok:#4cd17e; --ok-bg:#163a26; --bad:#ff6b70; --bad-bg:#3d1a1e;
+    --ex-bg:#2a2216; --ex-line:#6b4b22; --chip:#25304d;
+    color-scheme: dark;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:"Segoe UI","Noto Sans","Nirmala UI","Mangal",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  line-height:1.6;font-size:16px}
+header{background:var(--navy-deep);color:#fff;padding:22px 16px 18px}
+.wrap{max-width:860px;margin:0 auto}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand a{color:var(--orange);font-weight:700;text-decoration:none}
+.brand a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.channel{font-weight:800;letter-spacing:.5px}
+h1{margin:14px 0 4px;font-size:clamp(1.4rem,4.5vw,2rem);line-height:1.2}
+.sub{margin:0;color:#c9d5ee;font-size:.95rem}
+.rules{margin-top:10px;font-size:.88rem;color:#c9d5ee}
+.bar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:3px solid var(--orange);
+  box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 16px}
+.seg{display:inline-flex;border:2px solid var(--navy);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:transparent;color:var(--text);padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.stats{display:flex;gap:12px;flex-wrap:wrap;font-size:.9rem;font-weight:600}
+.stats .c{color:var(--ok)} .stats .w{color:var(--bad)} .stats .s{color:var(--orange)}
+.tools button{border:1px solid var(--line);background:var(--opt);color:var(--text);border-radius:8px;
+  padding:6px 10px;font:inherit;font-size:.85rem;cursor:pointer}
+.tools button:hover{background:var(--opt-hover)}
+button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+main{padding:18px 16px 40px}
+.q{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--navy);
+  border-radius:10px;padding:16px 16px 14px;margin:0 0 16px}
+.qhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.qno{font-weight:800;color:var(--navy)}
+@media (prefers-color-scheme: dark){.qno{color:#8fb0f5}}
+.chip{background:var(--chip);color:var(--muted);font-size:.75rem;font-weight:700;padding:2px 9px;border-radius:999px}
+.chip.lv-t{background:var(--bad-bg);color:var(--bad)}
+.chip.lv-h{background:var(--ex-bg);color:var(--orange)}
+.qtext{font-weight:600;margin:4px 0 12px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;border:1.5px solid var(--line);
+  background:var(--opt);color:var(--text);border-radius:8px;padding:9px 12px;font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){background:var(--opt-hover)}
+.opt:disabled{cursor:default}
+.opt .l{font-weight:800;min-width:1.8em;color:var(--muted)}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.opt.right .l{color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt.wrong .l{color:var(--bad)}
+.opt.sel{border-color:var(--navy);background:var(--opt-hover);box-shadow:inset 0 0 0 1px var(--navy)}
+.opt.sel .l{color:var(--navy)}
+@media (prefers-color-scheme: dark){.opt.sel .l{color:#8fb0f5}.opt.sel{border-color:#8fb0f5;box-shadow:inset 0 0 0 1px #8fb0f5}}
+.timer{font-variant-numeric:tabular-nums;font-weight:800}
+.timer.low{color:var(--bad)}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+.tools button.primary{background:var(--orange);border-color:var(--orange);color:#fff;font-weight:700}
+.tools button.primary:hover{filter:brightness(1.05);background:var(--orange)}
+.hidden{display:none !important}
+.result{background:var(--card);border:2px solid var(--orange);border-radius:12px;padding:16px;margin-bottom:18px}
+.result h2{margin:0 0 10px;font-size:1.2rem;color:var(--orange)}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.rgrid div{background:var(--opt);border-radius:8px;padding:8px 10px}
+.rgrid b{display:block;font-size:1.3rem}
+.result p{margin:10px 0 0;color:var(--muted);font-size:.9rem}
+.start{position:fixed;inset:0;z-index:20;background:rgba(8,18,40,.78);display:flex;align-items:center;justify-content:center;padding:16px}
+.start .card{background:var(--card);color:var(--text);border-top:6px solid var(--orange);border-radius:14px;max-width:440px;width:100%;padding:22px 20px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.start h2{margin:0 0 6px;font-size:1.3rem;color:var(--navy)}
+@media (prefers-color-scheme: dark){.start h2{color:#8fb0f5}}
+.start p{margin:0 0 16px;color:var(--muted);font-size:.92rem}
+.start .big{display:block;width:100%;margin:10px 0;padding:14px;border-radius:10px;font:inherit;font-size:1.05rem;font-weight:800;cursor:pointer;border:2px solid var(--navy);background:var(--opt);color:var(--text)}
+.start .big.primary{background:var(--orange);border-color:var(--orange);color:#fff}
+.start .big small{display:block;font-weight:500;font-size:.82rem;opacity:.9;margin-top:2px}
+.start .seg{margin-top:10px}
+.ex{margin-top:12px;background:var(--ex-bg);border:1px solid var(--ex-line);border-radius:8px;padding:12px 14px;font-size:.95rem}
+.ex .ans{font-weight:800;color:var(--ok);margin-bottom:4px}
+.ex .verdict-bad{color:var(--bad)}
+.sec{margin:24px 0 12px;font-weight:800;color:var(--orange);font-size:1.05rem;border-bottom:2px solid var(--line);padding-bottom:4px}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:10px 16px 30px}
+footer a{color:var(--orange)}
+@media (prefers-reduced-motion: no-preference){.ex{animation:show .25s ease-out}
+  @keyframes show{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<div class="start" id="start" role="dialog" aria-modal="true" aria-labelledby="stTitle">
+  <div class="card">
+    <h2 id="stTitle"></h2>
+    <p id="stSub"></p>
+    <button class="big primary" id="stTest"></button>
+    <button class="big" id="stPrac"></button>
+    <div class="seg" role="group" aria-label="Language">
+      <button id="stEn" aria-pressed="true">English</button>
+      <button id="stHi" aria-pressed="false">हिंदी</button>
+    </div>
+  </div>
+</div>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <span class="channel">THE EXAM ENGINEER</span>
+      <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a>
+    </div>
+    <h1 id="title"></h1>
+    <p class="sub" id="subtitle"></p>
+    <p class="rules" id="rules"></p>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="seg" role="group" aria-label="Language">
+      <button id="bEn" aria-pressed="true">English</button>
+      <button id="bHi" aria-pressed="false">हिंदी</button>
+    </div>
+    <div class="seg" role="group" aria-label="Mode">
+      <button id="mTest" aria-pressed="true"></button>
+      <button id="mPrac" aria-pressed="false"></button>
+    </div>
+    <div class="stats" aria-live="polite">
+      <span class="timer" id="timer"></span>
+      <span id="sAtt"></span><span class="c" id="sC"></span><span class="w" id="sW"></span><span class="s" id="sS"></span>
+    </div>
+    <div class="tools">
+      <button id="bSubmit" class="primary"></button>
+      <button id="bShow"></button>
+      <button id="bReset"></button>
+    </div>
+  </div>
+</div>
+
+<main><div class="wrap"><div id="result"></div><div id="list"></div></div></main>
+
+<footer>
+  <div id="foot"></div>
+  <div>© 2026 THE EXAM ENGINEER · <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a> · theexamengineer1@gmail.com</div>
+  <div>SSC JE AIR 14 · RRB JE 2025 (DMS)</div>
+</footer>
+
+<script>
+const UI = {
+  en:{title:"Metrology Smart MCQ – Set 5",
+      sub:"Autocollimator, Toolmaker's Microscope, Profile Projector, CMM & Threads · RRB JE CBT-2 (Mechanical & Allied) · RRB JE PYQ based",
+      rules:"25 questions · 20 minutes (RRB CBT-2 pace: 150 Qs in 120 min) · +1 correct, −1/3 wrong",
+      stT:"Start Test",stTs:"20 minutes · timer · submit · full result",stP:"Practice Mode",stPs:"no timer · answer and explanation instantly",stSub:"Choose how you want to attempt this set",
+      rulesP:"Practice mode · no timer · tap an option to see the answer with full explanation instantly",
+      test:"Test",prac:"Practice",submit:"Submit test",time:"Time left",
+      cSub:"Submit the test now? You cannot change answers after submitting.",
+      cMode:"Switching mode will reset your current attempt. Continue?",
+      res:"Your result",un:"Not attempted",taken:"Time taken",acc:"Accuracy",auto:"Time over – test submitted automatically.",
+      resNote:"Answers and full explanations are now shown below each question. Read the explanation of every wrong and unattempted question.",
+      att:"Attempted",c:"Correct",w:"Wrong",s:"Score",show:"Show all answers",hide:"Hide unattempted answers",reset:"Reset",
+      ans:"Correct answer",yours:"Your answer is wrong.",right:"Your answer is correct.",num:"Simple numericals",
+      lv:{e:"Easy",p:"PYQ level",h:"Higher",t:"Tough"},
+      foot:"Original work, free for personal study. Share as it is with the channel link – no re-branding."},
+  hi:{title:"मेट्रोलॉजी स्मार्ट MCQ – सेट 5",
+      sub:"ऑटोकोलिमेटर, टूलमेकर माइक्रोस्कोप, प्रोफ़ाइल प्रोजेक्टर, CMM एवं थ्रेड · RRB JE CBT-2 (मैकेनिकल एवं संबद्ध) · RRB JE PYQ आधारित",
+      rules:"25 प्रश्न · 20 मिनट (RRB CBT-2 गति: 120 मिनट में 150 प्रश्न) · सही +1, गलत −1/3",
+      stT:"टेस्ट शुरू करें",stTs:"20 मिनट · टाइमर · सबमिट · पूरा परिणाम",stP:"प्रैक्टिस मोड",stPs:"कोई टाइमर नहीं · उत्तर व व्याख्या तुरंत",stSub:"यह सेट कैसे हल करना है, चुनें",
+      rulesP:"प्रैक्टिस मोड · कोई टाइमर नहीं · विकल्प पर टैप करें, उत्तर और पूरी व्याख्या तुरंत दिखेगी",
+      test:"टेस्ट",prac:"प्रैक्टिस",submit:"टेस्ट सबमिट करें",time:"शेष समय",
+      cSub:"क्या अभी टेस्ट सबमिट करें? सबमिट के बाद उत्तर नहीं बदल सकेंगे।",
+      cMode:"मोड बदलने पर आपका वर्तमान प्रयास रीसेट हो जाएगा। जारी रखें?",
+      res:"आपका परिणाम",un:"बिना प्रयास",taken:"लिया गया समय",acc:"सटीकता",auto:"समय समाप्त – टेस्ट स्वतः सबमिट हो गया।",
+      resNote:"अब हर प्रश्न के नीचे उत्तर और पूरी व्याख्या दिख रही है। हर गलत और बिना प्रयास वाले प्रश्न की व्याख्या ज़रूर पढ़ें।",
+      att:"प्रयास",c:"सही",w:"गलत",s:"स्कोर",show:"सभी उत्तर दिखाएँ",hide:"बिना प्रयास वाले उत्तर छिपाएँ",reset:"रीसेट",
+      ans:"सही उत्तर",yours:"आपका उत्तर गलत है।",right:"आपका उत्तर सही है।",num:"सरल न्यूमेरिकल",
+      lv:{e:"आसान",p:"PYQ स्तर",h:"उच्च",t:"कठिन"},
+      foot:"मौलिक कार्य, व्यक्तिगत अध्ययन हेतु निःशुल्क। चैनल लिंक सहित जैसा है वैसा ही शेयर करें – री-ब्रांडिंग नहीं।"}
+};
+
+const Q = [
+/* 1 */ {ans:1, lv:"e", tag:{en:"Collimator",hi:"कोलिमेटर"},
+en:{q:"To make a collimator produce a beam of parallel rays, the light source must be placed at the:",
+o:["centre of curvature of the lens","focal point of the lens","midpoint between lens and screen","surface of the lens itself"],
+e:"A <b>collimator</b> is simply a <b>source of a bundle of parallel light rays</b> (Metro'19). A point source or illuminated slit placed at the <b>focal point</b> of a converging lens sends out rays that leave the lens <b>parallel</b> to its axis (notes Sec 7).<br><b>Why not the others:</b> (a) at the centre of curvature (2f) rays converge to an image at 2f on the other side – not parallel; (c) the screen position has nothing to do with collimation; (d) a source on the lens gives a diverging beam.<br><b>Used in:</b> autocollimators, profile projectors (collimated light gives a sharp, true-size shadow – RRB-CBT2 Jul'26) and optical alignment."},
+hi:{q:"कोलिमेटर से समानांतर किरणों का पुंज पाने हेतु प्रकाश स्रोत कहाँ रखा जाना चाहिए?",
+o:["लेंस के वक्रता केंद्र पर","लेंस के फ़ोकस बिंदु पर","लेंस व स्क्रीन के बीच मध्य बिंदु पर","लेंस की सतह पर ही"],
+e:"<b>कोलिमेटर</b> केवल <b>समानांतर प्रकाश किरणों के पुंज का स्रोत</b> है (Metro'19)। अभिसारी लेंस के <b>फ़ोकस बिंदु</b> पर रखा बिंदु स्रोत या प्रकाशित स्लिट ऐसी किरणें भेजता है जो लेंस से धुरी के <b>समानांतर</b> निकलती हैं (नोट्स Sec 7)।<br><b>अन्य क्यों नहीं:</b> (a) वक्रता केंद्र (2f) पर किरणें दूसरी ओर 2f पर प्रतिबिंब में मिलती हैं – समानांतर नहीं; (c) स्क्रीन की स्थिति का कोलिमेशन से संबंध नहीं; (d) लेंस पर स्रोत अपसारी पुंज देता है।<br><b>उपयोग:</b> ऑटोकोलिमेटर, प्रोफ़ाइल प्रोजेक्टर (कोलिमेटेड प्रकाश तीखी, सही आकार की छाया देता है – RRB-CBT2 Jul'26) व प्रकाशिक संरेखण।"}},
+
+/* 2 */ {ans:3, lv:"p", tag:{en:"Autocollimator",hi:"ऑटोकोलिमेटर"},
+en:{q:"An autocollimator differs from a simple collimator because it:",
+o:["uses only monochromatic sodium light","has no lens of any kind","works only on transparent objects","reads tilt from the returning beam"],
+e:"An <b>autocollimator</b> = <b>collimator + telescope in one</b>. It sends out a parallel beam to a flat <b>reflector</b> on the work and receives the <b>reflected beam</b> back through the same objective. If the reflector tilts by α, the returning beam is deflected by 2α and the image of the target shifts in the eyepiece by <b>2αf</b> – so very small angles (seconds of arc) are read (notes Sec 7; KRCL'15: small angular differences).<br><b>Why not the others:</b> (a) ordinary white light is used – monochromatic light is for interferometry; (b) it relies on an objective lens; (c) it works with an opaque mirror or polished surface.<br><b>Confusion killer:</b> collimator gives parallel rays · autocollimator also receives the reflected beam and reads small angles. Angle dekkor is a type of autocollimator (Rly SSE'10)."},
+hi:{q:"ऑटोकोलिमेटर साधारण कोलिमेटर से भिन्न है क्योंकि यह:",
+o:["केवल एकवर्णी सोडियम प्रकाश प्रयोग करता है","में कोई लेंस नहीं होता","केवल पारदर्शी वस्तुओं पर काम करता है","परावर्तित पुंज से झुकाव भी पढ़ता है"],
+e:"<b>ऑटोकोलिमेटर</b> = <b>कोलिमेटर + दूरबीन एक में</b>। यह जॉब पर रखे समतल <b>परावर्तक</b> पर समानांतर पुंज भेजता है और <b>परावर्तित पुंज</b> उसी ऑब्जेक्टिव से वापस लेता है। परावर्तक α झुके तो लौटता पुंज 2α मुड़ता है और आइपीस में लक्ष्य का प्रतिबिंब <b>2αf</b> खिसकता है – अतः बहुत छोटे कोण (चाप के सेकंड) पढ़े जाते हैं (नोट्स Sec 7; KRCL'15: छोटे कोणीय अंतर)।<br><b>अन्य क्यों नहीं:</b> (a) साधारण सफ़ेद प्रकाश प्रयुक्त होता है – एकवर्णी प्रकाश व्यतिकरण हेतु है; (b) यह ऑब्जेक्टिव लेंस पर निर्भर है; (c) यह अपारदर्शी दर्पण या पॉलिश सतह से काम करता है।<br><b>भ्रम दूर करें:</b> कोलिमेटर समानांतर किरणें देता है · ऑटोकोलिमेटर परावर्तित पुंज भी लेकर छोटे कोण पढ़ता है। एंगल डेकर ऑटोकोलिमेटर का प्रकार है (Rly SSE'10)।"}},
+
+/* 3 */ {ans:0, lv:"h", num:1, tag:{en:"Numerical – autocollimator",hi:"न्यूमेरिकल – ऑटोकोलिमेटर"},
+en:{q:"An autocollimator has an objective of 500 mm focal length. If the reflector tilts by 0.001 radian, the image in the focal plane shifts by:",
+o:["1 mm","0.5 mm","2 mm","0.25 mm"],
+e:"When the reflector tilts by α, the reflected beam turns by <b>2α</b>, so the image in the focal plane moves by <b>2αf</b> (notes Sec 7).<br>Shift = 2 × 0.001 × 500 = <b>1 mm</b>.<br><b>Distractor check:</b> (b) 0.5 mm = α × f – the doubling on reflection forgotten; (c) 2 mm = 4αf – doubled twice; (d) 0.25 mm = αf / 2.<br><b>Sense check:</b> 0.001 rad ≈ 3.4 minutes of arc; a 1 mm shift is easily read with a micrometer eyepiece, which is why autocollimators resolve fractions of a second."},
+hi:{q:"एक ऑटोकोलिमेटर के ऑब्जेक्टिव की फ़ोकस दूरी 500 mm है। परावर्तक 0.001 रेडियन झुके तो फ़ोकल तल में प्रतिबिंब कितना खिसकेगा?",
+o:["1 mm","0.5 mm","2 mm","0.25 mm"],
+e:"परावर्तक α झुके तो परावर्तित पुंज <b>2α</b> घूमता है, अतः फ़ोकल तल में प्रतिबिंब <b>2αf</b> खिसकता है (नोट्स Sec 7)।<br>खिसकाव = 2 × 0.001 × 500 = <b>1 mm</b>।<br><b>गलत विकल्प कैसे बने:</b> (b) 0.5 mm = α × f – परावर्तन पर दोगुना होना भूले; (c) 2 mm = 4αf – दो बार दोगुना; (d) 0.25 mm = αf / 2।<br><b>जाँच:</b> 0.001 rad ≈ 3.4 चाप-मिनट; 1 mm खिसकाव माइक्रोमीटर आइपीस से आसानी से पढ़ा जाता है, इसीलिए ऑटोकोलिमेटर सेकंड के अंश तक विभेदन करते हैं।"}},
+
+/* 4 */ {ans:2, lv:"h", tag:{en:"Straightness · scenario",hi:"सीधापन · परिस्थिति"},
+en:{q:"To check the straightness of a 3 m lathe bed with an autocollimator, the reflector is:",
+o:["fixed at the tailstock end only","placed on the headstock spindle","moved along the bed in equal steps","clamped to the cutting tool"],
+e:"Method (notes Sec 7; Other exams: autocollimator – straightness and flatness of machine beds):<br>① set the autocollimator at one end, in line with the bed;<br>② put the reflector on a base of fixed length L and place it at the start;<br>③ <b>move it along the bed in equal steps</b> of L, reading the small tilt at each step;<br>④ each tilt × L gives the rise or fall over that step; adding them builds up the straightness profile of the bed.<br><b>Why not the others:</b> (a) one position gives just one reading – no profile; (b) and (d) the spindle and tool are not reference surfaces for the bed.<br><b>Flatness:</b> the same stepping along a grid of lines checks surface plates (GPSC'21)."},
+hi:{q:"ऑटोकोलिमेटर से 3 m लेथ बेड का सीधापन जाँचने हेतु परावर्तक को:",
+o:["केवल टेलस्टॉक सिरे पर स्थिर रखा जाता है","हेडस्टॉक स्पिंडल पर रखा जाता है","बेड पर समान चरणों में खिसकाया जाता है","कटिंग टूल से कसा जाता है"],
+e:"विधि (नोट्स Sec 7; अन्य परीक्षाएँ: ऑटोकोलिमेटर – मशीन बेड का सीधापन व समतलता):<br>① ऑटोकोलिमेटर को एक सिरे पर बेड की सीध में रखें;<br>② परावर्तक को निश्चित लंबाई L के आधार पर रखकर आरंभ पर रखें;<br>③ इसे बेड पर L के <b>समान चरणों में खिसकाएँ</b>, हर चरण पर छोटा झुकाव पढ़ें;<br>④ हर झुकाव × L उस चरण पर उठाव या गिराव देता है; इन्हें जोड़कर बेड की सीधापन प्रोफ़ाइल बनती है।<br><b>अन्य क्यों नहीं:</b> (a) एक स्थिति केवल एक रीडिंग देती है – प्रोफ़ाइल नहीं; (b) व (d) स्पिंडल व टूल बेड हेतु संदर्भ सतह नहीं।<br><b>समतलता:</b> रेखाओं के ग्रिड पर ऐसे ही चलाकर सरफ़ेस प्लेट जाँची जाती है (GPSC'21)।"}},
+
+/* 5 */ {ans:0, lv:"p", tag:{en:"Optical square",hi:"ऑप्टिकल स्क्वेयर"},
+en:{q:"An optical square used with an autocollimator for squareness checks is essentially a:",
+o:["constant 90° deviation prism","plain flat mirror at 45°","convex lens of long focal length","diffraction grating"],
+e:"An <b>optical square</b> is a <b>constant-deviation prism</b> (a pentaprism) that turns a beam through exactly <b>90°</b>, whatever its small tilt. Placed in the beam of an autocollimator, it sets up a line of sight at right angles to the first, so the <b>squareness</b> of two surfaces or slideways can be checked (notes Sec 7; Rly JE'09: alignment tests involving two surfaces at right angles; Other exams: constant-deviation prism).<br><b>Why not the others:</b> (b) a plain mirror at 45° gives 90° only if it is set exactly – any tilt changes the angle; (c) a lens focuses light, it does not deviate it by a fixed angle; (d) a grating splits light into orders.<br><b>Uses of the autocollimator:</b> angles, straightness, flatness and squareness."},
+hi:{q:"स्क्वेयरनेस जाँच हेतु ऑटोकोलिमेटर के साथ प्रयुक्त ऑप्टिकल स्क्वेयर मूलतः है:",
+o:["स्थिर 90° विचलन वाला प्रिज़्म","45° पर साधारण समतल दर्पण","लंबी फ़ोकस दूरी का उत्तल लेंस","विवर्तन ग्रेटिंग"],
+e:"<b>ऑप्टिकल स्क्वेयर</b> <b>स्थिर-विचलन प्रिज़्म</b> (पेंटाप्रिज़्म) है जो छोटे झुकाव के बावजूद पुंज को ठीक <b>90°</b> मोड़ता है। ऑटोकोलिमेटर के पुंज में रखकर यह पहली से लंबवत दृष्टि-रेखा बनाता है, जिससे दो सतहों या स्लाइडवे की <b>लंबवतता</b> जाँची जाती है (नोट्स Sec 7; Rly JE'09: समकोण पर दो सतहों के संरेखण परीक्षण; अन्य परीक्षाएँ: स्थिर-विचलन प्रिज़्म)।<br><b>अन्य क्यों नहीं:</b> (b) 45° पर साधारण दर्पण तभी 90° देता है जब ठीक सेट हो – कोई भी झुकाव कोण बदल देता है; (c) लेंस प्रकाश फ़ोकस करता है, निश्चित कोण से नहीं मोड़ता; (d) ग्रेटिंग प्रकाश को कोटियों में बाँटती है।<br><b>ऑटोकोलिमेटर के उपयोग:</b> कोण, सीधापन, समतलता व लंबवतता।"}},
+
+/* 6 */ {ans:3, lv:"p", tag:{en:"Toolmaker's microscope – stage",hi:"टूलमेकर माइक्रोस्कोप – स्टेज"},
+en:{q:"On a toolmaker's microscope, the distance between the centres of two small holes is found by:",
+o:["counting fringes between the holes","reading a dial indicator on each hole","comparing with a master chart on a screen","moving the stage by micrometers to each centre"],
+e:"A <b>toolmaker's microscope</b> has an <b>X-Y stage</b> moved by two <b>micrometer heads</b>. The cross-wires in the eyepiece are set on the centre (or edges) of the first hole and the micrometers read; the stage is then moved until the cross-wires sit on the second hole, and the micrometers read again. The <b>difference of readings</b> gives the centre distance (notes Sec 8; RRB-CBT2 Apr'25-I: key step – aligning the cross-wires with the measurement points).<br><b>Why not the others:</b> (a) counting fringes is interferometry; (b) a dial indicator is a contact comparator; (c) a master chart on a screen is the profile projector method.<br><b>Measures:</b> thread pitch and angle, cam and gear profiles, small hole positions, tool angles, keyway position."},
+hi:{q:"टूलमेकर माइक्रोस्कोप पर दो छोटे छेदों के केंद्रों के बीच दूरी कैसे ज्ञात की जाती है?",
+o:["छेदों के बीच फ्रिंजें गिनकर","हर छेद पर डायल इंडिकेटर पढ़कर","स्क्रीन पर मास्टर चार्ट से तुलना करके","माइक्रोमीटर से स्टेज खिसकाकर"],
+e:"<b>टूलमेकर माइक्रोस्कोप</b> में दो <b>माइक्रोमीटर हेड</b> से चलने वाला <b>X-Y स्टेज</b> होता है। आइपीस के क्रॉस-वायर पहले छेद के केंद्र (या किनारों) पर सेट करके माइक्रोमीटर पढ़े जाते हैं; फिर स्टेज चलाकर क्रॉस-वायर दूसरे छेद पर लाए जाते हैं और फिर पढ़ा जाता है। <b>रीडिंग का अंतर</b> केंद्र-दूरी देता है (नोट्स Sec 8; RRB-CBT2 Apr'25-I: मुख्य चरण – क्रॉस-वायर को मापन बिंदुओं से मिलाना)।<br><b>अन्य क्यों नहीं:</b> (a) फ्रिंजें गिनना व्यतिकरण है; (b) डायल इंडिकेटर संपर्क कंपेरेटर है; (c) स्क्रीन पर मास्टर चार्ट प्रोफ़ाइल प्रोजेक्टर विधि है।<br><b>मापता है:</b> थ्रेड पिच व कोण, कैम व गियर प्रोफ़ाइल, छोटे छेदों की स्थिति, टूल कोण, की-वे स्थिति।"}},
+
+/* 7 */ {ans:1, lv:"p", tag:{en:"Thread angle on TMM",hi:"TMM पर थ्रेड कोण"},
+en:{q:"On a toolmaker's microscope, the flank angle of a screw thread is read with the help of a:",
+o:["slip-gauge stack under the stage","rotating protractor eyepiece","pair of optical flats","pneumatic gauging head"],
+e:"A toolmaker's microscope can be fitted with a <b>protractor (goniometric) eyepiece</b> – the cross-wire reticle can be <b>rotated</b> and its angle read on a circular scale. The cross-wire is set along one flank, then rotated to lie along the other flank; the difference gives the <b>thread angle</b> (notes Sec 8: protractor eyepiece for angles; Sec 10: thread angle → projector / toolmaker's microscope).<br><b>Why not the others:</b> (a) slip gauges are used with sine bars and comparators, not under the stage; (c) optical flats check flatness; (d) a pneumatic head measures bores.<br><b>Reticle:</b> the cross-wires are etched on glass inside the eyepiece (RRB-CBT2 Apr'25-I); the reticle is what makes a microscope a measuring instrument (HPPSC'21)."},
+hi:{q:"टूलमेकर माइक्रोस्कोप पर स्क्रू थ्रेड का फ़्लैंक कोण किसकी सहायता से पढ़ा जाता है?",
+o:["स्टेज के नीचे स्लिप-गेज ढेर","घूमने वाली प्रोट्रैक्टर आइपीस","ऑप्टिकल फ़्लैट का जोड़ा","न्यूमैटिक गेजिंग हेड"],
+e:"टूलमेकर माइक्रोस्कोप में <b>प्रोट्रैक्टर (गोनियोमेट्रिक) आइपीस</b> लगाई जा सकती है – क्रॉस-वायर रेटिकल को <b>घुमाकर</b> उसका कोण वृत्तीय स्केल पर पढ़ा जाता है। क्रॉस-वायर एक फ़्लैंक के साथ सेट करके, फिर दूसरे फ़्लैंक के साथ घुमाया जाता है; अंतर <b>थ्रेड कोण</b> देता है (नोट्स Sec 8: कोण हेतु प्रोट्रैक्टर आइपीस; Sec 10: थ्रेड कोण → प्रोजेक्टर / टूलमेकर माइक्रोस्कोप)।<br><b>अन्य क्यों नहीं:</b> (a) स्लिप गेज साइन बार व कंपेरेटर के साथ, स्टेज के नीचे नहीं; (c) ऑप्टिकल फ़्लैट समतलता जाँचते हैं; (d) न्यूमैटिक हेड छेद मापता है।<br><b>रेटिकल:</b> क्रॉस-वायर आइपीस के अंदर काँच पर खुदे होते हैं (RRB-CBT2 Apr'25-I); रेटिकल ही सूक्ष्मदर्शी को मापन उपकरण बनाता है (HPPSC'21)।"}},
+
+/* 8 */ {ans:2, lv:"p", tag:{en:"TMM – illumination",hi:"TMM – प्रकाश व्यवस्था"},
+en:{q:"For measuring the outline profile of a small thread or form tool on a toolmaker's microscope, the light is usually passed:",
+o:["sideways across the stage only","through a coloured filter onto the eyepiece","from below through the glass stage","from above at a steep angle only"],
+e:"A toolmaker's microscope has a <b>glass work stage</b> lit <b>from below</b> (transmitted, contour illumination). The part blocks the light, so its <b>outline appears as a sharp dark silhouette</b> against a bright field – ideal for profiles, thread forms and hole edges. For surface features, light from above (surface illumination) is used (notes Sec 8: glass work stage, light from below).<br><b>Why not the others:</b> (a) side light gives shadows that blur the edge; (b) a filter changes colour, not the edge contrast; (d) top light shows the surface, not the true outline.<br><b>Column:</b> the vertical column carries the optical head over the specimen (RRB-CBT2 Jun'25)."},
+hi:{q:"टूलमेकर माइक्रोस्कोप पर छोटे थ्रेड या फ़ॉर्म टूल की बाहरी प्रोफ़ाइल मापने हेतु प्रकाश प्रायः कैसे भेजा जाता है?",
+o:["केवल स्टेज के आर-पार बगल से","रंगीन फ़िल्टर से आइपीस पर","नीचे से काँच के स्टेज के आर-पार","केवल ऊपर से तीखे कोण पर"],
+e:"टूलमेकर माइक्रोस्कोप में <b>काँच का कार्य स्टेज</b> होता है जो <b>नीचे से</b> प्रकाशित (पारगामी, कंटूर प्रकाश) होता है। पुर्ज़ा प्रकाश रोकता है, अतः चमकीले क्षेत्र पर उसकी <b>रूपरेखा तीखी काली छाया</b> में दिखती है – प्रोफ़ाइल, थ्रेड रूप व छेद के किनारों हेतु आदर्श। सतह के लक्षणों हेतु ऊपर से प्रकाश (सतह प्रकाश) (नोट्स Sec 8: काँच का कार्य स्टेज, नीचे से प्रकाश)।<br><b>अन्य क्यों नहीं:</b> (a) बगल का प्रकाश छाया बनाकर किनारा धुँधला करता है; (b) फ़िल्टर रंग बदलता है, किनारे का कंट्रास्ट नहीं; (d) ऊपर का प्रकाश सतह दिखाता है, वास्तविक रूपरेखा नहीं।<br><b>कॉलम:</b> ऊर्ध्वाधर कॉलम नमूने के ऊपर प्रकाशिक हेड रखता है (RRB-CBT2 Jun'25)।"}},
+
+/* 9 */ {ans:3, lv:"p", num:1, tag:{en:"Numerical – TMM reading",hi:"न्यूमेरिकल – TMM रीडिंग"},
+en:{q:"On a toolmaker's microscope, the X micrometer reads 12.250 mm with the cross-wires on the first hole centre and 37.750 mm on the second. The centre distance is:",
+o:["50.000 mm","37.750 mm","12.750 mm","25.500 mm"],
+e:"Centre distance = difference of the two stage readings along the line joining the holes = 37.750 − 12.250 = <b>25.500 mm</b> (notes Sec 8: X-Y table moved by micrometer heads – coordinate measurement).<br><b>Distractor check:</b> (a) 50.000 mm = 37.750 + 12.250 – readings added; (b) 37.750 mm – the second reading taken alone; (c) 12.750 mm – a slip in subtraction.<br><b>If the holes are not in line with one axis:</b> read both X and Y, then distance = √(ΔX² + ΔY²)."},
+hi:{q:"टूलमेकर माइक्रोस्कोप पर क्रॉस-वायर पहले छेद के केंद्र पर हों तो X माइक्रोमीटर 12.250 mm और दूसरे पर 37.750 mm पढ़ता है। केंद्र-दूरी है:",
+o:["50.000 mm","37.750 mm","12.750 mm","25.500 mm"],
+e:"केंद्र-दूरी = छेदों को जोड़ने वाली रेखा पर दो स्टेज रीडिंग का अंतर = 37.750 − 12.250 = <b>25.500 mm</b> (नोट्स Sec 8: माइक्रोमीटर हेड से चलने वाली X-Y टेबल – निर्देशांक मापन)।<br><b>गलत विकल्प कैसे बने:</b> (a) 50.000 mm = 37.750 + 12.250 – रीडिंग जोड़ीं; (b) 37.750 mm – केवल दूसरी रीडिंग ली; (c) 12.750 mm – घटाने में गलती।<br><b>यदि छेद एक धुरी की सीध में न हों:</b> X व Y दोनों पढ़ें, फिर दूरी = √(ΔX² + ΔY²)।"}},
+
+/* 10 */ {ans:0, lv:"h", tag:{en:"Profile projector – light path",hi:"प्रोफ़ाइल प्रोजेक्टर – प्रकाश पथ"},
+en:{q:"The correct order of light through a profile projector is:",
+o:["lamp → condenser → work → projection lens → screen","lamp → projection lens → work → condenser → screen","lamp → work → condenser → screen → projection lens","condenser → lamp → work → screen → projection lens"],
+e:"Light path in a profile (shadow) projector (notes Sec 9):<br>① <b>lamp</b> → ② <b>condenser lens</b> – collects the light and makes a <b>collimated (parallel) beam</b> → ③ <b>work</b> on the stage – blocks part of the beam, forming a shadow → ④ <b>projection lens</b> – forms the <b>magnified image</b> of the outline (RRB-CBT2 Apr'25-I) → ⑤ mirror → ⑥ <b>screen</b>, where it is compared with a master chart.<br><b>Why not the others:</b> (b) swaps the condenser and the projection lens; (c) puts the condenser after the work and the lens after the screen; (d) puts the condenser before the lamp.<br><b>Confusion killer (notes):</b> condenser collimates the light · projection lens forms the magnified image."},
+hi:{q:"प्रोफ़ाइल प्रोजेक्टर में प्रकाश का सही क्रम है:",
+o:["लैंप → कंडेंसर → जॉब → प्रोजेक्शन लेंस → स्क्रीन","लैंप → प्रोजेक्शन लेंस → जॉब → कंडेंसर → स्क्रीन","लैंप → जॉब → कंडेंसर → स्क्रीन → प्रोजेक्शन लेंस","कंडेंसर → लैंप → जॉब → स्क्रीन → प्रोजेक्शन लेंस"],
+e:"प्रोफ़ाइल (शैडो) प्रोजेक्टर में प्रकाश पथ (नोट्स Sec 9):<br>① <b>लैंप</b> → ② <b>कंडेंसर लेंस</b> – प्रकाश एकत्र कर <b>कोलिमेटेड (समानांतर) पुंज</b> बनाता है → ③ स्टेज पर <b>जॉब</b> – पुंज का भाग रोककर छाया बनाता है → ④ <b>प्रोजेक्शन लेंस</b> – रूपरेखा का <b>आवर्धित प्रतिबिंब</b> बनाता है (RRB-CBT2 Apr'25-I) → ⑤ दर्पण → ⑥ <b>स्क्रीन</b>, जहाँ मास्टर चार्ट से तुलना होती है।<br><b>अन्य क्यों नहीं:</b> (b) कंडेंसर व प्रोजेक्शन लेंस उलटे; (c) कंडेंसर जॉब के बाद व लेंस स्क्रीन के बाद; (d) कंडेंसर लैंप से पहले।<br><b>भ्रम दूर करें (नोट्स):</b> कंडेंसर प्रकाश कोलिमेट करता है · प्रोजेक्शन लेंस आवर्धित प्रतिबिंब बनाता है।"}},
+
+/* 11 */ {ans:2, lv:"h", tag:{en:"Telecentric optics",hi:"टेलीसेंट्रिक प्रकाशिकी"},
+en:{q:"Profile projectors often use telecentric optics. The main benefit is that the image size:",
+o:["can be changed by moving the screen","increases with the lamp brightness","stays the same if the part's height varies","becomes independent of the lens power"],
+e:"In ordinary optics, a part slightly closer to the lens appears larger – a size error whenever the work is not exactly at the focus plane or has some depth. <b>Telecentric optics</b> make the chief rays parallel to the axis on the object side, so the <b>magnification stays constant</b> even if the part's height or position along the axis varies slightly – the image size is true, avoiding <b>size error</b> (notes Sec 9: telecentric optics avoid size error; Rly SSE'12: telecentric arrangement – optical profile projector).<br><b>Why not the others:</b> (a) moving the screen defocuses the image; (b) brightness does not change size; (d) magnification still depends on the projection lens chosen (10× to 100×)."},
+hi:{q:"प्रोफ़ाइल प्रोजेक्टर प्रायः टेलीसेंट्रिक प्रकाशिकी प्रयोग करते हैं। मुख्य लाभ यह है कि प्रतिबिंब का आकार:",
+o:["स्क्रीन खिसकाकर बदला जा सकता है","लैंप की चमक के साथ बढ़ता है","ऊँचाई बदलने पर भी समान रहता है","लेंस की शक्ति से स्वतंत्र हो जाता है"],
+e:"साधारण प्रकाशिकी में लेंस के थोड़ा पास रखा पुर्ज़ा बड़ा दिखता है – जब भी जॉब ठीक फ़ोकस तल पर न हो या उसमें गहराई हो, आकार त्रुटि आती है। <b>टेलीसेंट्रिक प्रकाशिकी</b> वस्तु पक्ष पर मुख्य किरणों को धुरी के समानांतर बनाती है, अतः पुर्ज़े की ऊँचाई या धुरी पर स्थिति थोड़ी बदलने पर भी <b>आवर्धन स्थिर</b> रहता है – प्रतिबिंब का आकार सही, <b>आकार त्रुटि</b> नहीं (नोट्स Sec 9: टेलीसेंट्रिक प्रकाशिकी आकार त्रुटि रोकती है; Rly SSE'12: टेलीसेंट्रिक व्यवस्था – ऑप्टिकल प्रोफ़ाइल प्रोजेक्टर)।<br><b>अन्य क्यों नहीं:</b> (a) स्क्रीन खिसकाने से प्रतिबिंब धुँधला होता है; (b) चमक आकार नहीं बदलती; (d) आवर्धन फिर भी चुने प्रोजेक्शन लेंस पर निर्भर (10× से 100×)।"}},
+
+/* 12 */ {ans:1, lv:"p", tag:{en:"Projector vs microscope",hi:"प्रोजेक्टर बनाम माइक्रोस्कोप"},
+en:{q:"A key practical advantage of a profile projector over a toolmaker's microscope is that:",
+o:["it needs no light source of any kind","the screen image is checked on a master chart","it works only with contact touch probes","it gives a magnification above 10 000 times"],
+e:"A <b>profile projector</b> throws an <b>enlarged, undistorted shadow</b> of the part onto a large screen (RRB-CBT2 Apr'25-II). A transparent <b>master chart</b> drawn at the same magnification can be laid on the screen, so the whole profile is compared at a glance, and several people can view it together – ideal for checking threads, gear teeth, form tools, cams and small stampings (notes Sec 9).<br>A <b>toolmaker's microscope</b> shows the image through an eyepiece with cross-wires – one viewer, point by point (notes Sec 12 confusion killer).<br><b>Why not the others:</b> (a) it needs a lamp and collimated light; (c) it is a non-contact optical instrument; (d) typical magnification is 10× to 100×."},
+hi:{q:"टूलमेकर माइक्रोस्कोप की तुलना में प्रोफ़ाइल प्रोजेक्टर का एक मुख्य व्यावहारिक लाभ है कि:",
+o:["इसे किसी प्रकाश स्रोत की ज़रूरत नहीं","स्क्रीन प्रतिबिंब मास्टर चार्ट से जँचता है","यह केवल संपर्क प्रोब से ही काम करता है","यह 10 000 गुना से अधिक आवर्धन देता है"],
+e:"<b>प्रोफ़ाइल प्रोजेक्टर</b> पुर्ज़े की <b>बढ़ी हुई, अविकृत छाया</b> बड़ी स्क्रीन पर डालता है (RRB-CBT2 Apr'25-II)। समान आवर्धन पर बना पारदर्शी <b>मास्टर चार्ट</b> स्क्रीन पर रखा जा सकता है, अतः पूरी प्रोफ़ाइल एक नज़र में तुलना होती है, और कई लोग साथ देख सकते हैं – थ्रेड, गियर दाँत, फ़ॉर्म टूल, कैम व छोटे स्टैम्पिंग जाँचने हेतु आदर्श (नोट्स Sec 9)।<br><b>टूलमेकर माइक्रोस्कोप</b> क्रॉस-वायर सहित आइपीस से प्रतिबिंब दिखाता है – एक दर्शक, बिंदु-दर-बिंदु (नोट्स Sec 12)।<br><b>अन्य क्यों नहीं:</b> (a) इसे लैंप व कोलिमेटेड प्रकाश चाहिए; (c) यह असंपर्क प्रकाशिक उपकरण है; (d) सामान्य आवर्धन 10× से 100×।"}},
+
+/* 13 */ {ans:0, lv:"p", tag:{en:"CMM – probe",hi:"CMM – प्रोब"},
+en:{q:"A coordinate measuring machine finds the size and position of features mainly by:",
+o:["recording 3-D coordinates of probed points","comparing the part with a master chart","counting interference fringes on the part","measuring air flow from jets around the part"],
+e:"A <b>CMM (coordinate measuring machine)</b> moves a <b>touch-trigger or scanning probe</b> along three axes with precise scales. Each time the probe touches the part, the machine records the <b>X, Y, Z coordinates</b> of that point; software then fits circles, planes, cylinders and so on, and computes sizes, positions and geometric errors (notes Sec 10).<br><b>Types:</b> bridge, cantilever, gantry and horizontal-arm.<br><b>Why not the others:</b> (b) a master chart is used on a profile projector; (c) fringes belong to interferometry; (d) air jets belong to pneumatic gauging.<br><b>Uses:</b> complex parts, many features in one set-up, and reverse engineering."},
+hi:{q:"निर्देशांक मापन मशीन (CMM) लक्षणों का आकार व स्थिति मुख्यतः किस प्रकार ज्ञात करती है?",
+o:["प्रोब से छुए बिंदुओं के 3-D निर्देशांक लेकर","पुर्ज़े की मास्टर चार्ट से तुलना करके","पुर्ज़े पर व्यतिकरण फ्रिंजें गिनकर","पुर्ज़े के चारों ओर जेट से वायु प्रवाह मापकर"],
+e:"<b>CMM (निर्देशांक मापन मशीन)</b> परिशुद्ध स्केल वाली तीन धुरियों पर <b>टच-ट्रिगर या स्कैनिंग प्रोब</b> चलाती है। हर बार प्रोब पुर्ज़े को छुए, मशीन उस बिंदु के <b>X, Y, Z निर्देशांक</b> रिकॉर्ड करती है; फिर सॉफ़्टवेयर वृत्त, तल, बेलन आदि बैठाकर आकार, स्थिति व ज्यामितीय त्रुटियाँ निकालता है (नोट्स Sec 10)।<br><b>प्रकार:</b> ब्रिज, कैंटिलीवर, गैंट्री व क्षैतिज-भुजा।<br><b>अन्य क्यों नहीं:</b> (b) मास्टर चार्ट प्रोफ़ाइल प्रोजेक्टर पर; (c) फ्रिंजें व्यतिकरण की; (d) वायु जेट न्यूमैटिक गेजिंग के।<br><b>उपयोग:</b> जटिल पुर्ज़े, एक सेट-अप में कई लक्षण, और रिवर्स इंजीनियरिंग।"}},
+
+/* 14 */ {ans:3, lv:"p", num:1, tag:{en:"Numerical – projector magnification",hi:"न्यूमेरिकल – प्रोजेक्टर आवर्धन"},
+en:{q:"On a profile projector set at 50× magnification, a slot on the screen measures 75 mm wide. The actual width of the slot is:",
+o:["3750 mm","0.67 mm","15 mm","1.5 mm"],
+e:"Actual size = image size ÷ magnification = 75 ÷ 50 = <b>1.5 mm</b> (notes Sec 9: magnification typically 10× – 100×).<br><b>Distractor check:</b> (a) 3750 mm = 75 × 50 – multiplied instead of divided; (b) 0.67 mm = 50 ÷ 75 – the ratio inverted; (c) 15 mm = 75 ÷ 5 – a zero lost from the magnification.<br><b>Practical tip:</b> chart and magnification must match – a 50× chart on a 10× lens would mislead completely."},
+hi:{q:"50× आवर्धन पर सेट प्रोफ़ाइल प्रोजेक्टर की स्क्रीन पर एक स्लॉट 75 mm चौड़ा मापता है। स्लॉट की वास्तविक चौड़ाई है:",
+o:["3750 mm","0.67 mm","15 mm","1.5 mm"],
+e:"वास्तविक आकार = प्रतिबिंब आकार ÷ आवर्धन = 75 ÷ 50 = <b>1.5 mm</b> (नोट्स Sec 9: आवर्धन प्रायः 10× – 100×)।<br><b>गलत विकल्प कैसे बने:</b> (a) 3750 mm = 75 × 50 – भाग की जगह गुणा; (b) 0.67 mm = 50 ÷ 75 – अनुपात उल्टा; (c) 15 mm = 75 ÷ 5 – आवर्धन से एक शून्य छूटा।<br><b>व्यावहारिक सुझाव:</b> चार्ट व आवर्धन मेल खाने चाहिए – 10× लेंस पर 50× चार्ट पूरी तरह भ्रमित करेगा।"}},
+
+/* 15 */ {ans:0, lv:"p", num:1, tag:{en:"Numerical – best wire size",hi:"न्यूमेरिकल – सर्वोत्तम तार आकार"},
+en:{q:"For measuring the effective diameter of a metric thread of 2 mm pitch, the best-size wire has a diameter of about:",
+o:["1.154 mm","2.000 mm","1.732 mm","0.577 mm"],
+e:"The <b>best-size wire</b> touches the thread flanks exactly at the pitch line:<br><b>d = (P/2) sec(α/2)</b>; for a metric thread α = 60°, sec 30° = 1.1547, so <b>d = 0.577 P</b> (notes Sec 10).<br>d = 0.577 × 2 = <b>1.154 mm</b>.<br><b>Distractor check:</b> (b) 2.000 mm – the pitch itself; (c) 1.732 mm = 0.866 × 2 – the constant from the three-wire formula used; (d) 0.577 mm – the factor alone, pitch not multiplied.<br><b>Why 'best size':</b> touching at the pitch line makes the effective-diameter result insensitive to small errors in the thread angle."},
+hi:{q:"2 mm पिच वाले मीट्रिक थ्रेड का प्रभावी व्यास मापने हेतु सर्वोत्तम आकार के तार का व्यास लगभग है:",
+o:["1.154 mm","2.000 mm","1.732 mm","0.577 mm"],
+e:"<b>सर्वोत्तम-आकार तार</b> थ्रेड फ़्लैंक को ठीक पिच रेखा पर छूता है:<br><b>d = (P/2) sec(α/2)</b>; मीट्रिक थ्रेड हेतु α = 60°, sec 30° = 1.1547, अतः <b>d = 0.577 P</b> (नोट्स Sec 10)।<br>d = 0.577 × 2 = <b>1.154 mm</b>।<br><b>गलत विकल्प कैसे बने:</b> (b) 2.000 mm – स्वयं पिच; (c) 1.732 mm = 0.866 × 2 – तीन-तार सूत्र का स्थिरांक लिया; (d) 0.577 mm – केवल गुणांक, पिच से गुणा नहीं।<br><b>'सर्वोत्तम' क्यों:</b> पिच रेखा पर छूने से प्रभावी-व्यास परिणाम थ्रेड कोण की छोटी त्रुटियों से अप्रभावित रहता है।"}},
+
+/* 16 */ {ans:2, lv:"h", tag:{en:"CMM · scenario",hi:"CMM · परिस्थिति"},
+en:{q:"A complex engine housing has dozens of holes, faces and bores whose positions must all be checked against the drawing in one set-up. The best instrument is a:",
+o:["vernier height gauge","profile projector","coordinate measuring machine","set of plug gauges"],
+e:"A <b>CMM</b> can probe every hole, face and bore of a large, complex 3-D part in <b>one set-up</b>, relate them all to the same datum, and compare positions and geometric tolerances directly with the CAD model or drawing. It is also used for <b>reverse engineering</b> (notes Sec 10: complex parts, reverse engineering).<br><b>Why not the others:</b> (a) a height gauge measures one height at a time on a surface plate – slow and limited to one direction; (b) a profile projector suits small, flat profiles that fit on its stage; (d) plug gauges only accept or reject hole sizes – they cannot check positions between features.<br><b>Trade-off:</b> high cost and a controlled room, but very fast for many features."},
+hi:{q:"एक जटिल इंजन हाउसिंग में दर्जनों छेद, सतहें व बोर हैं जिनकी स्थिति एक ही सेट-अप में ड्रॉइंग से जाँचनी है। सर्वोत्तम उपकरण है:",
+o:["वर्नियर ऊँचाई गेज","प्रोफ़ाइल प्रोजेक्टर","निर्देशांक मापन मशीन","प्लग गेज का सेट"],
+e:"<b>CMM</b> बड़े, जटिल 3-D पुर्ज़े के हर छेद, सतह व बोर को <b>एक सेट-अप</b> में प्रोब कर सकती है, सबको एक ही डेटम से जोड़ती है, और स्थितियों व ज्यामितीय सहनशीलताओं की CAD मॉडल या ड्रॉइंग से सीधे तुलना करती है। यह <b>रिवर्स इंजीनियरिंग</b> हेतु भी प्रयुक्त होती है (नोट्स Sec 10: जटिल पुर्ज़े, रिवर्स इंजीनियरिंग)।<br><b>अन्य क्यों नहीं:</b> (a) ऊँचाई गेज सरफ़ेस प्लेट पर एक समय में एक ऊँचाई मापता है – धीमा व एक दिशा तक सीमित; (b) प्रोफ़ाइल प्रोजेक्टर छोटे, समतल प्रोफ़ाइल हेतु जो स्टेज पर आएँ; (d) प्लग गेज केवल छेद आकार स्वीकार या अस्वीकार करते हैं – लक्षणों के बीच स्थिति नहीं जाँचते।<br><b>तुलना:</b> अधिक लागत व नियंत्रित कक्ष, पर कई लक्षणों हेतु बहुत तेज़।"}},
+
+/* 17 */ {ans:1, lv:"p", tag:{en:"Gear testing · scenario",hi:"गियर परीक्षण · परिस्थिति"},
+en:{q:"A gear is meshed with an accurate master gear on two floating centres, and the variation in centre distance during rotation is recorded by a dial. The instrument is a:",
+o:["gear-tooth vernier calliper","Parkinson gear tester","toolmaker's microscope","sine centre"],
+e:"In the <b>Parkinson gear tester</b> the gear under test is meshed under light spring pressure with a <b>master gear</b>; one gear is on a fixed carriage and the other on a <b>floating carriage</b>. Any error in tooth profile, pitch or run-out makes the centre distance change as the gears rotate; a <b>dial indicator</b> records this <b>composite error</b> (notes Sec 10; VIZAG'21: gear meshed with a standard gear, dial captures radial errors → Parkinson gear tester).<br><b>Why not the others:</b> (a) a gear-tooth vernier measures chordal thickness of a single tooth; (c) a toolmaker's microscope checks the profile of a few teeth optically; (d) a sine centre checks tapers.<br><b>Linked:</b> gear-tooth profile can also be checked on an optical projector (Rly SSE'12)."},
+hi:{q:"एक गियर दो तैरते सेंटरों पर शुद्ध मास्टर गियर से मिलाया जाता है, और घूमते समय केंद्र-दूरी का बदलाव डायल से रिकॉर्ड होता है। उपकरण है:",
+o:["गियर-टूथ वर्नियर कैलिपर","पार्किंसन गियर टेस्टर","टूलमेकर माइक्रोस्कोप","साइन सेंटर"],
+e:"<b>पार्किंसन गियर टेस्टर</b> में परीक्षित गियर हल्के स्प्रिंग दबाव से <b>मास्टर गियर</b> से मिलाया जाता है; एक गियर स्थिर कैरिज पर और दूसरा <b>तैरते कैरिज</b> पर। दाँत प्रोफ़ाइल, पिच या रन-आउट की कोई भी त्रुटि घूमते समय केंद्र-दूरी बदलती है; <b>डायल इंडिकेटर</b> यह <b>संयुक्त त्रुटि</b> रिकॉर्ड करता है (नोट्स Sec 10; VIZAG'21: मानक गियर से मिलाकर डायल से त्रिज्यीय त्रुटि → पार्किंसन गियर टेस्टर)।<br><b>अन्य क्यों नहीं:</b> (a) गियर-टूथ वर्नियर एक दाँत की कॉर्डल मोटाई मापता है; (c) टूलमेकर माइक्रोस्कोप कुछ दाँतों की प्रोफ़ाइल प्रकाशिक रूप से जाँचता है; (d) साइन सेंटर टेपर जाँचता है।<br><b>संबंधित:</b> गियर-दाँत प्रोफ़ाइल ऑप्टिकल प्रोजेक्टर पर भी जाँची जाती है (Rly SSE'12)।"}},
+
+/* 18 */ {ans:3, lv:"p", tag:{en:"Effective diameter",hi:"प्रभावी व्यास"},
+en:{q:"The effective (pitch) diameter of an external screw thread is usually measured by the:",
+o:["vernier depth gauge","ring gauge alone","sine bar and slip gauges","the three-wire method"],
+e:"The <b>effective (pitch) diameter</b> cannot be touched directly – it lies on the flanks. Wires of the <b>best size</b> are placed in the thread grooves – two on one side and one on the other (three-wire method), or one on each side (two-wire) – and the distance <b>M</b> over the wires is measured with a micrometer or floating-carriage machine. The effective diameter is then calculated: for a metric thread <b>E = M − 3d + 0.866 P</b> (notes Sec 10). A <b>screw-thread micrometer</b> with pointed and V-anvils also reads it directly.<br><b>Why not the others:</b> (a) a depth gauge measures depths; (b) a ring gauge only accepts or rejects; (c) a sine bar measures angles and tapers."},
+hi:{q:"बाहरी स्क्रू थ्रेड का प्रभावी (पिच) व्यास प्रायः किससे मापा जाता है?",
+o:["वर्नियर गहराई गेज","केवल रिंग गेज","साइन बार व स्लिप गेज","दो-तार या तीन-तार विधि"],
+e:"<b>प्रभावी (पिच) व्यास</b> सीधे छुआ नहीं जा सकता – यह फ़्लैंक पर होता है। <b>सर्वोत्तम आकार</b> के तार थ्रेड खाँचों में रखे जाते हैं – एक ओर दो व दूसरी ओर एक (तीन-तार विधि), या हर ओर एक (दो-तार) – और तारों के ऊपर दूरी <b>M</b> माइक्रोमीटर या फ़्लोटिंग-कैरिज मशीन से मापी जाती है। फिर प्रभावी व्यास गणना होता है: मीट्रिक थ्रेड हेतु <b>E = M − 3d + 0.866 P</b> (नोट्स Sec 10)। नुकीले व V-एनविल वाला <b>स्क्रू-थ्रेड माइक्रोमीटर</b> भी इसे सीधे पढ़ता है।<br><b>अन्य क्यों नहीं:</b> (a) गहराई गेज गहराई मापता है; (b) रिंग गेज केवल स्वीकार या अस्वीकार करता है; (c) साइन बार कोण व टेपर मापता है।"}},
+
+/* 19 */ {ans:1, lv:"h", tag:{en:"Autocollimator · assertion–reason",hi:"ऑटोकोलिमेटर · कथन–कारण"},
+en:{q:"Assertion (A): An autocollimator can be used to check the flatness of a large surface plate.<br>Reason (R): The angle dekkor is a type of autocollimator.",
+o:["Both A and R are true and R explains A","Both are true but R does not explain A","A is true but R is false","A is false but R is true"],
+e:"<b>A is true:</b> a reflector stepped along a grid of lines on the plate gives small angle readings from which the flatness profile is built up – the autocollimator is the usual instrument for flatness and straightness of surface plates and machine beds (notes Sec 7; GPSC'21).<br><b>R is true:</b> the angle dekkor is indeed a type of autocollimator (Rly SSE'10).<br><b>But R does not explain A:</b> R only names another instrument of the same family; A works because the autocollimator reads tiny <b>tilts of a stepped reflector</b>, which add up to the surface shape.<br><b>So the answer is (b)</b>."},
+hi:{q:"कथन (A): बड़ी सरफ़ेस प्लेट की समतलता जाँचने हेतु ऑटोकोलिमेटर प्रयुक्त हो सकता है।<br>कारण (R): एंगल डेकर ऑटोकोलिमेटर का एक प्रकार है।",
+o:["A व R दोनों सत्य और R से A की व्याख्या होती है","दोनों सत्य पर R से A की व्याख्या नहीं होती","A सत्य है पर R असत्य है","A असत्य है पर R सत्य है"],
+e:"<b>A सत्य:</b> प्लेट पर रेखाओं के ग्रिड पर चरणबद्ध खिसकाया परावर्तक छोटी कोण रीडिंग देता है जिनसे समतलता प्रोफ़ाइल बनती है – सरफ़ेस प्लेट व मशीन बेड की समतलता व सीधेपन हेतु ऑटोकोलिमेटर सामान्य उपकरण है (नोट्स Sec 7; GPSC'21)।<br><b>R सत्य:</b> एंगल डेकर वास्तव में ऑटोकोलिमेटर का प्रकार है (Rly SSE'10)।<br><b>पर R से A की व्याख्या नहीं होती:</b> R केवल उसी परिवार का दूसरा उपकरण बताता है; A इसलिए संभव है कि ऑटोकोलिमेटर <b>चरणबद्ध परावर्तक के सूक्ष्म झुकाव</b> पढ़ता है, जो जुड़कर सतह का आकार देते हैं।<br><b>अतः उत्तर (b)</b>।"}},
+
+/* 20 */ {ans:2, lv:"p", tag:{en:"Thread elements · match",hi:"थ्रेड तत्व · मिलान"},
+en:{q:"Match each thread element (List-I) with a method of measuring it (List-II):<br>P. Major diameter<br>Q. Minor diameter<br>R. Effective diameter<br>S. Thread angle<br>1. bench micrometer with flat anvils<br>2. bench micrometer with V-pieces or prisms<br>3. three-wire method<br>4. profile projector or toolmaker's microscope",
+o:["P-2 Q-1 R-3 S-4","P-1 Q-3 R-2 S-4","P-1 Q-2 R-3 S-4","P-1 Q-2 R-4 S-3"],
+e:"Screw-thread measurement (notes Sec 10):<br><b>P – 1: Major diameter</b> – bench (floating-carriage) micrometer with <b>flat anvils</b> over the crests, compared with a setting cylinder.<br><b>Q – 2: Minor diameter</b> – the same machine with small <b>V-pieces or prisms</b> that reach into the roots.<br><b>R – 3: Effective diameter</b> – <b>two- or three-wire method</b> or a thread micrometer: E = M − 3d + 0.866P.<br><b>S – 4: Thread angle</b> – <b>profile projector</b> or <b>toolmaker's microscope</b> with a protractor eyepiece.<br>Pitch – pitch-measuring machine.<br><b>Traps:</b> (a) swaps major and minor; (b) swaps minor and effective; (d) swaps effective diameter and thread angle."},
+hi:{q:"प्रत्येक थ्रेड तत्व (सूची-I) का उसकी मापन विधि (सूची-II) से मिलान करें:<br>P. मेजर व्यास<br>Q. माइनर व्यास<br>R. प्रभावी व्यास<br>S. थ्रेड कोण<br>1. समतल एनविल वाला बेंच माइक्रोमीटर<br>2. V-पीस या प्रिज़्म वाला बेंच माइक्रोमीटर<br>3. तीन-तार विधि<br>4. प्रोफ़ाइल प्रोजेक्टर या टूलमेकर माइक्रोस्कोप",
+o:["P-2 Q-1 R-3 S-4","P-1 Q-3 R-2 S-4","P-1 Q-2 R-3 S-4","P-1 Q-2 R-4 S-3"],
+e:"स्क्रू-थ्रेड मापन (नोट्स Sec 10):<br><b>P – 1: मेजर व्यास</b> – शिखरों पर <b>समतल एनविल</b> वाला बेंच (फ़्लोटिंग-कैरिज) माइक्रोमीटर, सेटिंग बेलन से तुलना।<br><b>Q – 2: माइनर व्यास</b> – वही मशीन, जड़ तक पहुँचने वाले छोटे <b>V-पीस या प्रिज़्म</b> सहित।<br><b>R – 3: प्रभावी व्यास</b> – <b>दो- या तीन-तार विधि</b> या थ्रेड माइक्रोमीटर: E = M − 3d + 0.866P।<br><b>S – 4: थ्रेड कोण</b> – प्रोट्रैक्टर आइपीस सहित <b>प्रोफ़ाइल प्रोजेक्टर</b> या <b>टूलमेकर माइक्रोस्कोप</b>।<br>पिच – पिच-मापन मशीन।<br><b>चालें:</b> (a) मेजर व माइनर उलटे; (b) माइनर व प्रभावी उलटे; (d) प्रभावी व्यास व थ्रेड कोण उलटे।"}},
+
+/* 21 */ {ans:0, lv:"e", tag:{en:"Toolmaker's microscope – principle",hi:"टूलमेकर माइक्रोस्कोप – सिद्धांत"},
+en:{q:"A toolmaker's microscope works mainly on which principle?",
+o:["optical magnification","pneumatic back pressure","electrical induction","interference of light"],
+e:"A <b>toolmaker's microscope</b> works on the <b>optical</b> principle – it gives a <b>magnified image</b> of the part, and dimensions are read by setting the eyepiece cross-wires on points and reading the stage micrometers (coordinate measurement) (notes Sec 8; Rly SSE'12: toolmaker's microscope works on the optical principle).<br><b>Why not the others:</b> (b) back pressure is the pneumatic comparator; (c) induction is the LVDT; (d) interference of light is the optical flat and interferometer.<br><b>Measures:</b> thread profile, pitch and angle, gear and cam profiles, small hole positions, tool angles, keyway position."},
+hi:{q:"टूलमेकर माइक्रोस्कोप मुख्यतः किस सिद्धांत पर कार्य करता है?",
+o:["प्रकाशिक आवर्धन","न्यूमैटिक बैक-प्रेशर","विद्युत प्रेरण","प्रकाश का व्यतिकरण"],
+e:"<b>टूलमेकर माइक्रोस्कोप</b> <b>प्रकाशिक</b> सिद्धांत पर कार्य करता है – यह पुर्ज़े का <b>आवर्धित प्रतिबिंब</b> देता है, और आइपीस क्रॉस-वायर को बिंदुओं पर सेट कर स्टेज माइक्रोमीटर पढ़कर आयाम मिलते हैं (निर्देशांक मापन) (नोट्स Sec 8; Rly SSE'12: टूलमेकर माइक्रोस्कोप प्रकाशिक सिद्धांत पर)।<br><b>अन्य क्यों नहीं:</b> (b) बैक-प्रेशर न्यूमैटिक कंपेरेटर है; (c) प्रेरण LVDT है; (d) प्रकाश व्यतिकरण ऑप्टिकल फ़्लैट व इंटरफ़ेरोमीटर है।<br><b>मापता है:</b> थ्रेड प्रोफ़ाइल, पिच व कोण, गियर व कैम प्रोफ़ाइल, छोटे छेदों की स्थिति, टूल कोण, की-वे स्थिति।"}},
+
+/* 22 */ {ans:3, lv:"h", tag:{en:"Profile projector · statements",hi:"प्रोफ़ाइल प्रोजेक्टर · कथन"},
+en:{q:"Consider these statements about profile projectors:<br>I. The condenser lens forms the magnified image of the part.<br>II. Early shadow projectors suffered from too much magnification.<br>III. A collimated light source with a well-aligned screen is essential.<br>Which of these are correct?",
+o:["I only","II and III only","I and III only","III only"],
+e:"<b>I – wrong:</b> the <b>projection lens</b> forms the magnified image (RRB-CBT2 Apr'25-I); the <b>condenser</b> only collimates the light.<br><b>II – wrong:</b> the drawback of early shadow projectors was <b>insufficient</b> magnification, not too much (RRB-CBT2 Jun'25).<br><b>III – correct:</b> a <b>collimated light source with precise screen alignment</b> is essential for a sharp, true-size outline (RRB-CBT2 Jul'26).<br><b>So the answer is 'III only'</b>.<br><b>Exam tip:</b> sometimes two statements are false – do not assume exactly one is wrong."},
+hi:{q:"प्रोफ़ाइल प्रोजेक्टर के बारे में निम्न कथनों पर विचार करें:<br>I. कंडेंसर लेंस पुर्ज़े का आवर्धित प्रतिबिंब बनाता है।<br>II. शुरुआती शैडो प्रोजेक्टरों में बहुत अधिक आवर्धन की समस्या थी।<br>III. कोलिमेटेड प्रकाश स्रोत व ठीक संरेखित स्क्रीन आवश्यक है।<br>इनमें से कौन-से सही हैं?",
+o:["केवल I","केवल II और III","केवल I और III","केवल III"],
+e:"<b>I – गलत:</b> आवर्धित प्रतिबिंब <b>प्रोजेक्शन लेंस</b> बनाता है (RRB-CBT2 Apr'25-I); <b>कंडेंसर</b> केवल प्रकाश कोलिमेट करता है।<br><b>II – गलत:</b> शुरुआती शैडो प्रोजेक्टरों की कमी <b>अपर्याप्त</b> आवर्धन थी, अधिक नहीं (RRB-CBT2 Jun'25)।<br><b>III – सही:</b> तीखी, सही आकार की रूपरेखा हेतु <b>परिशुद्ध स्क्रीन संरेखण सहित कोलिमेटेड प्रकाश स्रोत</b> आवश्यक है (RRB-CBT2 Jul'26)।<br><b>अतः उत्तर 'केवल III'</b>।<br><b>परीक्षा सुझाव:</b> कभी-कभी दो कथन गलत होते हैं – यह न मानें कि ठीक एक ही गलत है।"}},
+
+/* 23 */ {ans:1, lv:"e", tag:{en:"Profile projector – use",hi:"प्रोफ़ाइल प्रोजेक्टर – उपयोग"},
+en:{q:"The profile of a small form tool has to be compared quickly with its master drawing. The most convenient instrument is a:",
+o:["dial indicator","profile projector","spirit level","plug gauge"],
+e:"A <b>profile projector</b> projects a <b>magnified, undistorted shadow</b> of the form tool onto a screen, where it is laid over a <b>master chart</b> drawn at the same magnification – any deviation in the profile shows at once (notes Sec 9; RRB-CBT2 Apr'25-II).<br><b>Typical uses:</b> gear-tooth profiles (Rly SSE'12; DMRC'18), screw threads, form tools, small stampings and cams.<br><b>Why not the others:</b> (a) a dial indicator reads one point at a time; (c) a spirit level checks level; (d) a plug gauge checks holes."},
+hi:{q:"एक छोटे फ़ॉर्म टूल की प्रोफ़ाइल को उसकी मास्टर ड्रॉइंग से जल्दी तुलना करनी है। सबसे सुविधाजनक उपकरण है:",
+o:["डायल इंडिकेटर","प्रोफ़ाइल प्रोजेक्टर","स्पिरिट लेवल","प्लग गेज"],
+e:"<b>प्रोफ़ाइल प्रोजेक्टर</b> फ़ॉर्म टूल की <b>आवर्धित, अविकृत छाया</b> स्क्रीन पर डालता है, जहाँ समान आवर्धन पर बना <b>मास्टर चार्ट</b> रखा जाता है – प्रोफ़ाइल का कोई भी विचलन तुरंत दिखता है (नोट्स Sec 9; RRB-CBT2 Apr'25-II)।<br><b>सामान्य उपयोग:</b> गियर-दाँत प्रोफ़ाइल (Rly SSE'12; DMRC'18), स्क्रू थ्रेड, फ़ॉर्म टूल, छोटे स्टैम्पिंग व कैम।<br><b>अन्य क्यों नहीं:</b> (a) डायल इंडिकेटर एक समय में एक बिंदु पढ़ता है; (c) स्पिरिट लेवल समतलता जाँचता है; (d) प्लग गेज छेद जाँचता है।"}},
+
+/* 24 */ {ans:2, lv:"p", tag:{en:"Optical gratings",hi:"ऑप्टिकल ग्रेटिंग"},
+en:{q:"Optical gratings or glass scales fitted to the slides of CNC machines are used to measure:",
+o:["surface roughness of the job","hardness of the cutting tool","linear displacement of the slides","temperature of the coolant"],
+e:"An <b>optical grating (scale)</b> is a glass or steel strip ruled with very closely spaced lines. A reading head moving with the slide counts the light-and-dark pattern produced as it passes over the grating, giving the <b>linear displacement</b> of the slide to about 1 µm or better – used for position feedback on CNC machines and CMMs (notes Sec 10; TNPSC'07: gratings – linear displacement; RRB-CBT2'19: grating = closely spaced rulings producing a periodic pattern).<br><b>Why not the others:</b> (a) roughness needs a stylus instrument; (b) hardness needs a hardness tester; (d) temperature needs a thermometer or thermocouple.<br><b>Similar devices:</b> LVDT – displacement; strain gauge – strain and force."},
+hi:{q:"CNC मशीनों की स्लाइड पर लगी ऑप्टिकल ग्रेटिंग या काँच स्केल किसे मापने हेतु प्रयुक्त होती हैं?",
+o:["जॉब का सतह खुरदरापन","कटिंग टूल की कठोरता","स्लाइड का रेखीय विस्थापन","कूलेंट का ताप"],
+e:"<b>ऑप्टिकल ग्रेटिंग (स्केल)</b> बहुत पास-पास रेखाओं वाली काँच या स्टील पट्टी है। स्लाइड के साथ चलता रीडिंग हेड ग्रेटिंग पर गुज़रते समय बने प्रकाश-अंधकार पैटर्न को गिनकर स्लाइड का <b>रेखीय विस्थापन</b> लगभग 1 µm या बेहतर तक देता है – CNC मशीन व CMM पर स्थिति फ़ीडबैक हेतु (नोट्स Sec 10; TNPSC'07: ग्रेटिंग – रेखीय विस्थापन; RRB-CBT2'19: ग्रेटिंग = आवर्ती पैटर्न देने वाली पास-पास रेखाएँ)।<br><b>अन्य क्यों नहीं:</b> (a) खुरदरापन हेतु स्टाइलस उपकरण; (b) कठोरता हेतु कठोरता परीक्षक; (d) ताप हेतु थर्मामीटर या थर्मोकपल।<br><b>समान उपकरण:</b> LVDT – विस्थापन; स्ट्रेन गेज – विकृति व बल।"}},
+
+/* 25 */ {ans:3, lv:"h", num:1, tag:{en:"Numerical – three-wire method",hi:"न्यूमेरिकल – तीन-तार विधि"},
+en:{q:"In the three-wire method on a metric thread of 2 mm pitch, wires of 1.155 mm diameter are used and the measurement over the wires is 24.000 mm. The effective diameter is about:",
+o:["20.535 mm","25.733 mm","23.422 mm","22.267 mm"],
+e:"For a metric (60°) thread, three-wire method (notes Sec 10):<br><b>E = M − 3d + 0.866 P</b><br>= 24.000 − 3 × 1.155 + 0.866 × 2<br>= 24.000 − 3.465 + 1.732 = <b>22.267 mm</b>.<br><b>Distractor check:</b> (a) 20.535 = 24 − 3.465 – the 0.866P term left out; (b) 25.733 = 24 + 3.465 − 1.732 – both signs reversed; (c) 23.422 = 24 − 1.155 + 0.577 – one wire and 0.577P used.<br><b>Wire check:</b> 1.155 mm ≈ 0.577 × 2 – the best-size wire for this pitch, so the result is not affected by small angle errors."},
+hi:{q:"2 mm पिच वाले मीट्रिक थ्रेड पर तीन-तार विधि में 1.155 mm व्यास के तार प्रयुक्त हैं और तारों के ऊपर माप 24.000 mm है। प्रभावी व्यास लगभग है:",
+o:["20.535 mm","25.733 mm","23.422 mm","22.267 mm"],
+e:"मीट्रिक (60°) थ्रेड हेतु तीन-तार विधि (नोट्स Sec 10):<br><b>E = M − 3d + 0.866 P</b><br>= 24.000 − 3 × 1.155 + 0.866 × 2<br>= 24.000 − 3.465 + 1.732 = <b>22.267 mm</b>।<br><b>गलत विकल्प कैसे बने:</b> (a) 20.535 = 24 − 3.465 – 0.866P पद छूटा; (b) 25.733 = 24 + 3.465 − 1.732 – दोनों चिह्न उलटे; (c) 23.422 = 24 − 1.155 + 0.577 – एक तार व 0.577P लिया।<br><b>तार जाँच:</b> 1.155 mm ≈ 0.577 × 2 – इस पिच का सर्वोत्तम-आकार तार, अतः परिणाम छोटी कोण त्रुटियों से अप्रभावित।"}}
+];
+
+const LIMIT = 20*60;
+let lang = "en";
+let mode = "test";
+let picked = new Array(Q.length).fill(null);
+let showAll = false;
+let submitted = false;
+let autoSub = false;
+let left = LIMIT;
+let tick = null;
+const L = ["a","b","c","d"];
+const $ = id => document.getElementById(id);
+
+function fmt(t){ const m=Math.floor(t/60), s=t%60; return String(m).padStart(2,"0")+":"+String(s).padStart(2,"0"); }
+
+function startTimer(){
+  stopTimer();
+  if(mode!=="test" || submitted) return;
+  tick = setInterval(()=>{
+    left--;
+    if(left<=0){ left=0; autoSub=true; doSubmit(); return; }
+    paintTimer();
+  },1000);
+}
+function stopTimer(){ if(tick){clearInterval(tick); tick=null;} }
+function paintTimer(){
+  const t=$("timer"), u=UI[lang];
+  if(mode!=="test"){ t.classList.add("hidden"); return; }
+  t.classList.remove("hidden");
+  t.textContent = submitted ? u.taken+": "+fmt(LIMIT-left) : u.time+": "+fmt(left);
+  t.classList.toggle("low", !submitted && left<=120);
+}
+
+function isRevealed(i){ return mode==="practice" ? (picked[i]!==null || showAll) : submitted; }
+
+function render(){
+  const u = UI[lang];
+  document.documentElement.lang = lang;
+  $("title").textContent = u.title;
+  $("subtitle").textContent = u.sub;
+  $("rules").textContent = mode==="test" ? u.rules : u.rulesP;
+  $("foot").textContent = u.foot;
+  $("mTest").textContent = u.test; $("mPrac").textContent = u.prac;
+  $("mTest").setAttribute("aria-pressed", mode==="test");
+  $("mPrac").setAttribute("aria-pressed", mode==="practice");
+  $("bSubmit").textContent = u.submit;
+  $("bSubmit").classList.toggle("hidden", !(mode==="test" && !submitted));
+  $("bShow").textContent = showAll ? u.hide : u.show;
+  $("bShow").classList.toggle("hidden", mode!=="practice");
+  $("bReset").textContent = u.reset;
+  $("bEn").setAttribute("aria-pressed", lang==="en");
+  $("bHi").setAttribute("aria-pressed", lang==="hi");
+
+  let html = "";
+  Q.forEach((q,i)=>{
+    if(q.num && i>0 && !Q[i-1].num) html += `<div class="sec">${u.num}</div>`;
+    const d = q[lang], p = picked[i], rev = isRevealed(i);
+    const lvClass = q.lv==="t" ? "lv-t" : q.lv==="h" ? "lv-h" : "";
+    html += `<article class="q" id="q${i}">
+      <div class="qhead"><span class="qno">Q${i+1}.</span><span class="chip">${q.tag[lang]}</span><span class="chip ${lvClass}">${u.lv[q.lv]}</span></div>
+      <div class="qtext">${d.q}</div><div class="opts">`;
+    d.o.forEach((o,j)=>{
+      let cls = "opt";
+      if(rev && j===q.ans) cls += " right";
+      if(rev && p===j && p!==q.ans) cls += " wrong";
+      if(!rev && p===j) cls += " sel";
+      html += `<button class="${cls}" data-q="${i}" data-o="${j}" ${rev?"disabled":""} aria-pressed="${p===j}"><span class="l">(${L[j]})</span><span>${o}</span></button>`;
+    });
+    html += `</div>`;
+    if(rev){
+      let v = "";
+      if(p!==null) v = p===q.ans ? `<div>${u.right}</div>` : `<div class="verdict-bad">${u.yours}</div>`;
+      else if(mode==="test") v = `<div class="verdict-bad">${u.un}</div>`;
+      html += `<div class="ex">${v}<div class="ans">${u.ans}: (${L[q.ans]})</div>${d.e}</div>`;
+    }
+    html += `</article>`;
+  });
+  $("list").innerHTML = html;
+  stats(); paintTimer(); result();
+}
+
+function counts(){
+  let c=0,w=0,a=0;
+  picked.forEach((p,i)=>{ if(p!==null){a++; if(p===Q[i].ans)c++; else w++;} });
+  return {c,w,a,s:(c-w/3).toFixed(2)};
+}
+
+function stats(){
+  const u = UI[lang], k = counts();
+  const hide = mode==="test" && !submitted;
+  $("sAtt").textContent = `${u.att}: ${k.a}/${Q.length}`;
+  $("sC").textContent = `${u.c}: ${k.c}`;
+  $("sW").textContent = `${u.w}: ${k.w}`;
+  $("sS").textContent = `${u.s}: ${k.s}`;
+  ["sC","sW","sS"].forEach(id=>$(id).classList.toggle("hidden", hide));
+}
+
+function result(){
+  const box = $("result");
+  if(!(mode==="test" && submitted)){ box.innerHTML=""; return; }
+  const u = UI[lang], k = counts();
+  const acc = k.a ? Math.round(k.c*100/k.a) : 0;
+  box.innerHTML = `<section class="result" aria-live="polite">
+    <h2>${u.res}: ${k.s} / ${Q.length}</h2>
+    <div class="rgrid">
+      <div>${u.c}<b>${k.c}</b></div><div>${u.w}<b>${k.w}</b></div>
+      <div>${u.un}<b>${Q.length-k.a}</b></div><div>${u.acc}<b>${acc}%</b></div>
+      <div>${u.taken}<b>${fmt(LIMIT-left)}</b></div>
+    </div>
+    <p>${autoSub ? u.auto+" " : ""}${u.resNote}</p></section>`;
+}
+
+function doSubmit(){
+  submitted = true; stopTimer(); render();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function resetAll(){
+  picked = new Array(Q.length).fill(null);
+  showAll=false; submitted=false; autoSub=false; left=LIMIT;
+  render(); startTimer(); window.scrollTo({top:0});
+}
+
+$("list").addEventListener("click", e=>{
+  const b = e.target.closest(".opt");
+  if(!b || b.disabled) return;
+  const i = +b.dataset.q, j = +b.dataset.o;
+  if(mode==="test"){ picked[i] = picked[i]===j ? null : j; }
+  else { if(picked[i]!==null) return; picked[i] = j; }
+  render();
+  const btn = document.querySelector(`#q${i} .opt[data-o="${j}"]`) || document.querySelector(`#q${i} .opt`);
+  if(btn) btn.focus({preventScroll:true});
+});
+$("bEn").onclick = ()=>{ lang="en"; render(); };
+$("bHi").onclick = ()=>{ lang="hi"; render(); };
+function setMode(m){
+  if(m===mode) return;
+  const dirty = picked.some(p=>p!==null) || submitted;
+  if(dirty && !confirm(UI[lang].cMode)) return;
+  mode = m; resetAll();
+}
+$("mTest").onclick = ()=>setMode("test");
+$("mPrac").onclick = ()=>setMode("practice");
+$("bSubmit").onclick = ()=>{ if(confirm(UI[lang].cSub)) doSubmit(); };
+$("bShow").onclick = ()=>{ showAll=!showAll; render(); };
+$("bReset").onclick = resetAll;
+
+function paintStart(){
+  const u=UI[lang];
+  $("stTitle").textContent=u.title;
+  $("stSub").textContent=u.stSub;
+  $("stTest").innerHTML=u.stT+"<small>"+u.stTs+"</small>";
+  $("stPrac").innerHTML=u.stP+"<small>"+u.stPs+"</small>";
+  $("stEn").setAttribute("aria-pressed",lang==="en");
+  $("stHi").setAttribute("aria-pressed",lang==="hi");
+}
+function begin(m){ mode=m; $("start").classList.add("hidden"); resetAll(); }
+$("stTest").onclick=()=>begin("test");
+$("stPrac").onclick=()=>begin("practice");
+$("stEn").onclick=()=>{ lang="en"; render(); paintStart(); };
+$("stHi").onclick=()=>{ lang="hi"; render(); paintStart(); };
+$("bEn").addEventListener("click",paintStart);
+$("bHi").addEventListener("click",paintStart);
+render(); paintStart(); $("stTest").focus();
+</script>
+</body>
+</html>
