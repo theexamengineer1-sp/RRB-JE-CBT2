@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Metrology Smart MCQ Set 6 – Limits, Fits &amp; Gauge Design + Revision | THE EXAM ENGINEER</title>
+<style>
+:root{
+  --navy:#12306b; --navy-deep:#0c2350; --orange:#f07f1a;
+  --bg:#f3f6fb; --card:#ffffff; --text:#16213a; --muted:#5b6782;
+  --line:#d9e0ec; --opt:#f7f9fd; --opt-hover:#eaf0fa;
+  --ok:#17803d; --ok-bg:#e6f6ec; --bad:#c0272d; --bad-bg:#fdecec;
+  --ex-bg:#fff7ee; --ex-line:#f3c58f; --chip:#e9eef8;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --navy:#2b4f9a; --navy-deep:#16264a; --orange:#ff9a3d;
+    --bg:#0f1524; --card:#18213a; --text:#e8edf8; --muted:#a3aec6;
+    --line:#2c3857; --opt:#1e2944; --opt-hover:#26345a;
+    --ok:#4cd17e; --ok-bg:#163a26; --bad:#ff6b70; --bad-bg:#3d1a1e;
+    --ex-bg:#2a2216; --ex-line:#6b4b22; --chip:#25304d;
+    color-scheme: dark;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:"Segoe UI","Noto Sans","Nirmala UI","Mangal",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  line-height:1.6;font-size:16px}
+header{background:var(--navy-deep);color:#fff;padding:22px 16px 18px}
+.wrap{max-width:860px;margin:0 auto}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand a{color:var(--orange);font-weight:700;text-decoration:none}
+.brand a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.channel{font-weight:800;letter-spacing:.5px}
+h1{margin:14px 0 4px;font-size:clamp(1.4rem,4.5vw,2rem);line-height:1.2}
+.sub{margin:0;color:#c9d5ee;font-size:.95rem}
+.rules{margin-top:10px;font-size:.88rem;color:#c9d5ee}
+.bar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:3px solid var(--orange);
+  box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 16px}
+.seg{display:inline-flex;border:2px solid var(--navy);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:transparent;color:var(--text);padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.stats{display:flex;gap:12px;flex-wrap:wrap;font-size:.9rem;font-weight:600}
+.stats .c{color:var(--ok)} .stats .w{color:var(--bad)} .stats .s{color:var(--orange)}
+.tools button{border:1px solid var(--line);background:var(--opt);color:var(--text);border-radius:8px;
+  padding:6px 10px;font:inherit;font-size:.85rem;cursor:pointer}
+.tools button:hover{background:var(--opt-hover)}
+button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+main{padding:18px 16px 40px}
+.q{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--navy);
+  border-radius:10px;padding:16px 16px 14px;margin:0 0 16px}
+.qhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.qno{font-weight:800;color:var(--navy)}
+@media (prefers-color-scheme: dark){.qno{color:#8fb0f5}}
+.chip{background:var(--chip);color:var(--muted);font-size:.75rem;font-weight:700;padding:2px 9px;border-radius:999px}
+.chip.lv-t{background:var(--bad-bg);color:var(--bad)}
+.chip.lv-h{background:var(--ex-bg);color:var(--orange)}
+.qtext{font-weight:600;margin:4px 0 12px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;border:1.5px solid var(--line);
+  background:var(--opt);color:var(--text);border-radius:8px;padding:9px 12px;font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){background:var(--opt-hover)}
+.opt:disabled{cursor:default}
+.opt .l{font-weight:800;min-width:1.8em;color:var(--muted)}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.opt.right .l{color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt.wrong .l{color:var(--bad)}
+.opt.sel{border-color:var(--navy);background:var(--opt-hover);box-shadow:inset 0 0 0 1px var(--navy)}
+.opt.sel .l{color:var(--navy)}
+@media (prefers-color-scheme: dark){.opt.sel .l{color:#8fb0f5}.opt.sel{border-color:#8fb0f5;box-shadow:inset 0 0 0 1px #8fb0f5}}
+.timer{font-variant-numeric:tabular-nums;font-weight:800}
+.timer.low{color:var(--bad)}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+.tools button.primary{background:var(--orange);border-color:var(--orange);color:#fff;font-weight:700}
+.tools button.primary:hover{filter:brightness(1.05);background:var(--orange)}
+.hidden{display:none !important}
+.result{background:var(--card);border:2px solid var(--orange);border-radius:12px;padding:16px;margin-bottom:18px}
+.result h2{margin:0 0 10px;font-size:1.2rem;color:var(--orange)}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.rgrid div{background:var(--opt);border-radius:8px;padding:8px 10px}
+.rgrid b{display:block;font-size:1.3rem}
+.result p{margin:10px 0 0;color:var(--muted);font-size:.9rem}
+.start{position:fixed;inset:0;z-index:20;background:rgba(8,18,40,.78);display:flex;align-items:center;justify-content:center;padding:16px}
+.start .card{background:var(--card);color:var(--text);border-top:6px solid var(--orange);border-radius:14px;max-width:440px;width:100%;padding:22px 20px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.start h2{margin:0 0 6px;font-size:1.3rem;color:var(--navy)}
+@media (prefers-color-scheme: dark){.start h2{color:#8fb0f5}}
+.start p{margin:0 0 16px;color:var(--muted);font-size:.92rem}
+.start .big{display:block;width:100%;margin:10px 0;padding:14px;border-radius:10px;font:inherit;font-size:1.05rem;font-weight:800;cursor:pointer;border:2px solid var(--navy);background:var(--opt);color:var(--text)}
+.start .big.primary{background:var(--orange);border-color:var(--orange);color:#fff}
+.start .big small{display:block;font-weight:500;font-size:.82rem;opacity:.9;margin-top:2px}
+.start .seg{margin-top:10px}
+.ex{margin-top:12px;background:var(--ex-bg);border:1px solid var(--ex-line);border-radius:8px;padding:12px 14px;font-size:.95rem}
+.ex .ans{font-weight:800;color:var(--ok);margin-bottom:4px}
+.ex .verdict-bad{color:var(--bad)}
+.sec{margin:24px 0 12px;font-weight:800;color:var(--orange);font-size:1.05rem;border-bottom:2px solid var(--line);padding-bottom:4px}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:10px 16px 30px}
+footer a{color:var(--orange)}
+@media (prefers-reduced-motion: no-preference){.ex{animation:show .25s ease-out}
+  @keyframes show{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<div class="start" id="start" role="dialog" aria-modal="true" aria-labelledby="stTitle">
+  <div class="card">
+    <h2 id="stTitle"></h2>
+    <p id="stSub"></p>
+    <button class="big primary" id="stTest"></button>
+    <button class="big" id="stPrac"></button>
+    <div class="seg" role="group" aria-label="Language">
+      <button id="stEn" aria-pressed="true">English</button>
+      <button id="stHi" aria-pressed="false">हिंदी</button>
+    </div>
+  </div>
+</div>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <span class="channel">THE EXAM ENGINEER</span>
+      <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a>
+    </div>
+    <h1 id="title"></h1>
+    <p class="sub" id="subtitle"></p>
+    <p class="rules" id="rules"></p>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="seg" role="group" aria-label="Language">
+      <button id="bEn" aria-pressed="true">English</button>
+      <button id="bHi" aria-pressed="false">हिंदी</button>
+    </div>
+    <div class="seg" role="group" aria-label="Mode">
+      <button id="mTest" aria-pressed="true"></button>
+      <button id="mPrac" aria-pressed="false"></button>
+    </div>
+    <div class="stats" aria-live="polite">
+      <span class="timer" id="timer"></span>
+      <span id="sAtt"></span><span class="c" id="sC"></span><span class="w" id="sW"></span><span class="s" id="sS"></span>
+    </div>
+    <div class="tools">
+      <button id="bSubmit" class="primary"></button>
+      <button id="bShow"></button>
+      <button id="bReset"></button>
+    </div>
+  </div>
+</div>
+
+<main><div class="wrap"><div id="result"></div><div id="list"></div></div></main>
+
+<footer>
+  <div id="foot"></div>
+  <div>© 2026 THE EXAM ENGINEER · <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a> · theexamengineer1@gmail.com</div>
+  <div>SSC JE AIR 14 · RRB JE 2025 (DMS)</div>
+</footer>
+
+<script>
+const UI = {
+  en:{title:"Metrology Smart MCQ – Set 6",
+      sub:"Limits, Fits, Tolerances, Limit Gauges & Mixed Revision · RRB JE CBT-2 (Mechanical & Allied) · RRB JE PYQ based",
+      rules:"25 questions · 20 minutes (RRB CBT-2 pace: 150 Qs in 120 min) · +1 correct, −1/3 wrong",
+      stT:"Start Test",stTs:"20 minutes · timer · submit · full result",stP:"Practice Mode",stPs:"no timer · answer and explanation instantly",stSub:"Choose how you want to attempt this set",
+      rulesP:"Practice mode · no timer · tap an option to see the answer with full explanation instantly",
+      test:"Test",prac:"Practice",submit:"Submit test",time:"Time left",
+      cSub:"Submit the test now? You cannot change answers after submitting.",
+      cMode:"Switching mode will reset your current attempt. Continue?",
+      res:"Your result",un:"Not attempted",taken:"Time taken",acc:"Accuracy",auto:"Time over – test submitted automatically.",
+      resNote:"Answers and full explanations are now shown below each question. Read the explanation of every wrong and unattempted question.",
+      att:"Attempted",c:"Correct",w:"Wrong",s:"Score",show:"Show all answers",hide:"Hide unattempted answers",reset:"Reset",
+      ans:"Correct answer",yours:"Your answer is wrong.",right:"Your answer is correct.",num:"Simple numericals",
+      lv:{e:"Easy",p:"PYQ level",h:"Higher",t:"Tough"},
+      foot:"Original work, free for personal study. Share as it is with the channel link – no re-branding."},
+  hi:{title:"मेट्रोलॉजी स्मार्ट MCQ – सेट 6",
+      sub:"सीमाएँ, फ़िट, सहनशीलता, लिमिट गेज एवं मिश्रित पुनरावृत्ति · RRB JE CBT-2 (मैकेनिकल एवं संबद्ध) · RRB JE PYQ आधारित",
+      rules:"25 प्रश्न · 20 मिनट (RRB CBT-2 गति: 120 मिनट में 150 प्रश्न) · सही +1, गलत −1/3",
+      stT:"टेस्ट शुरू करें",stTs:"20 मिनट · टाइमर · सबमिट · पूरा परिणाम",stP:"प्रैक्टिस मोड",stPs:"कोई टाइमर नहीं · उत्तर व व्याख्या तुरंत",stSub:"यह सेट कैसे हल करना है, चुनें",
+      rulesP:"प्रैक्टिस मोड · कोई टाइमर नहीं · विकल्प पर टैप करें, उत्तर और पूरी व्याख्या तुरंत दिखेगी",
+      test:"टेस्ट",prac:"प्रैक्टिस",submit:"टेस्ट सबमिट करें",time:"शेष समय",
+      cSub:"क्या अभी टेस्ट सबमिट करें? सबमिट के बाद उत्तर नहीं बदल सकेंगे।",
+      cMode:"मोड बदलने पर आपका वर्तमान प्रयास रीसेट हो जाएगा। जारी रखें?",
+      res:"आपका परिणाम",un:"बिना प्रयास",taken:"लिया गया समय",acc:"सटीकता",auto:"समय समाप्त – टेस्ट स्वतः सबमिट हो गया।",
+      resNote:"अब हर प्रश्न के नीचे उत्तर और पूरी व्याख्या दिख रही है। हर गलत और बिना प्रयास वाले प्रश्न की व्याख्या ज़रूर पढ़ें।",
+      att:"प्रयास",c:"सही",w:"गलत",s:"स्कोर",show:"सभी उत्तर दिखाएँ",hide:"बिना प्रयास वाले उत्तर छिपाएँ",reset:"रीसेट",
+      ans:"सही उत्तर",yours:"आपका उत्तर गलत है।",right:"आपका उत्तर सही है।",num:"सरल न्यूमेरिकल",
+      lv:{e:"आसान",p:"PYQ स्तर",h:"उच्च",t:"कठिन"},
+      foot:"मौलिक कार्य, व्यक्तिगत अध्ययन हेतु निःशुल्क। चैनल लिंक सहित जैसा है वैसा ही शेयर करें – री-ब्रांडिंग नहीं।"}
+};
+
+const Q = [
+/* 1 */ {ans:2, lv:"e", tag:{en:"Types of fit",hi:"फ़िट के प्रकार"},
+en:{q:"When the largest shaft is always smaller than the smallest hole, the fit is a:",
+o:["transition fit","interference fit","clearance fit","shrink fit"],
+e:"A <b>clearance fit</b> always leaves a <b>positive gap</b>: maximum shaft size &lt; minimum hole size, so the shaft can turn or slide freely (notes Sec 11; Rly JE'12: positive allowance → clearance fit).<br><b>Why not the others:</b> (a) <b>transition</b> – the tolerance zones overlap, so a pair may give clearance or interference; (b) <b>interference</b> – the minimum shaft is larger than the maximum hole; (d) a <b>shrink fit</b> is a heavy interference fit assembled by heating the hub.<br><b>Examples:</b> clearance – shaft in a plain bearing, pulley running loose on a shaft."},
+hi:{q:"जब सबसे बड़ा शाफ़्ट सदा सबसे छोटे छेद से छोटा हो, तो फ़िट है:",
+o:["ट्रांज़िशन फ़िट","इंटरफ़ेरेंस फ़िट","क्लीयरेंस फ़िट","श्रिंक फ़िट"],
+e:"<b>क्लीयरेंस फ़िट</b> में सदा <b>धनात्मक गैप</b> रहता है: अधिकतम शाफ़्ट आकार &lt; न्यूनतम छेद आकार, अतः शाफ़्ट स्वतंत्र रूप से घूम या खिसक सकता है (नोट्स Sec 11; Rly JE'12: धनात्मक अलाउंस → क्लीयरेंस फ़िट)।<br><b>अन्य क्यों नहीं:</b> (a) <b>ट्रांज़िशन</b> – सहनशीलता क्षेत्र ओवरलैप करते हैं, अतः जोड़ी क्लीयरेंस या इंटरफ़ेरेंस दे सकती है; (b) <b>इंटरफ़ेरेंस</b> – न्यूनतम शाफ़्ट अधिकतम छेद से बड़ा; (d) <b>श्रिंक फ़िट</b> हब को गर्म करके जोड़ा गया भारी इंटरफ़ेरेंस फ़िट है।<br><b>उदाहरण:</b> क्लीयरेंस – सादे बेयरिंग में शाफ़्ट, शाफ़्ट पर ढीली घूमती पुली।"}},
+
+/* 2 */ {ans:0, lv:"p", num:1, tag:{en:"Numerical – maximum clearance",hi:"न्यूमेरिकल – अधिकतम क्लीयरेंस"},
+en:{q:"A hole is 50.00 mm with limits +0.03 and 0.00 mm, and its shaft is 50.00 mm with limits −0.02 and −0.05 mm. The maximum clearance is:",
+o:["0.08 mm","0.02 mm","0.05 mm","0.03 mm"],
+e:"Hole: 50.00 to 50.03 mm. Shaft: 49.95 to 49.98 mm (notes Sec 11).<br><b>Maximum clearance</b> = largest hole − smallest shaft = 50.03 − 49.95 = <b>0.08 mm</b>.<br>Minimum clearance = smallest hole − largest shaft = 50.00 − 49.98 = 0.02 mm – this is the <b>allowance</b>.<br><b>Distractor check:</b> (b) 0.02 mm is the minimum clearance; (c) 0.05 mm is only the shaft's lower deviation; (d) 0.03 mm is the hole tolerance.<br>Both clearances are positive, so this is a <b>clearance fit</b>."},
+hi:{q:"एक छेद 50.00 mm है जिसकी सीमाएँ +0.03 व 0.00 mm हैं, और उसका शाफ़्ट 50.00 mm है जिसकी सीमाएँ −0.02 व −0.05 mm हैं। अधिकतम क्लीयरेंस है:",
+o:["0.08 mm","0.02 mm","0.05 mm","0.03 mm"],
+e:"छेद: 50.00 से 50.03 mm। शाफ़्ट: 49.95 से 49.98 mm (नोट्स Sec 11)।<br><b>अधिकतम क्लीयरेंस</b> = सबसे बड़ा छेद − सबसे छोटा शाफ़्ट = 50.03 − 49.95 = <b>0.08 mm</b>।<br>न्यूनतम क्लीयरेंस = सबसे छोटा छेद − सबसे बड़ा शाफ़्ट = 50.00 − 49.98 = 0.02 mm – यही <b>अलाउंस</b> है।<br><b>गलत विकल्प कैसे बने:</b> (b) 0.02 mm न्यूनतम क्लीयरेंस है; (c) 0.05 mm केवल शाफ़्ट का निम्न विचलन; (d) 0.03 mm छेद की सहनशीलता है।<br>दोनों क्लीयरेंस धनात्मक हैं, अतः यह <b>क्लीयरेंस फ़िट</b> है।"}},
+
+/* 3 */ {ans:3, lv:"p", num:1, tag:{en:"Numerical – allowance",hi:"न्यूमेरिकल – अलाउंस"},
+en:{q:"A bush has a bore of 30.00 to 30.04 mm, and the mating pin is 29.95 to 29.99 mm. The allowance of this pair is:",
+o:["0.09 mm","0.04 mm","0.05 mm","0.01 mm"],
+e:"<b>Allowance</b> = the <b>intentional minimum difference</b> between the mating parts at their <b>maximum-material</b> condition = smallest hole − largest shaft (notes Sec 11; Rly JE'12).<br>= 30.00 − 29.99 = <b>0.01 mm</b>.<br><b>Distractor check:</b> (a) 0.09 mm = 30.04 − 29.95 – the maximum clearance; (b) 0.04 mm – the tolerance of either part; (c) 0.05 mm = 30.00 − 29.95 – smallest hole minus smallest pin.<br><b>Remember:</b> tolerance belongs to one part; allowance belongs to the pair."},
+hi:{q:"एक बुश का बोर 30.00 से 30.04 mm है, और मिलने वाली पिन 29.95 से 29.99 mm है। इस जोड़ी का अलाउंस है:",
+o:["0.09 mm","0.04 mm","0.05 mm","0.01 mm"],
+e:"<b>अलाउंस</b> = मिलने वाले पुर्ज़ों के बीच उनकी <b>अधिकतम-पदार्थ</b> अवस्था पर <b>जानबूझकर रखा न्यूनतम अंतर</b> = सबसे छोटा छेद − सबसे बड़ा शाफ़्ट (नोट्स Sec 11; Rly JE'12)।<br>= 30.00 − 29.99 = <b>0.01 mm</b>।<br><b>गलत विकल्प कैसे बने:</b> (a) 0.09 mm = 30.04 − 29.95 – अधिकतम क्लीयरेंस; (b) 0.04 mm – किसी एक पुर्ज़े की सहनशीलता; (c) 0.05 mm = 30.00 − 29.95 – सबसे छोटा छेद घटा सबसे छोटी पिन।<br><b>याद रखें:</b> सहनशीलता एक पुर्ज़े की; अलाउंस जोड़ी का।"}},
+
+/* 4 */ {ans:1, lv:"e", tag:{en:"Hole-basis system",hi:"होल-बेसिस प्रणाली"},
+en:{q:"In the hole-basis system of fits, the fundamental deviation of every hole is denoted by the letter:",
+o:["h","H","js","K"],
+e:"In the <b>hole-basis system</b>, the <b>hole</b> is kept constant with its <b>lower deviation zero</b> – fundamental deviation <b>H</b> – and the different fits are obtained by changing the shaft (notes Sec 11; Rly JE'12: basic hole → lower deviation zero).<br>It is preferred because holes are made with fixed-size tools – drills, reamers – and checked with fixed plug gauges, while shafts are easy to turn or grind to any size.<br><b>Why not the others:</b> (a) small <b>h</b> is the <b>basic shaft</b> (upper deviation zero) of the shaft-basis system; (c) js is a symmetric shaft zone; (d) K is a transition-type hole zone.<br><b>Capital letters = holes · small letters = shafts.</b>"},
+hi:{q:"फ़िट की होल-बेसिस प्रणाली में हर छेद का मूल विचलन किस अक्षर से दर्शाया जाता है?",
+o:["h","H","js","K"],
+e:"<b>होल-बेसिस प्रणाली</b> में <b>छेद</b> स्थिर रखा जाता है, उसका <b>निम्न विचलन शून्य</b> – मूल विचलन <b>H</b> – और विभिन्न फ़िट शाफ़्ट बदलकर मिलते हैं (नोट्स Sec 11; Rly JE'12: बेसिक होल → निम्न विचलन शून्य)।<br>यह इसलिए पसंद है कि छेद निश्चित आकार के टूल – ड्रिल, रीमर – से बनते और निश्चित प्लग गेज से जाँचे जाते हैं, जबकि शाफ़्ट किसी भी आकार पर टर्न या ग्राइंड करना आसान है।<br><b>अन्य क्यों नहीं:</b> (a) छोटा <b>h</b> शाफ़्ट-बेसिस प्रणाली का <b>बेसिक शाफ़्ट</b> (ऊपरी विचलन शून्य); (c) js सममित शाफ़्ट क्षेत्र; (d) K ट्रांज़िशन-प्रकार छेद क्षेत्र।<br><b>बड़े अक्षर = छेद · छोटे अक्षर = शाफ़्ट।</b>"}},
+
+/* 5 */ {ans:3, lv:"p", tag:{en:"Interference fit · example",hi:"इंटरफ़ेरेंस फ़िट · उदाहरण"},
+en:{q:"Which of these assemblies is a typical example of an interference fit?",
+o:["a shaft running in a plain bearing","a spigot in its locating recess","a sliding gear on a splined shaft","a bronze bush pressed into a housing"],
+e:"An <b>interference fit</b> – the shaft is always larger than the hole – is assembled by <b>pressing</b> or by heating the outer part, and the parts then stay locked without keys. A <b>bush pressed into a housing</b>, a gear or wheel shrunk on an axle, and a bearing race pressed on a shaft are typical (notes Sec 11).<br><b>Why not the others:</b> (a) a running shaft needs a <b>clearance fit</b>; (b) a spigot that must locate accurately yet be removable is a <b>transition fit</b>; (c) a sliding gear needs clearance to slide.<br><b>Hole-basis examples:</b> H7/g6 running · H7/k6 transition · H7/p6 press."},
+hi:{q:"इनमें से कौन-सी असेंबली इंटरफ़ेरेंस फ़िट का सामान्य उदाहरण है?",
+o:["सादे बेयरिंग में घूमता शाफ़्ट","अपने लोकेटिंग रिसेस में स्पिगॉट","स्प्लाइन शाफ़्ट पर खिसकता गियर","हाउसिंग में दबाकर लगाई ब्रॉन्ज़ बुश"],
+e:"<b>इंटरफ़ेरेंस फ़िट</b> – शाफ़्ट सदा छेद से बड़ा – <b>दबाकर</b> या बाहरी पुर्ज़ा गर्म करके जोड़ा जाता है, फिर पुर्ज़े बिना की के जकड़े रहते हैं। <b>हाउसिंग में दबाई बुश</b>, धुरी पर श्रिंक किया गियर या पहिया, और शाफ़्ट पर दबाई बेयरिंग रेस सामान्य उदाहरण हैं (नोट्स Sec 11)।<br><b>अन्य क्यों नहीं:</b> (a) घूमते शाफ़्ट को <b>क्लीयरेंस फ़िट</b> चाहिए; (b) सही स्थिति देने वाला पर हटाने योग्य स्पिगॉट <b>ट्रांज़िशन फ़िट</b> है; (c) खिसकते गियर को खिसकने हेतु क्लीयरेंस चाहिए।<br><b>होल-बेसिस उदाहरण:</b> H7/g6 रनिंग · H7/k6 ट्रांज़िशन · H7/p6 प्रेस।"}},
+
+/* 6 */ {ans:2, lv:"p", tag:{en:"Transition fit",hi:"ट्रांज़िशन फ़िट"},
+en:{q:"In a transition fit, a pair of mating parts picked at random may have:",
+o:["only clearance in every single case","only interference in every case","a small clearance or a small interference","neither clearance nor interference ever"],
+e:"In a <b>transition fit</b>, the tolerance zones of hole and shaft <b>overlap</b>. Depending on the actual sizes, a random pair may give a <b>small clearance or a small interference</b> (notes Sec 11). It is used where accurate location is needed but the parts must still be assembled and dismantled – spigots, gear on a keyed shaft, coupling flanges (H7/k6, H7/n6).<br><b>Why not the others:</b> (a) is a clearance fit; (b) is an interference fit; (d) a zero fit can occur in one pair, but not 'never either'.<br><b>Remember:</b> transition = between clearance and interference."},
+hi:{q:"ट्रांज़िशन फ़िट में यादृच्छिक रूप से चुनी मिलने वाली जोड़ी में हो सकता है:",
+o:["हर स्थिति में केवल क्लीयरेंस","हर स्थिति में केवल इंटरफ़ेरेंस","छोटा क्लीयरेंस या छोटा इंटरफ़ेरेंस","कभी न क्लीयरेंस न इंटरफ़ेरेंस"],
+e:"<b>ट्रांज़िशन फ़िट</b> में छेद व शाफ़्ट के सहनशीलता क्षेत्र <b>ओवरलैप</b> करते हैं। वास्तविक आकारों पर निर्भर करते हुए यादृच्छिक जोड़ी <b>छोटा क्लीयरेंस या छोटा इंटरफ़ेरेंस</b> दे सकती है (नोट्स Sec 11)। यह वहाँ प्रयुक्त होता है जहाँ शुद्ध स्थिति चाहिए पर पुर्ज़े जोड़े व खोले भी जाएँ – स्पिगॉट, की वाले शाफ़्ट पर गियर, कपलिंग फ़्लैंज (H7/k6, H7/n6)।<br><b>अन्य क्यों नहीं:</b> (a) क्लीयरेंस फ़िट है; (b) इंटरफ़ेरेंस फ़िट है; (d) किसी एक जोड़ी में शून्य फ़िट हो सकता है, पर 'कभी नहीं' नहीं।<br><b>याद रखें:</b> ट्रांज़िशन = क्लीयरेंस व इंटरफ़ेरेंस के बीच।"}},
+
+/* 7 */ {ans:0, lv:"h", num:1, tag:{en:"Numerical – IT grade",hi:"न्यूमेरिकल – IT ग्रेड"},
+en:{q:"For a certain diameter step, the standard tolerance unit i works out to 1.5 µm. The IT7 tolerance for this size is:",
+o:["24 µm","10.5 µm","37.5 µm","16 µm"],
+e:"Standard tolerance multipliers (notes Sec 11): IT5 = 7i, IT6 = 10i, <b>IT7 = 16i</b>, IT8 = 25i, IT9 = 40i, IT10 = 64i, IT11 = 100i.<br>IT7 = 16 × 1.5 = <b>24 µm</b>.<br>The tolerance unit itself is <b>i = 0.45 ∛D + 0.001 D</b> µm, with D the geometric mean of the diameter step in mm.<br><b>Distractor check:</b> (b) 10.5 µm = 7i – the IT5 multiplier; (c) 37.5 µm = 25i – IT8; (d) 16 µm – the multiplier alone, not multiplied by i.<br><b>Grades:</b> IT01 to IT16 (18 grades) – the larger the number, the larger the tolerance."},
+hi:{q:"किसी व्यास चरण हेतु मानक सहनशीलता इकाई i = 1.5 µm आती है। इस आकार हेतु IT7 सहनशीलता है:",
+o:["24 µm","10.5 µm","37.5 µm","16 µm"],
+e:"मानक सहनशीलता गुणक (नोट्स Sec 11): IT5 = 7i, IT6 = 10i, <b>IT7 = 16i</b>, IT8 = 25i, IT9 = 40i, IT10 = 64i, IT11 = 100i।<br>IT7 = 16 × 1.5 = <b>24 µm</b>।<br>सहनशीलता इकाई स्वयं <b>i = 0.45 ∛D + 0.001 D</b> µm है, D = व्यास चरण का ज्यामितीय माध्य mm में।<br><b>गलत विकल्प कैसे बने:</b> (b) 10.5 µm = 7i – IT5 गुणक; (c) 37.5 µm = 25i – IT8; (d) 16 µm – केवल गुणक, i से गुणा नहीं।<br><b>ग्रेड:</b> IT01 से IT16 (18 ग्रेड) – संख्या जितनी बड़ी, सहनशीलता उतनी अधिक।"}},
+
+/* 8 */ {ans:1, lv:"p", tag:{en:"Reading H7",hi:"H7 का अर्थ"},
+en:{q:"In the hole designation 40 H7, the symbol H7 tells us that:",
+o:["the shaft has zero upper deviation and grade 7","hole lower deviation is zero and grade is IT7","the hole is 7 µm above 40 mm size","the hole has a surface hardness of grade 7"],
+e:"A size designation has three parts (notes Sec 11):<br>• <b>40</b> – basic size in mm;<br>• <b>H</b> – fundamental deviation (position of the zone); capital letter → <b>hole</b>, and <b>H = lower deviation zero</b>;<br>• <b>7</b> – tolerance grade <b>IT7</b> (size of the zone).<br>So the hole runs from 40.000 mm up to 40 mm + IT7.<br><b>Why not the others:</b> (a) describes a shaft h7 – small letter; (c) 7 is a grade number, not microns; (d) the letter has nothing to do with hardness.<br><b>A fit</b> is written hole/shaft, e.g. 40 H7/g6."},
+hi:{q:"छेद पदनाम 40 H7 में चिह्न H7 बताता है कि:",
+o:["शाफ़्ट का ऊपरी विचलन शून्य व ग्रेड 7 है","छेद का निम्न विचलन शून्य व ग्रेड IT7","छेद 40 mm से ठीक 7 µm ऊपर है","छेद की सतह कठोरता ग्रेड 7 है"],
+e:"आकार पदनाम के तीन भाग (नोट्स Sec 11):<br>• <b>40</b> – मूल आकार mm में;<br>• <b>H</b> – मूल विचलन (क्षेत्र की स्थिति); बड़ा अक्षर → <b>छेद</b>, और <b>H = निम्न विचलन शून्य</b>;<br>• <b>7</b> – सहनशीलता ग्रेड <b>IT7</b> (क्षेत्र का आकार)।<br>अतः छेद 40.000 mm से 40 mm + IT7 तक है।<br><b>अन्य क्यों नहीं:</b> (a) शाफ़्ट h7 – छोटा अक्षर – का वर्णन; (c) 7 ग्रेड संख्या है, माइक्रॉन नहीं; (d) अक्षर का कठोरता से संबंध नहीं।<br><b>फ़िट</b> छेद/शाफ़्ट लिखा जाता है, जैसे 40 H7/g6।"}},
+
+/* 9 */ {ans:2, lv:"h", tag:{en:"Maximum-material limit",hi:"अधिकतम-पदार्थ सीमा"},
+en:{q:"The maximum-material limit of a hole and of a shaft are respectively their:",
+o:["upper limit and lower limit","upper limit in both cases","lower limit and upper limit","lower limit in both cases"],
+e:"<b>Maximum-material condition (MMC)</b> = the limit at which the part contains the <b>most material</b> (notes Sec 11):<br>• hole – the <b>smallest hole</b> → its <b>lower limit</b>;<br>• shaft – the <b>largest shaft</b> → its <b>upper limit</b>.<br>The least-material condition is the opposite: largest hole, smallest shaft.<br><b>Gauging link:</b> the <b>GO gauge</b> checks the <b>maximum-material limit</b>; the <b>NO-GO gauge</b> checks the <b>least-material limit</b>. So the GO plug is made to the lowest hole size, and the GO ring/snap to the largest shaft size.<br><b>Why not the others:</b> (a) is the least-material pair; (b) and (d) treat hole and shaft alike, which they are not."},
+hi:{q:"छेद व शाफ़्ट की अधिकतम-पदार्थ सीमा क्रमशः उनकी है:",
+o:["ऊपरी सीमा व निम्न सीमा","दोनों में ऊपरी सीमा","निम्न सीमा व ऊपरी सीमा","दोनों में निम्न सीमा"],
+e:"<b>अधिकतम-पदार्थ अवस्था (MMC)</b> = वह सीमा जिस पर पुर्ज़े में <b>सबसे अधिक पदार्थ</b> हो (नोट्स Sec 11):<br>• छेद – <b>सबसे छोटा छेद</b> → उसकी <b>निम्न सीमा</b>;<br>• शाफ़्ट – <b>सबसे बड़ा शाफ़्ट</b> → उसकी <b>ऊपरी सीमा</b>।<br>न्यूनतम-पदार्थ अवस्था उल्टी: सबसे बड़ा छेद, सबसे छोटा शाफ़्ट।<br><b>गेजिंग संबंध:</b> <b>GO गेज</b> <b>अधिकतम-पदार्थ सीमा</b> जाँचता है; <b>NO-GO गेज</b> <b>न्यूनतम-पदार्थ सीमा</b>। अतः GO प्लग सबसे छोटे छेद आकार पर, और GO रिंग/स्नैप सबसे बड़े शाफ़्ट आकार पर बनता है।<br><b>अन्य क्यों नहीं:</b> (a) न्यूनतम-पदार्थ जोड़ी है; (b) व (d) छेद व शाफ़्ट को समान मानते हैं, जो वे नहीं हैं।"}},
+
+/* 10 */ {ans:3, lv:"h", num:1, tag:{en:"Numerical – plating allowance",hi:"न्यूमेरिकल – प्लेटिंग अलाउंस"},
+en:{q:"A shaft must measure 20.000 mm after being chrome-plated with a uniform coating 0.010 mm thick. The diameter to which it should be ground before plating is:",
+o:["20.010 mm","19.990 mm","20.020 mm","19.980 mm"],
+e:"A plating of thickness t on a shaft adds <b>t on each side</b>, so the diameter grows by <b>2t</b> (notes Sec 11 – plating allowance).<br>Increase in diameter = 2 × 0.010 = 0.020 mm.<br>Diameter before plating = 20.000 − 0.020 = <b>19.980 mm</b>.<br><b>Distractor check:</b> (a) 20.010 – thickness added instead of subtracted; (b) 19.990 – only one side of the coating counted; (c) 20.020 – twice the thickness added instead of subtracted.<br><b>For a hole:</b> plating makes the hole smaller, so it is machined <b>larger</b> by 2t."},
+hi:{q:"एक शाफ़्ट 0.010 mm मोटी समान क्रोम-प्लेटिंग के बाद 20.000 mm का होना चाहिए। प्लेटिंग से पहले इसे किस व्यास पर ग्राइंड करना चाहिए?",
+o:["20.010 mm","19.990 mm","20.020 mm","19.980 mm"],
+e:"शाफ़्ट पर मोटाई t की प्लेटिंग <b>हर ओर t</b> जोड़ती है, अतः व्यास <b>2t</b> बढ़ता है (नोट्स Sec 11 – प्लेटिंग अलाउंस)।<br>व्यास में वृद्धि = 2 × 0.010 = 0.020 mm।<br>प्लेटिंग से पहले व्यास = 20.000 − 0.020 = <b>19.980 mm</b>।<br><b>गलत विकल्प कैसे बने:</b> (a) 20.010 – मोटाई घटाने की जगह जोड़ी; (b) 19.990 – कोटिंग की केवल एक ओर गिनी; (c) 20.020 – दोगुनी मोटाई घटाने की जगह जोड़ी।<br><b>छेद हेतु:</b> प्लेटिंग छेद छोटा करती है, अतः उसे 2t <b>बड़ा</b> मशीन किया जाता है।"}},
+
+/* 11 */ {ans:1, lv:"e", tag:{en:"Bilateral tolerance",hi:"द्विपक्षीय सहनशीलता"},
+en:{q:"A dimension written as 25 ± 0.02 mm is an example of:",
+o:["unilateral tolerance","bilateral tolerance","zero tolerance","geometric tolerance"],
+e:"<b>Bilateral tolerance</b> – the dimension may vary on <b>both sides</b> of the basic size: 25 ± 0.02 allows 24.98 to 25.02 mm (notes Sec 11). It suits cases like centre distances where errors either way matter equally.<br><b>Unilateral tolerance</b> – variation on <b>one side only</b>, e.g. 25 +0.02/0 or 25 0/−0.02; this is the basis of the hole-basis and shaft-basis systems.<br><b>Why not the others:</b> (c) no real dimension has zero tolerance; (d) geometric tolerance controls form, orientation and position – flatness, roundness, parallelism – not a plain size.<br>Total tolerance here = 0.04 mm."},
+hi:{q:"25 ± 0.02 mm के रूप में लिखा आयाम किसका उदाहरण है?",
+o:["एकपक्षीय सहनशीलता","द्विपक्षीय सहनशीलता","शून्य सहनशीलता","ज्यामितीय सहनशीलता"],
+e:"<b>द्विपक्षीय सहनशीलता</b> – आयाम मूल आकार के <b>दोनों ओर</b> बदल सकता है: 25 ± 0.02 से 24.98 से 25.02 mm तक (नोट्स Sec 11)। यह केंद्र-दूरी जैसी स्थितियों हेतु है जहाँ दोनों ओर की त्रुटि समान महत्व की हो।<br><b>एकपक्षीय सहनशीलता</b> – केवल <b>एक ओर</b> बदलाव, जैसे 25 +0.02/0 या 25 0/−0.02; यही होल-बेसिस व शाफ़्ट-बेसिस प्रणालियों का आधार है।<br><b>अन्य क्यों नहीं:</b> (c) किसी वास्तविक आयाम की सहनशीलता शून्य नहीं; (d) ज्यामितीय सहनशीलता रूप, दिशा व स्थिति – समतलता, गोलाई, समानांतरता – नियंत्रित करती है, सादा आकार नहीं।<br>यहाँ कुल सहनशीलता = 0.04 mm।"}},
+
+/* 12 */ {ans:0, lv:"p", tag:{en:"Wear allowance on GO",hi:"GO पर घिसाव अलाउंस"},
+en:{q:"Wear allowance is provided on the GO side of a limit gauge and not on the NO-GO side because:",
+o:["the GO side enters every good part and wears more","the NO-GO side is always made of harder steel","the GO side is always the shorter member","the NO-GO side is replaced after every batch"],
+e:"The <b>GO</b> member must <b>pass into or over every acceptable part</b>, so it rubs on each one and wears steadily. The <b>NO-GO</b> member should not enter good parts at all, so it hardly wears. Extra metal – the <b>wear allowance</b>, about 5% of the work tolerance – is therefore added to the GO side only, in the direction that prolongs its life (notes Sec 11 and 13; set 1 numerical: 0.0005 mm for a 0.01 mm tolerance).<br><b>Why not the others:</b> (b) both members are of the same hardened gauge steel; (c) on a plug gauge the NO-GO is the shorter member; (d) gauges are not replaced batch by batch.<br><b>Taylor's principle:</b> GO checks many features at the maximum-material limit; NO-GO checks one feature at the least-material limit."},
+hi:{q:"लिमिट गेज की GO ओर घिसाव अलाउंस दिया जाता है, NO-GO ओर नहीं, क्योंकि:",
+o:["GO ओर हर सही पुर्ज़े में जाकर घिसती है","NO-GO ओर सदा कठोर स्टील की बनती है","GO ओर सदा छोटा सदस्य होती है","NO-GO ओर हर बैच के बाद बदली जाती है"],
+e:"<b>GO</b> सदस्य को <b>हर स्वीकार्य पुर्ज़े में या उस पर से गुज़रना</b> होता है, अतः यह हर एक पर रगड़कर लगातार घिसता है। <b>NO-GO</b> सदस्य सही पुर्ज़ों में जाना ही नहीं चाहिए, अतः मुश्किल से घिसता है। इसलिए अतिरिक्त धातु – <b>घिसाव अलाउंस</b>, कार्य सहनशीलता का लगभग 5% – केवल GO ओर, उसकी आयु बढ़ाने वाली दिशा में जोड़ी जाती है (नोट्स Sec 11 व 13; सेट 1 न्यूमेरिकल: 0.01 mm सहनशीलता हेतु 0.0005 mm)।<br><b>अन्य क्यों नहीं:</b> (b) दोनों सदस्य एक ही कठोर गेज स्टील के; (c) प्लग गेज पर NO-GO छोटा सदस्य है; (d) गेज बैच-दर-बैच नहीं बदले जाते।<br><b>टेलर सिद्धांत:</b> GO अधिकतम-पदार्थ सीमा पर कई लक्षण जाँचता है; NO-GO न्यूनतम-पदार्थ सीमा पर एक लक्षण।"}},
+
+/* 13 */ {ans:3, lv:"h", tag:{en:"Taylor's principle · assertion–reason",hi:"टेलर सिद्धांत · कथन–कारण"},
+en:{q:"Assertion (A): According to Taylor's principle the GO gauge checks the least-material limit of the part.<br>Reason (R): The NO-GO gauge is meant to check only one feature of the part at a time.",
+o:["Both A and R are true and R explains A","Both are true but R does not explain A","A is true but R is false","A is false but R is true"],
+e:"<b>A is false:</b> by <b>Taylor's principle</b> the <b>GO</b> gauge checks the <b>maximum-material limit</b> – smallest hole, largest shaft – and should check as many features as possible together, e.g. a full-form plug of full length (notes Sec 11 and 13).<br><b>R is true:</b> the <b>NO-GO</b> gauge checks the <b>least-material limit</b>, and only <b>one feature at a time</b> – so a NO-GO plug is short, and a NO-GO for a shaft may be a pair of pins or a snap.<br><b>So the answer is (d)</b>.<br><b>Exam tip:</b> GO → maximum material, many features · NO-GO → least material, one feature."},
+hi:{q:"कथन (A): टेलर सिद्धांत के अनुसार GO गेज पुर्ज़े की न्यूनतम-पदार्थ सीमा जाँचता है।<br>कारण (R): NO-GO गेज एक समय में पुर्ज़े का केवल एक लक्षण जाँचने हेतु होता है।",
+o:["A व R दोनों सत्य और R से A की व्याख्या होती है","दोनों सत्य पर R से A की व्याख्या नहीं होती","A सत्य है पर R असत्य है","A असत्य है पर R सत्य है"],
+e:"<b>A असत्य:</b> <b>टेलर सिद्धांत</b> के अनुसार <b>GO</b> गेज <b>अधिकतम-पदार्थ सीमा</b> – सबसे छोटा छेद, सबसे बड़ा शाफ़्ट – जाँचता है और जितने हो सकें उतने लक्षण साथ जाँचे, जैसे पूर्ण लंबाई का पूर्ण-रूप प्लग (नोट्स Sec 11 व 13)।<br><b>R सत्य:</b> <b>NO-GO</b> गेज <b>न्यूनतम-पदार्थ सीमा</b>, और <b>एक समय में एक लक्षण</b> जाँचता है – अतः NO-GO प्लग छोटा होता है, और शाफ़्ट हेतु NO-GO पिनों का जोड़ा या स्नैप हो सकता है।<br><b>अतः उत्तर (d)</b>।<br><b>परीक्षा सुझाव:</b> GO → अधिकतम पदार्थ, कई लक्षण · NO-GO → न्यूनतम पदार्थ, एक लक्षण।"}},
+
+/* 14 */ {ans:2, lv:"p", num:1, tag:{en:"Numerical – tolerance",hi:"न्यूमेरिकल – सहनशीलता"},
+en:{q:"A shaft is specified with an upper limit of 25.000 mm and a lower limit of 24.979 mm. Its tolerance is:",
+o:["0.979 mm","0.210 mm","0.021 mm","0.002 mm"],
+e:"<b>Tolerance</b> = upper limit − lower limit (notes Sec 11).<br>= 25.000 − 24.979 = <b>0.021 mm</b> (21 µm).<br>Since the upper limit equals the basic size 25 mm (upper deviation zero), this is an <b>h</b> shaft – here 25 h7, as IT7 for this size is 21 µm.<br><b>Distractor check:</b> (a) 0.979 – only the decimal part of the lower limit; (b) 0.210 – decimal point slipped one place; (d) 0.002 – decimal point slipped the other way."},
+hi:{q:"एक शाफ़्ट की ऊपरी सीमा 25.000 mm व निम्न सीमा 24.979 mm निर्दिष्ट है। इसकी सहनशीलता है:",
+o:["0.979 mm","0.210 mm","0.021 mm","0.002 mm"],
+e:"<b>सहनशीलता</b> = ऊपरी सीमा − निम्न सीमा (नोट्स Sec 11)।<br>= 25.000 − 24.979 = <b>0.021 mm</b> (21 µm)।<br>ऊपरी सीमा मूल आकार 25 mm के बराबर है (ऊपरी विचलन शून्य), अतः यह <b>h</b> शाफ़्ट है – यहाँ 25 h7, क्योंकि इस आकार हेतु IT7 = 21 µm।<br><b>गलत विकल्प कैसे बने:</b> (a) 0.979 – केवल निम्न सीमा का दशमलव भाग; (b) 0.210 – दशमलव एक स्थान खिसका; (d) 0.002 – दशमलव दूसरी ओर खिसका।"}},
+
+/* 15 */ {ans:0, lv:"h", tag:{en:"Limits & gauges · statements",hi:"सीमाएँ व गेज · कथन"},
+en:{q:"Consider these statements:<br>I. In the shaft-basis system the upper deviation of the shaft is zero.<br>II. A snap gauge is used mainly to check the size of holes.<br>III. Wear allowance is normally given on the NO-GO side of a gauge.<br>Which of these are correct?",
+o:["I only","I and II only","II and III only","I and III only"],
+e:"<b>I – correct:</b> in the <b>shaft-basis</b> system the shaft is the basic member <b>h</b>, with <b>upper deviation zero</b>; fits are varied by changing the hole (notes Sec 11).<br><b>II – wrong:</b> a <b>snap (gap) gauge</b> checks <b>external</b> dimensions – shafts and thicknesses. Holes are checked with <b>plug gauges</b>.<br><b>III – wrong:</b> wear allowance goes on the <b>GO</b> side, which wears; the NO-GO side seldom touches good work.<br><b>So the answer is 'I only'</b>.<br><b>Exam tip:</b> sometimes only one statement is true – read each one on its own."},
+hi:{q:"निम्न कथनों पर विचार करें:<br>I. शाफ़्ट-बेसिस प्रणाली में शाफ़्ट का ऊपरी विचलन शून्य होता है।<br>II. स्नैप गेज मुख्यतः छेदों का आकार जाँचने हेतु प्रयुक्त होता है।<br>III. घिसाव अलाउंस सामान्यतः गेज की NO-GO ओर दिया जाता है।<br>इनमें से कौन-से सही हैं?",
+o:["केवल I","केवल I और II","केवल II और III","केवल I और III"],
+e:"<b>I – सही:</b> <b>शाफ़्ट-बेसिस</b> प्रणाली में शाफ़्ट मूल सदस्य <b>h</b> है, <b>ऊपरी विचलन शून्य</b>; छेद बदलकर फ़िट बदले जाते हैं (नोट्स Sec 11)।<br><b>II – गलत:</b> <b>स्नैप (गैप) गेज</b> <b>बाहरी</b> आयाम – शाफ़्ट व मोटाई – जाँचता है। छेद <b>प्लग गेज</b> से जाँचे जाते हैं।<br><b>III – गलत:</b> घिसाव अलाउंस <b>GO</b> ओर दिया जाता है, जो घिसती है; NO-GO ओर सही पुर्ज़े को शायद ही छूती है।<br><b>अतः उत्तर 'केवल I'</b>।<br><b>परीक्षा सुझाव:</b> कभी-कभी केवल एक कथन सही होता है – हर कथन अलग से पढ़ें।"}},
+
+/* 16 */ {ans:3, lv:"p", tag:{en:"Revision – Talysurf",hi:"पुनरावृत्ति – टैलीसर्फ़"},
+en:{q:"The Taylor-Hobson Talysurf is an instrument for measuring:",
+o:["the pitch diameter of threads","the flatness of surface plates","the hardness of ground surfaces","the roughness of a surface"],
+e:"The <b>Talysurf</b> is an <b>electronic stylus instrument</b> for <b>surface roughness</b> – a diamond stylus drives a carrier-modulating pick-up, and the signal is amplified to give Ra directly (notes Sec 5; KRCL'17).<br><b>Why not the others:</b> (a) pitch diameter – three-wire method; (b) flatness of surface plates – autocollimator or level grid; (c) hardness – Rockwell or Vickers tester.<br><b>Family:</b> Tomlinson (mechanical-optical) and Talysurf (electronic) – both stylus methods."},
+hi:{q:"टेलर-हॉब्सन टैलीसर्फ़ किसे मापने का उपकरण है?",
+o:["थ्रेड का पिच व्यास","सरफ़ेस प्लेट की समतलता","ग्राइंड सतह की कठोरता","सतह का खुरदरापन"],
+e:"<b>टैलीसर्फ़</b> <b>सतह खुरदरेपन</b> हेतु <b>इलेक्ट्रॉनिक स्टाइलस उपकरण</b> है – हीरे का स्टाइलस कैरियर-मॉड्यूलेटिंग पिक-अप चलाता है, और सिग्नल आवर्धित होकर सीधे Ra देता है (नोट्स Sec 5; KRCL'17)।<br><b>अन्य क्यों नहीं:</b> (a) पिच व्यास – तीन-तार विधि; (b) सरफ़ेस प्लेट की समतलता – ऑटोकोलिमेटर या लेवल ग्रिड; (c) कठोरता – रॉकवेल या विकर्स परीक्षक।<br><b>परिवार:</b> टॉमलिंसन (यांत्रिक-प्रकाशिक) व टैलीसर्फ़ (इलेक्ट्रॉनिक) – दोनों स्टाइलस विधियाँ।"}},
+
+/* 17 */ {ans:2, lv:"p", tag:{en:"Optical instruments · match",hi:"प्रकाशिक उपकरण · मिलान"},
+en:{q:"Match each instrument (List-I) with its main use (List-II):<br>P. Collimator<br>Q. Autocollimator<br>R. Optical flat<br>S. NPL gauge interferometer<br>1. absolute length of slip gauges<br>2. flatness of small lapped surfaces<br>3. very small angles and straightness<br>4. a beam of parallel light rays",
+o:["P-3 Q-4 R-2 S-1","P-4 Q-3 R-1 S-2","P-4 Q-3 R-2 S-1","P-4 Q-2 R-3 S-1"],
+e:"Revision of optical metrology (notes Sec 6 and 7):<br><b>P – 4: Collimator</b> – source at the focal point → a <b>beam of parallel rays</b> (Metro'19).<br><b>Q – 3: Autocollimator</b> – reads <b>very small angles</b> from the reflected beam; used for straightness and flatness of beds.<br><b>R – 2: Optical flat</b> – interference fringes → <b>flatness of small lapped surfaces</b> such as slip gauges.<br><b>S – 1: NPL gauge interferometer</b> – <b>absolute length</b> of slip gauges by exact fractions.<br><b>Traps:</b> (a) swaps collimator and autocollimator; (b) swaps the optical flat and the gauge interferometer; (d) swaps the autocollimator and the optical flat."},
+hi:{q:"प्रत्येक उपकरण (सूची-I) का उसके मुख्य उपयोग (सूची-II) से मिलान करें:<br>P. कोलिमेटर<br>Q. ऑटोकोलिमेटर<br>R. ऑप्टिकल फ़्लैट<br>S. NPL गेज इंटरफ़ेरोमीटर<br>1. स्लिप गेज की निरपेक्ष लंबाई<br>2. छोटी लैप सतहों की समतलता<br>3. बहुत छोटे कोण व सीधापन<br>4. समानांतर प्रकाश किरणों का पुंज",
+o:["P-3 Q-4 R-2 S-1","P-4 Q-3 R-1 S-2","P-4 Q-3 R-2 S-1","P-4 Q-2 R-3 S-1"],
+e:"प्रकाशिक मेट्रोलॉजी पुनरावृत्ति (नोट्स Sec 6 व 7):<br><b>P – 4: कोलिमेटर</b> – फ़ोकस बिंदु पर स्रोत → <b>समानांतर किरणों का पुंज</b> (Metro'19)।<br><b>Q – 3: ऑटोकोलिमेटर</b> – परावर्तित पुंज से <b>बहुत छोटे कोण</b> पढ़ता है; बेड के सीधेपन व समतलता हेतु।<br><b>R – 2: ऑप्टिकल फ़्लैट</b> – व्यतिकरण फ्रिंजें → स्लिप गेज जैसी <b>छोटी लैप सतहों की समतलता</b>।<br><b>S – 1: NPL गेज इंटरफ़ेरोमीटर</b> – सटीक भिन्नों से स्लिप गेज की <b>निरपेक्ष लंबाई</b>।<br><b>चालें:</b> (a) कोलिमेटर व ऑटोकोलिमेटर उलटे; (b) ऑप्टिकल फ़्लैट व गेज इंटरफ़ेरोमीटर उलटे; (d) ऑटोकोलिमेटर व ऑप्टिकल फ़्लैट उलटे।"}},
+
+/* 18 */ {ans:1, lv:"h", num:1, tag:{en:"Revision numerical – sine bar",hi:"पुनरावृत्ति न्यूमेरिकल – साइन बार"},
+en:{q:"A 100 mm sine bar is to be set at an angle of 14.48° whose sine is 0.25. The height of the slip-gauge stack needed is:",
+o:["14.48 mm","25.00 mm","96.82 mm","4.00 mm"],
+e:"For a sine bar of centre distance L set at angle θ: <b>sin θ = h / L</b>, so <b>h = L sin θ</b> (notes Sec 3).<br>h = 100 × 0.25 = <b>25.00 mm</b>.<br><b>Distractor check:</b> (a) 14.48 mm – the angle in degrees taken as millimetres; (c) 96.82 mm = 100 × cos 14.48° – cosine used; (d) 4.00 mm = 1 / 0.25 – the sine inverted.<br><b>Limit:</b> sine bars become inaccurate above about 45°, because a small error in h then gives a large error in θ."},
+hi:{q:"100 mm साइन बार को 14.48° पर सेट करना है, जिसका sine 0.25 है। आवश्यक स्लिप-गेज ढेर की ऊँचाई है:",
+o:["14.48 mm","25.00 mm","96.82 mm","4.00 mm"],
+e:"केंद्र-दूरी L वाले साइन बार को θ पर सेट करने हेतु: <b>sin θ = h / L</b>, अतः <b>h = L sin θ</b> (नोट्स Sec 3)।<br>h = 100 × 0.25 = <b>25.00 mm</b>।<br><b>गलत विकल्प कैसे बने:</b> (a) 14.48 mm – डिग्री में कोण को मिलीमीटर मान लिया; (c) 96.82 mm = 100 × cos 14.48° – कोसाइन लिया; (d) 4.00 mm = 1 / 0.25 – sine उलटा।<br><b>सीमा:</b> लगभग 45° से ऊपर साइन बार अशुद्ध हो जाता है, क्योंकि तब h की छोटी त्रुटि θ में बड़ी त्रुटि देती है।"}},
+
+/* 19 */ {ans:2, lv:"p", num:1, tag:{en:"Revision numerical – fringes",hi:"पुनरावृत्ति न्यूमेरिकल – फ्रिंज"},
+en:{q:"Under light of wavelength 0.6 µm, an optical flat on a gauge face shows 3 fringes. The height difference across the face is:",
+o:["1.8 µm","0.6 µm","0.9 µm","0.3 µm"],
+e:"Each fringe = <b>λ/2</b> change in air gap, so height difference = n × λ/2 (notes Sec 6).<br>= 3 × 0.6 / 2 = <b>0.9 µm</b>.<br><b>Distractor check:</b> (a) 1.8 µm = n × λ – the half missed; (b) 0.6 µm – the wavelength itself; (d) 0.3 µm – one fringe only.<br><b>Linked:</b> monochromatic light – sodium or helium – gives sharp, countable fringes."},
+hi:{q:"0.6 µm तरंगदैर्ध्य के प्रकाश में गेज सतह पर रखा ऑप्टिकल फ़्लैट 3 फ्रिंज दिखाता है। सतह पर ऊँचाई का अंतर है:",
+o:["1.8 µm","0.6 µm","0.9 µm","0.3 µm"],
+e:"हर फ्रिंज = वायु गैप में <b>λ/2</b> बदलाव, अतः ऊँचाई अंतर = n × λ/2 (नोट्स Sec 6)।<br>= 3 × 0.6 / 2 = <b>0.9 µm</b>।<br><b>गलत विकल्प कैसे बने:</b> (a) 1.8 µm = n × λ – आधा छूटा; (b) 0.6 µm – स्वयं तरंगदैर्ध्य; (d) 0.3 µm – केवल एक फ्रिंज।<br><b>संबंधित:</b> एकवर्णी प्रकाश – सोडियम या हीलियम – तीखी, गिनने योग्य फ्रिंजें देता है।"}},
+
+/* 20 */ {ans:0, lv:"p", tag:{en:"Shaft-basis system",hi:"शाफ़्ट-बेसिस प्रणाली"},
+en:{q:"In the shaft-basis system, the basic shaft is the one whose:",
+o:["upper deviation is zero","lower deviation is zero","both deviations are equal","tolerance is zero"],
+e:"In the <b>shaft-basis system</b> the <b>shaft</b> is kept constant as the basic member – designated <b>h</b> – with its <b>upper deviation zero</b>, i.e. its maximum size equals the basic size. Different fits are obtained by changing the hole (notes Sec 11).<br>It is used where one shaft of uniform size carries several parts with different fits – e.g. drawn bright bar, line shafts, textile machinery.<br><b>Why not the others:</b> (b) lower deviation zero is the <b>basic hole H</b>; (c) equal deviations describe a symmetric (js) zone; (d) no part has zero tolerance.<br><b>Pair:</b> H – lower deviation zero · h – upper deviation zero."},
+hi:{q:"शाफ़्ट-बेसिस प्रणाली में बेसिक शाफ़्ट वह है जिसका:",
+o:["ऊपरी विचलन शून्य हो","निम्न विचलन शून्य हो","दोनों विचलन बराबर हों","सहनशीलता शून्य हो"],
+e:"<b>शाफ़्ट-बेसिस प्रणाली</b> में <b>शाफ़्ट</b> मूल सदस्य के रूप में स्थिर रखा जाता है – पदनाम <b>h</b> – जिसका <b>ऊपरी विचलन शून्य</b>, अर्थात अधिकतम आकार = मूल आकार। विभिन्न फ़िट छेद बदलकर मिलते हैं (नोट्स Sec 11)।<br>यह वहाँ प्रयुक्त होता है जहाँ एक समान आकार का शाफ़्ट अलग-अलग फ़िट वाले कई पुर्ज़े ले जाता है – जैसे ड्रॉन ब्राइट बार, लाइन शाफ़्ट, कपड़ा मशीनें।<br><b>अन्य क्यों नहीं:</b> (b) निम्न विचलन शून्य <b>बेसिक होल H</b> है; (c) बराबर विचलन सममित (js) क्षेत्र; (d) किसी पुर्ज़े की सहनशीलता शून्य नहीं।<br><b>जोड़ी:</b> H – निम्न विचलन शून्य · h – ऊपरी विचलन शून्य।"}},
+
+/* 21 */ {ans:3, lv:"h", tag:{en:"Revision – mismatched pair",hi:"पुनरावृत्ति – बेमेल जोड़ी"},
+en:{q:"Which of the following pairs of comparator and its working principle is NOT correctly matched?",
+o:["Sigma comparator – mechanical","Solex gauge – pneumatic","Mikrokator – twisted strip","LVDT – optical lever"],
+e:"Correct pairs (notes Sec 4):<br>• <b>Sigma comparator</b> – mechanical: knife-edge, moving block and forked arm;<br>• <b>Solex gauge</b> – pneumatic back-pressure type;<br>• <b>Mikrokator (Johansson)</b> – mechanical with a <b>twisted thin strip</b>;<br>• <b>LVDT</b> – <b>electrical</b>, mutual inductance between a primary and two secondary coils.<br>So <b>'LVDT – optical lever'</b> is wrong; the optical lever belongs to optical comparators such as the Zeiss ultra-optimeter.<br><b>Exam tip:</b> in 'not correctly matched' questions, check every pair – only one is wrong."},
+hi:{q:"कंपेरेटर व उसके कार्य-सिद्धांत की निम्न में से कौन-सी जोड़ी सही सुमेलित नहीं है?",
+o:["सिग्मा कंपेरेटर – यांत्रिक","सोलेक्स गेज – न्यूमैटिक","मिक्रोकेटर – मुड़ी पट्टी","LVDT – प्रकाशिक लीवर"],
+e:"सही जोड़ियाँ (नोट्स Sec 4):<br>• <b>सिग्मा कंपेरेटर</b> – यांत्रिक: नाइफ़-एज, मूविंग ब्लॉक व फ़ोर्क्ड भुजा;<br>• <b>सोलेक्स गेज</b> – न्यूमैटिक बैक-प्रेशर प्रकार;<br>• <b>मिक्रोकेटर (जोहानसन)</b> – <b>मुड़ी पतली पट्टी</b> वाला यांत्रिक;<br>• <b>LVDT</b> – <b>विद्युत</b>, एक प्राथमिक व दो द्वितीयक कुंडलियों के बीच अन्योन्य प्रेरण।<br>अतः <b>'LVDT – प्रकाशिक लीवर'</b> गलत है; प्रकाशिक लीवर ज़ाइस अल्ट्रा-ऑप्टिमीटर जैसे प्रकाशिक कंपेरेटर का है।<br><b>परीक्षा सुझाव:</b> 'सही सुमेलित नहीं' प्रश्नों में हर जोड़ी जाँचें – केवल एक गलत होती है।"}},
+
+/* 22 */ {ans:3, lv:"p", tag:{en:"Revision – thread pitch",hi:"पुनरावृत्ति – थ्रेड पिच"},
+en:{q:"The pitch of a small fine screw thread can be measured conveniently on a:",
+o:["sine bar and slip gauges","precision spirit level","Taylor-Hobson Talysurf","toolmaker's microscope"],
+e:"On a <b>toolmaker's microscope</b>, the cross-wire is set on a point of one thread flank, the stage micrometer is read, the stage is moved until the cross-wire sits on the same point of the next thread, and the reading is taken again – the difference is the <b>pitch</b>. Flank angle is read with the protractor eyepiece (notes Sec 8 and 10).<br>For production work a <b>pitch-measuring machine</b> is also used.<br><b>Why not the others:</b> (a) a sine bar measures angles and tapers; (b) a spirit level checks level and small tilts; (c) Talysurf measures roughness."},
+hi:{q:"छोटे महीन स्क्रू थ्रेड की पिच सुविधा से किस पर मापी जा सकती है?",
+o:["साइन बार व स्लिप गेज","परिशुद्ध स्पिरिट लेवल","टेलर-हॉब्सन टैलीसर्फ़","टूलमेकर माइक्रोस्कोप"],
+e:"<b>टूलमेकर माइक्रोस्कोप</b> पर क्रॉस-वायर एक थ्रेड फ़्लैंक के बिंदु पर सेट कर स्टेज माइक्रोमीटर पढ़ा जाता है, फिर स्टेज खिसकाकर क्रॉस-वायर अगले थ्रेड के उसी बिंदु पर लाया जाता है और फिर पढ़ा जाता है – अंतर <b>पिच</b> है। फ़्लैंक कोण प्रोट्रैक्टर आइपीस से पढ़ा जाता है (नोट्स Sec 8 व 10)।<br>उत्पादन कार्य हेतु <b>पिच-मापन मशीन</b> भी प्रयुक्त होती है।<br><b>अन्य क्यों नहीं:</b> (a) साइन बार कोण व टेपर मापता है; (b) स्पिरिट लेवल समतलता व छोटे झुकाव; (c) टैलीसर्फ़ खुरदरापन मापता है।"}},
+
+/* 23 */ {ans:1, lv:"p", tag:{en:"Revision – lathe bed · scenario",hi:"पुनरावृत्ति – लेथ बेड · परिस्थिति"},
+en:{q:"A maintenance engineer must check a 4 m lathe bed for straightness to a few seconds of arc. The most suitable instrument is:",
+o:["a steel rule and feeler gauge","an autocollimator with a reflector","a large profile projector","a set of large optical flats"],
+e:"An <b>autocollimator</b> with a reflector moved along the bed in equal steps reads tiny tilts – down to fractions of a second – and the readings are summed to give the <b>straightness profile</b> of long machine beds and guideways (notes Sec 7; GPSC'21).<br><b>Why not the others:</b> (a) a rule and feelers cannot reach arc-second accuracy; (c) a profile projector handles small parts on its stage; (d) optical flats are 25–300 mm across and need lapped faces.<br><b>Also possible:</b> a laser interferometer for very long travels."},
+hi:{q:"एक रखरखाव इंजीनियर को 4 m लेथ बेड का सीधापन कुछ चाप-सेकंड तक जाँचना है। सबसे उपयुक्त उपकरण है:",
+o:["स्टील रूल व फ़ीलर गेज","परावर्तक सहित ऑटोकोलिमेटर","प्रोफ़ाइल प्रोजेक्टर","ऑप्टिकल फ़्लैट का सेट"],
+e:"बेड पर समान चरणों में खिसकाए परावर्तक सहित <b>ऑटोकोलिमेटर</b> सूक्ष्म झुकाव – सेकंड के अंश तक – पढ़ता है, और रीडिंग जोड़कर लंबे मशीन बेड व गाइडवे की <b>सीधापन प्रोफ़ाइल</b> मिलती है (नोट्स Sec 7; GPSC'21)।<br><b>अन्य क्यों नहीं:</b> (a) रूल व फ़ीलर चाप-सेकंड शुद्धता नहीं दे सकते; (c) प्रोफ़ाइल प्रोजेक्टर स्टेज पर छोटे पुर्ज़ों हेतु; (d) ऑप्टिकल फ़्लैट 25–300 mm के होते हैं और लैप सतह चाहते हैं।<br><b>यह भी संभव:</b> बहुत लंबी यात्रा हेतु लेज़र इंटरफ़ेरोमीटर।"}},
+
+/* 24 */ {ans:1, lv:"e", tag:{en:"Interchangeability",hi:"विनिमेयता"},
+en:{q:"Mass production with a system of limits and fits mainly aims at:",
+o:["making every part to its exact basic size","interchangeability of mating parts","avoiding any inspection of parts","using only one machine for all parts"],
+e:"<b>Interchangeability</b> = any part picked at random from a lot will assemble with any mating part and work correctly, without selection or hand fitting. A <b>system of limits and fits</b> makes this possible by allowing each part to vary within a planned tolerance (notes Sec 11).<br><b>Why not the others:</b> (a) exact basic size is impossible and uneconomic – that is why tolerances exist; (c) parts are still inspected, usually with GO / NO-GO gauges; (d) parts come from many machines and even many factories.<br><b>Selective assembly</b> – grading parts into groups and pairing them – is used only when the required fit is tighter than economical tolerances allow."},
+hi:{q:"सीमाओं व फ़िट की प्रणाली सहित बड़े पैमाने के उत्पादन का मुख्य उद्देश्य है:",
+o:["हर पुर्ज़ा ठीक मूल आकार पर बनाना","मिलने वाले पुर्ज़ों की विनिमेयता","पुर्ज़ों का कोई निरीक्षण न करना","सभी पुर्ज़ों हेतु एक ही मशीन"],
+e:"<b>विनिमेयता</b> = ढेर से यादृच्छिक रूप से उठाया कोई भी पुर्ज़ा किसी भी मिलने वाले पुर्ज़े के साथ बिना चयन या हाथ से फ़िटिंग के जुड़कर सही काम करे। <b>सीमाओं व फ़िट की प्रणाली</b> हर पुर्ज़े को नियोजित सहनशीलता में बदलने देकर इसे संभव बनाती है (नोट्स Sec 11)।<br><b>अन्य क्यों नहीं:</b> (a) ठीक मूल आकार असंभव व अलाभकारी है – इसीलिए सहनशीलता होती है; (c) पुर्ज़ों का निरीक्षण फिर भी होता है, प्रायः GO / NO-GO गेज से; (d) पुर्ज़े कई मशीनों और कई कारखानों से भी आते हैं।<br><b>चयनात्मक असेंबली</b> – पुर्ज़ों को समूहों में बाँटकर जोड़ना – तभी जब आवश्यक फ़िट किफ़ायती सहनशीलता से अधिक कसा हो।"}},
+
+/* 25 */ {ans:0, lv:"e", tag:{en:"Hole basis – why preferred",hi:"होल बेसिस – क्यों पसंद"},
+en:{q:"The hole-basis system is preferred in most workshops because:",
+o:["holes are made with fixed-size tools","shafts cannot be ground accurately","holes never need any tolerance","it needs no limit gauges at all"],
+e:"Holes are produced by <b>fixed-size tools</b> – drills, reamers, broaches – and checked by fixed-size plug gauges. Keeping the hole constant (H) means only <b>one set of tools and gauges</b> per size, while the shaft – easily turned or ground to any size – is varied for different fits (notes Sec 11).<br><b>Why not the others:</b> (b) shafts are in fact easy to grind accurately; (c) holes always carry a tolerance; (d) limit gauges are still used for both parts."},
+hi:{q:"अधिकांश कार्यशालाओं में होल-बेसिस प्रणाली इसलिए पसंद की जाती है क्योंकि:",
+o:["छेद निश्चित आकार के टूल से बनते हैं","शाफ़्ट शुद्धता से ग्राइंड नहीं हो सकते","छेदों को कभी सहनशीलता नहीं चाहिए","इसमें लिमिट गेज की ज़रूरत ही नहीं"],
+e:"छेद <b>निश्चित आकार के टूल</b> – ड्रिल, रीमर, ब्रोच – से बनते और निश्चित आकार के प्लग गेज से जाँचे जाते हैं। छेद (H) स्थिर रखने से हर आकार हेतु <b>टूल व गेज का एक ही सेट</b> चाहिए, जबकि शाफ़्ट – किसी भी आकार पर आसानी से टर्न या ग्राइंड – विभिन्न फ़िट हेतु बदला जाता है (नोट्स Sec 11)।<br><b>अन्य क्यों नहीं:</b> (b) शाफ़्ट वास्तव में शुद्धता से ग्राइंड करना आसान है; (c) छेदों की सदा सहनशीलता होती है; (d) दोनों पुर्ज़ों हेतु लिमिट गेज फिर भी प्रयुक्त होते हैं।"}}
+];
+
+const LIMIT = 20*60;
+let lang = "en";
+let mode = "test";
+let picked = new Array(Q.length).fill(null);
+let showAll = false;
+let submitted = false;
+let autoSub = false;
+let left = LIMIT;
+let tick = null;
+const L = ["a","b","c","d"];
+const $ = id => document.getElementById(id);
+
+function fmt(t){ const m=Math.floor(t/60), s=t%60; return String(m).padStart(2,"0")+":"+String(s).padStart(2,"0"); }
+
+function startTimer(){
+  stopTimer();
+  if(mode!=="test" || submitted) return;
+  tick = setInterval(()=>{
+    left--;
+    if(left<=0){ left=0; autoSub=true; doSubmit(); return; }
+    paintTimer();
+  },1000);
+}
+function stopTimer(){ if(tick){clearInterval(tick); tick=null;} }
+function paintTimer(){
+  const t=$("timer"), u=UI[lang];
+  if(mode!=="test"){ t.classList.add("hidden"); return; }
+  t.classList.remove("hidden");
+  t.textContent = submitted ? u.taken+": "+fmt(LIMIT-left) : u.time+": "+fmt(left);
+  t.classList.toggle("low", !submitted && left<=120);
+}
+
+function isRevealed(i){ return mode==="practice" ? (picked[i]!==null || showAll) : submitted; }
+
+function render(){
+  const u = UI[lang];
+  document.documentElement.lang = lang;
+  $("title").textContent = u.title;
+  $("subtitle").textContent = u.sub;
+  $("rules").textContent = mode==="test" ? u.rules : u.rulesP;
+  $("foot").textContent = u.foot;
+  $("mTest").textContent = u.test; $("mPrac").textContent = u.prac;
+  $("mTest").setAttribute("aria-pressed", mode==="test");
+  $("mPrac").setAttribute("aria-pressed", mode==="practice");
+  $("bSubmit").textContent = u.submit;
+  $("bSubmit").classList.toggle("hidden", !(mode==="test" && !submitted));
+  $("bShow").textContent = showAll ? u.hide : u.show;
+  $("bShow").classList.toggle("hidden", mode!=="practice");
+  $("bReset").textContent = u.reset;
+  $("bEn").setAttribute("aria-pressed", lang==="en");
+  $("bHi").setAttribute("aria-pressed", lang==="hi");
+
+  let html = "";
+  Q.forEach((q,i)=>{
+    if(q.num && i>0 && !Q[i-1].num) html += `<div class="sec">${u.num}</div>`;
+    const d = q[lang], p = picked[i], rev = isRevealed(i);
+    const lvClass = q.lv==="t" ? "lv-t" : q.lv==="h" ? "lv-h" : "";
+    html += `<article class="q" id="q${i}">
+      <div class="qhead"><span class="qno">Q${i+1}.</span><span class="chip">${q.tag[lang]}</span><span class="chip ${lvClass}">${u.lv[q.lv]}</span></div>
+      <div class="qtext">${d.q}</div><div class="opts">`;
+    d.o.forEach((o,j)=>{
+      let cls = "opt";
+      if(rev && j===q.ans) cls += " right";
+      if(rev && p===j && p!==q.ans) cls += " wrong";
+      if(!rev && p===j) cls += " sel";
+      html += `<button class="${cls}" data-q="${i}" data-o="${j}" ${rev?"disabled":""} aria-pressed="${p===j}"><span class="l">(${L[j]})</span><span>${o}</span></button>`;
+    });
+    html += `</div>`;
+    if(rev){
+      let v = "";
+      if(p!==null) v = p===q.ans ? `<div>${u.right}</div>` : `<div class="verdict-bad">${u.yours}</div>`;
+      else if(mode==="test") v = `<div class="verdict-bad">${u.un}</div>`;
+      html += `<div class="ex">${v}<div class="ans">${u.ans}: (${L[q.ans]})</div>${d.e}</div>`;
+    }
+    html += `</article>`;
+  });
+  $("list").innerHTML = html;
+  stats(); paintTimer(); result();
+}
+
+function counts(){
+  let c=0,w=0,a=0;
+  picked.forEach((p,i)=>{ if(p!==null){a++; if(p===Q[i].ans)c++; else w++;} });
+  return {c,w,a,s:(c-w/3).toFixed(2)};
+}
+
+function stats(){
+  const u = UI[lang], k = counts();
+  const hide = mode==="test" && !submitted;
+  $("sAtt").textContent = `${u.att}: ${k.a}/${Q.length}`;
+  $("sC").textContent = `${u.c}: ${k.c}`;
+  $("sW").textContent = `${u.w}: ${k.w}`;
+  $("sS").textContent = `${u.s}: ${k.s}`;
+  ["sC","sW","sS"].forEach(id=>$(id).classList.toggle("hidden", hide));
+}
+
+function result(){
+  const box = $("result");
+  if(!(mode==="test" && submitted)){ box.innerHTML=""; return; }
+  const u = UI[lang], k = counts();
+  const acc = k.a ? Math.round(k.c*100/k.a) : 0;
+  box.innerHTML = `<section class="result" aria-live="polite">
+    <h2>${u.res}: ${k.s} / ${Q.length}</h2>
+    <div class="rgrid">
+      <div>${u.c}<b>${k.c}</b></div><div>${u.w}<b>${k.w}</b></div>
+      <div>${u.un}<b>${Q.length-k.a}</b></div><div>${u.acc}<b>${acc}%</b></div>
+      <div>${u.taken}<b>${fmt(LIMIT-left)}</b></div>
+    </div>
+    <p>${autoSub ? u.auto+" " : ""}${u.resNote}</p></section>`;
+}
+
+function doSubmit(){
+  submitted = true; stopTimer(); render();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function resetAll(){
+  picked = new Array(Q.length).fill(null);
+  showAll=false; submitted=false; autoSub=false; left=LIMIT;
+  render(); startTimer(); window.scrollTo({top:0});
+}
+
+$("list").addEventListener("click", e=>{
+  const b = e.target.closest(".opt");
+  if(!b || b.disabled) return;
+  const i = +b.dataset.q, j = +b.dataset.o;
+  if(mode==="test"){ picked[i] = picked[i]===j ? null : j; }
+  else { if(picked[i]!==null) return; picked[i] = j; }
+  render();
+  const btn = document.querySelector(`#q${i} .opt[data-o="${j}"]`) || document.querySelector(`#q${i} .opt`);
+  if(btn) btn.focus({preventScroll:true});
+});
+$("bEn").onclick = ()=>{ lang="en"; render(); };
+$("bHi").onclick = ()=>{ lang="hi"; render(); };
+function setMode(m){
+  if(m===mode) return;
+  const dirty = picked.some(p=>p!==null) || submitted;
+  if(dirty && !confirm(UI[lang].cMode)) return;
+  mode = m; resetAll();
+}
+$("mTest").onclick = ()=>setMode("test");
+$("mPrac").onclick = ()=>setMode("practice");
+$("bSubmit").onclick = ()=>{ if(confirm(UI[lang].cSub)) doSubmit(); };
+$("bShow").onclick = ()=>{ showAll=!showAll; render(); };
+$("bReset").onclick = resetAll;
+
+function paintStart(){
+  const u=UI[lang];
+  $("stTitle").textContent=u.title;
+  $("stSub").textContent=u.stSub;
+  $("stTest").innerHTML=u.stT+"<small>"+u.stTs+"</small>";
+  $("stPrac").innerHTML=u.stP+"<small>"+u.stPs+"</small>";
+  $("stEn").setAttribute("aria-pressed",lang==="en");
+  $("stHi").setAttribute("aria-pressed",lang==="hi");
+}
+function begin(m){ mode=m; $("start").classList.add("hidden"); resetAll(); }
+$("stTest").onclick=()=>begin("test");
+$("stPrac").onclick=()=>begin("practice");
+$("stEn").onclick=()=>{ lang="en"; render(); paintStart(); };
+$("stHi").onclick=()=>{ lang="hi"; render(); paintStart(); };
+$("bEn").addEventListener("click",paintStart);
+$("bHi").addEventListener("click",paintStart);
+render(); paintStart(); $("stTest").focus();
+</script>
+</body>
+</html>
