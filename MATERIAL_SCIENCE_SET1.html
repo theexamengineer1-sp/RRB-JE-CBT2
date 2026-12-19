@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Material Science Smart MCQ Set 1 – Mechanical Properties | THE EXAM ENGINEER</title>
+<style>
+:root{
+  --navy:#12306b; --navy-deep:#0c2350; --orange:#f07f1a;
+  --bg:#f3f6fb; --card:#ffffff; --text:#16213a; --muted:#5b6782;
+  --line:#d9e0ec; --opt:#f7f9fd; --opt-hover:#eaf0fa;
+  --ok:#17803d; --ok-bg:#e6f6ec; --bad:#c0272d; --bad-bg:#fdecec;
+  --ex-bg:#fff7ee; --ex-line:#f3c58f; --chip:#e9eef8;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --navy:#2b4f9a; --navy-deep:#16264a; --orange:#ff9a3d;
+    --bg:#0f1524; --card:#18213a; --text:#e8edf8; --muted:#a3aec6;
+    --line:#2c3857; --opt:#1e2944; --opt-hover:#26345a;
+    --ok:#4cd17e; --ok-bg:#163a26; --bad:#ff6b70; --bad-bg:#3d1a1e;
+    --ex-bg:#2a2216; --ex-line:#6b4b22; --chip:#25304d;
+    color-scheme: dark;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:"Segoe UI","Noto Sans","Nirmala UI","Mangal",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  line-height:1.6;font-size:16px}
+header{background:var(--navy-deep);color:#fff;padding:22px 16px 18px}
+.wrap{max-width:860px;margin:0 auto}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand a{color:var(--orange);font-weight:700;text-decoration:none}
+.brand a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.channel{font-weight:800;letter-spacing:.5px}
+h1{margin:14px 0 4px;font-size:clamp(1.4rem,4.5vw,2rem);line-height:1.2}
+.sub{margin:0;color:#c9d5ee;font-size:.95rem}
+.rules{margin-top:10px;font-size:.88rem;color:#c9d5ee}
+.bar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:3px solid var(--orange);
+  box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 16px}
+.seg{display:inline-flex;border:2px solid var(--navy);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:transparent;color:var(--text);padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.stats{display:flex;gap:12px;flex-wrap:wrap;font-size:.9rem;font-weight:600}
+.stats .c{color:var(--ok)} .stats .w{color:var(--bad)} .stats .s{color:var(--orange)}
+.tools button{border:1px solid var(--line);background:var(--opt);color:var(--text);border-radius:8px;
+  padding:6px 10px;font:inherit;font-size:.85rem;cursor:pointer}
+.tools button:hover{background:var(--opt-hover)}
+button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+main{padding:18px 16px 40px}
+.q{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--navy);
+  border-radius:10px;padding:16px 16px 14px;margin:0 0 16px}
+.qhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.qno{font-weight:800;color:var(--navy)}
+@media (prefers-color-scheme: dark){.qno{color:#8fb0f5}}
+.chip{background:var(--chip);color:var(--muted);font-size:.75rem;font-weight:700;padding:2px 9px;border-radius:999px}
+.chip.lv-t{background:var(--bad-bg);color:var(--bad)}
+.chip.lv-h{background:var(--ex-bg);color:var(--orange)}
+.qtext{font-weight:600;margin:4px 0 12px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;border:1.5px solid var(--line);
+  background:var(--opt);color:var(--text);border-radius:8px;padding:9px 12px;font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){background:var(--opt-hover)}
+.opt:disabled{cursor:default}
+.opt .l{font-weight:800;min-width:1.8em;color:var(--muted)}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.opt.right .l{color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt.wrong .l{color:var(--bad)}
+.opt.sel{border-color:var(--navy);background:var(--opt-hover);box-shadow:inset 0 0 0 1px var(--navy)}
+.opt.sel .l{color:var(--navy)}
+@media (prefers-color-scheme: dark){.opt.sel .l{color:#8fb0f5}.opt.sel{border-color:#8fb0f5;box-shadow:inset 0 0 0 1px #8fb0f5}}
+.timer{font-variant-numeric:tabular-nums;font-weight:800}
+.timer.low{color:var(--bad)}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+.tools button.primary{background:var(--orange);border-color:var(--orange);color:#fff;font-weight:700}
+.tools button.primary:hover{filter:brightness(1.05);background:var(--orange)}
+.hidden{display:none !important}
+.result{background:var(--card);border:2px solid var(--orange);border-radius:12px;padding:16px;margin-bottom:18px}
+.result h2{margin:0 0 10px;font-size:1.2rem;color:var(--orange)}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.rgrid div{background:var(--opt);border-radius:8px;padding:8px 10px}
+.rgrid b{display:block;font-size:1.3rem}
+.result p{margin:10px 0 0;color:var(--muted);font-size:.9rem}
+.start{position:fixed;inset:0;z-index:20;background:rgba(8,18,40,.78);display:flex;align-items:center;justify-content:center;padding:16px}
+.start .card{background:var(--card);color:var(--text);border-top:6px solid var(--orange);border-radius:14px;max-width:440px;width:100%;padding:22px 20px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.start h2{margin:0 0 6px;font-size:1.3rem;color:var(--navy)}
+@media (prefers-color-scheme: dark){.start h2{color:#8fb0f5}}
+.start p{margin:0 0 16px;color:var(--muted);font-size:.92rem}
+.start .big{display:block;width:100%;margin:10px 0;padding:14px;border-radius:10px;font:inherit;font-size:1.05rem;font-weight:800;cursor:pointer;border:2px solid var(--navy);background:var(--opt);color:var(--text)}
+.start .big.primary{background:var(--orange);border-color:var(--orange);color:#fff}
+.start .big small{display:block;font-weight:500;font-size:.82rem;opacity:.9;margin-top:2px}
+.start .seg{margin-top:10px}
+.ex{margin-top:12px;background:var(--ex-bg);border:1px solid var(--ex-line);border-radius:8px;padding:12px 14px;font-size:.95rem}
+.ex .ans{font-weight:800;color:var(--ok);margin-bottom:4px}
+.ex .verdict-bad{color:var(--bad)}
+.sec{margin:24px 0 12px;font-weight:800;color:var(--orange);font-size:1.05rem;border-bottom:2px solid var(--line);padding-bottom:4px}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:10px 16px 30px}
+footer a{color:var(--orange)}
+@media (prefers-reduced-motion: no-preference){.ex{animation:show .25s ease-out}
+  @keyframes show{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<div class="start" id="start" role="dialog" aria-modal="true" aria-labelledby="stTitle">
+  <div class="card">
+    <h2 id="stTitle"></h2>
+    <p id="stSub"></p>
+    <button class="big primary" id="stTest"></button>
+    <button class="big" id="stPrac"></button>
+    <div class="seg" role="group" aria-label="Language">
+      <button id="stEn" aria-pressed="true">English</button>
+      <button id="stHi" aria-pressed="false">हिंदी</button>
+    </div>
+  </div>
+</div>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <span class="channel">THE EXAM ENGINEER</span>
+      <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a>
+    </div>
+    <h1 id="title"></h1>
+    <p class="sub" id="subtitle"></p>
+    <p class="rules" id="rules"></p>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="seg" role="group" aria-label="Language">
+      <button id="bEn" aria-pressed="true">English</button>
+      <button id="bHi" aria-pressed="false">हिंदी</button>
+    </div>
+    <div class="seg" role="group" aria-label="Mode">
+      <button id="mTest" aria-pressed="true"></button>
+      <button id="mPrac" aria-pressed="false"></button>
+    </div>
+    <div class="stats" aria-live="polite">
+      <span class="timer" id="timer"></span>
+      <span id="sAtt"></span><span class="c" id="sC"></span><span class="w" id="sW"></span><span class="s" id="sS"></span>
+    </div>
+    <div class="tools">
+      <button id="bSubmit" class="primary"></button>
+      <button id="bShow"></button>
+      <button id="bReset"></button>
+    </div>
+  </div>
+</div>
+
+<main><div class="wrap"><div id="result"></div><div id="list"></div></div></main>
+
+<footer>
+  <div id="foot"></div>
+  <div>© 2026 THE EXAM ENGINEER · <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a> · theexamengineer1@gmail.com</div>
+  <div>SSC JE AIR 14 · RRB JE 2025 (DMS)</div>
+</footer>
+
+<script>
+const UI = {
+  en:{title:"Material Science Smart MCQ – Set 1",
+      sub:"Mechanical Properties – Exact Exam Wording & Scenarios · RRB JE CBT-2 (Mechanical & Allied) · RRB JE PYQ based",
+      rules:"25 questions · 20 minutes (RRB CBT-2 pace: 150 Qs in 120 min) · +1 correct, −1/3 wrong",
+      stT:"Start Test",stTs:"20 minutes · timer · submit · full result",stP:"Practice Mode",stPs:"no timer · answer and explanation instantly",stSub:"Choose how you want to attempt this set",
+      rulesP:"Practice mode · no timer · tap an option to see the answer with full explanation instantly",
+      test:"Test",prac:"Practice",submit:"Submit test",time:"Time left",
+      cSub:"Submit the test now? You cannot change answers after submitting.",
+      cMode:"Switching mode will reset your current attempt. Continue?",
+      res:"Your result",un:"Not attempted",taken:"Time taken",acc:"Accuracy",auto:"Time over – test submitted automatically.",
+      resNote:"Answers and full explanations are now shown below each question. Read the explanation of every wrong and unattempted question.",
+      att:"Attempted",c:"Correct",w:"Wrong",s:"Score",show:"Show all answers",hide:"Hide unattempted answers",reset:"Reset",
+      ans:"Correct answer",yours:"Your answer is wrong.",right:"Your answer is correct.",num:"Simple numericals",
+      lv:{e:"Easy",p:"PYQ level",h:"Higher",t:"Tough"},
+      foot:"Original work, free for personal study. Share as it is with the channel link – no re-branding."},
+  hi:{title:"मटीरियल साइंस स्मार्ट MCQ – सेट 1",
+      sub:"यांत्रिक गुण – सटीक परीक्षा शब्दावली एवं परिस्थितियाँ · RRB JE CBT-2 (मैकेनिकल एवं संबद्ध) · RRB JE PYQ आधारित",
+      rules:"25 प्रश्न · 20 मिनट (RRB CBT-2 गति: 120 मिनट में 150 प्रश्न) · सही +1, गलत −1/3",
+      stT:"टेस्ट शुरू करें",stTs:"20 मिनट · टाइमर · सबमिट · पूरा परिणाम",stP:"प्रैक्टिस मोड",stPs:"कोई टाइमर नहीं · उत्तर व व्याख्या तुरंत",stSub:"यह सेट कैसे हल करना है, चुनें",
+      rulesP:"प्रैक्टिस मोड · कोई टाइमर नहीं · विकल्प पर टैप करें, उत्तर और पूरी व्याख्या तुरंत दिखेगी",
+      test:"टेस्ट",prac:"प्रैक्टिस",submit:"टेस्ट सबमिट करें",time:"शेष समय",
+      cSub:"क्या अभी टेस्ट सबमिट करें? सबमिट के बाद उत्तर नहीं बदल सकेंगे।",
+      cMode:"मोड बदलने पर आपका वर्तमान प्रयास रीसेट हो जाएगा। जारी रखें?",
+      res:"आपका परिणाम",un:"बिना प्रयास",taken:"लिया गया समय",acc:"सटीकता",auto:"समय समाप्त – टेस्ट स्वतः सबमिट हो गया।",
+      resNote:"अब हर प्रश्न के नीचे उत्तर और पूरी व्याख्या दिख रही है। हर गलत और बिना प्रयास वाले प्रश्न की व्याख्या ज़रूर पढ़ें।",
+      att:"प्रयास",c:"सही",w:"गलत",s:"स्कोर",show:"सभी उत्तर दिखाएँ",hide:"बिना प्रयास वाले उत्तर छिपाएँ",reset:"रीसेट",
+      ans:"सही उत्तर",yours:"आपका उत्तर गलत है।",right:"आपका उत्तर सही है।",num:"सरल न्यूमेरिकल",
+      lv:{e:"आसान",p:"PYQ स्तर",h:"उच्च",t:"कठिन"},
+      foot:"मौलिक कार्य, व्यक्तिगत अध्ययन हेतु निःशुल्क। चैनल लिंक सहित जैसा है वैसा ही शेयर करें – री-ब्रांडिंग नहीं।"}
+};
+
+const Q = [
+/* 1 */ {ans:2, lv:"e", tag:{en:"Ductility",hi:"तन्यता"},
+en:{q:"The property that allows a metal to be drawn into thin wires under a tensile force is called:",
+o:["malleability","hardness","ductility","resilience"],
+e:"<b>Ductility</b> = ability to undergo <b>large permanent deformation in tension</b> – so the metal can be <b>drawn into wires</b> (notes Sec 2; Metro'17; KPSC'16). Gold, silver, copper and aluminium are highly ductile; ductility falls as carbon % rises.<br><b>Why not the others:</b> (a) <b>malleability</b> is deformation under <b>compression</b> – rolling or hammering into sheets; (b) hardness is resistance to indentation and scratching; (d) resilience is energy stored within the elastic limit.<br><b>HOOK:</b> Ductility → Drawing (tension) · Malleability → sheets (compression)."},
+hi:{q:"वह गुण जिससे धातु को तनन बल द्वारा पतले तारों में खींचा जा सके, कहलाता है:",
+o:["आघातवर्ध्यता","कठोरता","तन्यता","प्रत्यास्थ ऊर्जा क्षमता"],
+e:"<b>तन्यता (डक्टिलिटी)</b> = <b>तनन में बड़ा स्थायी विरूपण</b> सहने की क्षमता – जिससे धातु <b>तारों में खींची</b> जा सके (नोट्स Sec 2; Metro'17; KPSC'16)। सोना, चाँदी, तांबा व एल्युमिनियम अत्यधिक तन्य हैं; कार्बन % बढ़ने पर तन्यता घटती है।<br><b>अन्य क्यों नहीं:</b> (a) <b>आघातवर्ध्यता (मैलिएबिलिटी)</b> <b>संपीडन</b> में विरूपण है – रोलिंग या हथौड़े से चादर बनाना; (b) कठोरता = इंडेंटेशन व खरोंच का प्रतिरोध; (d) रेज़िलिएंस = प्रत्यास्थ सीमा तक संचित ऊर्जा।<br><b>याद रखें:</b> तन्यता → तार (तनन) · आघातवर्ध्यता → चादर (संपीडन)।"}},
+
+/* 2 */ {ans:0, lv:"p", tag:{en:"Malleability · scenario",hi:"आघातवर्ध्यता · परिस्थिति"},
+en:{q:"Gold can be hammered into leaf only a fraction of a micron thick. The property mainly responsible is:",
+o:["malleability","toughness","elasticity","creep resistance"],
+e:"<b>Malleability</b> = ability to be <b>flattened into thin sheets</b> by rolling or hammering – the metal is under <b>compressive stress</b> (notes Sec 2; RRB-CBT2 Jul'26: malleability → compressive stress). <b>Gold</b> and <b>lead</b> are the classic most malleable metals (Rly SSE'12; DMRC'17); malleability is checked by a <b>compression test</b> (RRB-CBT2 Jun'25).<br><b>Why not the others:</b> (b) toughness is energy absorbed up to fracture; (c) elasticity is recovery of shape on unloading – gold leaf is permanently deformed; (d) creep resistance matters at high temperature under constant load.<br><b>Trap:</b> wires → ductility · leaf or sheet → malleability."},
+hi:{q:"सोने को हथौड़े से माइक्रॉन के अंश जितनी पतली पत्ती में बदला जा सकता है। इसके लिए मुख्यतः उत्तरदायी गुण है:",
+o:["आघातवर्ध्यता","चीमड़पन","प्रत्यास्थता","क्रीप प्रतिरोध"],
+e:"<b>आघातवर्ध्यता (मैलिएबिलिटी)</b> = रोलिंग या हथौड़े से <b>पतली चादर</b> में फैलने की क्षमता – धातु पर <b>संपीडन प्रतिबल</b> होता है (नोट्स Sec 2; RRB-CBT2 Jul'26: आघातवर्ध्यता → संपीडन प्रतिबल)। <b>सोना</b> व <b>सीसा</b> सबसे आघातवर्ध्य धातुएँ हैं (Rly SSE'12; DMRC'17); इसे <b>संपीडन परीक्षण</b> से जाँचा जाता है (RRB-CBT2 Jun'25)।<br><b>अन्य क्यों नहीं:</b> (b) चीमड़पन = टूटने तक अवशोषित ऊर्जा; (c) प्रत्यास्थता = भार हटाने पर आकार लौटना – सोने की पत्ती स्थायी रूप से विरूपित है; (d) क्रीप प्रतिरोध उच्च ताप व स्थिर भार में महत्वपूर्ण है।<br><b>चाल:</b> तार → तन्यता · पत्ती या चादर → आघातवर्ध्यता।"}},
+
+/* 3 */ {ans:3, lv:"p", tag:{en:"Toughness",hi:"चीमड़पन"},
+en:{q:"On the stress–strain diagram of a ductile metal, toughness is represented by the area under the curve:",
+o:["up to the proportional limit","up to the elastic limit","between yield point and ultimate stress","from zero up to the point of fracture"],
+e:"<b>Toughness</b> = energy absorbed by a material <b>up to fracture</b> = <b>total area under the stress–strain curve</b> from zero to the fracture point (notes Sec 2; RRB-CBT2 Apr'25-I; GPSC'18). Parts subjected to shock and impact need high toughness (RRB-CBT2'19).<br><b>Why not the others:</b> (a) and (b) – the area up to the proportional or elastic limit is <b>resilience</b> (modulus of resilience per unit volume); (c) covers only part of the plastic region – it leaves out the elastic area and the necking zone.<br><b>Confusion killer:</b> toughness = total area · resilience = elastic area."},
+hi:{q:"तन्य धातु के प्रतिबल–विकृति आरेख पर चीमड़पन किस भाग के नीचे के क्षेत्रफल से दर्शाया जाता है?",
+o:["आनुपातिक सीमा तक","प्रत्यास्थ सीमा तक","यील्ड बिंदु से परम प्रतिबल तक","शून्य से टूटने के बिंदु तक"],
+e:"<b>चीमड़पन (टफ़नेस)</b> = पदार्थ द्वारा <b>टूटने तक</b> अवशोषित ऊर्जा = शून्य से टूटने के बिंदु तक <b>प्रतिबल–विकृति वक्र के नीचे का कुल क्षेत्रफल</b> (नोट्स Sec 2; RRB-CBT2 Apr'25-I; GPSC'18)। झटके व आघात भार वाले पुर्ज़ों को उच्च चीमड़पन चाहिए (RRB-CBT2'19)।<br><b>अन्य क्यों नहीं:</b> (a) व (b) – आनुपातिक या प्रत्यास्थ सीमा तक का क्षेत्रफल <b>रेज़िलिएंस</b> है (प्रति इकाई आयतन में मॉड्यूलस ऑफ़ रेज़िलिएंस); (c) प्लास्टिक क्षेत्र का केवल भाग है – प्रत्यास्थ क्षेत्र व नेकिंग भाग छूट जाते हैं।<br><b>भ्रम दूर करें:</b> चीमड़पन = कुल क्षेत्रफल · रेज़िलिएंस = प्रत्यास्थ क्षेत्रफल।"}},
+
+/* 4 */ {ans:1, lv:"p", tag:{en:"Resilience",hi:"रेज़िलिएंस"},
+en:{q:"The energy that a material can absorb and give back fully on unloading, without any permanent set, is its:",
+o:["toughness","resilience","impact strength","hardness"],
+e:"<b>Resilience</b> = energy absorbed <b>within the elastic limit</b> – it is recovered completely when the load is removed (notes Sec 2; RRB-CBT2'19: ability to absorb energy in the elastic region). The maximum value per unit volume is the <b>modulus of resilience = σ²/2E</b>, the area up to the elastic limit (RRB-CBT2 Jun'25). Springs are designed for high resilience.<br><b>Why not the others:</b> (a) toughness includes plastic energy up to fracture, which is not recovered; (c) impact strength is energy to break under a sudden blow; (d) hardness is resistance to indentation.<br><b>Link:</b> proof resilience ∝ σ², so tripling the elastic strength gives 9 times the resilience (RRB-CBT2 Apr'25-II)."},
+hi:{q:"वह ऊर्जा जिसे पदार्थ अवशोषित करके भार हटाने पर बिना किसी स्थायी विरूपण के पूरी लौटा दे, कहलाती है:",
+o:["चीमड़पन","रेज़िलिएंस","आघात सामर्थ्य","कठोरता"],
+e:"<b>रेज़िलिएंस</b> = <b>प्रत्यास्थ सीमा के भीतर</b> अवशोषित ऊर्जा – भार हटाने पर पूरी वापस मिलती है (नोट्स Sec 2; RRB-CBT2'19: प्रत्यास्थ क्षेत्र में ऊर्जा अवशोषण की क्षमता)। प्रति इकाई आयतन अधिकतम मान = <b>मॉड्यूलस ऑफ़ रेज़िलिएंस = σ²/2E</b>, प्रत्यास्थ सीमा तक का क्षेत्रफल (RRB-CBT2 Jun'25)। स्प्रिंग उच्च रेज़िलिएंस हेतु डिज़ाइन होती हैं।<br><b>अन्य क्यों नहीं:</b> (a) चीमड़पन में टूटने तक की प्लास्टिक ऊर्जा शामिल है, जो वापस नहीं मिलती; (c) आघात सामर्थ्य = अचानक प्रहार से तोड़ने की ऊर्जा; (d) कठोरता = इंडेंटेशन प्रतिरोध।<br><b>संबंध:</b> प्रूफ़ रेज़िलिएंस ∝ σ², अतः प्रत्यास्थ सामर्थ्य तीन गुना → रेज़िलिएंस 9 गुना (RRB-CBT2 Apr'25-II)।"}},
+
+/* 5 */ {ans:3, lv:"p", tag:{en:"Shock loading · scenario",hi:"आघात भार · परिस्थिति"},
+en:{q:"A railway wagon coupling receives sudden jerks every time the train starts or brakes. The property that must be high in its material is:",
+o:["stiffness","hardness","brittleness","toughness"],
+e:"Sudden jerks are <b>impact or shock loads</b>. The material must absorb this energy without cracking – that needs <b>high toughness and low brittleness</b> (notes Sec 2 TRAP; RRB-CBT2 Jul'26: high-impact component → low brittleness with high toughness; Rly SSE'12: resist fracture under high impact loads → toughness).<br><b>Why not the others:</b> (a) stiffness only limits elastic deflection; (b) hardness alone can make the part brittle – a very hard part may shatter; (c) brittleness is exactly what must be avoided.<br><b>Impact strength</b> is the measure of toughness – Charpy and Izod tests."},
+hi:{q:"रेलवे वैगन कपलिंग को ट्रेन चलने या ब्रेक लगने पर हर बार अचानक झटके लगते हैं। इसके पदार्थ में कौन-सा गुण उच्च होना चाहिए?",
+o:["दृढ़ता","कठोरता","भंगुरता","चीमड़पन"],
+e:"अचानक झटके <b>आघात या शॉक भार</b> हैं। पदार्थ को यह ऊर्जा बिना दरार के अवशोषित करनी चाहिए – इसके लिए <b>उच्च चीमड़पन व कम भंगुरता</b> चाहिए (नोट्स Sec 2 TRAP; RRB-CBT2 Jul'26: उच्च आघात पुर्ज़ा → कम भंगुरता व उच्च चीमड़पन; Rly SSE'12: उच्च आघात भार में टूटने का प्रतिरोध → चीमड़पन)।<br><b>अन्य क्यों नहीं:</b> (a) दृढ़ता केवल प्रत्यास्थ विक्षेप सीमित करती है; (b) केवल कठोरता पुर्ज़े को भंगुर बना सकती है – बहुत कठोर पुर्ज़ा चटक सकता है; (c) भंगुरता से ही बचना है।<br><b>आघात सामर्थ्य</b> चीमड़पन का माप है – शार्पी व आइज़ोड परीक्षण।"}},
+
+/* 6 */ {ans:0, lv:"h", tag:{en:"Brittleness · scenario",hi:"भंगुरता · परिस्थिति"},
+en:{q:"A steel ship hull that behaved well in warm seas cracked suddenly without much bending in very cold water. The main reason is that:",
+o:["cold makes the steel more brittle","low temperature raises steel ductility","cold water softens the hull plates","cold water lowers steel hardness"],
+e:"Many steels show a <b>ductile-to-brittle transition</b>: as temperature falls, ductility and toughness drop and <b>brittleness rises</b>, so a crack runs fast with little plastic deformation (notes Sec 2; RRB-CBT2 Apr'25-II: low temperature increases brittleness). The famous Liberty-ship fractures happened this way.<br><b>Why not the others:</b> (b) is the reverse – ductility falls at low temperature; (c) cold does not soften steel; (d) hardness does not fall in the cold – it tends to rise slightly.<br><b>Linked:</b> high strength with low ductility → brittle fracture (RRB-CBT2 Apr'25-II)."},
+hi:{q:"गर्म समुद्र में ठीक चलने वाला स्टील जहाज़ का ढाँचा बहुत ठंडे पानी में बिना अधिक मुड़े अचानक चटक गया। मुख्य कारण यह है कि:",
+o:["कम ताप स्टील की भंगुरता बढ़ाता है","कम ताप स्टील की तन्यता बढ़ाता है","ठंडा पानी ढाँचे की प्लेटें नरम करता है","ठंडा पानी स्टील की कठोरता घटाता है"],
+e:"कई स्टील में <b>तन्य-से-भंगुर संक्रमण</b> होता है: ताप घटने पर तन्यता व चीमड़पन गिरते हैं और <b>भंगुरता बढ़ती</b> है, अतः दरार कम प्लास्टिक विरूपण के साथ तेज़ी से फैलती है (नोट्स Sec 2; RRB-CBT2 Apr'25-II: कम ताप भंगुरता बढ़ाता है)। प्रसिद्ध लिबर्टी जहाज़ों की टूटन इसी कारण हुई थी।<br><b>अन्य क्यों नहीं:</b> (b) उल्टा है – कम ताप पर तन्यता घटती है; (c) ठंड स्टील को नरम नहीं करती; (d) ठंड में कठोरता नहीं गिरती – थोड़ी बढ़ती है।<br><b>संबंधित:</b> उच्च सामर्थ्य व कम तन्यता → भंगुर टूटन (RRB-CBT2 Apr'25-II)।"}},
+
+/* 7 */ {ans:2, lv:"p", tag:{en:"Creep · scenario",hi:"क्रीप · परिस्थिति"},
+en:{q:"Gas-turbine blades run red-hot under steady centrifugal load for thousands of hours. The property most important while selecting their material is:",
+o:["malleability","fatigue strength at room temperature","creep resistance","machinability"],
+e:"<b>Creep</b> = slow, time-dependent <b>plastic deformation under constant load at high temperature</b> – above about 0.4–0.5 of the melting point (notes Sec 2; RRB-CBT2 Apr'25-I). Turbine blades carry a steady centrifugal load while red-hot, so <b>creep resistance</b> decides the material (Rajasthan'16; UPPSC'16: gas-turbine blade → creep).<br><b>Why not the others:</b> (a) malleability is about forming sheets; (b) fatigue matters but the decisive condition here is high temperature with steady load; (d) machinability is a production property.<br><b>Creep rate rises</b> with both stress and temperature (RRB-CBT2 Apr'25-I)."},
+hi:{q:"गैस-टर्बाइन ब्लेड हज़ारों घंटे लाल-गर्म अवस्था में स्थिर अपकेंद्री भार पर चलते हैं। इनका पदार्थ चुनते समय सबसे महत्वपूर्ण गुण है:",
+o:["आघातवर्ध्यता","कक्ष ताप पर थकान सामर्थ्य","क्रीप प्रतिरोध","मशीनेबिलिटी"],
+e:"<b>क्रीप</b> = <b>उच्च ताप पर स्थिर भार</b> में धीमा, समय-निर्भर <b>प्लास्टिक विरूपण</b> – गलनांक के लगभग 0.4–0.5 से ऊपर (नोट्स Sec 2; RRB-CBT2 Apr'25-I)। टर्बाइन ब्लेड लाल-गर्म अवस्था में स्थिर अपकेंद्री भार उठाते हैं, अतः <b>क्रीप प्रतिरोध</b> पदार्थ तय करता है (Rajasthan'16; UPPSC'16: गैस-टर्बाइन ब्लेड → क्रीप)।<br><b>अन्य क्यों नहीं:</b> (a) आघातवर्ध्यता चादर बनाने से जुड़ी है; (b) थकान महत्वपूर्ण है पर यहाँ निर्णायक स्थिति उच्च ताप व स्थिर भार है; (d) मशीनेबिलिटी उत्पादन गुण है।<br><b>क्रीप दर</b> प्रतिबल व ताप दोनों के साथ बढ़ती है (RRB-CBT2 Apr'25-I)।"}},
+
+/* 8 */ {ans:1, lv:"p", tag:{en:"Fatigue · scenario",hi:"थकान · परिस्थिति"},
+en:{q:"A rotating axle broke after millions of revolutions although the maximum stress in it was always well below the ultimate tensile strength. This failure is called:",
+o:["creep failure","fatigue failure","brittle overload","buckling"],
+e:"<b>Fatigue</b> = failure under <b>repeated or cyclic stress</b>, at stress levels <b>below the UTS</b> and often below yield (notes Sec 2; RRB-CBT2 Jun'25: fatigue occurs due to cyclic loading). In a rotating axle every point goes from tension to compression once per revolution, so millions of cycles build up a crack. The fracture face shows <b>beach marks</b> and a sudden final zone.<br><b>Why not the others:</b> (a) creep needs high temperature and steady load; (c) overload means the stress reached the strength in one go; (d) buckling is a stability failure of slender members in compression.<br><b>Design value:</b> endurance limit (Rly SSE'09)."},
+hi:{q:"एक घूमता एक्सल लाखों चक्करों के बाद टूट गया, जबकि उसमें अधिकतम प्रतिबल सदा परम तनन सामर्थ्य से काफ़ी कम था। यह विफलता कहलाती है:",
+o:["क्रीप विफलता","थकान विफलता","भंगुर अतिभार","बकलिंग"],
+e:"<b>थकान (फ़टीग)</b> = <b>बार-बार या चक्रीय प्रतिबल</b> में विफलता, <b>UTS से कम</b> और प्रायः यील्ड से भी कम प्रतिबल पर (नोट्स Sec 2; RRB-CBT2 Jun'25: थकान चक्रीय भार से)। घूमते एक्सल में हर बिंदु एक चक्कर में तनन से संपीडन तक जाता है, अतः लाखों चक्र दरार बना देते हैं। टूटी सतह पर <b>बीच मार्क्स</b> व अचानक अंतिम क्षेत्र दिखता है।<br><b>अन्य क्यों नहीं:</b> (a) क्रीप को उच्च ताप व स्थिर भार चाहिए; (c) अतिभार में प्रतिबल एक बार में सामर्थ्य तक पहुँचता है; (d) बकलिंग पतले संपीडन सदस्यों की स्थिरता विफलता है।<br><b>डिज़ाइन मान:</b> एंड्योरेंस लिमिट (Rly SSE'09)।"}},
+
+/* 9 */ {ans:2, lv:"e", tag:{en:"Hardness",hi:"कठोरता"},
+en:{q:"Hardness of a metal is best described as its resistance to:",
+o:["bending under a load","flow at high temperature","indentation and scratching","flow of electric current"],
+e:"<b>Hardness</b> = resistance to <b>indentation, scratching, abrasion and wear</b> (notes Sec 2). It is measured by Brinell, Vickers and Rockwell tests. In steels, hardness depends mainly on the <b>carbon content</b> through cementite (Rly SSE'12; Rly JE'09), and <b>martensite</b> is the hardest constituent (Rly JE'08).<br><b>Why not the others:</b> (a) resistance to bending is stiffness or strength; (b) resistance to flow at high temperature is creep resistance or hot hardness; (d) resistance to current is electrical resistivity.<br><b>Trap:</b> hardness is not hardenability – hardenability is the depth to which steel can be hardened."},
+hi:{q:"धातु की कठोरता को सबसे अच्छी तरह किसके प्रति उसके प्रतिरोध के रूप में बताया जाता है?",
+o:["भार में मुड़ना","उच्च ताप पर प्रवाह","इंडेंटेशन खरोंच व घिसाव","विद्युत धारा"],
+e:"<b>कठोरता (हार्डनेस)</b> = <b>इंडेंटेशन, खरोंच, अपघर्षण व घिसाव</b> का प्रतिरोध (नोट्स Sec 2)। इसे ब्रिनेल, विकर्स व रॉकवेल परीक्षणों से मापा जाता है। स्टील में कठोरता मुख्यतः <b>कार्बन मात्रा</b> पर सीमेंटाइट द्वारा निर्भर (Rly SSE'12; Rly JE'09), और <b>मार्टेंसाइट</b> सबसे कठोर घटक है (Rly JE'08)।<br><b>अन्य क्यों नहीं:</b> (a) मुड़ने का प्रतिरोध दृढ़ता या सामर्थ्य है; (b) उच्च ताप पर प्रवाह का प्रतिरोध क्रीप प्रतिरोध या हॉट हार्डनेस है; (d) धारा का प्रतिरोध विद्युत प्रतिरोधकता है।<br><b>चाल:</b> कठोरता ≠ हार्डनेबिलिटी – हार्डनेबिलिटी वह गहराई है जहाँ तक स्टील कठोर हो सके।"}},
+
+/* 10 */ {ans:3, lv:"p", tag:{en:"Stiffness",hi:"दृढ़ता"},
+en:{q:"Two bars of equal size, one of steel and one of aluminium, carry the same load within the elastic range. The steel bar deflects less because steel has a higher:",
+o:["ductility","toughness","malleability","modulus of elasticity"],
+e:"<b>Stiffness</b> = resistance to <b>elastic deformation</b>, measured by the <b>modulus of elasticity E</b> (notes Sec 2). For the same size and load, deflection ∝ 1/E. Steel has E ≈ 200 GPa, aluminium ≈ 70 GPa, so steel deflects about one-third as much. High E comes from <b>strong interatomic bonds</b> (Rly JE'08).<br><b>Why not the others:</b> (a), (b) and (c) are plastic or fracture properties – they do not govern deflection within the elastic range.<br><b>Linked:</b> steel is called the 'most elastic' common material in exam answers (Rly SSE'10), because it obeys Hooke's law up to a high stress."},
+hi:{q:"समान आकार की दो छड़ें, एक स्टील की व एक एल्युमिनियम की, प्रत्यास्थ सीमा में समान भार उठाती हैं। स्टील की छड़ कम विक्षेपित होती है क्योंकि स्टील का अधिक है:",
+o:["उच्च तन्यता","उच्च चीमड़पन","आघातवर्ध्यता","प्रत्यास्थ मापांक"],
+e:"<b>दृढ़ता (स्टिफ़नेस)</b> = <b>प्रत्यास्थ विरूपण</b> का प्रतिरोध, <b>प्रत्यास्थता मापांक E</b> से मापी जाती है (नोट्स Sec 2)। समान आकार व भार हेतु विक्षेप ∝ 1/E। स्टील का E ≈ 200 GPa, एल्युमिनियम का ≈ 70 GPa, अतः स्टील लगभग एक-तिहाई विक्षेपित होता है। उच्च E <b>प्रबल अंतरपरमाणुक बंधों</b> से आता है (Rly JE'08)।<br><b>अन्य क्यों नहीं:</b> (a), (b) व (c) प्लास्टिक या टूटन के गुण हैं – प्रत्यास्थ सीमा में विक्षेप तय नहीं करते।<br><b>संबंधित:</b> परीक्षा उत्तरों में स्टील को 'सबसे प्रत्यास्थ' सामान्य पदार्थ कहा जाता है (Rly SSE'10), क्योंकि यह उच्च प्रतिबल तक हुक नियम मानता है।"}},
+
+/* 11 */ {ans:0, lv:"p", tag:{en:"Hot hardness",hi:"हॉट हार्डनेस"},
+en:{q:"A cutting tool must keep its hardness even when its tip becomes red-hot during machining. This property is called:",
+o:["hot hardness","resilience","malleability","weldability"],
+e:"<b>Hot (red) hardness</b> = ability to <b>resist softening at high temperature</b> (notes Sec 2; Rly SSE'09). It is the key property of tool materials – <b>high-speed steel</b> keeps its hardness up to about 600 °C because of tungsten, molybdenum, vanadium and cobalt, and cemented carbides go even higher.<br><b>Why not the others:</b> (b) resilience is elastic energy storage; (c) malleability is flattening into sheets; (d) weldability is ease of making sound welds.<br><b>Linked:</b> tungsten and cobalt raise the red hardness of HSS (notes Sec 6)."},
+hi:{q:"मशीनिंग के दौरान कटिंग टूल की नोक लाल-गर्म होने पर भी उसे अपनी कठोरता बनाए रखनी चाहिए। यह गुण कहलाता है:",
+o:["हॉट हार्डनेस","रेज़िलिएंस","आघातवर्ध्यता","वेल्डेबिलिटी"],
+e:"<b>हॉट (रेड) हार्डनेस</b> = <b>उच्च ताप पर नरम होने का प्रतिरोध</b> (नोट्स Sec 2; Rly SSE'09)। यह टूल पदार्थों का मुख्य गुण है – <b>हाई-स्पीड स्टील</b> टंगस्टन, मॉलिब्डेनम, वैनेडियम व कोबाल्ट के कारण लगभग 600 °C तक कठोरता बनाए रखता है, और सीमेंटेड कार्बाइड इससे भी अधिक।<br><b>अन्य क्यों नहीं:</b> (b) रेज़िलिएंस प्रत्यास्थ ऊर्जा भंडारण है; (c) आघातवर्ध्यता चादर में फैलना है; (d) वेल्डेबिलिटी अच्छे वेल्ड बनाने की सरलता है।<br><b>संबंधित:</b> टंगस्टन व कोबाल्ट HSS की रेड हार्डनेस बढ़ाते हैं (नोट्स Sec 6)।"}},
+
+/* 12 */ {ans:2, lv:"e", tag:{en:"Ductile material",hi:"तन्य पदार्थ"},
+en:{q:"Which of the following materials shows the highest ductility?",
+o:["grey cast iron","glass","aluminium","concrete"],
+e:"<b>Aluminium</b> is a highly <b>ductile</b> metal – it can be drawn into wire and stretched a lot before breaking (notes Sec 2; RRB-CBT2'19: maximum ductility → aluminium). Gold, silver and copper are also highly ductile.<br><b>Why not the others:</b> (a) grey cast iron is <b>brittle</b> – graphite flakes act as cracks, and the reduction in area in tension is negligible (Rajasthan'16); (b) glass is amorphous and breaks suddenly (NPSC'16); (d) concrete is brittle and weak in tension.<br><b>Rule:</b> metals with FCC structure – Al, Cu, Au, Ag – are the most ductile."},
+hi:{q:"निम्न में से किस पदार्थ की तन्यता सबसे अधिक है?",
+o:["ग्रे कास्ट आयरन","काँच","एल्युमिनियम","कंक्रीट"],
+e:"<b>एल्युमिनियम</b> अत्यधिक <b>तन्य</b> धातु है – इसे तार में खींचा और टूटने से पहले काफ़ी खींचा जा सकता है (नोट्स Sec 2; RRB-CBT2'19: अधिकतम तन्यता → एल्युमिनियम)। सोना, चाँदी व तांबा भी अत्यधिक तन्य हैं।<br><b>अन्य क्यों नहीं:</b> (a) ग्रे कास्ट आयरन <b>भंगुर</b> है – ग्रेफ़ाइट फ़्लेक दरार की तरह काम करते हैं, तनन में क्षेत्रफल में कमी नगण्य (Rajasthan'16); (b) काँच अक्रिस्टलीय है और अचानक टूटता है (NPSC'16); (d) कंक्रीट भंगुर व तनन में कमज़ोर है।<br><b>नियम:</b> FCC संरचना वाली धातुएँ – Al, Cu, Au, Ag – सबसे तन्य होती हैं।"}},
+
+/* 13 */ {ans:1, lv:"p", tag:{en:"Plasticity",hi:"प्लास्टिसिटी"},
+en:{q:"Forging a crankshaft or stamping an image on a coin is possible mainly because the metal possesses:",
+o:["elasticity","plasticity","brittleness","resilience"],
+e:"<b>Plasticity</b> = ability to undergo <b>permanent deformation without fracture</b> (notes Sec 2). It is the important property in <b>all metal-forming processes</b> – forging, coining, stamping, rolling (DMRC'17; ASSAM'15: forgings, coins and ornamental work → plasticity).<br><b>Why not the others:</b> (a) elasticity would make the metal spring back – the shape would not be kept; (c) a brittle metal would crack; (d) resilience is elastic energy, recovered on unloading.<br><b>Linked:</b> ductility is plasticity in tension, malleability is plasticity in compression."},
+hi:{q:"क्रैंकशाफ़्ट की फ़ोर्जिंग या सिक्के पर चित्र छापना मुख्यतः इसलिए संभव है क्योंकि धातु में होती है:",
+o:["प्रत्यास्थता","प्लास्टिसिटी","भंगुरता","रेज़िलिएंस"],
+e:"<b>प्लास्टिसिटी</b> = <b>बिना टूटे स्थायी विरूपण</b> की क्षमता (नोट्स Sec 2)। यह <b>सभी धातु-रूपण प्रक्रियाओं</b> – फ़ोर्जिंग, कॉइनिंग, स्टैम्पिंग, रोलिंग – में महत्वपूर्ण गुण है (DMRC'17; ASSAM'15: फ़ोर्जिंग, सिक्के व अलंकरण कार्य → प्लास्टिसिटी)।<br><b>अन्य क्यों नहीं:</b> (a) प्रत्यास्थता से धातु वापस लौट जाएगी – आकार नहीं रहेगा; (c) भंगुर धातु चटक जाएगी; (d) रेज़िलिएंस प्रत्यास्थ ऊर्जा है, भार हटाने पर लौटती है।<br><b>संबंधित:</b> तन्यता = तनन में प्लास्टिसिटी, आघातवर्ध्यता = संपीडन में प्लास्टिसिटी।"}},
+
+/* 14 */ {ans:3, lv:"h", tag:{en:"Toughness · statements",hi:"चीमड़पन · कथन"},
+en:{q:"Consider these statements:<br>I. Toughness is the energy absorbed by a material up to fracture.<br>II. Resilience is the total area under the stress–strain curve up to fracture.<br>III. Impact strength found in a Charpy test is an indication of toughness.<br>Which of these are correct?",
+o:["I only","II and III only","I and II only","I and III only"],
+e:"<b>I – correct:</b> toughness = energy absorbed up to fracture (notes Sec 2; Rly SSE'12).<br><b>II – wrong:</b> the total area up to fracture is <b>toughness</b>. <b>Resilience</b> is only the area <b>up to the elastic limit</b> (RRB-CBT2 Jun'25).<br><b>III – correct:</b> impact strength – energy in joules to break a notched specimen in a Charpy or Izod test – indicates toughness (GPSC'19; ISRO'18).<br><b>So the answer is 'I and III only'</b>.<br><b>Exam tip:</b> the false statement here is the middle one – check each line, do not assume the last one is wrong."},
+hi:{q:"निम्न कथनों पर विचार करें:<br>I. चीमड़पन पदार्थ द्वारा टूटने तक अवशोषित ऊर्जा है।<br>II. रेज़िलिएंस टूटने तक प्रतिबल–विकृति वक्र के नीचे का कुल क्षेत्रफल है।<br>III. शार्पी परीक्षण से प्राप्त आघात सामर्थ्य चीमड़पन का सूचक है।<br>इनमें से कौन-से सही हैं?",
+o:["केवल I","केवल II और III","केवल I और II","केवल I और III"],
+e:"<b>I – सही:</b> चीमड़पन = टूटने तक अवशोषित ऊर्जा (नोट्स Sec 2; Rly SSE'12)।<br><b>II – गलत:</b> टूटने तक का कुल क्षेत्रफल <b>चीमड़पन</b> है। <b>रेज़िलिएंस</b> केवल <b>प्रत्यास्थ सीमा तक</b> का क्षेत्रफल है (RRB-CBT2 Jun'25)।<br><b>III – सही:</b> आघात सामर्थ्य – शार्पी या आइज़ोड परीक्षण में नॉच वाले नमूने को तोड़ने की जूल में ऊर्जा – चीमड़पन दर्शाती है (GPSC'19; ISRO'18)।<br><b>अतः उत्तर 'केवल I और III'</b>।<br><b>परीक्षा सुझाव:</b> यहाँ गलत कथन बीच वाला है – हर पंक्ति जाँचें, यह न मानें कि अंतिम ही गलत होगा।"}},
+
+/* 15 */ {ans:1, lv:"p", tag:{en:"Properties · match",hi:"गुण · मिलान"},
+en:{q:"Match each property (List-I) with the item that depends most on it (List-II):<br>P. Ductility<br>Q. Malleability<br>R. Hot hardness<br>S. Creep resistance<br>1. high-speed steel cutting tool<br>2. copper electrical wire<br>3. boiler superheater tube<br>4. aluminium foil",
+o:["P-4 Q-2 R-1 S-3","P-2 Q-4 R-1 S-3","P-2 Q-4 R-3 S-1","P-2 Q-1 R-4 S-3"],
+e:"Matching property to use (notes Sec 2):<br><b>P – 2: Ductility</b> – drawing copper into <b>wire</b> (tension).<br><b>Q – 4: Malleability</b> – rolling aluminium into <b>foil</b> (compression).<br><b>R – 1: Hot hardness</b> – an <b>HSS cutting tool</b> must stay hard when red-hot.<br><b>S – 3: Creep resistance</b> – a <b>superheater tube</b> carries steam pressure at high temperature for years.<br><b>Traps:</b> (a) swaps ductility and malleability; (c) swaps hot hardness and creep resistance; (d) swaps malleability and hot hardness."},
+hi:{q:"प्रत्येक गुण (सूची-I) का उस वस्तु (सूची-II) से मिलान करें जो उस पर सबसे अधिक निर्भर है:<br>P. तन्यता<br>Q. आघातवर्ध्यता<br>R. हॉट हार्डनेस<br>S. क्रीप प्रतिरोध<br>1. हाई-स्पीड स्टील कटिंग टूल<br>2. तांबे का बिजली तार<br>3. बॉयलर सुपरहीटर ट्यूब<br>4. एल्युमिनियम फ़ॉयल",
+o:["P-4 Q-2 R-1 S-3","P-2 Q-4 R-1 S-3","P-2 Q-4 R-3 S-1","P-2 Q-1 R-4 S-3"],
+e:"गुण व उपयोग का मिलान (नोट्स Sec 2):<br><b>P – 2: तन्यता</b> – तांबे को <b>तार</b> में खींचना (तनन)।<br><b>Q – 4: आघातवर्ध्यता</b> – एल्युमिनियम को <b>फ़ॉयल</b> में रोल करना (संपीडन)।<br><b>R – 1: हॉट हार्डनेस</b> – <b>HSS कटिंग टूल</b> लाल-गर्म होने पर भी कठोर रहे।<br><b>S – 3: क्रीप प्रतिरोध</b> – <b>सुपरहीटर ट्यूब</b> वर्षों तक उच्च ताप पर भाप दाब उठाती है।<br><b>चालें:</b> (a) तन्यता व आघातवर्ध्यता उलटे; (c) हॉट हार्डनेस व क्रीप प्रतिरोध उलटे; (d) आघातवर्ध्यता व हॉट हार्डनेस उलटे।"}},
+
+/* 16 */ {ans:1, lv:"h", tag:{en:"Cast iron · assertion–reason",hi:"कास्ट आयरन · कथन–कारण"},
+en:{q:"Assertion (A): Grey cast iron is widely used for the beds of heavy machine tools.<br>Reason (R): Grey cast iron is a good conductor of electricity.",
+o:["Both A and R are true and R explains A","Both are true but R does not explain A","A is true but R is false","A is false but R is true"],
+e:"<b>A is true:</b> machine-tool beds are made of <b>grey cast iron</b> because of its <b>high damping capacity</b>, high compressive strength, good castability and machinability (notes Sec 5; Rly SSE'09; DMRC'13).<br><b>R is true:</b> like all metals, grey cast iron conducts electricity – though its conductivity is lower than steel's (Rly JE'09).<br><b>But R does not explain A:</b> electrical conductivity has nothing to do with choosing a bed material; the reasons are damping and compressive strength.<br><b>So the answer is (b)</b>."},
+hi:{q:"कथन (A): भारी मशीन टूलों के बेड हेतु ग्रे कास्ट आयरन व्यापक रूप से प्रयुक्त होता है।<br>कारण (R): ग्रे कास्ट आयरन विद्युत का सुचालक है।",
+o:["A व R दोनों सत्य और R से A की व्याख्या होती है","दोनों सत्य पर R से A की व्याख्या नहीं होती","A सत्य है पर R असत्य है","A असत्य है पर R सत्य है"],
+e:"<b>A सत्य:</b> मशीन-टूल बेड <b>ग्रे कास्ट आयरन</b> के बनते हैं, उसकी <b>उच्च डैम्पिंग क्षमता</b>, उच्च संपीडन सामर्थ्य, अच्छी ढलाई व मशीनेबिलिटी के कारण (नोट्स Sec 5; Rly SSE'09; DMRC'13)।<br><b>R सत्य:</b> सभी धातुओं की तरह ग्रे कास्ट आयरन विद्युत चालक है – यद्यपि उसकी चालकता स्टील से कम है (Rly JE'09)।<br><b>पर R से A की व्याख्या नहीं होती:</b> बेड पदार्थ चुनने में विद्युत चालकता का कोई संबंध नहीं; कारण डैम्पिंग व संपीडन सामर्थ्य हैं।<br><b>अतः उत्तर (b)</b>।"}},
+
+/* 17 */ {ans:3, lv:"h", num:1, tag:{en:"Numerical – resilience ratio",hi:"न्यूमेरिकल – रेज़िलिएंस अनुपात"},
+en:{q:"A spring steel is replaced by a better grade whose stress at the elastic limit is twice that of the old one, the modulus of elasticity being the same. The proof resilience per unit volume becomes:",
+o:["the same","half","twice","four times"],
+e:"Proof resilience per unit volume = <b>σ²/2E</b> – it varies as the <b>square of the elastic-limit stress</b> when E is unchanged (notes Sec 2 and Sec 11).<br>New ÷ old = (2σ)² ÷ σ² = <b>4</b>.<br><b>Distractor check:</b> (a) the same – stress change ignored; (b) half – ratio inverted; (c) twice – linear relation assumed instead of square.<br><b>Same idea (RRB-CBT2 Apr'25-II):</b> elastic strength made 3 times → resilience 9 times."},
+hi:{q:"एक स्प्रिंग स्टील को बेहतर ग्रेड से बदला गया जिसका प्रत्यास्थ सीमा पर प्रतिबल पुराने का दोगुना है, प्रत्यास्थता मापांक समान है। प्रति इकाई आयतन प्रूफ़ रेज़िलिएंस हो जाएगी:",
+o:["समान","आधी","दोगुनी","चार गुनी"],
+e:"प्रति इकाई आयतन प्रूफ़ रेज़िलिएंस = <b>σ²/2E</b> – E अपरिवर्तित हो तो यह <b>प्रत्यास्थ-सीमा प्रतिबल के वर्ग</b> के अनुसार बदलती है (नोट्स Sec 2 व Sec 11)।<br>नया ÷ पुराना = (2σ)² ÷ σ² = <b>4</b>।<br><b>गलत विकल्प कैसे बने:</b> (a) समान – प्रतिबल का बदलाव अनदेखा; (b) आधी – अनुपात उल्टा; (c) दोगुनी – वर्ग की जगह रैखिक संबंध माना।<br><b>समान (RRB-CBT2 Apr'25-II):</b> प्रत्यास्थ सामर्थ्य 3 गुना → रेज़िलिएंस 9 गुना।"}},
+
+/* 18 */ {ans:0, lv:"h", num:1, tag:{en:"Numerical – modulus of resilience",hi:"न्यूमेरिकल – मॉड्यूलस ऑफ़ रेज़िलिएंस"},
+en:{q:"A steel has a stress of 200 MPa at its elastic limit and a modulus of elasticity of 200 GPa. Its modulus of resilience is:",
+o:["0.1 MJ/m³","0.2 MJ/m³","1.0 MJ/m³","0.05 MJ/m³"],
+e:"Modulus of resilience = strain energy per unit volume up to the elastic limit = <b>σ²/2E</b> (notes Sec 2).<br>= (200 × 10⁶)² ÷ (2 × 200 × 10⁹) = 4 × 10¹⁶ ÷ 4 × 10¹¹ = 1 × 10⁵ J/m³ = <b>0.1 MJ/m³</b> (100 kJ/m³).<br><b>Distractor check:</b> (b) 0.2 MJ/m³ = σ²/E – the ½ missed; (c) 1.0 MJ/m³ = σ = 200 MPa ÷ 200 – units mixed; (d) 0.05 MJ/m³ = σ²/4E – halved twice.<br><b>Meaning:</b> the area of the triangle under the straight elastic part of the curve."},
+hi:{q:"एक स्टील की प्रत्यास्थ सीमा पर प्रतिबल 200 MPa व प्रत्यास्थता मापांक 200 GPa है। इसका मॉड्यूलस ऑफ़ रेज़िलिएंस है:",
+o:["0.1 MJ/m³","0.2 MJ/m³","1.0 MJ/m³","0.05 MJ/m³"],
+e:"मॉड्यूलस ऑफ़ रेज़िलिएंस = प्रत्यास्थ सीमा तक प्रति इकाई आयतन विकृति ऊर्जा = <b>σ²/2E</b> (नोट्स Sec 2)।<br>= (200 × 10⁶)² ÷ (2 × 200 × 10⁹) = 4 × 10¹⁶ ÷ 4 × 10¹¹ = 1 × 10⁵ J/m³ = <b>0.1 MJ/m³</b> (100 kJ/m³)।<br><b>गलत विकल्प कैसे बने:</b> (b) 0.2 MJ/m³ = σ²/E – ½ छूटा; (c) 1.0 MJ/m³ – इकाइयाँ मिलाईं; (d) 0.05 MJ/m³ = σ²/4E – दो बार आधा।<br><b>अर्थ:</b> वक्र के सीधे प्रत्यास्थ भाग के नीचे त्रिभुज का क्षेत्रफल।"}},
+
+/* 19 */ {ans:2, lv:"h", tag:{en:"Hardness with toughness · scenario",hi:"कठोरता व चीमड़पन · परिस्थिति"},
+en:{q:"Gear teeth in a rail locomotive gearbox face both rubbing wear and repeated shock loads. Along with hardness the property that must also be ensured is:",
+o:["elasticity","plasticity","toughness","malleability"],
+e:"Wear needs <b>hardness</b>, but a very hard gear tooth can chip or crack under shocks. For <b>cyclic plus impact loading</b>, <b>toughness</b> must be prioritised along with hardness (notes Sec 2 TRAP; RRB-CBT2 Jul'26). In practice this is achieved by <b>case hardening</b> – hard wear-resistant skin with a tough core.<br><b>Why not the others:</b> (a) elasticity does not prevent fracture under shock; (b) plasticity would let the teeth deform permanently; (d) malleability is a forming property.<br><b>Remember:</b> strength or hardness is not toughness – a hard, strong steel can still be brittle."},
+hi:{q:"रेल लोकोमोटिव गियरबॉक्स के गियर दाँतों पर रगड़ से घिसाव व बार-बार झटके दोनों लगते हैं। कठोरता के साथ किस गुण को भी सुनिश्चित करना चाहिए?",
+o:["प्रत्यास्थता","प्लास्टिसिटी","चीमड़पन","आघातवर्ध्यता"],
+e:"घिसाव हेतु <b>कठोरता</b> चाहिए, पर बहुत कठोर गियर दाँत झटकों में टूट या चटक सकता है। <b>चक्रीय व आघात भार</b> हेतु कठोरता के साथ <b>चीमड़पन</b> को प्राथमिकता देनी चाहिए (नोट्स Sec 2 TRAP; RRB-CBT2 Jul'26)। व्यवहार में यह <b>केस हार्डनिंग</b> से मिलता है – कठोर घिसाव-रोधी सतह व चीमड़ भीतरी भाग।<br><b>अन्य क्यों नहीं:</b> (a) प्रत्यास्थता झटके में टूटन नहीं रोकती; (b) प्लास्टिसिटी से दाँत स्थायी रूप से विकृत होंगे; (d) आघातवर्ध्यता रूपण गुण है।<br><b>याद रखें:</b> सामर्थ्य या कठोरता चीमड़पन नहीं – कठोर, मज़बूत स्टील भी भंगुर हो सकता है।"}},
+
+/* 20 */ {ans:0, lv:"p", tag:{en:"Machinability",hi:"मशीनेबिलिटी"},
+en:{q:"Free-cutting steels used on automatic lathes contain small additions of:",
+o:["sulphur or lead","chromium or nickel","tungsten or cobalt","silicon or boron"],
+e:"<b>Machinability</b> = ease of cutting – good surface finish, low tool wear and easily broken chips. Small additions of <b>sulphur</b> (as manganese sulphide) or <b>lead</b> act as chip breakers and internal lubricants, giving <b>free-cutting steel</b> (notes Sec 2 and 6; Rly SSE'12: machinability improved by sulphur; TRB'12: sulphur and phosphorus).<br><b>Why not the others:</b> (b) chromium and nickel are for corrosion resistance and toughness; (c) tungsten and cobalt give hot hardness; (d) silicon is a deoxidiser and boron raises hardenability.<br><b>Trap:</b> sulphur helps machining but causes hot shortness, which manganese prevents."},
+hi:{q:"ऑटोमैटिक लेथ पर प्रयुक्त फ़्री-कटिंग स्टील में थोड़ी मात्रा में मिलाया जाता है:",
+o:["सल्फ़र या सीसा","क्रोमियम या निकल","टंगस्टन या कोबाल्ट","सिलिकॉन या बोरॉन"],
+e:"<b>मशीनेबिलिटी</b> = काटने की सरलता – अच्छी सतह फ़िनिश, कम टूल घिसाव व आसानी से टूटने वाली चिप। थोड़ा <b>सल्फ़र</b> (मैंगनीज़ सल्फ़ाइड रूप में) या <b>सीसा</b> चिप-ब्रेकर व आंतरिक स्नेहक का काम करता है, जिससे <b>फ़्री-कटिंग स्टील</b> बनता है (नोट्स Sec 2 व 6; Rly SSE'12: सल्फ़र से मशीनेबिलिटी; TRB'12: सल्फ़र व फ़ॉस्फ़ोरस)।<br><b>अन्य क्यों नहीं:</b> (b) क्रोमियम व निकल संक्षारण प्रतिरोध व चीमड़पन हेतु; (c) टंगस्टन व कोबाल्ट हॉट हार्डनेस देते हैं; (d) सिलिकॉन डीऑक्सीडाइज़र व बोरॉन हार्डनेबिलिटी बढ़ाता है।<br><b>चाल:</b> सल्फ़र मशीनिंग में सहायक पर हॉट शॉर्टनेस देता है, जिसे मैंगनीज़ रोकता है।"}},
+
+/* 21 */ {ans:3, lv:"h", tag:{en:"Grain size · scenario",hi:"ग्रेन आकार · परिस्थिति"},
+en:{q:"Two samples of the same steel are tested. Sample X has fine grains and sample Y has coarse grains. Compared with Y, sample X will generally show:",
+o:["lower strength and lower toughness","higher strength but lower toughness","lower strength but higher toughness","higher strength and higher toughness"],
+e:"<b>Grain boundaries block dislocation movement</b> and deflect cracks. A <b>finer grain size</b> means more boundaries, so <b>strength, hardness AND toughness all increase</b> (Hall–Petch relation) (notes Sec 1 and 9; RRB-CBT2 Jun'25: finer grain → higher toughness; grain size primarily influences toughness).<br>Grain refinement is the only strengthening method that raises toughness at the same time.<br><b>Why not the others:</b> (a) is the coarse-grain behaviour; (b) is what cold work or quench hardening does; (c) has strength the wrong way.<br><b>Practical:</b> normalized steel is finer-grained, so stronger than annealed steel."},
+hi:{q:"एक ही स्टील के दो नमूने जाँचे गए। नमूना X में महीन ग्रेन व नमूना Y में मोटे ग्रेन हैं। Y की तुलना में X सामान्यतः दिखाएगा:",
+o:["कम सामर्थ्य व कम चीमड़पन","अधिक सामर्थ्य पर कम चीमड़पन","कम सामर्थ्य पर अधिक चीमड़पन","अधिक सामर्थ्य व अधिक चीमड़पन"],
+e:"<b>ग्रेन सीमाएँ डिस्लोकेशन की गति रोकती</b> और दरारों को मोड़ती हैं। <b>महीन ग्रेन</b> = अधिक सीमाएँ, अतः <b>सामर्थ्य, कठोरता व चीमड़पन तीनों बढ़ते</b> हैं (हॉल–पेच संबंध) (नोट्स Sec 1 व 9; RRB-CBT2 Jun'25: महीन ग्रेन → अधिक चीमड़पन; ग्रेन आकार मुख्यतः चीमड़पन प्रभावित करता है)।<br>ग्रेन परिष्करण ही एकमात्र सुदृढ़ीकरण विधि है जो साथ में चीमड़पन भी बढ़ाती है।<br><b>अन्य क्यों नहीं:</b> (a) मोटे ग्रेन का व्यवहार है; (b) कोल्ड वर्क या क्वेंच हार्डनिंग का प्रभाव है; (c) में सामर्थ्य उल्टी है।<br><b>व्यावहारिक:</b> नॉर्मलाइज़्ड स्टील महीन ग्रेन वाला, अतः एनील्ड से अधिक मज़बूत।"}},
+
+/* 22 */ {ans:1, lv:"p", tag:{en:"Homogeneous vs isotropic",hi:"समांगी बनाम समदैशिक"},
+en:{q:"A material that has the same composition and properties at every point throughout its volume is said to be:",
+o:["isotropic","homogeneous","anisotropic","orthotropic"],
+e:"<b>Homogeneous</b> = <b>same properties at every point</b> throughout the volume (notes Sec 2 background; Rly SSE'12).<br><b>Isotropic</b> = same properties <b>in every direction</b> at a point – e.g. a fine-grained cast metal.<br><b>Why not the others:</b> (a) isotropy is about direction, not position; (c) anisotropic means properties change with direction – wood, rolled sheet with fibre; (d) orthotropic means different properties along three perpendicular axes – plywood, many composites.<br><b>Trap:</b> examiners swap 'homogeneous' and 'isotropic' – remember point versus direction."},
+hi:{q:"वह पदार्थ जिसका संघटन व गुण उसके पूरे आयतन में हर बिंदु पर समान हों, कहलाता है:",
+o:["समदैशिक","समांगी","विषमदैशिक","ऑर्थोट्रॉपिक"],
+e:"<b>समांगी (होमोजीनियस)</b> = पूरे आयतन में <b>हर बिंदु पर समान गुण</b> (नोट्स Sec 2 पृष्ठभूमि; Rly SSE'12)।<br><b>समदैशिक (आइसोट्रॉपिक)</b> = किसी बिंदु पर <b>हर दिशा में</b> समान गुण – जैसे महीन ग्रेन वाली ढली धातु।<br><b>अन्य क्यों नहीं:</b> (a) समदैशिकता दिशा से जुड़ी है, स्थिति से नहीं; (c) विषमदैशिक = दिशा के साथ गुण बदलें – लकड़ी, रेशेदार रोल्ड शीट; (d) ऑर्थोट्रॉपिक = तीन लंबवत अक्षों पर अलग गुण – प्लाईवुड, कई कंपोज़िट।<br><b>चाल:</b> परीक्षक 'समांगी' व 'समदैशिक' उलट देते हैं – बिंदु बनाम दिशा याद रखें।"}},
+
+/* 23 */ {ans:2, lv:"p", tag:{en:"Cast iron in compression",hi:"संपीडन में कास्ट आयरन"},
+en:{q:"Grey cast iron is strong in compression but weak in tension mainly because:",
+o:["it contains no carbon of any kind","its grains are very coarse in size","graphite flakes act like internal cracks","it is highly ductile in tension"],
+e:"In grey cast iron, carbon is present as <b>graphite flakes</b>. Under <b>tension</b> the sharp-edged flakes act as <b>internal cracks and stress raisers</b>, so fracture starts at low stress. Under <b>compression</b> the flakes are pressed shut, so the iron carries a high load (notes Sec 2 and 5; RRB-CBT2 Apr'25-I: due to graphite flakes; RRB-CBT2 Apr'25-II: highest compressive strength → cast iron).<br><b>Why not the others:</b> (a) cast iron has 2–4 % carbon; (b) grain size is not the main cause; (d) cast iron is brittle in tension – reduction in area is negligible.<br><b>Fix:</b> magnesium or cerium makes the graphite spheroidal – SG iron is strong and ductile in tension."},
+hi:{q:"ग्रे कास्ट आयरन संपीडन में मज़बूत पर तनन में कमज़ोर मुख्यतः इसलिए होता है क्योंकि:",
+o:["इसमें बिल्कुल कार्बन नहीं होता","इसके ग्रेन बहुत मोटे होते हैं","ग्रेफ़ाइट फ़्लेक दरार जैसे काम करते","यह तनन में अत्यधिक तन्य है"],
+e:"ग्रे कास्ट आयरन में कार्बन <b>ग्रेफ़ाइट फ़्लेक</b> के रूप में होता है। <b>तनन</b> में तीखे किनारों वाले फ़्लेक <b>आंतरिक दरार व प्रतिबल-वर्धक</b> का काम करते हैं, अतः कम प्रतिबल पर टूटन शुरू होती है। <b>संपीडन</b> में फ़्लेक दबकर बंद हो जाते हैं, अतः आयरन अधिक भार उठाता है (नोट्स Sec 2 व 5; RRB-CBT2 Apr'25-I: ग्रेफ़ाइट फ़्लेक के कारण; RRB-CBT2 Apr'25-II: सर्वाधिक संपीडन सामर्थ्य → कास्ट आयरन)।<br><b>अन्य क्यों नहीं:</b> (a) कास्ट आयरन में 2–4 % कार्बन होता है; (b) ग्रेन आकार मुख्य कारण नहीं; (d) कास्ट आयरन तनन में भंगुर है – क्षेत्रफल में कमी नगण्य।<br><b>उपाय:</b> मैग्नीशियम या सीरियम ग्रेफ़ाइट को गोलाकार बनाते हैं – SG आयरन तनन में मज़बूत व तन्य।"}},
+
+/* 24 */ {ans:3, lv:"e", tag:{en:"Endurance limit",hi:"एंड्योरेंस लिमिट"},
+en:{q:"For steel, the stress below which a specimen can withstand an infinite number of load reversals without failure is called the:",
+o:["yield stress","ultimate stress","creep strength","endurance limit"],
+e:"The <b>endurance limit</b> (fatigue limit) is the stress amplitude below which steel can bear an <b>unlimited number of stress cycles</b>; on the <b>S–N curve</b> (stress amplitude versus number of cycles) it appears as a horizontal line after about 10⁶–10⁷ cycles (notes Sec 3; Rly SSE'09: resistance to fatigue measured by endurance limit; RRB-CBT2 Apr'25-II: S–N curve).<br><b>Why not the others:</b> (a) and (b) are static-test values; (c) creep strength is the stress for a set creep in a given time at high temperature.<br><b>Note:</b> aluminium alloys show no clear endurance limit – a fatigue strength at a stated number of cycles is quoted instead."},
+hi:{q:"स्टील हेतु वह प्रतिबल जिससे कम पर नमूना अनंत भार-उलटावों को बिना विफल हुए सह सके, कहलाता है:",
+o:["यील्ड प्रतिबल","परम प्रतिबल","क्रीप सामर्थ्य","एंड्योरेंस लिमिट"],
+e:"<b>एंड्योरेंस लिमिट</b> (फ़टीग लिमिट) वह प्रतिबल आयाम है जिससे कम पर स्टील <b>असीमित प्रतिबल चक्र</b> सह सकता है; <b>S–N वक्र</b> (प्रतिबल आयाम बनाम चक्रों की संख्या) पर यह लगभग 10⁶–10⁷ चक्रों के बाद क्षैतिज रेखा के रूप में दिखती है (नोट्स Sec 3; Rly SSE'09: थकान प्रतिरोध का माप एंड्योरेंस लिमिट; RRB-CBT2 Apr'25-II: S–N वक्र)।<br><b>अन्य क्यों नहीं:</b> (a) व (b) स्थैतिक परीक्षण मान हैं; (c) क्रीप सामर्थ्य उच्च ताप पर दिए समय में निश्चित क्रीप हेतु प्रतिबल है।<br><b>नोट:</b> एल्युमिनियम मिश्रधातुओं में स्पष्ट एंड्योरेंस लिमिट नहीं होती – निश्चित चक्रों पर फ़टीग सामर्थ्य बताई जाती है।"}},
+
+/* 25 */ {ans:0, lv:"p", tag:{en:"Weldability",hi:"वेल्डेबिलिटी"},
+en:{q:"Which property of a steel is generally reduced as its carbon content increases?",
+o:["weldability","hardness","tensile strength","wear resistance"],
+e:"As carbon rises, <b>strength and hardness increase</b> but <b>ductility and weldability decrease</b> (notes Sec 2 and 5; RRB-CBT2 Jun'25: strength increases and ductility decreases; Rly JE'10). High-carbon steel forms hard, brittle martensite in the heat-affected zone and cracks after welding, so <b>low-carbon mild steel</b> has the best weldability (RRB-CBT2 Jul'26).<br><b>Why not the others:</b> (b), (c) and (d) all <b>increase</b> with carbon because of more cementite.<br><b>Rule:</b> carbon ↑ → strength ↑ hardness ↑ · ductility ↓ weldability ↓ machinability falls at high carbon."},
+hi:{q:"कार्बन मात्रा बढ़ने पर स्टील का कौन-सा गुण सामान्यतः घटता है?",
+o:["वेल्डेबिलिटी","कठोरता","तनन सामर्थ्य","घिसाव प्रतिरोध"],
+e:"कार्बन बढ़ने पर <b>सामर्थ्य व कठोरता बढ़ती</b> है पर <b>तन्यता व वेल्डेबिलिटी घटती</b> है (नोट्स Sec 2 व 5; RRB-CBT2 Jun'25: सामर्थ्य बढ़ती व तन्यता घटती; Rly JE'10)। उच्च-कार्बन स्टील ऊष्मा-प्रभावित क्षेत्र में कठोर, भंगुर मार्टेंसाइट बनाता है और वेल्डिंग के बाद चटकता है, अतः <b>कम-कार्बन माइल्ड स्टील</b> की वेल्डेबिलिटी सर्वोत्तम है (RRB-CBT2 Jul'26)।<br><b>अन्य क्यों नहीं:</b> (b), (c) व (d) अधिक सीमेंटाइट के कारण कार्बन के साथ <b>बढ़ते</b> हैं।<br><b>नियम:</b> कार्बन ↑ → सामर्थ्य ↑ कठोरता ↑ · तन्यता ↓ वेल्डेबिलिटी ↓ उच्च कार्बन पर मशीनेबिलिटी घटती।"}}
+];
+
+const LIMIT = 20*60;
+let lang = "en";
+let mode = "test";
+let picked = new Array(Q.length).fill(null);
+let showAll = false;
+let submitted = false;
+let autoSub = false;
+let left = LIMIT;
+let tick = null;
+const L = ["a","b","c","d"];
+const $ = id => document.getElementById(id);
+
+function fmt(t){ const m=Math.floor(t/60), s=t%60; return String(m).padStart(2,"0")+":"+String(s).padStart(2,"0"); }
+
+function startTimer(){
+  stopTimer();
+  if(mode!=="test" || submitted) return;
+  tick = setInterval(()=>{
+    left--;
+    if(left<=0){ left=0; autoSub=true; doSubmit(); return; }
+    paintTimer();
+  },1000);
+}
+function stopTimer(){ if(tick){clearInterval(tick); tick=null;} }
+function paintTimer(){
+  const t=$("timer"), u=UI[lang];
+  if(mode!=="test"){ t.classList.add("hidden"); return; }
+  t.classList.remove("hidden");
+  t.textContent = submitted ? u.taken+": "+fmt(LIMIT-left) : u.time+": "+fmt(left);
+  t.classList.toggle("low", !submitted && left<=120);
+}
+
+function isRevealed(i){ return mode==="practice" ? (picked[i]!==null || showAll) : submitted; }
+
+function render(){
+  const u = UI[lang];
+  document.documentElement.lang = lang;
+  $("title").textContent = u.title;
+  $("subtitle").textContent = u.sub;
+  $("rules").textContent = mode==="test" ? u.rules : u.rulesP;
+  $("foot").textContent = u.foot;
+  $("mTest").textContent = u.test; $("mPrac").textContent = u.prac;
+  $("mTest").setAttribute("aria-pressed", mode==="test");
+  $("mPrac").setAttribute("aria-pressed", mode==="practice");
+  $("bSubmit").textContent = u.submit;
+  $("bSubmit").classList.toggle("hidden", !(mode==="test" && !submitted));
+  $("bShow").textContent = showAll ? u.hide : u.show;
+  $("bShow").classList.toggle("hidden", mode!=="practice");
+  $("bReset").textContent = u.reset;
+  $("bEn").setAttribute("aria-pressed", lang==="en");
+  $("bHi").setAttribute("aria-pressed", lang==="hi");
+
+  let html = "";
+  Q.forEach((q,i)=>{
+    if(q.num && i>0 && !Q[i-1].num) html += `<div class="sec">${u.num}</div>`;
+    const d = q[lang], p = picked[i], rev = isRevealed(i);
+    const lvClass = q.lv==="t" ? "lv-t" : q.lv==="h" ? "lv-h" : "";
+    html += `<article class="q" id="q${i}">
+      <div class="qhead"><span class="qno">Q${i+1}.</span><span class="chip">${q.tag[lang]}</span><span class="chip ${lvClass}">${u.lv[q.lv]}</span></div>
+      <div class="qtext">${d.q}</div><div class="opts">`;
+    d.o.forEach((o,j)=>{
+      let cls = "opt";
+      if(rev && j===q.ans) cls += " right";
+      if(rev && p===j && p!==q.ans) cls += " wrong";
+      if(!rev && p===j) cls += " sel";
+      html += `<button class="${cls}" data-q="${i}" data-o="${j}" ${rev?"disabled":""} aria-pressed="${p===j}"><span class="l">(${L[j]})</span><span>${o}</span></button>`;
+    });
+    html += `</div>`;
+    if(rev){
+      let v = "";
+      if(p!==null) v = p===q.ans ? `<div>${u.right}</div>` : `<div class="verdict-bad">${u.yours}</div>`;
+      else if(mode==="test") v = `<div class="verdict-bad">${u.un}</div>`;
+      html += `<div class="ex">${v}<div class="ans">${u.ans}: (${L[q.ans]})</div>${d.e}</div>`;
+    }
+    html += `</article>`;
+  });
+  $("list").innerHTML = html;
+  stats(); paintTimer(); result();
+}
+
+function counts(){
+  let c=0,w=0,a=0;
+  picked.forEach((p,i)=>{ if(p!==null){a++; if(p===Q[i].ans)c++; else w++;} });
+  return {c,w,a,s:(c-w/3).toFixed(2)};
+}
+
+function stats(){
+  const u = UI[lang], k = counts();
+  const hide = mode==="test" && !submitted;
+  $("sAtt").textContent = `${u.att}: ${k.a}/${Q.length}`;
+  $("sC").textContent = `${u.c}: ${k.c}`;
+  $("sW").textContent = `${u.w}: ${k.w}`;
+  $("sS").textContent = `${u.s}: ${k.s}`;
+  ["sC","sW","sS"].forEach(id=>$(id).classList.toggle("hidden", hide));
+}
+
+function result(){
+  const box = $("result");
+  if(!(mode==="test" && submitted)){ box.innerHTML=""; return; }
+  const u = UI[lang], k = counts();
+  const acc = k.a ? Math.round(k.c*100/k.a) : 0;
+  box.innerHTML = `<section class="result" aria-live="polite">
+    <h2>${u.res}: ${k.s} / ${Q.length}</h2>
+    <div class="rgrid">
+      <div>${u.c}<b>${k.c}</b></div><div>${u.w}<b>${k.w}</b></div>
+      <div>${u.un}<b>${Q.length-k.a}</b></div><div>${u.acc}<b>${acc}%</b></div>
+      <div>${u.taken}<b>${fmt(LIMIT-left)}</b></div>
+    </div>
+    <p>${autoSub ? u.auto+" " : ""}${u.resNote}</p></section>`;
+}
+
+function doSubmit(){
+  submitted = true; stopTimer(); render();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function resetAll(){
+  picked = new Array(Q.length).fill(null);
+  showAll=false; submitted=false; autoSub=false; left=LIMIT;
+  render(); startTimer(); window.scrollTo({top:0});
+}
+
+$("list").addEventListener("click", e=>{
+  const b = e.target.closest(".opt");
+  if(!b || b.disabled) return;
+  const i = +b.dataset.q, j = +b.dataset.o;
+  if(mode==="test"){ picked[i] = picked[i]===j ? null : j; }
+  else { if(picked[i]!==null) return; picked[i] = j; }
+  render();
+  const btn = document.querySelector(`#q${i} .opt[data-o="${j}"]`) || document.querySelector(`#q${i} .opt`);
+  if(btn) btn.focus({preventScroll:true});
+});
+$("bEn").onclick = ()=>{ lang="en"; render(); };
+$("bHi").onclick = ()=>{ lang="hi"; render(); };
+function setMode(m){
+  if(m===mode) return;
+  const dirty = picked.some(p=>p!==null) || submitted;
+  if(dirty && !confirm(UI[lang].cMode)) return;
+  mode = m; resetAll();
+}
+$("mTest").onclick = ()=>setMode("test");
+$("mPrac").onclick = ()=>setMode("practice");
+$("bSubmit").onclick = ()=>{ if(confirm(UI[lang].cSub)) doSubmit(); };
+$("bShow").onclick = ()=>{ showAll=!showAll; render(); };
+$("bReset").onclick = resetAll;
+
+function paintStart(){
+  const u=UI[lang];
+  $("stTitle").textContent=u.title;
+  $("stSub").textContent=u.stSub;
+  $("stTest").innerHTML=u.stT+"<small>"+u.stTs+"</small>";
+  $("stPrac").innerHTML=u.stP+"<small>"+u.stPs+"</small>";
+  $("stEn").setAttribute("aria-pressed",lang==="en");
+  $("stHi").setAttribute("aria-pressed",lang==="hi");
+}
+function begin(m){ mode=m; $("start").classList.add("hidden"); resetAll(); }
+$("stTest").onclick=()=>begin("test");
+$("stPrac").onclick=()=>begin("practice");
+$("stEn").onclick=()=>{ lang="en"; render(); paintStart(); };
+$("stHi").onclick=()=>{ lang="hi"; render(); paintStart(); };
+$("bEn").addEventListener("click",paintStart);
+$("bHi").addEventListener("click",paintStart);
+render(); paintStart(); $("stTest").focus();
+</script>
+</body>
+</html>
