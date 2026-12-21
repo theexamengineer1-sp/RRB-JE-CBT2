@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Material Science Smart MCQ Set 2 – Stress–Strain, Testing, NDT, Fatigue &amp; Creep | THE EXAM ENGINEER</title>
+<style>
+:root{
+  --navy:#12306b; --navy-deep:#0c2350; --orange:#f07f1a;
+  --bg:#f3f6fb; --card:#ffffff; --text:#16213a; --muted:#5b6782;
+  --line:#d9e0ec; --opt:#f7f9fd; --opt-hover:#eaf0fa;
+  --ok:#17803d; --ok-bg:#e6f6ec; --bad:#c0272d; --bad-bg:#fdecec;
+  --ex-bg:#fff7ee; --ex-line:#f3c58f; --chip:#e9eef8;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --navy:#2b4f9a; --navy-deep:#16264a; --orange:#ff9a3d;
+    --bg:#0f1524; --card:#18213a; --text:#e8edf8; --muted:#a3aec6;
+    --line:#2c3857; --opt:#1e2944; --opt-hover:#26345a;
+    --ok:#4cd17e; --ok-bg:#163a26; --bad:#ff6b70; --bad-bg:#3d1a1e;
+    --ex-bg:#2a2216; --ex-line:#6b4b22; --chip:#25304d;
+    color-scheme: dark;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:"Segoe UI","Noto Sans","Nirmala UI","Mangal",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  line-height:1.6;font-size:16px}
+header{background:var(--navy-deep);color:#fff;padding:22px 16px 18px}
+.wrap{max-width:860px;margin:0 auto}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand a{color:var(--orange);font-weight:700;text-decoration:none}
+.brand a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.channel{font-weight:800;letter-spacing:.5px}
+h1{margin:14px 0 4px;font-size:clamp(1.4rem,4.5vw,2rem);line-height:1.2}
+.sub{margin:0;color:#c9d5ee;font-size:.95rem}
+.rules{margin-top:10px;font-size:.88rem;color:#c9d5ee}
+.bar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:3px solid var(--orange);
+  box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 16px}
+.seg{display:inline-flex;border:2px solid var(--navy);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:transparent;color:var(--text);padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.stats{display:flex;gap:12px;flex-wrap:wrap;font-size:.9rem;font-weight:600}
+.stats .c{color:var(--ok)} .stats .w{color:var(--bad)} .stats .s{color:var(--orange)}
+.tools button{border:1px solid var(--line);background:var(--opt);color:var(--text);border-radius:8px;
+  padding:6px 10px;font:inherit;font-size:.85rem;cursor:pointer}
+.tools button:hover{background:var(--opt-hover)}
+button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+main{padding:18px 16px 40px}
+.q{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--navy);
+  border-radius:10px;padding:16px 16px 14px;margin:0 0 16px}
+.qhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.qno{font-weight:800;color:var(--navy)}
+@media (prefers-color-scheme: dark){.qno{color:#8fb0f5}}
+.chip{background:var(--chip);color:var(--muted);font-size:.75rem;font-weight:700;padding:2px 9px;border-radius:999px}
+.chip.lv-t{background:var(--bad-bg);color:var(--bad)}
+.chip.lv-h{background:var(--ex-bg);color:var(--orange)}
+.qtext{font-weight:600;margin:4px 0 12px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;border:1.5px solid var(--line);
+  background:var(--opt);color:var(--text);border-radius:8px;padding:9px 12px;font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){background:var(--opt-hover)}
+.opt:disabled{cursor:default}
+.opt .l{font-weight:800;min-width:1.8em;color:var(--muted)}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.opt.right .l{color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt.wrong .l{color:var(--bad)}
+.opt.sel{border-color:var(--navy);background:var(--opt-hover);box-shadow:inset 0 0 0 1px var(--navy)}
+.opt.sel .l{color:var(--navy)}
+@media (prefers-color-scheme: dark){.opt.sel .l{color:#8fb0f5}.opt.sel{border-color:#8fb0f5;box-shadow:inset 0 0 0 1px #8fb0f5}}
+.timer{font-variant-numeric:tabular-nums;font-weight:800}
+.timer.low{color:var(--bad)}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+.tools button.primary{background:var(--orange);border-color:var(--orange);color:#fff;font-weight:700}
+.tools button.primary:hover{filter:brightness(1.05);background:var(--orange)}
+.hidden{display:none !important}
+.result{background:var(--card);border:2px solid var(--orange);border-radius:12px;padding:16px;margin-bottom:18px}
+.result h2{margin:0 0 10px;font-size:1.2rem;color:var(--orange)}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.rgrid div{background:var(--opt);border-radius:8px;padding:8px 10px}
+.rgrid b{display:block;font-size:1.3rem}
+.result p{margin:10px 0 0;color:var(--muted);font-size:.9rem}
+.start{position:fixed;inset:0;z-index:20;background:rgba(8,18,40,.78);display:flex;align-items:center;justify-content:center;padding:16px}
+.start .card{background:var(--card);color:var(--text);border-top:6px solid var(--orange);border-radius:14px;max-width:440px;width:100%;padding:22px 20px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.start h2{margin:0 0 6px;font-size:1.3rem;color:var(--navy)}
+@media (prefers-color-scheme: dark){.start h2{color:#8fb0f5}}
+.start p{margin:0 0 16px;color:var(--muted);font-size:.92rem}
+.start .big{display:block;width:100%;margin:10px 0;padding:14px;border-radius:10px;font:inherit;font-size:1.05rem;font-weight:800;cursor:pointer;border:2px solid var(--navy);background:var(--opt);color:var(--text)}
+.start .big.primary{background:var(--orange);border-color:var(--orange);color:#fff}
+.start .big small{display:block;font-weight:500;font-size:.82rem;opacity:.9;margin-top:2px}
+.start .seg{margin-top:10px}
+.ex{margin-top:12px;background:var(--ex-bg);border:1px solid var(--ex-line);border-radius:8px;padding:12px 14px;font-size:.95rem}
+.ex .ans{font-weight:800;color:var(--ok);margin-bottom:4px}
+.ex .verdict-bad{color:var(--bad)}
+.sec{margin:24px 0 12px;font-weight:800;color:var(--orange);font-size:1.05rem;border-bottom:2px solid var(--line);padding-bottom:4px}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:10px 16px 30px}
+footer a{color:var(--orange)}
+@media (prefers-reduced-motion: no-preference){.ex{animation:show .25s ease-out}
+  @keyframes show{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<div class="start" id="start" role="dialog" aria-modal="true" aria-labelledby="stTitle">
+  <div class="card">
+    <h2 id="stTitle"></h2>
+    <p id="stSub"></p>
+    <button class="big primary" id="stTest"></button>
+    <button class="big" id="stPrac"></button>
+    <div class="seg" role="group" aria-label="Language">
+      <button id="stEn" aria-pressed="true">English</button>
+      <button id="stHi" aria-pressed="false">हिंदी</button>
+    </div>
+  </div>
+</div>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <span class="channel">THE EXAM ENGINEER</span>
+      <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a>
+    </div>
+    <h1 id="title"></h1>
+    <p class="sub" id="subtitle"></p>
+    <p class="rules" id="rules"></p>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="seg" role="group" aria-label="Language">
+      <button id="bEn" aria-pressed="true">English</button>
+      <button id="bHi" aria-pressed="false">हिंदी</button>
+    </div>
+    <div class="seg" role="group" aria-label="Mode">
+      <button id="mTest" aria-pressed="true"></button>
+      <button id="mPrac" aria-pressed="false"></button>
+    </div>
+    <div class="stats" aria-live="polite">
+      <span class="timer" id="timer"></span>
+      <span id="sAtt"></span><span class="c" id="sC"></span><span class="w" id="sW"></span><span class="s" id="sS"></span>
+    </div>
+    <div class="tools">
+      <button id="bSubmit" class="primary"></button>
+      <button id="bShow"></button>
+      <button id="bReset"></button>
+    </div>
+  </div>
+</div>
+
+<main><div class="wrap"><div id="result"></div><div id="list"></div></div></main>
+
+<footer>
+  <div id="foot"></div>
+  <div>© 2026 THE EXAM ENGINEER · <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a> · theexamengineer1@gmail.com</div>
+  <div>SSC JE AIR 14 · RRB JE 2025 (DMS)</div>
+</footer>
+
+<script>
+const UI = {
+  en:{title:"Material Science Smart MCQ – Set 2",
+      sub:"Stress–Strain Curve, Hardness & Impact Tests, NDT, Fatigue & Creep · RRB JE CBT-2 (Mechanical & Allied) · RRB JE PYQ based",
+      rules:"25 questions · 20 minutes (RRB CBT-2 pace: 150 Qs in 120 min) · +1 correct, −1/3 wrong",
+      stT:"Start Test",stTs:"20 minutes · timer · submit · full result",stP:"Practice Mode",stPs:"no timer · answer and explanation instantly",stSub:"Choose how you want to attempt this set",
+      rulesP:"Practice mode · no timer · tap an option to see the answer with full explanation instantly",
+      test:"Test",prac:"Practice",submit:"Submit test",time:"Time left",
+      cSub:"Submit the test now? You cannot change answers after submitting.",
+      cMode:"Switching mode will reset your current attempt. Continue?",
+      res:"Your result",un:"Not attempted",taken:"Time taken",acc:"Accuracy",auto:"Time over – test submitted automatically.",
+      resNote:"Answers and full explanations are now shown below each question. Read the explanation of every wrong and unattempted question.",
+      att:"Attempted",c:"Correct",w:"Wrong",s:"Score",show:"Show all answers",hide:"Hide unattempted answers",reset:"Reset",
+      ans:"Correct answer",yours:"Your answer is wrong.",right:"Your answer is correct.",num:"Simple numericals",
+      lv:{e:"Easy",p:"PYQ level",h:"Higher",t:"Tough"},
+      foot:"Original work, free for personal study. Share as it is with the channel link – no re-branding."},
+  hi:{title:"मटीरियल साइंस स्मार्ट MCQ – सेट 2",
+      sub:"प्रतिबल–विकृति वक्र, कठोरता व आघात परीक्षण, NDT, थकान एवं क्रीप · RRB JE CBT-2 (मैकेनिकल एवं संबद्ध) · RRB JE PYQ आधारित",
+      rules:"25 प्रश्न · 20 मिनट (RRB CBT-2 गति: 120 मिनट में 150 प्रश्न) · सही +1, गलत −1/3",
+      stT:"टेस्ट शुरू करें",stTs:"20 मिनट · टाइमर · सबमिट · पूरा परिणाम",stP:"प्रैक्टिस मोड",stPs:"कोई टाइमर नहीं · उत्तर व व्याख्या तुरंत",stSub:"यह सेट कैसे हल करना है, चुनें",
+      rulesP:"प्रैक्टिस मोड · कोई टाइमर नहीं · विकल्प पर टैप करें, उत्तर और पूरी व्याख्या तुरंत दिखेगी",
+      test:"टेस्ट",prac:"प्रैक्टिस",submit:"टेस्ट सबमिट करें",time:"शेष समय",
+      cSub:"क्या अभी टेस्ट सबमिट करें? सबमिट के बाद उत्तर नहीं बदल सकेंगे।",
+      cMode:"मोड बदलने पर आपका वर्तमान प्रयास रीसेट हो जाएगा। जारी रखें?",
+      res:"आपका परिणाम",un:"बिना प्रयास",taken:"लिया गया समय",acc:"सटीकता",auto:"समय समाप्त – टेस्ट स्वतः सबमिट हो गया।",
+      resNote:"अब हर प्रश्न के नीचे उत्तर और पूरी व्याख्या दिख रही है। हर गलत और बिना प्रयास वाले प्रश्न की व्याख्या ज़रूर पढ़ें।",
+      att:"प्रयास",c:"सही",w:"गलत",s:"स्कोर",show:"सभी उत्तर दिखाएँ",hide:"बिना प्रयास वाले उत्तर छिपाएँ",reset:"रीसेट",
+      ans:"सही उत्तर",yours:"आपका उत्तर गलत है।",right:"आपका उत्तर सही है।",num:"सरल न्यूमेरिकल",
+      lv:{e:"आसान",p:"PYQ स्तर",h:"उच्च",t:"कठिन"},
+      foot:"मौलिक कार्य, व्यक्तिगत अध्ययन हेतु निःशुल्क। चैनल लिंक सहित जैसा है वैसा ही शेयर करें – री-ब्रांडिंग नहीं।"}
+};
+
+const Q = [
+/* 1 */ {ans:2, lv:"p", tag:{en:"Stress–strain curve",hi:"प्रतिबल–विकृति वक्र"},
+en:{q:"In a tensile test on mild steel, the correct order of points met as the load increases is:",
+o:["elastic limit → proportional limit → yield → UTS → fracture","proportional limit → UTS → yield → elastic limit → fracture","proportional limit → elastic limit → yield → UTS → fracture","yield → proportional limit → elastic limit → UTS → fracture"],
+e:"Mild-steel stress–strain curve (notes Sec 3): <b>proportional limit</b> (Hooke's law ends) → <b>elastic limit</b> → <b>upper and lower yield point</b> → strain hardening → <b>ultimate tensile stress</b> – necking starts here → <b>fracture</b> (cup-and-cone).<br><b>Why not the others:</b> (a) swaps proportional and elastic limit – the proportional limit comes first; (b) puts UTS before yield; (d) puts yield before the elastic range.<br><b>Linked:</b> UTS = maximum load ÷ original area (Rly SSE'10); after UTS the engineering stress falls because the area at the neck shrinks."},
+hi:{q:"माइल्ड स्टील के तनन परीक्षण में भार बढ़ने पर मिलने वाले बिंदुओं का सही क्रम है:",
+o:["प्रत्यास्थ सीमा → आनुपातिक सीमा → यील्ड → UTS → टूटन","आनुपातिक सीमा → UTS → यील्ड → प्रत्यास्थ सीमा → टूटन","आनुपातिक सीमा → प्रत्यास्थ सीमा → यील्ड → UTS → टूटन","यील्ड → आनुपातिक सीमा → प्रत्यास्थ सीमा → UTS → टूटन"],
+e:"माइल्ड-स्टील प्रतिबल–विकृति वक्र (नोट्स Sec 3): <b>आनुपातिक सीमा</b> (हुक नियम समाप्त) → <b>प्रत्यास्थ सीमा</b> → <b>ऊपरी व निचला यील्ड बिंदु</b> → स्ट्रेन हार्डनिंग → <b>परम तनन प्रतिबल</b> – यहीं नेकिंग शुरू → <b>टूटन</b> (कप-एंड-कोन)।<br><b>अन्य क्यों नहीं:</b> (a) आनुपातिक व प्रत्यास्थ सीमा उलटी – आनुपातिक सीमा पहले आती है; (b) UTS को यील्ड से पहले रखा; (d) यील्ड को प्रत्यास्थ क्षेत्र से पहले रखा।<br><b>संबंधित:</b> UTS = अधिकतम भार ÷ मूल क्षेत्रफल (Rly SSE'10); UTS के बाद नेक पर क्षेत्रफल घटने से इंजीनियरिंग प्रतिबल गिरता है।"}},
+
+/* 2 */ {ans:1, lv:"p", tag:{en:"NDT choice · scenario",hi:"NDT चयन · परिस्थिति"},
+en:{q:"Fine surface cracks are suspected on an aluminium alloy casting. The simplest suitable NDT method is:",
+o:["magnetic particle inspection","dye penetrant testing","eddy-free spark testing","Brinell hardness testing"],
+e:"<b>Dye (liquid) penetrant testing</b>: a coloured or fluorescent dye is drawn into <b>surface-breaking cracks</b> by capillary action; after wiping, a developer draws it out and shows the crack. It works on <b>any non-porous material, including non-magnetic</b> ones such as aluminium and stainless steel (notes Sec 3 NDT table).<br><b>Why not the others:</b> (a) magnetic particle works only on <b>ferromagnetic</b> materials – aluminium cannot be magnetised; (c) spark testing is for sorting steels, not a crack test; (d) hardness testing is not NDT for cracks and leaves a mark.<br><b>Limit:</b> dye penetrant finds only cracks open to the surface."},
+hi:{q:"एक एल्युमिनियम मिश्रधातु कास्टिंग पर महीन सतह दरारों का संदेह है। सबसे सरल उपयुक्त NDT विधि है:",
+o:["मैग्नेटिक पार्टिकल निरीक्षण","डाई पेनिट्रेंट परीक्षण","स्पार्क परीक्षण","ब्रिनेल कठोरता परीक्षण"],
+e:"<b>डाई (द्रव) पेनिट्रेंट परीक्षण</b>: रंगीन या फ़्लोरोसेंट डाई केशिका क्रिया से <b>सतह तक खुली दरारों</b> में खिंचती है; पोंछने के बाद डेवलपर उसे बाहर खींचकर दरार दिखाता है। यह <b>किसी भी अछिद्रित पदार्थ, अचुंबकीय सहित</b> – जैसे एल्युमिनियम व स्टेनलेस स्टील – पर काम करता है (नोट्स Sec 3 NDT तालिका)।<br><b>अन्य क्यों नहीं:</b> (a) मैग्नेटिक पार्टिकल केवल <b>लौहचुंबकीय</b> पदार्थों पर – एल्युमिनियम चुंबकित नहीं होता; (c) स्पार्क परीक्षण स्टील छाँटने हेतु है, दरार परीक्षण नहीं; (d) कठोरता परीक्षण दरार हेतु NDT नहीं और निशान छोड़ता है।<br><b>सीमा:</b> डाई पेनिट्रेंट केवल सतह तक खुली दरारें ढूँढता है।"}},
+
+/* 3 */ {ans:3, lv:"p", tag:{en:"Improving fatigue life",hi:"थकान आयु सुधार"},
+en:{q:"The fatigue life of a heavily loaded leaf spring can be improved most effectively by:",
+o:["leaving rough machining marks on it","making sharp notches at the ends","annealing it to a very soft state","shot peening its surface"],
+e:"Fatigue cracks start at the <b>surface</b>, usually at stress raisers. <b>Shot peening</b> – blasting the surface with small hard shots – leaves a layer of <b>compressive residual stress</b> that keeps cracks closed, so fatigue life rises sharply (notes Sec 3; TSPSC'20; Vadodara'18: fatigue life improved by shot peening). Polishing and generous fillets also help.<br><b>Why not the others:</b> (a) rough marks and (b) sharp notches are <b>stress raisers</b> that start fatigue cracks; (c) a very soft spring loses strength and fatigue limit.<br><b>Rule:</b> anything that makes the surface smoother or puts it in compression improves fatigue life."},
+hi:{q:"भारी भार वाली लीफ़ स्प्रिंग की थकान आयु सबसे प्रभावी रूप से किससे सुधारी जा सकती है?",
+o:["उस पर खुरदरे मशीनिंग निशान छोड़ना","सिरों पर तीखे नॉच बनाना","उसे बहुत नरम अवस्था में एनील करना","उसकी सतह की शॉट पीनिंग"],
+e:"थकान दरारें <b>सतह</b> से, प्रायः प्रतिबल-वर्धकों से, शुरू होती हैं। <b>शॉट पीनिंग</b> – सतह पर छोटे कठोर शॉट मारना – <b>संपीडन अवशिष्ट प्रतिबल</b> की परत छोड़ती है जो दरारों को बंद रखती है, अतः थकान आयु बहुत बढ़ती है (नोट्स Sec 3; TSPSC'20; Vadodara'18: शॉट पीनिंग से थकान आयु सुधरती)। पॉलिशिंग व बड़े फ़िलेट भी सहायक।<br><b>अन्य क्यों नहीं:</b> (a) खुरदरे निशान व (b) तीखे नॉच <b>प्रतिबल-वर्धक</b> हैं जो थकान दरार शुरू करते हैं; (c) बहुत नरम स्प्रिंग सामर्थ्य व फ़टीग लिमिट खो देती है।<br><b>नियम:</b> जो भी सतह को चिकना करे या संपीडन में रखे वह थकान आयु बढ़ाता है।"}},
+
+/* 4 */ {ans:2, lv:"p", tag:{en:"Izod vs Charpy",hi:"आइज़ोड बनाम शार्पी"},
+en:{q:"In the Izod impact test, the notched specimen is:",
+o:["supported at both ends and hit in the middle","pulled slowly in a universal testing machine","fixed as a vertical cantilever and struck","rotated under a steady bending load"],
+e:"<b>Izod</b>: notched bar <b>clamped vertically as a cantilever</b>, notch facing the pendulum, struck near the <b>free end</b>. <b>Charpy</b>: notched bar <b>simply supported</b> horizontally at both ends and struck at the <b>middle</b>, behind the notch (notes Sec 3 and 12; RRB-CBT2 Apr'25-II).<br>In both, the <b>energy absorbed in joules</b> = loss of pendulum energy – a measure of toughness.<br><b>Why not the others:</b> (a) is Charpy; (b) is a static tensile test; (d) is a rotating-beam fatigue test.<br><b>Confusion killer:</b> Charpy – simply supported · Izod – cantilever."},
+hi:{q:"आइज़ोड आघात परीक्षण में नॉच वाला नमूना:",
+o:["दोनों सिरों पर सरल आधारित व बीच में प्रहारित","यूनिवर्सल परीक्षण मशीन में धीरे खींचा जाता","कैंटिलीवर की तरह कसा व सिरे पर प्रहारित","मोड़ने वाले भार में घुमाया जाता"],
+e:"<b>आइज़ोड</b>: नॉच वाली छड़ <b>कैंटिलीवर की तरह ऊर्ध्वाधर कसी</b>, नॉच पेंडुलम की ओर, <b>मुक्त सिरे</b> के पास प्रहार। <b>शार्पी</b>: नॉच वाली छड़ दोनों सिरों पर क्षैतिज <b>सरल आधारित</b>, नॉच के पीछे <b>बीच में</b> प्रहार (नोट्स Sec 3 व 12; RRB-CBT2 Apr'25-II)।<br>दोनों में <b>अवशोषित ऊर्जा जूल में</b> = पेंडुलम ऊर्जा की हानि – चीमड़पन का माप।<br><b>अन्य क्यों नहीं:</b> (a) शार्पी है; (b) स्थैतिक तनन परीक्षण है; (d) घूर्णी-बीम थकान परीक्षण है।<br><b>भ्रम दूर करें:</b> शार्पी – सरल आधारित · आइज़ोड – कैंटिलीवर।"}},
+
+/* 5 */ {ans:3, lv:"h", tag:{en:"Creep · assertion–reason",hi:"क्रीप · कथन–कारण"},
+en:{q:"Assertion (A): Creep is a major design consideration for mild-steel structures at room temperature.<br>Reason (R): The rate of creep increases with increase in stress and temperature.",
+o:["Both A and R are true and R explains A","Both are true but R does not explain A","A is true but R is false","A is false but R is true"],
+e:"<b>A is false:</b> creep becomes important only above about <b>0.4–0.5 of the absolute melting temperature</b>. For steel that is several hundred °C, so at room temperature creep of mild-steel structures is negligible (notes Sec 2 and 9). Lead and some polymers do creep at room temperature because their melting points are low.<br><b>R is true:</b> creep rate rises with both <b>stress</b> (RRB-CBT2 Apr'25-I) and <b>temperature</b>.<br><b>So the answer is (d)</b>.<br><b>Where creep matters:</b> turbine blades, boiler tubes, furnace parts, jet engines."},
+hi:{q:"कथन (A): कक्ष ताप पर माइल्ड-स्टील संरचनाओं हेतु क्रीप एक प्रमुख डिज़ाइन विचार है।<br>कारण (R): प्रतिबल व ताप बढ़ने पर क्रीप की दर बढ़ती है।",
+o:["A व R दोनों सत्य और R से A की व्याख्या होती है","दोनों सत्य पर R से A की व्याख्या नहीं होती","A सत्य है पर R असत्य है","A असत्य है पर R सत्य है"],
+e:"<b>A असत्य:</b> क्रीप केवल <b>निरपेक्ष गलनांक के लगभग 0.4–0.5</b> से ऊपर महत्वपूर्ण होता है। स्टील हेतु यह कई सौ °C है, अतः कक्ष ताप पर माइल्ड-स्टील संरचनाओं का क्रीप नगण्य है (नोट्स Sec 2 व 9)। सीसा व कुछ पॉलिमर कम गलनांक के कारण कक्ष ताप पर भी क्रीप करते हैं।<br><b>R सत्य:</b> क्रीप दर <b>प्रतिबल</b> (RRB-CBT2 Apr'25-I) व <b>ताप</b> दोनों के साथ बढ़ती है।<br><b>अतः उत्तर (d)</b>।<br><b>जहाँ क्रीप मायने रखता है:</b> टर्बाइन ब्लेड, बॉयलर ट्यूब, भट्ठी के पुर्ज़े, जेट इंजन।"}},
+
+/* 6 */ {ans:3, lv:"h", tag:{en:"Magnetic particle",hi:"मैग्नेटिक पार्टिकल"},
+en:{q:"Magnetic particle inspection can detect surface and just-below-surface cracks, but it cannot be used on:",
+o:["mild steel shafts","cast iron housings","nickel-plated steel parts","austenitic stainless steel"],
+e:"<b>Magnetic particle inspection</b>: the part is <b>magnetised</b>; a crack causes a <b>leakage field</b> where fine iron powder gathers and shows the flaw. It needs a <b>ferromagnetic</b> material (notes Sec 3 NDT table).<br><b>Austenitic stainless steel</b> (18 % Cr – 8 % Ni) has an FCC structure and is <b>non-magnetic</b> (notes Sec 6), so the method fails – use dye penetrant instead.<br><b>Why not the others:</b> (a) mild steel, (b) cast iron and (c) steel under a thin nickel layer are all ferromagnetic.<br><b>Detects:</b> surface and near-surface cracks – not deep internal flaws."},
+hi:{q:"मैग्नेटिक पार्टिकल निरीक्षण सतह व ठीक सतह के नीचे की दरारें ढूँढ सकता है, पर इसे किस पर प्रयोग नहीं किया जा सकता?",
+o:["माइल्ड स्टील शाफ़्ट","कास्ट आयरन हाउसिंग","निकल-प्लेटेड स्टील पुर्ज़े","ऑस्टेनिटिक स्टेनलेस स्टील"],
+e:"<b>मैग्नेटिक पार्टिकल निरीक्षण</b>: पुर्ज़ा <b>चुंबकित</b> किया जाता है; दरार से <b>लीकेज क्षेत्र</b> बनता है जहाँ महीन लौह चूर्ण इकट्ठा होकर दोष दिखाता है। इसके लिए <b>लौहचुंबकीय</b> पदार्थ चाहिए (नोट्स Sec 3 NDT तालिका)।<br><b>ऑस्टेनिटिक स्टेनलेस स्टील</b> (18 % Cr – 8 % Ni) की FCC संरचना है और यह <b>अचुंबकीय</b> है (नोट्स Sec 6), अतः विधि विफल – इसकी जगह डाई पेनिट्रेंट।<br><b>अन्य क्यों नहीं:</b> (a) माइल्ड स्टील, (b) कास्ट आयरन व (c) पतली निकल परत के नीचे स्टील – सभी लौहचुंबकीय हैं।<br><b>पता लगाता है:</b> सतह व सतह के पास की दरारें – गहरे आंतरिक दोष नहीं।"}},
+
+/* 7 */ {ans:1, lv:"p", tag:{en:"NDT · match",hi:"NDT · मिलान"},
+en:{q:"Match each NDT method (List-I) with its working principle (List-II):<br>P. Dye penetrant<br>Q. Magnetic particle<br>R. Eddy current<br>S. Ultrasonic<br>1. echo of high-frequency sound from a flaw<br>2. capillary action draws liquid into cracks<br>3. iron powder gathers at a leakage field<br>4. a flaw changes the impedance of an induced-current coil",
+o:["P-3 Q-2 R-4 S-1","P-2 Q-3 R-4 S-1","P-2 Q-3 R-1 S-4","P-2 Q-4 R-3 S-1"],
+e:"NDT principles (notes Sec 3):<br><b>P – 2: Dye penetrant</b> – <b>capillary action</b> draws dye into surface cracks.<br><b>Q – 3: Magnetic particle</b> – iron powder gathers at the <b>leakage field</b> of a flaw; ferromagnetic parts only.<br><b>R – 4: Eddy current</b> – a coil induces eddy currents; a flaw changes the coil <b>impedance</b>; conductors only.<br><b>S – 1: Ultrasonic</b> – <b>echo</b> of high-frequency sound; gives depth and size.<br><b>Traps:</b> (a) swaps dye and magnetic; (c) swaps eddy current and ultrasonic; (d) swaps magnetic and eddy current."},
+hi:{q:"प्रत्येक NDT विधि (सूची-I) का उसके कार्य-सिद्धांत (सूची-II) से मिलान करें:<br>P. डाई पेनिट्रेंट<br>Q. मैग्नेटिक पार्टिकल<br>R. एडी करंट<br>S. अल्ट्रासोनिक<br>1. दोष से उच्च-आवृत्ति ध्वनि की प्रतिध्वनि<br>2. केशिका क्रिया से द्रव दरारों में खिंचता<br>3. लीकेज क्षेत्र पर लौह चूर्ण इकट्ठा होता<br>4. दोष प्रेरित-धारा कुंडली की प्रतिबाधा बदलता",
+o:["P-3 Q-2 R-4 S-1","P-2 Q-3 R-4 S-1","P-2 Q-3 R-1 S-4","P-2 Q-4 R-3 S-1"],
+e:"NDT सिद्धांत (नोट्स Sec 3):<br><b>P – 2: डाई पेनिट्रेंट</b> – <b>केशिका क्रिया</b> से डाई सतह दरारों में खिंचती है।<br><b>Q – 3: मैग्नेटिक पार्टिकल</b> – दोष के <b>लीकेज क्षेत्र</b> पर लौह चूर्ण इकट्ठा; केवल लौहचुंबकीय पुर्ज़े।<br><b>R – 4: एडी करंट</b> – कुंडली एडी धाराएँ प्रेरित करती है; दोष कुंडली की <b>प्रतिबाधा</b> बदलता है; केवल चालक।<br><b>S – 1: अल्ट्रासोनिक</b> – उच्च-आवृत्ति ध्वनि की <b>प्रतिध्वनि</b>; गहराई व आकार देती है।<br><b>चालें:</b> (a) डाई व मैग्नेटिक उलटे; (c) एडी करंट व अल्ट्रासोनिक उलटे; (d) मैग्नेटिक व एडी करंट उलटे।"}},
+
+/* 8 */ {ans:2, lv:"p", tag:{en:"Eddy current",hi:"एडी करंट"},
+en:{q:"Eddy current testing can be applied only to materials that are:",
+o:["transparent to light","porous throughout","electrically conducting","ferromagnetic only"],
+e:"In <b>eddy current testing</b> an AC coil induces circulating <b>eddy currents</b> in the part; a crack or change in thickness or conductivity alters the currents and hence the coil <b>impedance</b> (notes Sec 3 NDT table). So the part must be an <b>electrical conductor</b> – ferrous or non-ferrous. It is fast for surface cracks, tube inspection, coating thickness and sorting alloys.<br><b>Why not the others:</b> (a) transparency is irrelevant; (b) porosity is not needed – it is the dye-penetrant limit that porous parts fail; (d) ferromagnetic-only is the limit of <b>magnetic particle</b> testing – eddy current also works on copper and aluminium."},
+hi:{q:"एडी करंट परीक्षण केवल उन पदार्थों पर लागू होता है जो हैं:",
+o:["प्रकाश हेतु पारदर्शी","पूरी तरह छिद्रित","विद्युत चालक","केवल लौहचुंबकीय"],
+e:"<b>एडी करंट परीक्षण</b> में AC कुंडली पुर्ज़े में घूमती <b>एडी धाराएँ</b> प्रेरित करती है; दरार या मोटाई या चालकता का बदलाव धाराएँ और अतः कुंडली की <b>प्रतिबाधा</b> बदलता है (नोट्स Sec 3 NDT तालिका)। अतः पुर्ज़ा <b>विद्युत चालक</b> होना चाहिए – लौह या अलौह। यह सतह दरारों, ट्यूब निरीक्षण, कोटिंग मोटाई व मिश्रधातु छँटाई हेतु तेज़ है।<br><b>अन्य क्यों नहीं:</b> (a) पारदर्शिता असंबद्ध; (b) छिद्रता नहीं चाहिए – छिद्रित पुर्ज़ों पर डाई पेनिट्रेंट विफल होता है; (d) केवल लौहचुंबकीय की सीमा <b>मैग्नेटिक पार्टिकल</b> की है – एडी करंट तांबे व एल्युमिनियम पर भी काम करता है।"}},
+
+/* 9 */ {ans:1, lv:"e", tag:{en:"Vickers indenter",hi:"विकर्स इंडेंटर"},
+en:{q:"The indenter used in the Vickers hardness test is a:",
+o:["10 mm hardened steel ball","square-based diamond pyramid","120° diamond cone","1/16 inch steel ball"],
+e:"The <b>Vickers</b> test uses a <b>square-based diamond pyramid</b> with <b>136°</b> between opposite faces; the two diagonals of the square impression are measured (notes Sec 3). Since a diamond is used and the impressions are geometrically similar, one scale covers soft to very hard materials and thin sections.<br><b>Why not the others:</b> (a) 10 mm ball – <b>Brinell</b>; (c) 120° diamond cone – <b>Rockwell C</b>; (d) 1/16 inch ball – <b>Rockwell B</b>."},
+hi:{q:"विकर्स कठोरता परीक्षण में प्रयुक्त इंडेंटर है:",
+o:["10 mm कठोर स्टील गेंद","हीरे का वर्ग पिरामिड","120° हीरे का कोन","1/16 इंच स्टील गेंद"],
+e:"<b>विकर्स</b> परीक्षण <b>वर्गाकार आधार वाला हीरे का पिरामिड</b> लेता है जिसके आमने-सामने के फलकों के बीच <b>136°</b> होता है; वर्गाकार छाप के दोनों विकर्ण मापे जाते हैं (नोट्स Sec 3)। हीरा व ज्यामितीय रूप से समान छाप होने से एक ही स्केल नरम से बहुत कठोर पदार्थ व पतले खंड तक काम आता है।<br><b>अन्य क्यों नहीं:</b> (a) 10 mm गेंद – <b>ब्रिनेल</b>; (c) 120° हीरे का कोन – <b>रॉकवेल C</b>; (d) 1/16 इंच गेंद – <b>रॉकवेल B</b>।"}},
+
+/* 10 */ {ans:2, lv:"h", tag:{en:"Stress raiser · scenario",hi:"प्रतिबल-वर्धक · परिस्थिति"},
+en:{q:"A rotating shaft repeatedly cracked exactly at a step where its diameter changed suddenly with a sharp corner. The best design remedy is to:",
+o:["increase the running speed of the shaft","use a more brittle shaft material","add a large fillet radius at the step","cut a sharp groove next to the step"],
+e:"An <b>abrupt change of cross-section</b> with a sharp corner causes <b>stress concentration</b> (KRCL'17); under cyclic loading the local peak stress starts a <b>fatigue crack</b> there (notes Sec 3: stress raisers cut fatigue life). A <b>generous fillet radius</b> spreads the stress flow and lowers the peak.<br><b>Why not the others:</b> (a) higher speed only adds cycles faster; (b) brittle materials are more notch-sensitive; (d) a sharp groove is another stress raiser.<br><b>Other remedies:</b> polishing, shot peening, relief grooves with large radii."},
+hi:{q:"एक घूमता शाफ़्ट बार-बार ठीक उस स्टेप पर टूटा जहाँ उसका व्यास तीखे कोने के साथ अचानक बदलता था। सबसे अच्छा डिज़ाइन उपाय है:",
+o:["शाफ़्ट की घूर्णन गति बढ़ाना","अधिक भंगुर पदार्थ का प्रयोग","स्टेप पर बड़ी फ़िलेट त्रिज्या देना","स्टेप के पास तीखा खाँचा काटना"],
+e:"तीखे कोने के साथ <b>अनुप्रस्थ काट में अचानक बदलाव</b> <b>प्रतिबल सांद्रता</b> उत्पन्न करता है (KRCL'17); चक्रीय भार में स्थानीय उच्च प्रतिबल वहीं <b>थकान दरार</b> शुरू करता है (नोट्स Sec 3: प्रतिबल-वर्धक थकान आयु घटाते)। <b>बड़ी फ़िलेट त्रिज्या</b> प्रतिबल प्रवाह फैलाकर शिखर घटाती है।<br><b>अन्य क्यों नहीं:</b> (a) अधिक गति केवल चक्र तेज़ी से जोड़ती है; (b) भंगुर पदार्थ नॉच के प्रति अधिक संवेदनशील; (d) तीखा खाँचा एक और प्रतिबल-वर्धक है।<br><b>अन्य उपाय:</b> पॉलिशिंग, शॉट पीनिंग, बड़ी त्रिज्या के रिलीफ़ खाँचे।"}},
+
+/* 11 */ {ans:0, lv:"p", tag:{en:"Impact energy · scenario",hi:"आघात ऊर्जा · परिस्थिति"},
+en:{q:"In a Charpy test, the pendulum rises much less after breaking specimen A than after breaking specimen B. This shows that specimen A:",
+o:["absorbed more energy and is tougher","absorbed less energy and is more brittle","is harder but has the same toughness","has a higher modulus of elasticity"],
+e:"The pendulum starts at a fixed height. Energy absorbed in breaking the specimen = <b>loss of pendulum energy</b> = W(h₁ − h₂). A <b>smaller rise h₂</b> means more energy was used up – specimen A is <b>tougher</b> (notes Sec 3; impact strength in joules – RRB-CBT2 Apr'25-I; impact strength indicates toughness – GPSC'19).<br><b>Why not the others:</b> (b) is the reverse – a brittle specimen breaks easily and the pendulum swings high; (c) hardness is not measured in an impact test; (d) modulus is a static elastic property.<br><b>Use:</b> testing steels at several temperatures shows the ductile-to-brittle transition."},
+hi:{q:"शार्पी परीक्षण में नमूना A तोड़ने के बाद पेंडुलम नमूना B की तुलना में बहुत कम ऊपर उठता है। इससे पता चलता है कि नमूना A:",
+o:["ने अधिक ऊर्जा ली और अधिक चीमड़ है","ने कम ऊर्जा ली और अधिक भंगुर है","अधिक कठोर पर चीमड़पन समान है","का प्रत्यास्थता मापांक अधिक है"],
+e:"पेंडुलम निश्चित ऊँचाई से चलता है। नमूना तोड़ने में अवशोषित ऊर्जा = <b>पेंडुलम ऊर्जा की हानि</b> = W(h₁ − h₂)। <b>कम उठान h₂</b> = अधिक ऊर्जा खर्च – नमूना A <b>अधिक चीमड़</b> है (नोट्स Sec 3; आघात सामर्थ्य जूल में – RRB-CBT2 Apr'25-I; आघात सामर्थ्य चीमड़पन दर्शाती – GPSC'19)।<br><b>अन्य क्यों नहीं:</b> (b) उल्टा है – भंगुर नमूना आसानी से टूटता है और पेंडुलम ऊँचा जाता है; (c) आघात परीक्षण कठोरता नहीं मापता; (d) मापांक स्थैतिक प्रत्यास्थ गुण है।<br><b>उपयोग:</b> कई तापों पर परीक्षण से तन्य-से-भंगुर संक्रमण दिखता है।"}},
+
+/* 12 */ {ans:2, lv:"h", num:1, tag:{en:"Numerical – Brinell",hi:"न्यूमेरिकल – ब्रिनेल"},
+en:{q:"In a Brinell test with a 10 mm ball and a load of 3000 kgf, the impression diameter is 5 mm. The Brinell hardness number is about:",
+o:["153","229","143","71"],
+e:"<b>BHN = 2P ÷ [πD(D − √(D² − d²))]</b> (notes Sec 3 and 11).<br>√(10² − 5²) = √75 = 8.660 → D − √ = 1.340 mm.<br>πD × 1.340 = 3.1416 × 10 × 1.340 = 42.10.<br>BHN = 6000 ÷ 42.10 ≈ <b>143</b>.<br><b>Distractor check:</b> (a) 153 = 3000 ÷ (π × 5²/4) – load divided by the projected area instead of the curved area; (b) 229 – the value for a 4 mm impression (notes practice S7), not 5 mm; (d) 71 = 3000 ÷ 42.10 – the 2 of 2P dropped.<br><b>Brinell</b> uses a 10 mm hardened-steel or tungsten-carbide ball (RPSC'20; GPSC'16) – for soft and medium metals and castings."},
+hi:{q:"10 mm गेंद व 3000 kgf भार वाले ब्रिनेल परीक्षण में छाप का व्यास 5 mm है। ब्रिनेल कठोरता संख्या लगभग है:",
+o:["153","229","143","71"],
+e:"<b>BHN = 2P ÷ [πD(D − √(D² − d²))]</b> (नोट्स Sec 3 व 11)।<br>√(10² − 5²) = √75 = 8.660 → D − √ = 1.340 mm।<br>πD × 1.340 = 3.1416 × 10 × 1.340 = 42.10।<br>BHN = 6000 ÷ 42.10 ≈ <b>143</b>।<br><b>गलत विकल्प कैसे बने:</b> (a) 153 = 3000 ÷ (π × 5²/4) – वक्र क्षेत्रफल की जगह प्रक्षेपित क्षेत्रफल से भाग; (b) 229 – 4 mm छाप का मान (नोट्स अभ्यास S7), 5 mm का नहीं; (d) 71 = 3000 ÷ 42.10 – 2P का 2 छूटा।<br><b>ब्रिनेल</b> 10 mm कठोर-स्टील या टंगस्टन-कार्बाइड गेंद लेता है (RPSC'20; GPSC'16) – नरम व मध्यम धातुओं तथा कास्टिंग हेतु।"}},
+
+/* 13 */ {ans:3, lv:"p", tag:{en:"Rockwell test",hi:"रॉकवेल परीक्षण"},
+en:{q:"A hardened tool-steel punch is to be checked quickly on the shop floor by the Rockwell C scale. The indenter used and the quantity read are:",
+o:["steel ball and impression diameter","diamond pyramid and diagonal length","steel ball and rebound height","diamond cone and depth of penetration"],
+e:"<b>Rockwell</b> hardness is read directly from the <b>depth of penetration</b> of the indenter under a minor plus major load (notes Sec 3; RRB-CBT2'19; MPSC'19). The <b>C scale</b> uses a <b>120° diamond (Brale) cone</b> for hard steels (RRB-CBT2 Apr'25-I); the <b>B scale</b> uses a 1/16-inch steel ball for softer metals.<br><b>Why not the others:</b> (a) ball with impression diameter is <b>Brinell</b>; (b) diamond pyramid with diagonal is <b>Vickers</b>; (c) rebound height is the <b>Shore scleroscope</b>.<br><b>Advantage:</b> quick direct dial reading – ideal for production checking."},
+hi:{q:"एक कठोर टूल-स्टील पंच को वर्कशॉप में रॉकवेल C स्केल से जल्दी जाँचना है। प्रयुक्त इंडेंटर व पढ़ी जाने वाली राशि हैं:",
+o:["स्टील गेंद व छाप का व्यास","हीरे का पिरामिड व विकर्ण लंबाई","स्टील गेंद व उछाल ऊँचाई","हीरे का कोन व धँसाव गहराई"],
+e:"<b>रॉकवेल</b> कठोरता लघु व मुख्य भार में इंडेंटर की <b>धँसाव गहराई</b> से सीधे पढ़ी जाती है (नोट्स Sec 3; RRB-CBT2'19; MPSC'19)। <b>C स्केल</b> कठोर स्टील हेतु <b>120° हीरे का (ब्रेल) कोन</b> लेता है (RRB-CBT2 Apr'25-I); <b>B स्केल</b> नरम धातुओं हेतु 1/16 इंच स्टील गेंद लेता है।<br><b>अन्य क्यों नहीं:</b> (a) गेंद व छाप व्यास = <b>ब्रिनेल</b>; (b) हीरे का पिरामिड व विकर्ण = <b>विकर्स</b>; (c) उछाल ऊँचाई = <b>शोर स्क्लेरोस्कोप</b>।<br><b>लाभ:</b> डायल पर तुरंत सीधी रीडिंग – उत्पादन जाँच हेतु आदर्श।"}},
+
+/* 14 */ {ans:0, lv:"p", tag:{en:"Ultrasonic testing",hi:"अल्ट्रासोनिक परीक्षण"},
+en:{q:"A thick forged railway axle must be checked for internal cracks and the depth of each crack must be located. The NDT method best suited is:",
+o:["ultrasonic testing","dye penetrant testing","visual inspection","magnetic particle testing"],
+e:"<b>Ultrasonic testing</b>: a piezoelectric probe sends high-frequency sound into the part through a <b>couplant</b>; an internal flaw reflects an <b>echo</b>, and the echo time gives the <b>depth and size</b> of the flaw (pulse–echo method) (notes Sec 3 NDT table). It is widely used on railway axles, wheels and rails, and for thickness gauging.<br><b>Why not the others:</b> (b), (c) and (d) find only <b>surface or near-surface</b> defects – they cannot locate a crack deep inside a thick axle.<br><b>Radiography</b> also finds internal defects but gives no direct depth and is awkward for long thick forgings."},
+hi:{q:"एक मोटे फ़ोर्ज्ड रेलवे एक्सल में आंतरिक दरारें जाँचनी हैं और हर दरार की गहराई ज्ञात करनी है। सबसे उपयुक्त NDT विधि है:",
+o:["अल्ट्रासोनिक परीक्षण","डाई पेनिट्रेंट परीक्षण","दृश्य निरीक्षण","मैग्नेटिक पार्टिकल परीक्षण"],
+e:"<b>अल्ट्रासोनिक परीक्षण</b>: पीज़ोइलेक्ट्रिक प्रोब <b>कपलेंट</b> से पुर्ज़े में उच्च-आवृत्ति ध्वनि भेजता है; आंतरिक दोष <b>प्रतिध्वनि</b> लौटाता है, और प्रतिध्वनि का समय दोष की <b>गहराई व आकार</b> देता है (पल्स–इको विधि) (नोट्स Sec 3 NDT तालिका)। यह रेलवे एक्सल, पहियों व पटरियों तथा मोटाई मापन में व्यापक रूप से प्रयुक्त।<br><b>अन्य क्यों नहीं:</b> (b), (c) व (d) केवल <b>सतह या सतह के पास</b> के दोष ढूँढते हैं – मोटे एक्सल के भीतर गहरी दरार नहीं।<br><b>रेडियोग्राफ़ी</b> भी आंतरिक दोष ढूँढती है पर सीधी गहराई नहीं देती और लंबे मोटे फ़ोर्जिंग हेतु असुविधाजनक है।"}},
+
+/* 15 */ {ans:3, lv:"p", tag:{en:"Jominy test",hi:"जोमिनी परीक्षण"},
+en:{q:"In the Jominy end-quench test, a heated steel bar is quenched by a water jet at one end only and hardness is measured along its length. The test finds the steel's:",
+o:["impact strength","creep strength","fatigue limit","hardenability"],
+e:"<b>Jominy end-quench test</b> → <b>hardenability</b> = the <b>depth</b> to which a steel can be hardened (notes Sec 3 and 7; GPSC'17; GPSC'18). The quenched end cools fastest; cooling rate falls along the bar. Hardness readings along the bar give the Jominy curve – a steel whose hardness stays high far from the quenched end has <b>high hardenability</b>. Alloying elements Cr, Mo, Mn, V and B raise it.<br><b>Why not the others:</b> (a) impact strength – Charpy or Izod; (b) creep strength – long-time high-temperature test; (c) fatigue limit – rotating-beam test, S–N curve.<br><b>Trap:</b> hardness = how hard · hardenability = how deep."},
+hi:{q:"जोमिनी एंड-क्वेंच परीक्षण में गर्म स्टील छड़ को केवल एक सिरे पर पानी की धार से क्वेंच करके उसकी लंबाई पर कठोरता मापी जाती है। यह परीक्षण स्टील की ज्ञात करता है:",
+o:["आघात सामर्थ्य","क्रीप सामर्थ्य","फ़टीग लिमिट","हार्डनेबिलिटी"],
+e:"<b>जोमिनी एंड-क्वेंच परीक्षण</b> → <b>हार्डनेबिलिटी</b> = वह <b>गहराई</b> जहाँ तक स्टील कठोर हो सके (नोट्स Sec 3 व 7; GPSC'17; GPSC'18)। क्वेंच सिरा सबसे तेज़ ठंडा होता है; छड़ के साथ ठंडा होने की दर घटती है। छड़ पर कठोरता रीडिंग से जोमिनी वक्र बनता है – जिस स्टील की कठोरता क्वेंच सिरे से दूर तक अधिक रहे उसकी <b>हार्डनेबिलिटी अधिक</b>। Cr, Mo, Mn, V व B इसे बढ़ाते हैं।<br><b>अन्य क्यों नहीं:</b> (a) आघात सामर्थ्य – शार्पी या आइज़ोड; (b) क्रीप सामर्थ्य – लंबा उच्च-ताप परीक्षण; (c) फ़टीग लिमिट – घूर्णी-बीम परीक्षण, S–N वक्र।<br><b>चाल:</b> कठोरता = कितना कठोर · हार्डनेबिलिटी = कितना गहरा।"}},
+
+/* 16 */ {ans:2, lv:"p", tag:{en:"Radiography",hi:"रेडियोग्राफ़ी"},
+en:{q:"An NDT method that shows porosity and blowholes inside a weld and also gives a permanent film record is:",
+o:["eddy current testing","acoustic emission","radiography","dye penetrant testing"],
+e:"<b>Radiography</b>: X-rays or gamma rays pass through the part onto a film; voids absorb less radiation and show up darker. It reveals <b>internal porosity, blowholes, slag inclusions and lack of fusion</b> in welds and castings, and the film is a <b>permanent record</b> (notes Sec 3 NDT table). Drawback: <b>radiation hazard</b> and cost.<br><b>Why not the others:</b> (a) eddy current finds surface cracks in conductors; (b) acoustic emission listens to growing cracks under load – no image; (d) dye penetrant finds only surface cracks.<br><b>Pair:</b> internal + record → radiography · internal + depth → ultrasonic."},
+hi:{q:"वह NDT विधि जो वेल्ड के भीतर सरंध्रता व ब्लोहोल दिखाती है और स्थायी फ़िल्म रिकॉर्ड भी देती है:",
+o:["एडी करंट परीक्षण","एकॉस्टिक एमिशन","रेडियोग्राफ़ी","डाई पेनिट्रेंट परीक्षण"],
+e:"<b>रेडियोग्राफ़ी</b>: X-किरणें या गामा किरणें पुर्ज़े से होकर फ़िल्म पर जाती हैं; रिक्त स्थान कम विकिरण सोखते हैं और गहरे दिखते हैं। यह वेल्ड व कास्टिंग में <b>आंतरिक सरंध्रता, ब्लोहोल, स्लैग समावेश व अपूर्ण संलयन</b> दिखाती है, और फ़िल्म <b>स्थायी रिकॉर्ड</b> है (नोट्स Sec 3 NDT तालिका)। कमी: <b>विकिरण खतरा</b> व लागत।<br><b>अन्य क्यों नहीं:</b> (a) एडी करंट चालकों में सतह दरारें ढूँढता है; (b) एकॉस्टिक एमिशन भार में बढ़ती दरार की ध्वनि सुनता है – कोई चित्र नहीं; (d) डाई पेनिट्रेंट केवल सतह दरारें।<br><b>जोड़ी:</b> आंतरिक + रिकॉर्ड → रेडियोग्राफ़ी · आंतरिक + गहराई → अल्ट्रासोनिक।"}},
+
+/* 17 */ {ans:0, lv:"p", tag:{en:"Creep stages",hi:"क्रीप चरण"},
+en:{q:"On a creep curve, the stage in which the strain rate is constant and minimum, and which is used as the basis for design, is the:",
+o:["secondary stage","primary stage","tertiary stage","instantaneous elastic stage"],
+e:"Creep occurs in <b>three stages</b> (notes Sec 3; RRB-CBT2'19):<br>• <b>primary</b> – strain rate <b>decreasing</b> as the metal work-hardens;<br>• <b>secondary</b> – <b>steady, minimum strain rate</b>, a balance of hardening and recovery – the longest stage and the <b>design zone</b>;<br>• <b>tertiary</b> – rate increases, necking and voids at grain boundaries lead to <b>rupture</b>.<br><b>Why not the others:</b> (b) the rate is falling; (c) the rate is rising to failure; (d) the instant elastic strain on loading is not a creep stage.<br><b>Creep rate rises</b> with stress and temperature (RRB-CBT2 Apr'25-I)."},
+hi:{q:"क्रीप वक्र पर वह चरण जिसमें विकृति दर स्थिर व न्यूनतम होती है और जो डिज़ाइन का आधार है:",
+o:["द्वितीयक चरण","प्राथमिक चरण","तृतीयक चरण","तात्कालिक प्रत्यास्थ चरण"],
+e:"क्रीप <b>तीन चरणों</b> में होता है (नोट्स Sec 3; RRB-CBT2'19):<br>• <b>प्राथमिक</b> – धातु के वर्क-हार्डन होने से विकृति दर <b>घटती</b>;<br>• <b>द्वितीयक</b> – <b>स्थिर, न्यूनतम विकृति दर</b>, हार्डनिंग व रिकवरी का संतुलन – सबसे लंबा चरण व <b>डिज़ाइन क्षेत्र</b>;<br>• <b>तृतीयक</b> – दर बढ़ती, नेकिंग व ग्रेन सीमाओं पर रिक्तियाँ <b>टूटन</b> तक ले जाती हैं।<br><b>अन्य क्यों नहीं:</b> (b) दर घट रही होती है; (c) दर विफलता तक बढ़ रही होती है; (d) भार लगते ही तात्कालिक प्रत्यास्थ विकृति क्रीप चरण नहीं।<br><b>क्रीप दर</b> प्रतिबल व ताप के साथ बढ़ती है (RRB-CBT2 Apr'25-I)।"}},
+
+/* 18 */ {ans:1, lv:"h", tag:{en:"Creep vs fatigue · statements",hi:"क्रीप बनाम थकान · कथन"},
+en:{q:"Consider these statements:<br>I. Creep failure needs a cyclic load and can occur at any temperature.<br>II. Fatigue failure can occur at a stress below the yield stress.<br>III. A fatigue fracture surface usually shows beach marks.<br>Which of these are correct?",
+o:["I and II only","II and III only","I and III only","all three statements"],
+e:"<b>I – wrong:</b> creep needs a <b>constant load at high temperature</b> – above about 0.4 of the melting point. It is <b>fatigue</b> that needs a cyclic load and can occur at any temperature (notes Sec 9 table).<br><b>II – correct:</b> fatigue failure occurs <b>below the UTS and even below yield</b> under repeated stress (notes Sec 2).<br><b>III – correct:</b> a fatigue fracture shows <b>beach marks</b> from crack growth plus a rough zone of sudden final fracture (notes Sec 9).<br><b>So the answer is 'II and III only'</b>.<br><b>Confusion killer:</b> creep – constant load, high T · fatigue – cyclic load, any T."},
+hi:{q:"निम्न कथनों पर विचार करें:<br>I. क्रीप विफलता हेतु चक्रीय भार चाहिए और यह किसी भी ताप पर हो सकती है।<br>II. थकान विफलता यील्ड प्रतिबल से कम प्रतिबल पर हो सकती है।<br>III. थकान टूटन सतह पर प्रायः बीच मार्क्स दिखते हैं।<br>इनमें से कौन-से सही हैं?",
+o:["केवल I और II","केवल II और III","केवल I और III","तीनों कथन"],
+e:"<b>I – गलत:</b> क्रीप हेतु <b>उच्च ताप पर स्थिर भार</b> चाहिए – गलनांक के लगभग 0.4 से ऊपर। चक्रीय भार व किसी भी ताप की बात <b>थकान</b> की है (नोट्स Sec 9 तालिका)।<br><b>II – सही:</b> बार-बार प्रतिबल में थकान विफलता <b>UTS से और यील्ड से भी कम</b> पर होती है (नोट्स Sec 2)।<br><b>III – सही:</b> थकान टूटन पर दरार वृद्धि के <b>बीच मार्क्स</b> व अचानक अंतिम टूटन का खुरदरा क्षेत्र दिखता है (नोट्स Sec 9)।<br><b>अतः उत्तर 'केवल II और III'</b>।<br><b>भ्रम दूर करें:</b> क्रीप – स्थिर भार, उच्च ताप · थकान – चक्रीय भार, कोई भी ताप।"}},
+
+/* 19 */ {ans:1, lv:"p", tag:{en:"Cast iron in compression",hi:"संपीडन में कास्ट आयरन"},
+en:{q:"A short grey cast-iron cylinder loaded in compression until it breaks usually fails:",
+o:["by necking at mid-height","along an oblique plane","by forming a cup and cone","by bulging without any crack"],
+e:"Cast iron is <b>brittle</b> and much stronger in compression than in shear. Under compression the largest <b>shear stress</b> acts on planes at about 45° to the axis, so the cylinder <b>fails along an oblique (shear) plane</b> (notes Sec 3; HPSC'14; NPSC'17).<br><b>Why not the others:</b> (a) necking and (c) cup-and-cone belong to <b>ductile metals in tension</b>; (d) a ductile metal like mild steel bulges into a barrel without breaking – brittle cast iron cannot.<br><b>In tension</b> cast iron breaks flat with negligible reduction in area (Rajasthan'16)."},
+hi:{q:"संपीडन में टूटने तक भारित ग्रे कास्ट-आयरन का छोटा बेलन सामान्यतः विफल होता है:",
+o:["बीच की ऊँचाई पर नेकिंग से","एक तिरछे तल के साथ","कप व कोन बनाकर","बिना दरार के फूलकर"],
+e:"कास्ट आयरन <b>भंगुर</b> है और कर्तन की तुलना में संपीडन में कहीं अधिक मज़बूत। संपीडन में अधिकतम <b>कर्तन प्रतिबल</b> अक्ष से लगभग 45° के तलों पर होता है, अतः बेलन <b>तिरछे (कर्तन) तल के साथ टूटता</b> है (नोट्स Sec 3; HPSC'14; NPSC'17)।<br><b>अन्य क्यों नहीं:</b> (a) नेकिंग व (c) कप-एंड-कोन <b>तनन में तन्य धातुओं</b> के हैं; (d) माइल्ड स्टील जैसी तन्य धातु बिना टूटे बैरल जैसी फूलती है – भंगुर कास्ट आयरन नहीं।<br><b>तनन में</b> कास्ट आयरन सपाट टूटता है, क्षेत्रफल में कमी नगण्य (Rajasthan'16)।"}},
+
+/* 20 */ {ans:0, lv:"p", num:1, tag:{en:"Numerical – true strain",hi:"न्यूमेरिकल – ट्रू विकृति"},
+en:{q:"A tensile specimen is stretched uniformly until its engineering strain is 0.10. The corresponding true strain is about:",
+o:["0.095","0.100","0.110","0.050"],
+e:"True strain = <b>ln(1 + ε)</b>, where ε is the engineering strain – valid up to the start of necking (notes Sec 3 and 11).<br>= ln(1.10) ≈ <b>0.0953</b>.<br><b>Distractor check:</b> (b) 0.100 – engineering strain taken as true strain; (c) 0.110 = 0.1 × 1.1 – the true-stress factor (1 + ε) used by mistake; (d) 0.050 – halved.<br><b>Rule:</b> true strain is always slightly <b>less</b> than engineering strain in tension; true stress σ(1 + ε) is slightly <b>more</b> than engineering stress."},
+hi:{q:"एक तनन नमूने को समान रूप से तब तक खींचा गया जब तक उसकी इंजीनियरिंग विकृति 0.10 हो गई। संगत ट्रू विकृति लगभग है:",
+o:["0.095","0.100","0.110","0.050"],
+e:"ट्रू विकृति = <b>ln(1 + ε)</b>, जहाँ ε इंजीनियरिंग विकृति है – नेकिंग शुरू होने तक मान्य (नोट्स Sec 3 व 11)।<br>= ln(1.10) ≈ <b>0.0953</b>।<br><b>गलत विकल्प कैसे बने:</b> (b) 0.100 – इंजीनियरिंग विकृति को ही ट्रू मान लिया; (c) 0.110 = 0.1 × 1.1 – ट्रू प्रतिबल का गुणक (1 + ε) गलती से लगाया; (d) 0.050 – आधा किया।<br><b>नियम:</b> तनन में ट्रू विकृति सदा इंजीनियरिंग विकृति से थोड़ी <b>कम</b>; ट्रू प्रतिबल σ(1 + ε) इंजीनियरिंग प्रतिबल से थोड़ा <b>अधिक</b>।"}},
+
+/* 21 */ {ans:0, lv:"h", num:1, tag:{en:"Numerical – Vickers",hi:"न्यूमेरिकल – विकर्स"},
+en:{q:"A Vickers hardness test with a load of 30 kgf gives a mean impression diagonal of 0.5 mm. The Vickers hardness number is about:",
+o:["222","111","56","445"],
+e:"<b>VHN = 1.854 P ÷ d²</b>, with P in kgf and d the mean diagonal in mm (notes Sec 3 and 11).<br>= 1.854 × 30 ÷ 0.5² = 55.62 ÷ 0.25 ≈ <b>222</b>.<br><b>Distractor check:</b> (b) 111 = 1.854 × 30 ÷ 0.5 – diagonal not squared; (c) 56 = 1.854 × 30 – the d² left out; (d) 445 = twice the answer – d taken as 0.354 or a factor 2 added.<br><b>Same idea (RRB-CBT2 Apr'25-I):</b> 20 kg and 0.3 mm → VHN 412. Vickers uses a <b>136° diamond pyramid</b>."},
+hi:{q:"30 kgf भार वाले विकर्स कठोरता परीक्षण में छाप का औसत विकर्ण 0.5 mm है। विकर्स कठोरता संख्या लगभग है:",
+o:["222","111","56","445"],
+e:"<b>VHN = 1.854 P ÷ d²</b>, P kgf में व d औसत विकर्ण mm में (नोट्स Sec 3 व 11)।<br>= 1.854 × 30 ÷ 0.5² = 55.62 ÷ 0.25 ≈ <b>222</b>।<br><b>गलत विकल्प कैसे बने:</b> (b) 111 = 1.854 × 30 ÷ 0.5 – विकर्ण का वर्ग नहीं किया; (c) 56 = 1.854 × 30 – d² छूटा; (d) 445 – उत्तर का दोगुना, 2 का अतिरिक्त गुणा।<br><b>समान (RRB-CBT2 Apr'25-I):</b> 20 kg व 0.3 mm → VHN 412। विकर्स <b>136° हीरे का पिरामिड</b> लेता है।"}},
+
+/* 22 */ {ans:3, lv:"e", tag:{en:"Necking",hi:"नेकिंग"},
+en:{q:"During a tensile test on a ductile metal, local necking of the specimen begins at the:",
+o:["proportional limit","lower yield point","elastic limit","ultimate tensile stress"],
+e:"Up to the <b>ultimate tensile stress</b>, strain hardening makes the whole gauge length stretch evenly. At the UTS the hardening can no longer make up for the shrinking area, so deformation <b>concentrates at one spot – necking begins</b> (notes Sec 3; Assam'21: necking starts at ultimate tensile stress).<br><b>Why not the others:</b> (a) and (c) are in the elastic range – no permanent change; (b) at the yield point plastic flow starts but is spread along the length.<br><b>After necking:</b> load falls until a cup-and-cone fracture in mild steel."},
+hi:{q:"तन्य धातु के तनन परीक्षण में नमूने की स्थानीय नेकिंग किस पर शुरू होती है?",
+o:["आनुपातिक सीमा","निचला यील्ड बिंदु","प्रत्यास्थ सीमा","परम तनन प्रतिबल"],
+e:"<b>परम तनन प्रतिबल</b> तक स्ट्रेन हार्डनिंग पूरी गेज लंबाई को समान रूप से खींचती है। UTS पर हार्डनिंग घटते क्षेत्रफल की भरपाई नहीं कर पाती, अतः विरूपण <b>एक स्थान पर केंद्रित होता है – नेकिंग शुरू</b> होती है (नोट्स Sec 3; Assam'21: नेकिंग परम तनन प्रतिबल पर शुरू)।<br><b>अन्य क्यों नहीं:</b> (a) व (c) प्रत्यास्थ क्षेत्र में हैं – कोई स्थायी बदलाव नहीं; (b) यील्ड बिंदु पर प्लास्टिक प्रवाह शुरू होता है पर पूरी लंबाई में फैला होता है।<br><b>नेकिंग के बाद:</b> भार घटता है और माइल्ड स्टील में कप-एंड-कोन टूटन होती है।"}},
+
+/* 23 */ {ans:3, lv:"p", tag:{en:"Fracture type · scenario",hi:"टूटन प्रकार · परिस्थिति"},
+en:{q:"A broken connecting rod shows a smooth zone with curved ring-like marks spreading from one corner, ending in a small rough zone. The failure was most likely due to:",
+o:["a single tensile overload","creep at high temperature","pure shear overload","fatigue under cyclic loading"],
+e:"The <b>smooth zone with curved beach marks</b> records slow crack growth cycle by cycle from a starting point; the <b>small rough zone</b> is where the remaining section finally broke suddenly. This is the signature of a <b>fatigue fracture</b> (notes Sec 9 table; RRB-CBT2 Jun'25: fatigue due to cyclic loading).<br><b>Why not the others:</b> (a) a ductile overload gives a cup-and-cone with necking; (b) creep shows necking and voids at grain boundaries after long high-temperature service; (c) shear overload gives a slant fracture without beach marks.<br><b>Clue:</b> a connecting rod sees cyclic tension and compression every revolution."},
+hi:{q:"एक टूटी कनेक्टिंग रॉड पर एक कोने से फैलते घुमावदार छल्ले जैसे निशानों वाला चिकना क्षेत्र दिखता है, जो छोटे खुरदरे क्षेत्र पर समाप्त होता है। विफलता का सबसे संभावित कारण है:",
+o:["एकल तनन अतिभार","उच्च ताप पर क्रीप","शुद्ध कर्तन अतिभार","चक्रीय भार में थकान"],
+e:"<b>घुमावदार बीच मार्क्स वाला चिकना क्षेत्र</b> एक प्रारंभ बिंदु से चक्र-दर-चक्र धीमी दरार वृद्धि दर्शाता है; <b>छोटा खुरदरा क्षेत्र</b> वह है जहाँ शेष भाग अंत में अचानक टूटा। यह <b>थकान टूटन</b> की पहचान है (नोट्स Sec 9 तालिका; RRB-CBT2 Jun'25: चक्रीय भार से थकान)।<br><b>अन्य क्यों नहीं:</b> (a) तन्य अतिभार नेकिंग सहित कप-एंड-कोन देता है; (b) क्रीप लंबी उच्च-ताप सेवा के बाद नेकिंग व ग्रेन सीमाओं पर रिक्तियाँ दिखाता है; (c) कर्तन अतिभार बिना बीच मार्क्स के तिरछी टूटन देता है।<br><b>संकेत:</b> कनेक्टिंग रॉड हर चक्कर में चक्रीय तनन व संपीडन सहती है।"}},
+
+/* 24 */ {ans:0, lv:"p", tag:{en:"Engineering stress",hi:"इंजीनियरिंग प्रतिबल"},
+en:{q:"The ultimate tensile strength reported from a standard tensile test is calculated by dividing the maximum load by the:",
+o:["original cross-sectional area","area at the neck after fracture","average of initial and final areas","final gauge length of the specimen"],
+e:"<b>Engineering (nominal) stress</b> always uses the <b>original cross-sectional area</b>. So <b>UTS = maximum load ÷ original area</b> (notes Sec 3; Rly SSE'10: ratio of maximum load to original area → ultimate stress).<br><b>Why not the others:</b> (b) dividing by the actual neck area gives <b>true stress</b>, which keeps rising to fracture; (c) no standard uses an average area; (d) gauge length is used for strain, not stress.<br><b>True stress</b> σt = σ(1 + ε) up to the start of necking."},
+hi:{q:"मानक तनन परीक्षण से बताई गई परम तनन सामर्थ्य अधिकतम भार को किससे भाग देकर निकाली जाती है?",
+o:["मूल अनुप्रस्थ काट क्षेत्रफल","टूटने के बाद नेक का क्षेत्रफल","प्रारंभिक व अंतिम क्षेत्रफलों का औसत","नमूने की अंतिम गेज लंबाई"],
+e:"<b>इंजीनियरिंग (नाममात्र) प्रतिबल</b> सदा <b>मूल अनुप्रस्थ काट क्षेत्रफल</b> लेता है। अतः <b>UTS = अधिकतम भार ÷ मूल क्षेत्रफल</b> (नोट्स Sec 3; Rly SSE'10: अधिकतम भार व मूल क्षेत्रफल का अनुपात → परम प्रतिबल)।<br><b>अन्य क्यों नहीं:</b> (b) नेक के वास्तविक क्षेत्रफल से भाग देने पर <b>ट्रू प्रतिबल</b> मिलता है, जो टूटने तक बढ़ता रहता है; (c) कोई मानक औसत क्षेत्रफल नहीं लेता; (d) गेज लंबाई विकृति हेतु है, प्रतिबल हेतु नहीं।<br><b>ट्रू प्रतिबल</b> σt = σ(1 + ε) नेकिंग शुरू होने तक।"}},
+
+/* 25 */ {ans:1, lv:"e", tag:{en:"Measure of ductility",hi:"तन्यता का माप"},
+en:{q:"In a tensile test, the ductility of a metal is commonly expressed by its:",
+o:["Brinell hardness number","percentage elongation","modulus of elasticity","impact energy in joules"],
+e:"<b>Ductility</b> is measured in the tensile test by <b>percentage elongation</b> = (final gauge length − original) ÷ original × 100, and by <b>percentage reduction in area</b> at the neck (notes Sec 2 and 3). Mild steel shows about 25 % or more elongation; cast iron shows almost none.<br><b>Why not the others:</b> (a) BHN measures hardness; (c) modulus measures stiffness; (d) impact energy measures toughness.<br><b>Linked:</b> ductility falls after work hardening (Rly JE'10)."},
+hi:{q:"तनन परीक्षण में धातु की तन्यता सामान्यतः किससे व्यक्त की जाती है?",
+o:["ब्रिनेल कठोरता संख्या","प्रतिशत दीर्घीकरण","प्रत्यास्थता मापांक","जूल में आघात ऊर्जा"],
+e:"तनन परीक्षण में <b>तन्यता</b> <b>प्रतिशत दीर्घीकरण</b> = (अंतिम गेज लंबाई − मूल) ÷ मूल × 100 से, और नेक पर <b>क्षेत्रफल में प्रतिशत कमी</b> से मापी जाती है (नोट्स Sec 2 व 3)। माइल्ड स्टील लगभग 25 % या अधिक दीर्घीकरण दिखाता है; कास्ट आयरन लगभग शून्य।<br><b>अन्य क्यों नहीं:</b> (a) BHN कठोरता मापता है; (c) मापांक दृढ़ता मापता है; (d) आघात ऊर्जा चीमड़पन मापती है।<br><b>संबंधित:</b> वर्क हार्डनिंग के बाद तन्यता घटती है (Rly JE'10)।"}}
+];
+
+const LIMIT = 20*60;
+let lang = "en";
+let mode = "test";
+let picked = new Array(Q.length).fill(null);
+let showAll = false;
+let submitted = false;
+let autoSub = false;
+let left = LIMIT;
+let tick = null;
+const L = ["a","b","c","d"];
+const $ = id => document.getElementById(id);
+
+function fmt(t){ const m=Math.floor(t/60), s=t%60; return String(m).padStart(2,"0")+":"+String(s).padStart(2,"0"); }
+
+function startTimer(){
+  stopTimer();
+  if(mode!=="test" || submitted) return;
+  tick = setInterval(()=>{
+    left--;
+    if(left<=0){ left=0; autoSub=true; doSubmit(); return; }
+    paintTimer();
+  },1000);
+}
+function stopTimer(){ if(tick){clearInterval(tick); tick=null;} }
+function paintTimer(){
+  const t=$("timer"), u=UI[lang];
+  if(mode!=="test"){ t.classList.add("hidden"); return; }
+  t.classList.remove("hidden");
+  t.textContent = submitted ? u.taken+": "+fmt(LIMIT-left) : u.time+": "+fmt(left);
+  t.classList.toggle("low", !submitted && left<=120);
+}
+
+function isRevealed(i){ return mode==="practice" ? (picked[i]!==null || showAll) : submitted; }
+
+function render(){
+  const u = UI[lang];
+  document.documentElement.lang = lang;
+  $("title").textContent = u.title;
+  $("subtitle").textContent = u.sub;
+  $("rules").textContent = mode==="test" ? u.rules : u.rulesP;
+  $("foot").textContent = u.foot;
+  $("mTest").textContent = u.test; $("mPrac").textContent = u.prac;
+  $("mTest").setAttribute("aria-pressed", mode==="test");
+  $("mPrac").setAttribute("aria-pressed", mode==="practice");
+  $("bSubmit").textContent = u.submit;
+  $("bSubmit").classList.toggle("hidden", !(mode==="test" && !submitted));
+  $("bShow").textContent = showAll ? u.hide : u.show;
+  $("bShow").classList.toggle("hidden", mode!=="practice");
+  $("bReset").textContent = u.reset;
+  $("bEn").setAttribute("aria-pressed", lang==="en");
+  $("bHi").setAttribute("aria-pressed", lang==="hi");
+
+  let html = "";
+  Q.forEach((q,i)=>{
+    if(q.num && i>0 && !Q[i-1].num) html += `<div class="sec">${u.num}</div>`;
+    const d = q[lang], p = picked[i], rev = isRevealed(i);
+    const lvClass = q.lv==="t" ? "lv-t" : q.lv==="h" ? "lv-h" : "";
+    html += `<article class="q" id="q${i}">
+      <div class="qhead"><span class="qno">Q${i+1}.</span><span class="chip">${q.tag[lang]}</span><span class="chip ${lvClass}">${u.lv[q.lv]}</span></div>
+      <div class="qtext">${d.q}</div><div class="opts">`;
+    d.o.forEach((o,j)=>{
+      let cls = "opt";
+      if(rev && j===q.ans) cls += " right";
+      if(rev && p===j && p!==q.ans) cls += " wrong";
+      if(!rev && p===j) cls += " sel";
+      html += `<button class="${cls}" data-q="${i}" data-o="${j}" ${rev?"disabled":""} aria-pressed="${p===j}"><span class="l">(${L[j]})</span><span>${o}</span></button>`;
+    });
+    html += `</div>`;
+    if(rev){
+      let v = "";
+      if(p!==null) v = p===q.ans ? `<div>${u.right}</div>` : `<div class="verdict-bad">${u.yours}</div>`;
+      else if(mode==="test") v = `<div class="verdict-bad">${u.un}</div>`;
+      html += `<div class="ex">${v}<div class="ans">${u.ans}: (${L[q.ans]})</div>${d.e}</div>`;
+    }
+    html += `</article>`;
+  });
+  $("list").innerHTML = html;
+  stats(); paintTimer(); result();
+}
+
+function counts(){
+  let c=0,w=0,a=0;
+  picked.forEach((p,i)=>{ if(p!==null){a++; if(p===Q[i].ans)c++; else w++;} });
+  return {c,w,a,s:(c-w/3).toFixed(2)};
+}
+
+function stats(){
+  const u = UI[lang], k = counts();
+  const hide = mode==="test" && !submitted;
+  $("sAtt").textContent = `${u.att}: ${k.a}/${Q.length}`;
+  $("sC").textContent = `${u.c}: ${k.c}`;
+  $("sW").textContent = `${u.w}: ${k.w}`;
+  $("sS").textContent = `${u.s}: ${k.s}`;
+  ["sC","sW","sS"].forEach(id=>$(id).classList.toggle("hidden", hide));
+}
+
+function result(){
+  const box = $("result");
+  if(!(mode==="test" && submitted)){ box.innerHTML=""; return; }
+  const u = UI[lang], k = counts();
+  const acc = k.a ? Math.round(k.c*100/k.a) : 0;
+  box.innerHTML = `<section class="result" aria-live="polite">
+    <h2>${u.res}: ${k.s} / ${Q.length}</h2>
+    <div class="rgrid">
+      <div>${u.c}<b>${k.c}</b></div><div>${u.w}<b>${k.w}</b></div>
+      <div>${u.un}<b>${Q.length-k.a}</b></div><div>${u.acc}<b>${acc}%</b></div>
+      <div>${u.taken}<b>${fmt(LIMIT-left)}</b></div>
+    </div>
+    <p>${autoSub ? u.auto+" " : ""}${u.resNote}</p></section>`;
+}
+
+function doSubmit(){
+  submitted = true; stopTimer(); render();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function resetAll(){
+  picked = new Array(Q.length).fill(null);
+  showAll=false; submitted=false; autoSub=false; left=LIMIT;
+  render(); startTimer(); window.scrollTo({top:0});
+}
+
+$("list").addEventListener("click", e=>{
+  const b = e.target.closest(".opt");
+  if(!b || b.disabled) return;
+  const i = +b.dataset.q, j = +b.dataset.o;
+  if(mode==="test"){ picked[i] = picked[i]===j ? null : j; }
+  else { if(picked[i]!==null) return; picked[i] = j; }
+  render();
+  const btn = document.querySelector(`#q${i} .opt[data-o="${j}"]`) || document.querySelector(`#q${i} .opt`);
+  if(btn) btn.focus({preventScroll:true});
+});
+$("bEn").onclick = ()=>{ lang="en"; render(); };
+$("bHi").onclick = ()=>{ lang="hi"; render(); };
+function setMode(m){
+  if(m===mode) return;
+  const dirty = picked.some(p=>p!==null) || submitted;
+  if(dirty && !confirm(UI[lang].cMode)) return;
+  mode = m; resetAll();
+}
+$("mTest").onclick = ()=>setMode("test");
+$("mPrac").onclick = ()=>setMode("practice");
+$("bSubmit").onclick = ()=>{ if(confirm(UI[lang].cSub)) doSubmit(); };
+$("bShow").onclick = ()=>{ showAll=!showAll; render(); };
+$("bReset").onclick = resetAll;
+
+function paintStart(){
+  const u=UI[lang];
+  $("stTitle").textContent=u.title;
+  $("stSub").textContent=u.stSub;
+  $("stTest").innerHTML=u.stT+"<small>"+u.stTs+"</small>";
+  $("stPrac").innerHTML=u.stP+"<small>"+u.stPs+"</small>";
+  $("stEn").setAttribute("aria-pressed",lang==="en");
+  $("stHi").setAttribute("aria-pressed",lang==="hi");
+}
+function begin(m){ mode=m; $("start").classList.add("hidden"); resetAll(); }
+$("stTest").onclick=()=>begin("test");
+$("stPrac").onclick=()=>begin("practice");
+$("stEn").onclick=()=>{ lang="en"; render(); paintStart(); };
+$("stHi").onclick=()=>{ lang="hi"; render(); paintStart(); };
+$("bEn").addEventListener("click",paintStart);
+$("bHi").addEventListener("click",paintStart);
+render(); paintStart(); $("stTest").focus();
+</script>
+</body>
+</html>
