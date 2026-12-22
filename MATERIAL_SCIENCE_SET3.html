@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Material Science Smart MCQ Set 3 – Crystal Structure, Defects &amp; Fe–Fe₃C Diagram | THE EXAM ENGINEER</title>
+<style>
+:root{
+  --navy:#12306b; --navy-deep:#0c2350; --orange:#f07f1a;
+  --bg:#f3f6fb; --card:#ffffff; --text:#16213a; --muted:#5b6782;
+  --line:#d9e0ec; --opt:#f7f9fd; --opt-hover:#eaf0fa;
+  --ok:#17803d; --ok-bg:#e6f6ec; --bad:#c0272d; --bad-bg:#fdecec;
+  --ex-bg:#fff7ee; --ex-line:#f3c58f; --chip:#e9eef8;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --navy:#2b4f9a; --navy-deep:#16264a; --orange:#ff9a3d;
+    --bg:#0f1524; --card:#18213a; --text:#e8edf8; --muted:#a3aec6;
+    --line:#2c3857; --opt:#1e2944; --opt-hover:#26345a;
+    --ok:#4cd17e; --ok-bg:#163a26; --bad:#ff6b70; --bad-bg:#3d1a1e;
+    --ex-bg:#2a2216; --ex-line:#6b4b22; --chip:#25304d;
+    color-scheme: dark;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:"Segoe UI","Noto Sans","Nirmala UI","Mangal",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  line-height:1.6;font-size:16px}
+header{background:var(--navy-deep);color:#fff;padding:22px 16px 18px}
+.wrap{max-width:860px;margin:0 auto}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand a{color:var(--orange);font-weight:700;text-decoration:none}
+.brand a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.channel{font-weight:800;letter-spacing:.5px}
+h1{margin:14px 0 4px;font-size:clamp(1.4rem,4.5vw,2rem);line-height:1.2}
+.sub{margin:0;color:#c9d5ee;font-size:.95rem}
+.rules{margin-top:10px;font-size:.88rem;color:#c9d5ee}
+.bar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:3px solid var(--orange);
+  box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 16px}
+.seg{display:inline-flex;border:2px solid var(--navy);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:transparent;color:var(--text);padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.stats{display:flex;gap:12px;flex-wrap:wrap;font-size:.9rem;font-weight:600}
+.stats .c{color:var(--ok)} .stats .w{color:var(--bad)} .stats .s{color:var(--orange)}
+.tools button{border:1px solid var(--line);background:var(--opt);color:var(--text);border-radius:8px;
+  padding:6px 10px;font:inherit;font-size:.85rem;cursor:pointer}
+.tools button:hover{background:var(--opt-hover)}
+button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+main{padding:18px 16px 40px}
+.q{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--navy);
+  border-radius:10px;padding:16px 16px 14px;margin:0 0 16px}
+.qhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.qno{font-weight:800;color:var(--navy)}
+@media (prefers-color-scheme: dark){.qno{color:#8fb0f5}}
+.chip{background:var(--chip);color:var(--muted);font-size:.75rem;font-weight:700;padding:2px 9px;border-radius:999px}
+.chip.lv-t{background:var(--bad-bg);color:var(--bad)}
+.chip.lv-h{background:var(--ex-bg);color:var(--orange)}
+.qtext{font-weight:600;margin:4px 0 12px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;border:1.5px solid var(--line);
+  background:var(--opt);color:var(--text);border-radius:8px;padding:9px 12px;font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){background:var(--opt-hover)}
+.opt:disabled{cursor:default}
+.opt .l{font-weight:800;min-width:1.8em;color:var(--muted)}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.opt.right .l{color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt.wrong .l{color:var(--bad)}
+.opt.sel{border-color:var(--navy);background:var(--opt-hover);box-shadow:inset 0 0 0 1px var(--navy)}
+.opt.sel .l{color:var(--navy)}
+@media (prefers-color-scheme: dark){.opt.sel .l{color:#8fb0f5}.opt.sel{border-color:#8fb0f5;box-shadow:inset 0 0 0 1px #8fb0f5}}
+.timer{font-variant-numeric:tabular-nums;font-weight:800}
+.timer.low{color:var(--bad)}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+.tools button.primary{background:var(--orange);border-color:var(--orange);color:#fff;font-weight:700}
+.tools button.primary:hover{filter:brightness(1.05);background:var(--orange)}
+.hidden{display:none !important}
+.result{background:var(--card);border:2px solid var(--orange);border-radius:12px;padding:16px;margin-bottom:18px}
+.result h2{margin:0 0 10px;font-size:1.2rem;color:var(--orange)}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.rgrid div{background:var(--opt);border-radius:8px;padding:8px 10px}
+.rgrid b{display:block;font-size:1.3rem}
+.result p{margin:10px 0 0;color:var(--muted);font-size:.9rem}
+.start{position:fixed;inset:0;z-index:20;background:rgba(8,18,40,.78);display:flex;align-items:center;justify-content:center;padding:16px}
+.start .card{background:var(--card);color:var(--text);border-top:6px solid var(--orange);border-radius:14px;max-width:440px;width:100%;padding:22px 20px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.start h2{margin:0 0 6px;font-size:1.3rem;color:var(--navy)}
+@media (prefers-color-scheme: dark){.start h2{color:#8fb0f5}}
+.start p{margin:0 0 16px;color:var(--muted);font-size:.92rem}
+.start .big{display:block;width:100%;margin:10px 0;padding:14px;border-radius:10px;font:inherit;font-size:1.05rem;font-weight:800;cursor:pointer;border:2px solid var(--navy);background:var(--opt);color:var(--text)}
+.start .big.primary{background:var(--orange);border-color:var(--orange);color:#fff}
+.start .big small{display:block;font-weight:500;font-size:.82rem;opacity:.9;margin-top:2px}
+.start .seg{margin-top:10px}
+.ex{margin-top:12px;background:var(--ex-bg);border:1px solid var(--ex-line);border-radius:8px;padding:12px 14px;font-size:.95rem}
+.ex .ans{font-weight:800;color:var(--ok);margin-bottom:4px}
+.ex .verdict-bad{color:var(--bad)}
+.sec{margin:24px 0 12px;font-weight:800;color:var(--orange);font-size:1.05rem;border-bottom:2px solid var(--line);padding-bottom:4px}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:10px 16px 30px}
+footer a{color:var(--orange)}
+@media (prefers-reduced-motion: no-preference){.ex{animation:show .25s ease-out}
+  @keyframes show{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<div class="start" id="start" role="dialog" aria-modal="true" aria-labelledby="stTitle">
+  <div class="card">
+    <h2 id="stTitle"></h2>
+    <p id="stSub"></p>
+    <button class="big primary" id="stTest"></button>
+    <button class="big" id="stPrac"></button>
+    <div class="seg" role="group" aria-label="Language">
+      <button id="stEn" aria-pressed="true">English</button>
+      <button id="stHi" aria-pressed="false">हिंदी</button>
+    </div>
+  </div>
+</div>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <span class="channel">THE EXAM ENGINEER</span>
+      <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a>
+    </div>
+    <h1 id="title"></h1>
+    <p class="sub" id="subtitle"></p>
+    <p class="rules" id="rules"></p>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="seg" role="group" aria-label="Language">
+      <button id="bEn" aria-pressed="true">English</button>
+      <button id="bHi" aria-pressed="false">हिंदी</button>
+    </div>
+    <div class="seg" role="group" aria-label="Mode">
+      <button id="mTest" aria-pressed="true"></button>
+      <button id="mPrac" aria-pressed="false"></button>
+    </div>
+    <div class="stats" aria-live="polite">
+      <span class="timer" id="timer"></span>
+      <span id="sAtt"></span><span class="c" id="sC"></span><span class="w" id="sW"></span><span class="s" id="sS"></span>
+    </div>
+    <div class="tools">
+      <button id="bSubmit" class="primary"></button>
+      <button id="bShow"></button>
+      <button id="bReset"></button>
+    </div>
+  </div>
+</div>
+
+<main><div class="wrap"><div id="result"></div><div id="list"></div></div></main>
+
+<footer>
+  <div id="foot"></div>
+  <div>© 2026 THE EXAM ENGINEER · <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a> · theexamengineer1@gmail.com</div>
+  <div>SSC JE AIR 14 · RRB JE 2025 (DMS)</div>
+</footer>
+
+<script>
+const UI = {
+  en:{title:"Material Science Smart MCQ – Set 3",
+      sub:"Crystal Structure, Defects, Allotropy & Fe–Fe₃C Diagram · RRB JE CBT-2 (Mechanical & Allied) · RRB JE PYQ based",
+      rules:"25 questions · 20 minutes (RRB CBT-2 pace: 150 Qs in 120 min) · +1 correct, −1/3 wrong",
+      stT:"Start Test",stTs:"20 minutes · timer · submit · full result",stP:"Practice Mode",stPs:"no timer · answer and explanation instantly",stSub:"Choose how you want to attempt this set",
+      rulesP:"Practice mode · no timer · tap an option to see the answer with full explanation instantly",
+      test:"Test",prac:"Practice",submit:"Submit test",time:"Time left",
+      cSub:"Submit the test now? You cannot change answers after submitting.",
+      cMode:"Switching mode will reset your current attempt. Continue?",
+      res:"Your result",un:"Not attempted",taken:"Time taken",acc:"Accuracy",auto:"Time over – test submitted automatically.",
+      resNote:"Answers and full explanations are now shown below each question. Read the explanation of every wrong and unattempted question.",
+      att:"Attempted",c:"Correct",w:"Wrong",s:"Score",show:"Show all answers",hide:"Hide unattempted answers",reset:"Reset",
+      ans:"Correct answer",yours:"Your answer is wrong.",right:"Your answer is correct.",num:"Simple numericals",
+      lv:{e:"Easy",p:"PYQ level",h:"Higher",t:"Tough"},
+      foot:"Original work, free for personal study. Share as it is with the channel link – no re-branding."},
+  hi:{title:"मटीरियल साइंस स्मार्ट MCQ – सेट 3",
+      sub:"क्रिस्टल संरचना, दोष, अपरूपता एवं Fe–Fe₃C आरेख · RRB JE CBT-2 (मैकेनिकल एवं संबद्ध) · RRB JE PYQ आधारित",
+      rules:"25 प्रश्न · 20 मिनट (RRB CBT-2 गति: 120 मिनट में 150 प्रश्न) · सही +1, गलत −1/3",
+      stT:"टेस्ट शुरू करें",stTs:"20 मिनट · टाइमर · सबमिट · पूरा परिणाम",stP:"प्रैक्टिस मोड",stPs:"कोई टाइमर नहीं · उत्तर व व्याख्या तुरंत",stSub:"यह सेट कैसे हल करना है, चुनें",
+      rulesP:"प्रैक्टिस मोड · कोई टाइमर नहीं · विकल्प पर टैप करें, उत्तर और पूरी व्याख्या तुरंत दिखेगी",
+      test:"टेस्ट",prac:"प्रैक्टिस",submit:"टेस्ट सबमिट करें",time:"शेष समय",
+      cSub:"क्या अभी टेस्ट सबमिट करें? सबमिट के बाद उत्तर नहीं बदल सकेंगे।",
+      cMode:"मोड बदलने पर आपका वर्तमान प्रयास रीसेट हो जाएगा। जारी रखें?",
+      res:"आपका परिणाम",un:"बिना प्रयास",taken:"लिया गया समय",acc:"सटीकता",auto:"समय समाप्त – टेस्ट स्वतः सबमिट हो गया।",
+      resNote:"अब हर प्रश्न के नीचे उत्तर और पूरी व्याख्या दिख रही है। हर गलत और बिना प्रयास वाले प्रश्न की व्याख्या ज़रूर पढ़ें।",
+      att:"प्रयास",c:"सही",w:"गलत",s:"स्कोर",show:"सभी उत्तर दिखाएँ",hide:"बिना प्रयास वाले उत्तर छिपाएँ",reset:"रीसेट",
+      ans:"सही उत्तर",yours:"आपका उत्तर गलत है।",right:"आपका उत्तर सही है।",num:"सरल न्यूमेरिकल",
+      lv:{e:"आसान",p:"PYQ स्तर",h:"उच्च",t:"कठिन"},
+      foot:"मौलिक कार्य, व्यक्तिगत अध्ययन हेतु निःशुल्क। चैनल लिंक सहित जैसा है वैसा ही शेयर करें – री-ब्रांडिंग नहीं।"}
+};
+
+const Q = [
+/* 1 */ {ans:2, lv:"p", tag:{en:"Crystal systems",hi:"क्रिस्टल तंत्र"},
+en:{q:"A crystal system has a = b ≠ c with α = β = 90° and γ = 120°. It is the:",
+o:["tetragonal system","orthorhombic system","hexagonal system","rhombohedral system"],
+e:"The 7 crystal systems differ in axial lengths and angles (notes Sec 1 table):<br>• cubic – a = b = c, all 90°;<br>• tetragonal – a = b ≠ c, all 90°;<br>• orthorhombic – a ≠ b ≠ c, all 90°;<br>• <b>hexagonal – a = b ≠ c, α = β = 90°, γ = 120°</b>;<br>• rhombohedral – a = b = c, all angles equal but not 90°;<br>• monoclinic and triclinic – lower symmetry.<br><b>Why not the others:</b> (a) and (b) have all angles 90°; (d) has all three axes equal.<br><b>Examples of HCP metals:</b> Zn, Mg, Ti, Cd."},
+hi:{q:"एक क्रिस्टल तंत्र में a = b ≠ c तथा α = β = 90° व γ = 120° है। यह है:",
+o:["टेट्रागोनल तंत्र","ऑर्थोरॉम्बिक तंत्र","हेक्सागोनल तंत्र","रॉम्बोहेड्रल तंत्र"],
+e:"7 क्रिस्टल तंत्र अक्षीय लंबाइयों व कोणों में भिन्न हैं (नोट्स Sec 1 तालिका):<br>• क्यूबिक – a = b = c, सभी 90°;<br>• टेट्रागोनल – a = b ≠ c, सभी 90°;<br>• ऑर्थोरॉम्बिक – a ≠ b ≠ c, सभी 90°;<br>• <b>हेक्सागोनल – a = b ≠ c, α = β = 90°, γ = 120°</b>;<br>• रॉम्बोहेड्रल – a = b = c, सभी कोण बराबर पर 90° नहीं;<br>• मोनोक्लिनिक व ट्राइक्लिनिक – कम सममिति।<br><b>अन्य क्यों नहीं:</b> (a) व (b) में सभी कोण 90°; (d) में तीनों अक्ष बराबर।<br><b>HCP धातुओं के उदाहरण:</b> Zn, Mg, Ti, Cd।"}},
+
+/* 2 */ {ans:0, lv:"p", tag:{en:"Curie temperature",hi:"क्यूरी ताप"},
+en:{q:"On heating, pure iron loses its ferromagnetism at about 768 °C without any change in crystal structure. This temperature is called the:",
+o:["Curie temperature","eutectoid temperature","recrystallisation temperature","peritectic temperature"],
+e:"At <b>768 °C (A2, the Curie point)</b> α-iron becomes <b>non-magnetic</b> but stays <b>BCC</b> – only the magnetic property changes (notes Sec 1 and 4; Rly JE/SSE). Ferromagnetic metals Fe, Co and Ni all lose magnetism above their Curie temperatures.<br><b>Why not the others:</b> (b) eutectoid – 727 °C, γ → α + Fe₃C (a phase change); (c) recrystallisation – formation of new strain-free grains after cold work; (d) peritectic – 1495 °C, L + δ → γ.<br><b>Critical points:</b> A1 727 · A2 768 · A3 upper critical line of hypo-eutectoid steels."},
+hi:{q:"गर्म करने पर शुद्ध लोहा लगभग 768 °C पर क्रिस्टल संरचना बदले बिना अपना लौहचुंबकत्व खो देता है। यह ताप कहलाता है:",
+o:["क्यूरी ताप","यूटेक्टॉइड ताप","पुनःक्रिस्टलन ताप","पेरिटेक्टिक ताप"],
+e:"<b>768 °C (A2, क्यूरी बिंदु)</b> पर α-आयरन <b>अचुंबकीय</b> हो जाता है पर <b>BCC</b> ही रहता है – केवल चुंबकीय गुण बदलता है (नोट्स Sec 1 व 4; Rly JE/SSE)। लौहचुंबकीय धातुएँ Fe, Co व Ni अपने क्यूरी ताप से ऊपर चुंबकत्व खोती हैं।<br><b>अन्य क्यों नहीं:</b> (b) यूटेक्टॉइड – 727 °C, γ → α + Fe₃C (प्रावस्था बदलाव); (c) पुनःक्रिस्टलन – कोल्ड वर्क के बाद नए विकृति-मुक्त ग्रेन बनना; (d) पेरिटेक्टिक – 1495 °C, L + δ → γ।<br><b>क्रांतिक बिंदु:</b> A1 727 · A2 768 · A3 हाइपो-यूटेक्टॉइड स्टील की ऊपरी क्रांतिक रेखा।"}},
+
+/* 3 */ {ans:3, lv:"h", tag:{en:"Fe–C diagram · statements",hi:"Fe–C आरेख · कथन"},
+en:{q:"Consider these statements about the Fe–Fe₃C diagram:<br>I. Ferrite can dissolve at most about 0.022 % carbon.<br>II. Cementite is the hardest and most brittle phase in slowly cooled steel.<br>III. The lower critical temperature A1 changes with the carbon content of the steel.<br>Which of these are correct?",
+o:["II and III only","I and III only","all three statements","I and II only"],
+e:"<b>I – correct:</b> ferrite (BCC) has very little room for carbon – maximum about <b>0.022 %</b> (notes Sec 4).<br><b>II – correct:</b> <b>cementite</b>, Fe₃C with 6.67 % C, is the hardest and most brittle phase of slow-cooled steel.<br><b>III – wrong:</b> the <b>A1 line at 727 °C is the same for all steels</b> (notes Sec 4; RPSC'21; GPSC'20). It is A3 and Acm that change with carbon.<br><b>So the answer is 'I and II only'</b>.<br><b>Remember:</b> the X-axis of the Fe–C diagram is carbon % (KRCL'17)."},
+hi:{q:"Fe–Fe₃C आरेख के बारे में निम्न कथनों पर विचार करें:<br>I. फ़ेराइट अधिकतम लगभग 0.022 % कार्बन घोल सकता है।<br>II. धीरे ठंडे स्टील में सीमेंटाइट सबसे कठोर व भंगुर प्रावस्था है।<br>III. निम्न क्रांतिक ताप A1 स्टील की कार्बन मात्रा के साथ बदलता है।<br>इनमें से कौन-से सही हैं?",
+o:["केवल II और III","केवल I और III","तीनों कथन","केवल I और II"],
+e:"<b>I – सही:</b> फ़ेराइट (BCC) में कार्बन हेतु बहुत कम जगह – अधिकतम लगभग <b>0.022 %</b> (नोट्स Sec 4)।<br><b>II – सही:</b> <b>सीमेंटाइट</b>, 6.67 % C वाला Fe₃C, धीरे ठंडे स्टील की सबसे कठोर व भंगुर प्रावस्था।<br><b>III – गलत:</b> <b>727 °C की A1 रेखा सभी स्टील हेतु समान</b> है (नोट्स Sec 4; RPSC'21; GPSC'20)। कार्बन के साथ A3 व Acm बदलती हैं।<br><b>अतः उत्तर 'केवल I और II'</b>।<br><b>याद रखें:</b> Fe–C आरेख का X-अक्ष कार्बन % है (KRCL'17)।"}},
+
+/* 4 */ {ans:0, lv:"p", tag:{en:"Strain hardening · scenario",hi:"स्ट्रेन हार्डनिंग · परिस्थिति"},
+en:{q:"A copper wire becomes noticeably harder and stronger after being cold-drawn through several dies. The main reason is:",
+o:["dislocations multiplying and tangling","growth of very coarse grains","formation of martensite in copper","removal of all crystal defects"],
+e:"Cold working <b>multiplies dislocations</b>; they pile up and tangle, so further slip becomes difficult – the metal is <b>strain (work) hardened</b>: strength and hardness rise while <b>ductility falls</b> (notes Sec 1 and 9; CGPSC'16; ESE'97: strain hardening due to dislocation mechanism; Rly JE'10: ductility decreases after work hardening).<br><b>Why not the others:</b> (b) coarse grains would make it softer – cold work actually elongates grains; (c) martensite forms only in quenched steels, not copper; (d) cold work adds defects, it does not remove them.<br><b>To restore ductility:</b> process annealing or recrystallisation."},
+hi:{q:"एक तांबे का तार कई डाई से कोल्ड-ड्रॉ होने के बाद स्पष्ट रूप से कठोर व मज़बूत हो जाता है। मुख्य कारण है:",
+o:["डिस्लोकेशन की वृद्धि व उलझाव","बहुत मोटे ग्रेनों की वृद्धि","तांबे में मार्टेंसाइट बनना","सभी क्रिस्टल दोषों का हटना"],
+e:"कोल्ड वर्किंग <b>डिस्लोकेशन बढ़ाती</b> है; वे जमा होकर उलझते हैं, अतः आगे स्लिप कठिन होती है – धातु <b>स्ट्रेन (वर्क) हार्डन</b> होती है: सामर्थ्य व कठोरता बढ़ती, <b>तन्यता घटती</b> (नोट्स Sec 1 व 9; CGPSC'16; ESE'97: स्ट्रेन हार्डनिंग डिस्लोकेशन तंत्र से; Rly JE'10: वर्क हार्डनिंग के बाद तन्यता घटती)।<br><b>अन्य क्यों नहीं:</b> (b) मोटे ग्रेन से नरम होगा – कोल्ड वर्क वास्तव में ग्रेन लंबे करता है; (c) मार्टेंसाइट केवल क्वेंच स्टील में बनता है, तांबे में नहीं; (d) कोल्ड वर्क दोष बढ़ाता है, हटाता नहीं।<br><b>तन्यता लौटाने हेतु:</b> प्रोसेस एनीलिंग या पुनःक्रिस्टलन।"}},
+
+/* 5 */ {ans:0, lv:"h", num:1, tag:{en:"Numerical – FCC lattice constant",hi:"न्यूमेरिकल – FCC जालक स्थिरांक"},
+en:{q:"Copper has an FCC structure with an atomic radius of 0.128 nm. Its lattice parameter is about:",
+o:["0.362 nm","0.256 nm","0.296 nm","0.181 nm"],
+e:"In FCC the atoms touch along the <b>face diagonal</b>: √2 a = 4R, so <b>a = 2√2 R</b> (notes Sec 1; CGPSC'18).<br>a = 2 × 1.414 × 0.128 = <b>0.362 nm</b>.<br><b>Distractor check:</b> (b) 0.256 nm = 2R – the simple-cubic relation a = 2r; (c) 0.296 nm = 4R/√3 – the BCC relation; (d) 0.181 nm = √2 R – half the correct value.<br><b>BCC version (ESE'21):</b> iron, R = 0.124 nm → a = 4R/√3 ≈ 0.2864 nm."},
+hi:{q:"तांबे की FCC संरचना है और परमाणु त्रिज्या 0.128 nm है। इसका जालक प्राचल लगभग है:",
+o:["0.362 nm","0.256 nm","0.296 nm","0.181 nm"],
+e:"FCC में परमाणु <b>फलक विकर्ण</b> पर छूते हैं: √2 a = 4R, अतः <b>a = 2√2 R</b> (नोट्स Sec 1; CGPSC'18)।<br>a = 2 × 1.414 × 0.128 = <b>0.362 nm</b>।<br><b>गलत विकल्प कैसे बने:</b> (b) 0.256 nm = 2R – सरल घनीय संबंध a = 2r; (c) 0.296 nm = 4R/√3 – BCC संबंध; (d) 0.181 nm = √2 R – सही मान का आधा।<br><b>BCC रूप (ESE'21):</b> लोहा, R = 0.124 nm → a = 4R/√3 ≈ 0.2864 nm।"}},
+
+/* 6 */ {ans:2, lv:"h", tag:{en:"Packing on transformation · scenario",hi:"रूपांतरण पर पैकिंग · परिस्थिति"},
+en:{q:"When plain iron cools through 912 °C, austenite changes to ferrite. During this change the atomic packing factor:",
+o:["rises from 0.68 to 0.74","stays the same at 0.74","falls from 0.74 to 0.68","falls from 0.68 to 0.52"],
+e:"At 912 °C <b>γ-iron (FCC)</b> changes to <b>α-iron (BCC)</b> on cooling (notes Sec 1 allotropy table). APF of FCC = <b>0.74</b>, of BCC = <b>0.68</b> (APPSC'20; TSGENCO'15). So the packing becomes looser and the iron <b>expands slightly</b> on cooling through this point – an important cause of stresses in quenching.<br><b>Why not the others:</b> (a) is the change on heating, FCC from BCC; (b) only FCC and HCP share 0.74; (d) 0.52 is simple cubic – iron never takes that structure.<br><b>Allotropy:</b> α BCC below 912 °C · γ FCC 912–1394 °C · δ BCC 1394–1539 °C."},
+hi:{q:"सादा लोहा 912 °C से ठंडा होते समय ऑस्टेनाइट फ़ेराइट में बदलता है। इस बदलाव में परमाणु पैकिंग गुणांक:",
+o:["0.68 से बढ़कर 0.74 होता","0.74 पर समान रहता","0.74 से घटकर 0.68 होता","0.68 से घटकर 0.52 होता"],
+e:"ठंडा होने पर 912 °C पर <b>γ-आयरन (FCC)</b> <b>α-आयरन (BCC)</b> में बदलता है (नोट्स Sec 1 अपरूपता तालिका)। FCC का APF = <b>0.74</b>, BCC का = <b>0.68</b> (APPSC'20; TSGENCO'15)। अतः पैकिंग ढीली होती है और इस बिंदु से ठंडा होते समय लोहा <b>थोड़ा फैलता</b> है – क्वेंचिंग में प्रतिबलों का एक महत्वपूर्ण कारण।<br><b>अन्य क्यों नहीं:</b> (a) गर्म करने पर BCC से FCC का बदलाव है; (b) केवल FCC व HCP का 0.74; (d) 0.52 सरल घनीय – लोहा यह संरचना कभी नहीं लेता।<br><b>अपरूपता:</b> α BCC 912 °C से नीचे · γ FCC 912–1394 °C · δ BCC 1394–1539 °C।"}},
+
+/* 7 */ {ans:2, lv:"h", tag:{en:"Equilibrium diagram · assertion–reason",hi:"साम्य आरेख · कथन–कारण"},
+en:{q:"Assertion (A): Martensite does not appear on the Fe–Fe₃C equilibrium diagram.<br>Reason (R): The Fe–Fe₃C diagram is drawn for very rapid cooling rates.",
+o:["Both A and R are true and R explains A","Both are true but R does not explain A","A is true but R is false","A is false but R is true"],
+e:"<b>A is true:</b> martensite is a <b>non-equilibrium</b> phase formed only by rapid quenching, so it is not shown on the equilibrium diagram; it is studied with <b>TTT curves</b> (notes Sec 4 and 7).<br><b>R is false:</b> the Fe–Fe₃C diagram is an <b>equilibrium</b> diagram – drawn for <b>very slow cooling</b>. The Fe–C diagram and TTT curves are determined under equilibrium and non-equilibrium conditions respectively (KPSC'17; GWSSB'15).<br><b>So the answer is (c)</b>."},
+hi:{q:"कथन (A): मार्टेंसाइट Fe–Fe₃C साम्य आरेख पर दिखाई नहीं देता।<br>कारण (R): Fe–Fe₃C आरेख बहुत तीव्र शीतलन दरों हेतु बनाया जाता है।",
+o:["A व R दोनों सत्य और R से A की व्याख्या होती है","दोनों सत्य पर R से A की व्याख्या नहीं होती","A सत्य है पर R असत्य है","A असत्य है पर R सत्य है"],
+e:"<b>A सत्य:</b> मार्टेंसाइट <b>असाम्य</b> प्रावस्था है जो केवल तीव्र क्वेंच से बनती है, अतः साम्य आरेख पर नहीं दिखती; इसे <b>TTT वक्रों</b> से पढ़ा जाता है (नोट्स Sec 4 व 7)।<br><b>R असत्य:</b> Fe–Fe₃C आरेख <b>साम्य</b> आरेख है – <b>बहुत धीमे शीतलन</b> हेतु। Fe–C आरेख व TTT वक्र क्रमशः साम्य व असाम्य स्थितियों में बनते हैं (KPSC'17; GWSSB'15)।<br><b>अतः उत्तर (c)</b>।"}},
+
+/* 8 */ {ans:3, lv:"p", tag:{en:"Eutectoid reaction",hi:"यूटेक्टॉइड अभिक्रिया"},
+en:{q:"In the Fe–Fe₃C system, the reaction in which austenite of 0.8 % carbon changes on cooling into ferrite and cementite occurs at:",
+o:["1147 °C and gives ledeburite","1495 °C and gives austenite","912 °C and gives δ-ferrite","727 °C and gives pearlite"],
+e:"<b>Eutectoid</b> = one solid → two solids. In Fe–C: <b>γ (0.8 % C) → α + Fe₃C at 727 °C</b>, giving <b>pearlite</b> – alternate lamellae of ferrite and cementite (notes Sec 4; RRB-CBT2'19: 0.8 % C with 100 % pearlite → eutectoid steel; Rly JE'10: 727 °C).<br><b>Why not the others:</b> (a) 1147 °C is the <b>eutectic</b> – liquid → γ + Fe₃C, ledeburite; (b) 1495 °C is the <b>peritectic</b>; (d) 912 °C is the α–γ change in pure iron, and δ-ferrite exists only above 1394 °C.<br><b>Confusion killer:</b> eutectIC = lIquid → 2 solids · eutectOID = sOlid → 2 solids."},
+hi:{q:"Fe–Fe₃C तंत्र में 0.8 % कार्बन वाले ऑस्टेनाइट का ठंडा होने पर फ़ेराइट व सीमेंटाइट में बदलना किस पर होता है?",
+o:["1147 °C पर और लेडेब्यूराइट बनता","1495 °C पर और ऑस्टेनाइट बनता","912 °C पर और δ-फ़ेराइट बनता","727 °C पर और पर्लाइट बनता"],
+e:"<b>यूटेक्टॉइड</b> = एक ठोस → दो ठोस। Fe–C में: <b>γ (0.8 % C) → α + Fe₃C, 727 °C पर</b>, जिससे <b>पर्लाइट</b> बनता है – फ़ेराइट व सीमेंटाइट की एकांतर परतें (नोट्स Sec 4; RRB-CBT2'19: 0.8 % C व 100 % पर्लाइट → यूटेक्टॉइड स्टील; Rly JE'10: 727 °C)।<br><b>अन्य क्यों नहीं:</b> (a) 1147 °C <b>यूटेक्टिक</b> है – द्रव → γ + Fe₃C, लेडेब्यूराइट; (b) 1495 °C <b>पेरिटेक्टिक</b> है; (c) 912 °C शुद्ध लोहे में α–γ बदलाव, और δ-फ़ेराइट केवल 1394 °C से ऊपर।<br><b>भ्रम दूर करें:</b> यूटेक्टिक = द्रव → 2 ठोस · यूटेक्टॉइड = ठोस → 2 ठोस।"}},
+
+/* 9 */ {ans:3, lv:"p", tag:{en:"Phases · match",hi:"प्रावस्थाएँ · मिलान"},
+en:{q:"Match each phase of steel (List-I) with its description (List-II):<br>P. Ferrite<br>Q. Austenite<br>R. Cementite<br>S. Martensite<br>1. iron carbide with 6.67 % carbon<br>2. supersaturated solution of carbon with BCT structure<br>3. interstitial solution of carbon in FCC iron<br>4. interstitial solution of carbon in BCC iron",
+o:["P-3 Q-4 R-1 S-2","P-4 Q-3 R-2 S-1","P-4 Q-1 R-3 S-2","P-4 Q-3 R-1 S-2"],
+e:"Phases and constituents (notes Sec 4 table):<br><b>P – 4: Ferrite (α)</b> – interstitial solution of C in <b>BCC</b> iron, max 0.022 % – softest, most ductile, magnetic.<br><b>Q – 3: Austenite (γ)</b> – solution of C in <b>FCC</b> iron, max 2.11 % – non-magnetic.<br><b>R – 1: Cementite (Fe₃C)</b> – iron carbide, <b>6.67 % C</b> – hardest and most brittle phase of slow-cooled steel.<br><b>S – 2: Martensite</b> – <b>supersaturated</b> solution of C in α-iron with a <b>BCT</b> structure – from rapid quenching, hardest structure.<br><b>Traps:</b> (a) swaps ferrite and austenite; (b) swaps cementite and martensite; (c) swaps austenite and cementite."},
+hi:{q:"स्टील की प्रत्येक प्रावस्था (सूची-I) का उसके वर्णन (सूची-II) से मिलान करें:<br>P. फ़ेराइट<br>Q. ऑस्टेनाइट<br>R. सीमेंटाइट<br>S. मार्टेंसाइट<br>1. 6.67 % कार्बन वाला आयरन कार्बाइड<br>2. BCT संरचना वाला कार्बन का अतिसंतृप्त विलयन<br>3. FCC लोहे में कार्बन का अंतराकाशी विलयन<br>4. BCC लोहे में कार्बन का अंतराकाशी विलयन",
+o:["P-3 Q-4 R-1 S-2","P-4 Q-3 R-2 S-1","P-4 Q-1 R-3 S-2","P-4 Q-3 R-1 S-2"],
+e:"प्रावस्थाएँ व घटक (नोट्स Sec 4 तालिका):<br><b>P – 4: फ़ेराइट (α)</b> – <b>BCC</b> लोहे में C का अंतराकाशी विलयन, अधिकतम 0.022 % – सबसे नरम, सबसे तन्य, चुंबकीय।<br><b>Q – 3: ऑस्टेनाइट (γ)</b> – <b>FCC</b> लोहे में C का विलयन, अधिकतम 2.11 % – अचुंबकीय।<br><b>R – 1: सीमेंटाइट (Fe₃C)</b> – आयरन कार्बाइड, <b>6.67 % C</b> – धीरे ठंडे स्टील की सबसे कठोर व भंगुर प्रावस्था।<br><b>S – 2: मार्टेंसाइट</b> – α-आयरन में C का <b>अतिसंतृप्त</b> विलयन, <b>BCT</b> संरचना – तीव्र क्वेंच से, सबसे कठोर संरचना।<br><b>चालें:</b> (a) फ़ेराइट व ऑस्टेनाइट उलटे; (b) सीमेंटाइट व मार्टेंसाइट उलटे; (c) ऑस्टेनाइट व सीमेंटाइट उलटे।"}},
+
+/* 10 */ {ans:0, lv:"p", tag:{en:"Hypo-eutectoid steel",hi:"हाइपो-यूटेक्टॉइड स्टील"},
+en:{q:"Under the microscope, a slowly cooled 0.6 % carbon steel will show:",
+o:["proeutectoid ferrite and pearlite","pearlite and proeutectoid cementite","only pearlite","ledeburite and cementite"],
+e:"Steel with <b>less than 0.8 % C</b> is <b>hypo-eutectoid</b>. On slow cooling, ferrite separates first between the A3 and A1 lines (proeutectoid ferrite), and the remaining austenite turns to pearlite at 727 °C. So the structure is <b>proeutectoid ferrite + pearlite</b> (notes Sec 4; RRB-CBT2'19; Rly SSE'09).<br><b>Why not the others:</b> (b) pearlite + cementite is <b>hyper-eutectoid</b> steel, 0.8–2.11 % C; (c) 100 % pearlite is <b>eutectoid</b> steel, 0.8 % C; (d) ledeburite appears only in cast iron above 2.11 % C.<br><b>Look:</b> ferrite appears light (Rly JE'12) and pearlite like a fingerprint (Rly JE'10)."},
+hi:{q:"सूक्ष्मदर्शी में धीरे ठंडा किया 0.6 % कार्बन स्टील दिखाएगा:",
+o:["प्रो-यूटेक्टॉइड फ़ेराइट व पर्लाइट","पर्लाइट व प्रो-यूटेक्टॉइड सीमेंटाइट","केवल पर्लाइट","लेडेब्यूराइट व सीमेंटाइट"],
+e:"<b>0.8 % C से कम</b> वाला स्टील <b>हाइपो-यूटेक्टॉइड</b> है। धीरे ठंडा होने पर A3 व A1 रेखाओं के बीच पहले फ़ेराइट अलग होता है (प्रो-यूटेक्टॉइड फ़ेराइट), और शेष ऑस्टेनाइट 727 °C पर पर्लाइट बनता है। अतः संरचना <b>प्रो-यूटेक्टॉइड फ़ेराइट + पर्लाइट</b> (नोट्स Sec 4; RRB-CBT2'19; Rly SSE'09)।<br><b>अन्य क्यों नहीं:</b> (b) पर्लाइट + सीमेंटाइट <b>हाइपर-यूटेक्टॉइड</b> स्टील, 0.8–2.11 % C; (c) 100 % पर्लाइट <b>यूटेक्टॉइड</b> स्टील, 0.8 % C; (d) लेडेब्यूराइट केवल 2.11 % C से ऊपर कास्ट आयरन में।<br><b>दिखावट:</b> फ़ेराइट हल्का दिखता है (Rly JE'12) और पर्लाइट उँगली की छाप जैसा (Rly JE'10)।"}},
+
+/* 11 */ {ans:1, lv:"e", tag:{en:"Atoms per unit cell",hi:"प्रति यूनिट सेल परमाणु"},
+en:{q:"The effective number of atoms in one body-centred cubic unit cell is:",
+o:["1","2","4","6"],
+e:"BCC: 8 corner atoms each shared by 8 cells = 8 × 1/8 = 1, plus <b>1 atom at the body centre</b> = <b>2 atoms</b> (notes Sec 1).<br>Atoms per cell: <b>SC 1 · BCC 2 · FCC 4 · HCP 6</b> (ISRO'18; PSPCL'12).<br><b>Why not the others:</b> (a) simple cubic; (c) FCC = 8 × 1/8 + 6 × 1/2 = 4; (d) HCP.<br><b>Trap:</b> an FCC cell 'shares' 14 atoms (8 corners + 6 faces – JPSC'21), but the effective number is 4."},
+hi:{q:"एक काय-केंद्रित घनीय (BCC) यूनिट सेल में परमाणुओं की प्रभावी संख्या है:",
+o:["1","2","4","6"],
+e:"BCC: 8 कोने के परमाणु, हर एक 8 सेलों में साझा = 8 × 1/8 = 1, साथ में <b>काय केंद्र पर 1 परमाणु</b> = <b>2 परमाणु</b> (नोट्स Sec 1)।<br>प्रति सेल परमाणु: <b>SC 1 · BCC 2 · FCC 4 · HCP 6</b> (ISRO'18; PSPCL'12)।<br><b>अन्य क्यों नहीं:</b> (a) सरल घनीय; (c) FCC = 8 × 1/8 + 6 × 1/2 = 4; (d) HCP।<br><b>चाल:</b> FCC सेल 14 परमाणु 'साझा' करता है (8 कोने + 6 फलक – JPSC'21), पर प्रभावी संख्या 4 है।"}},
+
+/* 12 */ {ans:0, lv:"e", tag:{en:"Bravais lattices",hi:"ब्रेवे जालक"},
+en:{q:"The total number of Bravais space lattices is:",
+o:["14","7","12","32"],
+e:"There are <b>7 crystal systems</b> and <b>14 Bravais lattices</b> – the distinct ways of arranging lattice points in space (simple, body-centred, face-centred and base-centred variants spread over the 7 systems) (notes Sec 1).<br><b>Why not the others:</b> (b) 7 is the number of crystal systems; (c) 12 is the coordination number of FCC and HCP; (d) 32 is the number of crystallographic point groups – not asked at this level.<br><b>HOOK:</b> 7 systems → 14 lattices."},
+hi:{q:"ब्रेवे स्पेस जालकों की कुल संख्या है:",
+o:["14","7","12","32"],
+e:"<b>7 क्रिस्टल तंत्र</b> व <b>14 ब्रेवे जालक</b> हैं – अंतरिक्ष में जालक बिंदुओं को व्यवस्थित करने के अलग-अलग तरीके (सरल, काय-केंद्रित, फलक-केंद्रित व आधार-केंद्रित रूप, 7 तंत्रों में फैले) (नोट्स Sec 1)।<br><b>अन्य क्यों नहीं:</b> (b) 7 क्रिस्टल तंत्रों की संख्या है; (c) 12 FCC व HCP की समन्वय संख्या है; (d) 32 क्रिस्टलोग्राफ़िक पॉइंट समूहों की संख्या – इस स्तर पर नहीं पूछी जाती।<br><b>याद रखें:</b> 7 तंत्र → 14 जालक।"}},
+
+/* 13 */ {ans:1, lv:"h", num:1, tag:{en:"Numerical – lever rule",hi:"न्यूमेरिकल – लीवर नियम"},
+en:{q:"A 0.40 % carbon steel is cooled slowly to room temperature. Taking ferrite as 0.02 % C and pearlite as 0.8 % C, the percentage of pearlite in it is about:",
+o:["40 %","49 %","51 %","60 %"],
+e:"<b>Lever rule</b> – fraction of a phase = opposite arm ÷ total tie line (notes Sec 4 EXAM TIP).<br>Pearlite fraction = (0.40 − 0.02) ÷ (0.8 − 0.02) = 0.38 ÷ 0.78 ≈ <b>0.49 → 49 %</b>.<br>Proeutectoid ferrite = 100 − 49 ≈ 51 %.<br><b>Distractor check:</b> (a) 40 % = 0.40 ÷ 1 – carbon % read as pearlite %; (c) 51 % – the ferrite fraction; (d) 60 % = 1 − 0.40 – a guess from carbon alone.<br><b>Notes example:</b> 0.35 % C steel → ≈ 42 % pearlite, 58 % ferrite."},
+hi:{q:"0.40 % कार्बन स्टील को कक्ष ताप तक धीरे ठंडा किया गया। फ़ेराइट को 0.02 % C व पर्लाइट को 0.8 % C मानें तो इसमें पर्लाइट का प्रतिशत लगभग है:",
+o:["40 %","49 %","51 %","60 %"],
+e:"<b>लीवर नियम</b> – प्रावस्था का अंश = विपरीत भुजा ÷ कुल टाई रेखा (नोट्स Sec 4 EXAM TIP)।<br>पर्लाइट अंश = (0.40 − 0.02) ÷ (0.8 − 0.02) = 0.38 ÷ 0.78 ≈ <b>0.49 → 49 %</b>।<br>प्रो-यूटेक्टॉइड फ़ेराइट = 100 − 49 ≈ 51 %।<br><b>गलत विकल्प कैसे बने:</b> (a) 40 % – कार्बन % को पर्लाइट % पढ़ लिया; (c) 51 % – फ़ेराइट का अंश; (d) 60 % = 1 − 0.40 – केवल कार्बन से अनुमान।<br><b>नोट्स उदाहरण:</b> 0.35 % C स्टील → ≈ 42 % पर्लाइट, 58 % फ़ेराइट।"}},
+
+/* 14 */ {ans:2, lv:"h", tag:{en:"Peritectic reaction",hi:"पेरिटेक्टिक अभिक्रिया"},
+en:{q:"The reaction 'liquid + δ-iron → austenite' that occurs on cooling at about 1495 °C in the Fe–C diagram is a:",
+o:["eutectic reaction","eutectoid reaction","peritectic reaction","monotectic reaction"],
+e:"<b>Peritectic</b> = <b>liquid + solid 1 → solid 2</b> on cooling. In Fe–C: <b>L + δ → γ at 1495 °C, about 0.17 % C</b> (notes Sec 4). On heating it runs the other way – one solid gives another solid plus a liquid (RPSC'18; Assam'21).<br><b>Why not the others:</b> (a) eutectic – one liquid → two solids; (b) eutectoid – one solid → two solids; (d) monotectic – liquid 1 → solid + liquid 2, not present in Fe–C.<br><b>Three invariant reactions in Fe–C:</b> peritectic 1495 °C · eutectic 1147 °C · eutectoid 727 °C."},
+hi:{q:"Fe–C आरेख में लगभग 1495 °C पर ठंडा होते समय होने वाली अभिक्रिया 'द्रव + δ-आयरन → ऑस्टेनाइट' है:",
+o:["यूटेक्टिक अभिक्रिया","यूटेक्टॉइड अभिक्रिया","पेरिटेक्टिक अभिक्रिया","मोनोटेक्टिक अभिक्रिया"],
+e:"<b>पेरिटेक्टिक</b> = ठंडा होने पर <b>द्रव + ठोस 1 → ठोस 2</b>। Fe–C में: <b>L + δ → γ, 1495 °C व लगभग 0.17 % C पर</b> (नोट्स Sec 4)। गर्म करने पर उल्टा – एक ठोस से दूसरा ठोस व द्रव (RPSC'18; Assam'21)।<br><b>अन्य क्यों नहीं:</b> (a) यूटेक्टिक – एक द्रव → दो ठोस; (b) यूटेक्टॉइड – एक ठोस → दो ठोस; (d) मोनोटेक्टिक – द्रव 1 → ठोस + द्रव 2, Fe–C में नहीं।<br><b>Fe–C की तीन अपरिवर्ती अभिक्रियाएँ:</b> पेरिटेक्टिक 1495 °C · यूटेक्टिक 1147 °C · यूटेक्टॉइड 727 °C।"}},
+
+/* 15 */ {ans:3, lv:"p", tag:{en:"Dislocations",hi:"डिस्लोकेशन"},
+en:{q:"In a screw dislocation, the Burgers vector is:",
+o:["perpendicular to the dislocation line","at 45° to the dislocation line","zero","parallel to the dislocation line"],
+e:"<b>Dislocations are line (1-D) defects</b> (notes Sec 1):<br>• <b>edge</b> – Burgers vector <b>⊥</b> dislocation line (an extra half-plane of atoms);<br>• <b>screw</b> – Burgers vector <b>∥</b> dislocation line (RPSC'21; HPPSC'16);<br>• mixed – partly both.<br><b>Why not the others:</b> (a) describes the edge dislocation; (b) is a mixed dislocation at one point, not the pure screw; (c) a zero Burgers vector means no dislocation.<br><b>Link:</b> slip – the main mode of plastic deformation – happens by dislocation movement (ISRO'08)."},
+hi:{q:"स्क्रू डिस्लोकेशन में बर्गर्स सदिश होता है:",
+o:["रेखा के लंबवत","रेखा से 45° पर","शून्य परिमाण का","रेखा के समानांतर"],
+e:"<b>डिस्लोकेशन रेखा (1-D) दोष हैं</b> (नोट्स Sec 1):<br>• <b>एज</b> – बर्गर्स सदिश डिस्लोकेशन रेखा के <b>⊥</b> (परमाणुओं का अतिरिक्त आधा तल);<br>• <b>स्क्रू</b> – बर्गर्स सदिश डिस्लोकेशन रेखा के <b>∥</b> (RPSC'21; HPPSC'16);<br>• मिश्रित – आंशिक रूप से दोनों।<br><b>अन्य क्यों नहीं:</b> (a) एज डिस्लोकेशन का वर्णन; (b) किसी बिंदु पर मिश्रित डिस्लोकेशन, शुद्ध स्क्रू नहीं; (c) शून्य बर्गर्स सदिश = कोई डिस्लोकेशन नहीं।<br><b>संबंध:</b> स्लिप – प्लास्टिक विरूपण का मुख्य तरीका – डिस्लोकेशन की गति से होती है (ISRO'08)।"}},
+
+/* 16 */ {ans:0, lv:"h", tag:{en:"Gibbs phase rule",hi:"गिब्स प्रावस्था नियम"},
+en:{q:"At a eutectic point of a binary alloy system at constant pressure, the number of phases in equilibrium and the degrees of freedom are respectively:",
+o:["three and zero","two and one","three and one","two and zero"],
+e:"<b>Gibbs phase rule</b> at constant pressure: <b>P + F = C + 1</b> (notes Sec 4).<br>Binary system → C = 2. At an invariant point such as the eutectic, liquid and two solids co-exist → <b>P = 3</b>, so F = 2 + 1 − 3 = <b>0</b> – temperature and compositions are all fixed.<br><b>Why not the others:</b> (b) two phases with F = 1 is a two-phase region of the diagram; (c) and (d) do not satisfy the rule for C = 2.<br><b>Full rule:</b> P + F = C + 2 when pressure is also a variable."},
+hi:{q:"स्थिर दाब पर द्विअंगी मिश्रधातु तंत्र के यूटेक्टिक बिंदु पर साम्य में प्रावस्थाओं की संख्या व स्वातंत्र्य कोटि क्रमशः हैं:",
+o:["तीन व शून्य","दो व एक","तीन व एक","दो व शून्य"],
+e:"स्थिर दाब पर <b>गिब्स प्रावस्था नियम</b>: <b>P + F = C + 1</b> (नोट्स Sec 4)।<br>द्विअंगी तंत्र → C = 2। यूटेक्टिक जैसे अपरिवर्ती बिंदु पर द्रव व दो ठोस साथ रहते हैं → <b>P = 3</b>, अतः F = 2 + 1 − 3 = <b>0</b> – ताप व संघटन सब निश्चित।<br><b>अन्य क्यों नहीं:</b> (b) दो प्रावस्था व F = 1 आरेख का दो-प्रावस्था क्षेत्र है; (c) व (d) C = 2 हेतु नियम पूरा नहीं करते।<br><b>पूर्ण नियम:</b> दाब भी चर हो तो P + F = C + 2।"}},
+
+/* 17 */ {ans:2, lv:"p", tag:{en:"Point defects",hi:"बिंदु दोष"},
+en:{q:"In an ionic crystal, an ion leaves its normal lattice site and moves into a nearby interstitial position. This defect is called a:",
+o:["Schottky defect","edge dislocation","Frenkel defect","twin boundary"],
+e:"<b>Frenkel defect</b> = an ion leaves its site and sits in an <b>interstitial</b> position – a vacancy–interstitial pair (notes Sec 1; APPSC'20).<br><b>Schottky defect</b> = a <b>cation vacancy plus an anion vacancy</b> – the ions leave the crystal interior, keeping it neutral (Assam'21).<br>Both are <b>point (0-D) defects</b> (UPPSC'16).<br><b>Why not the others:</b> (a) has no interstitial; (b) is a line defect; (d) is a surface defect (UPPSC'20)."},
+hi:{q:"आयनिक क्रिस्टल में एक आयन अपना सामान्य जालक स्थान छोड़कर पास के अंतराकाशी स्थान में चला जाता है। यह दोष कहलाता है:",
+o:["शॉट्की दोष","एज डिस्लोकेशन","फ़्रेंकेल दोष","ट्विन सीमा"],
+e:"<b>फ़्रेंकेल दोष</b> = आयन अपना स्थान छोड़कर <b>अंतराकाशी</b> स्थान पर बैठता है – रिक्ति–अंतराकाशी जोड़ी (नोट्स Sec 1; APPSC'20)।<br><b>शॉट्की दोष</b> = <b>धनायन रिक्ति व ऋणायन रिक्ति</b> की जोड़ी – आयन क्रिस्टल के भीतर से हटते हैं, उदासीनता बनी रहती है (Assam'21)।<br>दोनों <b>बिंदु (0-D) दोष</b> हैं (UPPSC'16)।<br><b>अन्य क्यों नहीं:</b> (a) में अंतराकाशी नहीं; (b) रेखा दोष है; (d) सतह दोष है (UPPSC'20)।"}},
+
+/* 18 */ {ans:1, lv:"p", tag:{en:"Steel and cast iron limit",hi:"स्टील व कास्ट आयरन सीमा"},
+en:{q:"On the Fe–Fe₃C diagram, the carbon content that separates steels from cast irons is about:",
+o:["0.8 %","2.11 %","4.3 %","6.67 %"],
+e:"<b>2.11 % C</b> is the <b>maximum solubility of carbon in austenite</b> (at 1147 °C). Alloys up to this limit can be fully austenitised and worked – these are <b>steels</b>; above it the eutectic ledeburite forms on solidification – these are <b>cast irons</b> (notes Sec 4; DMRC'13: carbon above 2.1 % → cast iron).<br><b>Why not the others:</b> (a) 0.8 % is the eutectoid composition – it divides hypo- and hyper-eutectoid steels; (c) 4.3 % is the eutectic composition – eutectic cast iron; (d) 6.67 % is cementite.<br><b>Older books</b> use 1.7–2.0 % for this limit (TNPSC'17)."},
+hi:{q:"Fe–Fe₃C आरेख पर स्टील को कास्ट आयरन से अलग करने वाली कार्बन मात्रा लगभग है:",
+o:["0.8 %","2.11 %","4.3 %","6.67 %"],
+e:"<b>2.11 % C</b> <b>ऑस्टेनाइट में कार्बन की अधिकतम घुलनशीलता</b> है (1147 °C पर)। इस सीमा तक की मिश्रधातुएँ पूरी तरह ऑस्टेनाइट बनकर कार्य की जा सकती हैं – ये <b>स्टील</b> हैं; इससे ऊपर ठोसीकरण पर यूटेक्टिक लेडेब्यूराइट बनता है – ये <b>कास्ट आयरन</b> हैं (नोट्स Sec 4; DMRC'13: 2.1 % से अधिक कार्बन → कास्ट आयरन)।<br><b>अन्य क्यों नहीं:</b> (a) 0.8 % यूटेक्टॉइड संघटन – हाइपो व हाइपर-यूटेक्टॉइड स्टील को बाँटता है; (c) 4.3 % यूटेक्टिक संघटन – यूटेक्टिक कास्ट आयरन; (d) 6.67 % सीमेंटाइट है।<br><b>पुरानी पुस्तकें</b> इस सीमा हेतु 1.7–2.0 % लेती हैं (TNPSC'17)।"}},
+
+/* 19 */ {ans:1, lv:"p", tag:{en:"Eutectic reaction",hi:"यूटेक्टिक अभिक्रिया"},
+en:{q:"The eutectic product formed in the iron–carbon system at 4.3 % carbon is called:",
+o:["pearlite","ledeburite","bainite","troostite"],
+e:"<b>Eutectic</b> in Fe–C: <b>liquid (4.3 % C) → austenite + cementite at 1147 °C</b> (notes Sec 4; RPSC'16; VIZAG'15). The eutectic mixture is <b>ledeburite</b> (GPSC'17; BPSC'17); at room temperature it is pearlite + Fe₃C and is found in white cast iron.<br><b>Why not the others:</b> (a) pearlite is the <b>eutectoid</b> product at 727 °C; (c) bainite forms by isothermal transformation – austempering; (d) troostite forms when martensite is tempered at about 400 °C.<br><b>Numbers:</b> ledeburite at 1147 °C ≈ 52 % austenite + 48 % Fe₃C (notes S5)."},
+hi:{q:"लोहा–कार्बन तंत्र में 4.3 % कार्बन पर बनने वाला यूटेक्टिक उत्पाद कहलाता है:",
+o:["पर्लाइट","लेडेब्यूराइट","बेनाइट","ट्रूस्टाइट"],
+e:"Fe–C में <b>यूटेक्टिक</b>: <b>द्रव (4.3 % C) → ऑस्टेनाइट + सीमेंटाइट, 1147 °C पर</b> (नोट्स Sec 4; RPSC'16; VIZAG'15)। यूटेक्टिक मिश्रण <b>लेडेब्यूराइट</b> है (GPSC'17; BPSC'17); कक्ष ताप पर यह पर्लाइट + Fe₃C होता है और सफ़ेद कास्ट आयरन में मिलता है।<br><b>अन्य क्यों नहीं:</b> (a) पर्लाइट 727 °C पर <b>यूटेक्टॉइड</b> उत्पाद; (c) बेनाइट समतापी रूपांतरण – ऑस्टेम्परिंग – से बनता; (d) ट्रूस्टाइट मार्टेंसाइट को लगभग 400 °C पर टेम्पर करने से।<br><b>आँकड़े:</b> 1147 °C पर लेडेब्यूराइट ≈ 52 % ऑस्टेनाइट + 48 % Fe₃C (नोट्स S5)।"}},
+
+/* 20 */ {ans:3, lv:"h", num:1, tag:{en:"Numerical – interplanar spacing",hi:"न्यूमेरिकल – अंतरतलीय दूरी"},
+en:{q:"For a cubic crystal with a lattice parameter of 0.36 nm, the spacing between adjacent (1 1 1) planes is about:",
+o:["0.120 nm","0.360 nm","0.255 nm","0.208 nm"],
+e:"For cubic crystals the interplanar spacing is <b>d = a ÷ √(h² + k² + l²)</b> (notes Sec 1 notebook).<br>For (1 1 1): √(1 + 1 + 1) = √3 = 1.732 → d = 0.36 ÷ 1.732 ≈ <b>0.208 nm</b>.<br><b>Distractor check:</b> (a) 0.120 nm = a ÷ 3 – sum not square-rooted; (b) 0.360 nm – lattice parameter itself; (c) 0.255 nm = a ÷ √2 – the (1 1 0) spacing.<br><b>Rule:</b> higher Miller indices → closer planes."},
+hi:{q:"0.36 nm जालक प्राचल वाले घनीय क्रिस्टल में आसन्न (1 1 1) तलों के बीच दूरी लगभग है:",
+o:["0.120 nm","0.360 nm","0.255 nm","0.208 nm"],
+e:"घनीय क्रिस्टल हेतु अंतरतलीय दूरी <b>d = a ÷ √(h² + k² + l²)</b> (नोट्स Sec 1 नोटबुक)।<br>(1 1 1) हेतु: √(1 + 1 + 1) = √3 = 1.732 → d = 0.36 ÷ 1.732 ≈ <b>0.208 nm</b>।<br><b>गलत विकल्प कैसे बने:</b> (a) 0.120 nm = a ÷ 3 – योग का वर्गमूल नहीं लिया; (b) 0.360 nm – स्वयं जालक प्राचल; (c) 0.255 nm = a ÷ √2 – (1 1 0) की दूरी।<br><b>नियम:</b> मिलर सूचकांक बड़े → तल पास-पास।"}},
+
+/* 21 */ {ans:2, lv:"e", tag:{en:"Allotropy of iron",hi:"लोहे की अपरूपता"},
+en:{q:"Between 912 °C and 1394 °C, pure iron exists as:",
+o:["α-iron with BCC structure","δ-iron with BCC structure","γ-iron with FCC structure","ε-iron with HCP structure"],
+e:"Allotropic forms of pure iron (notes Sec 1):<br>• <b>α-iron</b> – BCC, below 912 °C (magnetic below 768 °C);<br>• <b>γ-iron</b> – <b>FCC, 912–1394 °C</b> – austenite when carbon is dissolved (KRCL'17; Rly SSE'09);<br>• <b>δ-iron</b> – BCC, 1394–1539 °C (TNPSC'18).<br><b>Why not the others:</b> (a) and (b) are the BCC forms outside this range; (d) HCP ε-iron forms only under very high pressure – not on the Fe–C diagram.<br><b>Allotropy</b> = existing in different crystal forms at different temperatures (OPSC'19)."},
+hi:{q:"912 °C व 1394 °C के बीच शुद्ध लोहा किस रूप में रहता है?",
+o:["BCC संरचना वाला α-आयरन","BCC संरचना वाला δ-आयरन","FCC संरचना वाला γ-आयरन","HCP संरचना वाला ε-आयरन"],
+e:"शुद्ध लोहे के अपररूप (नोट्स Sec 1):<br>• <b>α-आयरन</b> – BCC, 912 °C से नीचे (768 °C से नीचे चुंबकीय);<br>• <b>γ-आयरन</b> – <b>FCC, 912–1394 °C</b> – कार्बन घुलने पर ऑस्टेनाइट (KRCL'17; Rly SSE'09);<br>• <b>δ-आयरन</b> – BCC, 1394–1539 °C (TNPSC'18)।<br><b>अन्य क्यों नहीं:</b> (a) व (b) इस सीमा के बाहर के BCC रूप; (d) HCP ε-आयरन केवल बहुत उच्च दाब पर बनता है – Fe–C आरेख पर नहीं।<br><b>अपरूपता</b> = अलग-अलग ताप पर अलग क्रिस्टल रूपों में रहना (OPSC'19)।"}},
+
+/* 22 */ {ans:1, lv:"p", tag:{en:"Surface defects",hi:"सतह दोष"},
+en:{q:"The boundary that separates two crystals of different orientation in a polycrystalline metal is a:",
+o:["point defect","surface defect","line defect","volume defect"],
+e:"A <b>grain boundary</b> separates grains of different orientation – it is a <b>surface (planar, 2-D) defect</b> (notes Sec 1; GPSC'18; ESE'08). Others of the same class: twin boundary (UPPSC'20), tilt and twist boundaries, stacking fault, free surface.<br><b>Why not the others:</b> (a) point – vacancy, interstitial, substitutional, Frenkel, Schottky; (c) line – edge and screw dislocations; (d) volume – voids, cracks, inclusions, porosity.<br><b>Importance:</b> grain boundaries block dislocations, so finer grains give higher strength and toughness."},
+hi:{q:"बहुक्रिस्टलीय धातु में भिन्न दिशा-विन्यास वाले दो क्रिस्टलों को अलग करने वाली सीमा है:",
+o:["बिंदु दोष","सतह दोष","रेखा दोष","आयतन दोष"],
+e:"<b>ग्रेन सीमा</b> भिन्न दिशा-विन्यास के ग्रेनों को अलग करती है – यह <b>सतह (तलीय, 2-D) दोष</b> है (नोट्स Sec 1; GPSC'18; ESE'08)। इसी वर्ग के अन्य: ट्विन सीमा (UPPSC'20), टिल्ट व ट्विस्ट सीमाएँ, स्टैकिंग फ़ॉल्ट, मुक्त सतह।<br><b>अन्य क्यों नहीं:</b> (a) बिंदु – रिक्ति, अंतराकाशी, प्रतिस्थापी, फ़्रेंकेल, शॉट्की; (c) रेखा – एज व स्क्रू डिस्लोकेशन; (d) आयतन – रिक्तियाँ, दरारें, समावेश, सरंध्रता।<br><b>महत्व:</b> ग्रेन सीमाएँ डिस्लोकेशन रोकती हैं, अतः महीन ग्रेन से अधिक सामर्थ्य व चीमड़पन।"}},
+
+/* 23 */ {ans:3, lv:"e", tag:{en:"Metallic bond",hi:"धात्विक बंध"},
+en:{q:"Metals are ductile and good conductors of electricity mainly because of their:",
+o:["ionic bonding","covalent bonding","van der Waals bonding","metallic bonding"],
+e:"In <b>metallic bonding</b>, positive ions sit in a <b>'sea' of free electrons</b>. The free electrons carry current and heat, and the non-directional bond lets planes of atoms slip without breaking – so metals are <b>ductile, conductive and opaque</b> (notes Sec 1 bond table).<br><b>Why not the others:</b> (a) ionic – electron transfer, hard and brittle, like NaCl; (b) covalent – electron sharing, very hard, like diamond and SiC; (c) van der Waals – weak secondary bonds, as in polymers."},
+hi:{q:"धातुएँ तन्य व विद्युत की सुचालक मुख्यतः किस कारण होती हैं?",
+o:["आयनिक बंध","सहसंयोजक बंध","वान डर वाल्स बंध","धात्विक बंध"],
+e:"<b>धात्विक बंध</b> में धनायन <b>मुक्त इलेक्ट्रॉनों के 'समुद्र'</b> में रहते हैं। मुक्त इलेक्ट्रॉन धारा व ऊष्मा ले जाते हैं, और अदिशात्मक बंध परमाणु तलों को बिना टूटे खिसकने देता है – अतः धातुएँ <b>तन्य, चालक व अपारदर्शी</b> होती हैं (नोट्स Sec 1 बंध तालिका)।<br><b>अन्य क्यों नहीं:</b> (a) आयनिक – इलेक्ट्रॉन स्थानांतरण, कठोर व भंगुर, जैसे NaCl; (b) सहसंयोजक – इलेक्ट्रॉन साझा, बहुत कठोर, जैसे हीरा व SiC; (c) वान डर वाल्स – दुर्बल द्वितीयक बंध, जैसे पॉलिमर में।"}},
+
+/* 24 */ {ans:1, lv:"p", tag:{en:"Miller indices",hi:"मिलर सूचकांक"},
+en:{q:"A plane cuts the x, y and z axes at 2a, 3b and infinity respectively. Its Miller indices h k l are:",
+o:["2 3 0","3 2 0","1 1 0","2 3 1"],
+e:"Steps (notes Sec 1):<br>① intercepts in units of a, b, c → 2, 3, ∞;<br>② reciprocals → 1/2, 1/3, 0;<br>③ clear fractions by multiplying by 6 → <b>(3 2 0)</b>.<br><b>Distractor check:</b> (a) intercepts written directly without taking reciprocals; (c) all non-zero reciprocals taken as 1; (d) infinity taken as 1 instead of reciprocal 0.<br><b>Notation:</b> planes in round brackets (h k l), directions in square brackets [u v w]; [110] is a face diagonal (UKPSC'07)."},
+hi:{q:"एक तल x, y व z अक्षों को क्रमशः 2a, 3b व अनंत पर काटता है। इसके मिलर सूचकांक h k l हैं:",
+o:["2 3 0","3 2 0","1 1 0","2 3 1"],
+e:"चरण (नोट्स Sec 1):<br>① a, b, c इकाइयों में अंतःखंड → 2, 3, ∞;<br>② व्युत्क्रम → 1/2, 1/3, 0;<br>③ 6 से गुणा कर भिन्न हटाएँ → <b>(3 2 0)</b>।<br><b>गलत विकल्प कैसे बने:</b> (a) व्युत्क्रम लिए बिना अंतःखंड सीधे लिखे; (c) सभी अशून्य व्युत्क्रम 1 मान लिए; (d) अनंत का व्युत्क्रम 0 की जगह 1 लिया।<br><b>संकेत:</b> तल गोल कोष्ठक (h k l) में, दिशाएँ वर्ग कोष्ठक [u v w] में; [110] फलक विकर्ण है (UKPSC'07)।"}},
+
+/* 25 */ {ans:3, lv:"p", tag:{en:"Coordination number",hi:"समन्वय संख्या"},
+en:{q:"In a face-centred cubic metal such as copper, each atom touches how many nearest neighbours?",
+o:["6","8","10","12"],
+e:"<b>Coordination number</b> = number of nearest neighbours touching an atom. <b>FCC = 12</b> (RPSC'21; MPSC'19), HCP = 12, <b>BCC = 8</b> (APPSC'13), SC = 6 (notes Sec 1).<br>Close-packed FCC and HCP have the highest CN and the highest packing factor, 0.74.<br><b>Why not the others:</b> (a) simple cubic; (b) BCC; (c) no common metal lattice has CN 10.<br><b>FCC metals:</b> Cu, Al, Ni, Au, Ag, Pb, γ-iron – all ductile."},
+hi:{q:"तांबे जैसी फलक-केंद्रित घनीय (FCC) धातु में हर परमाणु कितने निकटतम पड़ोसियों को छूता है?",
+o:["6","8","10","12"],
+e:"<b>समन्वय संख्या</b> = किसी परमाणु को छूने वाले निकटतम पड़ोसी। <b>FCC = 12</b> (RPSC'21; MPSC'19), HCP = 12, <b>BCC = 8</b> (APPSC'13), SC = 6 (नोट्स Sec 1)।<br>सघन-संकुलित FCC व HCP की समन्वय संख्या व पैकिंग गुणांक 0.74 सर्वाधिक।<br><b>अन्य क्यों नहीं:</b> (a) सरल घनीय; (b) BCC; (c) किसी सामान्य धातु जालक की CN 10 नहीं।<br><b>FCC धातुएँ:</b> Cu, Al, Ni, Au, Ag, Pb, γ-आयरन – सभी तन्य।"}}
+];
+
+const LIMIT = 20*60;
+let lang = "en";
+let mode = "test";
+let picked = new Array(Q.length).fill(null);
+let showAll = false;
+let submitted = false;
+let autoSub = false;
+let left = LIMIT;
+let tick = null;
+const L = ["a","b","c","d"];
+const $ = id => document.getElementById(id);
+
+function fmt(t){ const m=Math.floor(t/60), s=t%60; return String(m).padStart(2,"0")+":"+String(s).padStart(2,"0"); }
+
+function startTimer(){
+  stopTimer();
+  if(mode!=="test" || submitted) return;
+  tick = setInterval(()=>{
+    left--;
+    if(left<=0){ left=0; autoSub=true; doSubmit(); return; }
+    paintTimer();
+  },1000);
+}
+function stopTimer(){ if(tick){clearInterval(tick); tick=null;} }
+function paintTimer(){
+  const t=$("timer"), u=UI[lang];
+  if(mode!=="test"){ t.classList.add("hidden"); return; }
+  t.classList.remove("hidden");
+  t.textContent = submitted ? u.taken+": "+fmt(LIMIT-left) : u.time+": "+fmt(left);
+  t.classList.toggle("low", !submitted && left<=120);
+}
+
+function isRevealed(i){ return mode==="practice" ? (picked[i]!==null || showAll) : submitted; }
+
+function render(){
+  const u = UI[lang];
+  document.documentElement.lang = lang;
+  $("title").textContent = u.title;
+  $("subtitle").textContent = u.sub;
+  $("rules").textContent = mode==="test" ? u.rules : u.rulesP;
+  $("foot").textContent = u.foot;
+  $("mTest").textContent = u.test; $("mPrac").textContent = u.prac;
+  $("mTest").setAttribute("aria-pressed", mode==="test");
+  $("mPrac").setAttribute("aria-pressed", mode==="practice");
+  $("bSubmit").textContent = u.submit;
+  $("bSubmit").classList.toggle("hidden", !(mode==="test" && !submitted));
+  $("bShow").textContent = showAll ? u.hide : u.show;
+  $("bShow").classList.toggle("hidden", mode!=="practice");
+  $("bReset").textContent = u.reset;
+  $("bEn").setAttribute("aria-pressed", lang==="en");
+  $("bHi").setAttribute("aria-pressed", lang==="hi");
+
+  let html = "";
+  Q.forEach((q,i)=>{
+    if(q.num && i>0 && !Q[i-1].num) html += `<div class="sec">${u.num}</div>`;
+    const d = q[lang], p = picked[i], rev = isRevealed(i);
+    const lvClass = q.lv==="t" ? "lv-t" : q.lv==="h" ? "lv-h" : "";
+    html += `<article class="q" id="q${i}">
+      <div class="qhead"><span class="qno">Q${i+1}.</span><span class="chip">${q.tag[lang]}</span><span class="chip ${lvClass}">${u.lv[q.lv]}</span></div>
+      <div class="qtext">${d.q}</div><div class="opts">`;
+    d.o.forEach((o,j)=>{
+      let cls = "opt";
+      if(rev && j===q.ans) cls += " right";
+      if(rev && p===j && p!==q.ans) cls += " wrong";
+      if(!rev && p===j) cls += " sel";
+      html += `<button class="${cls}" data-q="${i}" data-o="${j}" ${rev?"disabled":""} aria-pressed="${p===j}"><span class="l">(${L[j]})</span><span>${o}</span></button>`;
+    });
+    html += `</div>`;
+    if(rev){
+      let v = "";
+      if(p!==null) v = p===q.ans ? `<div>${u.right}</div>` : `<div class="verdict-bad">${u.yours}</div>`;
+      else if(mode==="test") v = `<div class="verdict-bad">${u.un}</div>`;
+      html += `<div class="ex">${v}<div class="ans">${u.ans}: (${L[q.ans]})</div>${d.e}</div>`;
+    }
+    html += `</article>`;
+  });
+  $("list").innerHTML = html;
+  stats(); paintTimer(); result();
+}
+
+function counts(){
+  let c=0,w=0,a=0;
+  picked.forEach((p,i)=>{ if(p!==null){a++; if(p===Q[i].ans)c++; else w++;} });
+  return {c,w,a,s:(c-w/3).toFixed(2)};
+}
+
+function stats(){
+  const u = UI[lang], k = counts();
+  const hide = mode==="test" && !submitted;
+  $("sAtt").textContent = `${u.att}: ${k.a}/${Q.length}`;
+  $("sC").textContent = `${u.c}: ${k.c}`;
+  $("sW").textContent = `${u.w}: ${k.w}`;
+  $("sS").textContent = `${u.s}: ${k.s}`;
+  ["sC","sW","sS"].forEach(id=>$(id).classList.toggle("hidden", hide));
+}
+
+function result(){
+  const box = $("result");
+  if(!(mode==="test" && submitted)){ box.innerHTML=""; return; }
+  const u = UI[lang], k = counts();
+  const acc = k.a ? Math.round(k.c*100/k.a) : 0;
+  box.innerHTML = `<section class="result" aria-live="polite">
+    <h2>${u.res}: ${k.s} / ${Q.length}</h2>
+    <div class="rgrid">
+      <div>${u.c}<b>${k.c}</b></div><div>${u.w}<b>${k.w}</b></div>
+      <div>${u.un}<b>${Q.length-k.a}</b></div><div>${u.acc}<b>${acc}%</b></div>
+      <div>${u.taken}<b>${fmt(LIMIT-left)}</b></div>
+    </div>
+    <p>${autoSub ? u.auto+" " : ""}${u.resNote}</p></section>`;
+}
+
+function doSubmit(){
+  submitted = true; stopTimer(); render();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function resetAll(){
+  picked = new Array(Q.length).fill(null);
+  showAll=false; submitted=false; autoSub=false; left=LIMIT;
+  render(); startTimer(); window.scrollTo({top:0});
+}
+
+$("list").addEventListener("click", e=>{
+  const b = e.target.closest(".opt");
+  if(!b || b.disabled) return;
+  const i = +b.dataset.q, j = +b.dataset.o;
+  if(mode==="test"){ picked[i] = picked[i]===j ? null : j; }
+  else { if(picked[i]!==null) return; picked[i] = j; }
+  render();
+  const btn = document.querySelector(`#q${i} .opt[data-o="${j}"]`) || document.querySelector(`#q${i} .opt`);
+  if(btn) btn.focus({preventScroll:true});
+});
+$("bEn").onclick = ()=>{ lang="en"; render(); };
+$("bHi").onclick = ()=>{ lang="hi"; render(); };
+function setMode(m){
+  if(m===mode) return;
+  const dirty = picked.some(p=>p!==null) || submitted;
+  if(dirty && !confirm(UI[lang].cMode)) return;
+  mode = m; resetAll();
+}
+$("mTest").onclick = ()=>setMode("test");
+$("mPrac").onclick = ()=>setMode("practice");
+$("bSubmit").onclick = ()=>{ if(confirm(UI[lang].cSub)) doSubmit(); };
+$("bShow").onclick = ()=>{ showAll=!showAll; render(); };
+$("bReset").onclick = resetAll;
+
+function paintStart(){
+  const u=UI[lang];
+  $("stTitle").textContent=u.title;
+  $("stSub").textContent=u.stSub;
+  $("stTest").innerHTML=u.stT+"<small>"+u.stTs+"</small>";
+  $("stPrac").innerHTML=u.stP+"<small>"+u.stPs+"</small>";
+  $("stEn").setAttribute("aria-pressed",lang==="en");
+  $("stHi").setAttribute("aria-pressed",lang==="hi");
+}
+function begin(m){ mode=m; $("start").classList.add("hidden"); resetAll(); }
+$("stTest").onclick=()=>begin("test");
+$("stPrac").onclick=()=>begin("practice");
+$("stEn").onclick=()=>{ lang="en"; render(); paintStart(); };
+$("stHi").onclick=()=>{ lang="hi"; render(); paintStart(); };
+$("bEn").addEventListener("click",paintStart);
+$("bHi").addEventListener("click",paintStart);
+render(); paintStart(); $("stTest").focus();
+</script>
+</body>
+</html>
