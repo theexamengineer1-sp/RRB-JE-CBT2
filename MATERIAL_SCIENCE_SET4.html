@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Material Science Smart MCQ Set 4 – Steels, Cast Iron &amp; Alloying Elements | THE EXAM ENGINEER</title>
+<style>
+:root{
+  --navy:#12306b; --navy-deep:#0c2350; --orange:#f07f1a;
+  --bg:#f3f6fb; --card:#ffffff; --text:#16213a; --muted:#5b6782;
+  --line:#d9e0ec; --opt:#f7f9fd; --opt-hover:#eaf0fa;
+  --ok:#17803d; --ok-bg:#e6f6ec; --bad:#c0272d; --bad-bg:#fdecec;
+  --ex-bg:#fff7ee; --ex-line:#f3c58f; --chip:#e9eef8;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --navy:#2b4f9a; --navy-deep:#16264a; --orange:#ff9a3d;
+    --bg:#0f1524; --card:#18213a; --text:#e8edf8; --muted:#a3aec6;
+    --line:#2c3857; --opt:#1e2944; --opt-hover:#26345a;
+    --ok:#4cd17e; --ok-bg:#163a26; --bad:#ff6b70; --bad-bg:#3d1a1e;
+    --ex-bg:#2a2216; --ex-line:#6b4b22; --chip:#25304d;
+    color-scheme: dark;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:"Segoe UI","Noto Sans","Nirmala UI","Mangal",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  line-height:1.6;font-size:16px}
+header{background:var(--navy-deep);color:#fff;padding:22px 16px 18px}
+.wrap{max-width:860px;margin:0 auto}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand a{color:var(--orange);font-weight:700;text-decoration:none}
+.brand a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.channel{font-weight:800;letter-spacing:.5px}
+h1{margin:14px 0 4px;font-size:clamp(1.4rem,4.5vw,2rem);line-height:1.2}
+.sub{margin:0;color:#c9d5ee;font-size:.95rem}
+.rules{margin-top:10px;font-size:.88rem;color:#c9d5ee}
+.bar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:3px solid var(--orange);
+  box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 16px}
+.seg{display:inline-flex;border:2px solid var(--navy);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:transparent;color:var(--text);padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.stats{display:flex;gap:12px;flex-wrap:wrap;font-size:.9rem;font-weight:600}
+.stats .c{color:var(--ok)} .stats .w{color:var(--bad)} .stats .s{color:var(--orange)}
+.tools button{border:1px solid var(--line);background:var(--opt);color:var(--text);border-radius:8px;
+  padding:6px 10px;font:inherit;font-size:.85rem;cursor:pointer}
+.tools button:hover{background:var(--opt-hover)}
+button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+main{padding:18px 16px 40px}
+.q{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--navy);
+  border-radius:10px;padding:16px 16px 14px;margin:0 0 16px}
+.qhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.qno{font-weight:800;color:var(--navy)}
+@media (prefers-color-scheme: dark){.qno{color:#8fb0f5}}
+.chip{background:var(--chip);color:var(--muted);font-size:.75rem;font-weight:700;padding:2px 9px;border-radius:999px}
+.chip.lv-t{background:var(--bad-bg);color:var(--bad)}
+.chip.lv-h{background:var(--ex-bg);color:var(--orange)}
+.qtext{font-weight:600;margin:4px 0 12px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;border:1.5px solid var(--line);
+  background:var(--opt);color:var(--text);border-radius:8px;padding:9px 12px;font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){background:var(--opt-hover)}
+.opt:disabled{cursor:default}
+.opt .l{font-weight:800;min-width:1.8em;color:var(--muted)}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.opt.right .l{color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt.wrong .l{color:var(--bad)}
+.opt.sel{border-color:var(--navy);background:var(--opt-hover);box-shadow:inset 0 0 0 1px var(--navy)}
+.opt.sel .l{color:var(--navy)}
+@media (prefers-color-scheme: dark){.opt.sel .l{color:#8fb0f5}.opt.sel{border-color:#8fb0f5;box-shadow:inset 0 0 0 1px #8fb0f5}}
+.timer{font-variant-numeric:tabular-nums;font-weight:800}
+.timer.low{color:var(--bad)}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+.tools button.primary{background:var(--orange);border-color:var(--orange);color:#fff;font-weight:700}
+.tools button.primary:hover{filter:brightness(1.05);background:var(--orange)}
+.hidden{display:none !important}
+.result{background:var(--card);border:2px solid var(--orange);border-radius:12px;padding:16px;margin-bottom:18px}
+.result h2{margin:0 0 10px;font-size:1.2rem;color:var(--orange)}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.rgrid div{background:var(--opt);border-radius:8px;padding:8px 10px}
+.rgrid b{display:block;font-size:1.3rem}
+.result p{margin:10px 0 0;color:var(--muted);font-size:.9rem}
+.start{position:fixed;inset:0;z-index:20;background:rgba(8,18,40,.78);display:flex;align-items:center;justify-content:center;padding:16px}
+.start .card{background:var(--card);color:var(--text);border-top:6px solid var(--orange);border-radius:14px;max-width:440px;width:100%;padding:22px 20px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.start h2{margin:0 0 6px;font-size:1.3rem;color:var(--navy)}
+@media (prefers-color-scheme: dark){.start h2{color:#8fb0f5}}
+.start p{margin:0 0 16px;color:var(--muted);font-size:.92rem}
+.start .big{display:block;width:100%;margin:10px 0;padding:14px;border-radius:10px;font:inherit;font-size:1.05rem;font-weight:800;cursor:pointer;border:2px solid var(--navy);background:var(--opt);color:var(--text)}
+.start .big.primary{background:var(--orange);border-color:var(--orange);color:#fff}
+.start .big small{display:block;font-weight:500;font-size:.82rem;opacity:.9;margin-top:2px}
+.start .seg{margin-top:10px}
+.ex{margin-top:12px;background:var(--ex-bg);border:1px solid var(--ex-line);border-radius:8px;padding:12px 14px;font-size:.95rem}
+.ex .ans{font-weight:800;color:var(--ok);margin-bottom:4px}
+.ex .verdict-bad{color:var(--bad)}
+.sec{margin:24px 0 12px;font-weight:800;color:var(--orange);font-size:1.05rem;border-bottom:2px solid var(--line);padding-bottom:4px}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:10px 16px 30px}
+footer a{color:var(--orange)}
+@media (prefers-reduced-motion: no-preference){.ex{animation:show .25s ease-out}
+  @keyframes show{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<div class="start" id="start" role="dialog" aria-modal="true" aria-labelledby="stTitle">
+  <div class="card">
+    <h2 id="stTitle"></h2>
+    <p id="stSub"></p>
+    <button class="big primary" id="stTest"></button>
+    <button class="big" id="stPrac"></button>
+    <div class="seg" role="group" aria-label="Language">
+      <button id="stEn" aria-pressed="true">English</button>
+      <button id="stHi" aria-pressed="false">हिंदी</button>
+    </div>
+  </div>
+</div>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <span class="channel">THE EXAM ENGINEER</span>
+      <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a>
+    </div>
+    <h1 id="title"></h1>
+    <p class="sub" id="subtitle"></p>
+    <p class="rules" id="rules"></p>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="seg" role="group" aria-label="Language">
+      <button id="bEn" aria-pressed="true">English</button>
+      <button id="bHi" aria-pressed="false">हिंदी</button>
+    </div>
+    <div class="seg" role="group" aria-label="Mode">
+      <button id="mTest" aria-pressed="true"></button>
+      <button id="mPrac" aria-pressed="false"></button>
+    </div>
+    <div class="stats" aria-live="polite">
+      <span class="timer" id="timer"></span>
+      <span id="sAtt"></span><span class="c" id="sC"></span><span class="w" id="sW"></span><span class="s" id="sS"></span>
+    </div>
+    <div class="tools">
+      <button id="bSubmit" class="primary"></button>
+      <button id="bShow"></button>
+      <button id="bReset"></button>
+    </div>
+  </div>
+</div>
+
+<main><div class="wrap"><div id="result"></div><div id="list"></div></div></main>
+
+<footer>
+  <div id="foot"></div>
+  <div>© 2026 THE EXAM ENGINEER · <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a> · theexamengineer1@gmail.com</div>
+  <div>SSC JE AIR 14 · RRB JE 2025 (DMS)</div>
+</footer>
+
+<script>
+const UI = {
+  en:{title:"Material Science Smart MCQ – Set 4",
+      sub:"Steels, Cast Iron, Designation, Alloy Steels & Alloying Elements · RRB JE CBT-2 (Mechanical & Allied) · RRB JE PYQ based",
+      rules:"25 questions · 20 minutes (RRB CBT-2 pace: 150 Qs in 120 min) · +1 correct, −1/3 wrong",
+      stT:"Start Test",stTs:"20 minutes · timer · submit · full result",stP:"Practice Mode",stPs:"no timer · answer and explanation instantly",stSub:"Choose how you want to attempt this set",
+      rulesP:"Practice mode · no timer · tap an option to see the answer with full explanation instantly",
+      test:"Test",prac:"Practice",submit:"Submit test",time:"Time left",
+      cSub:"Submit the test now? You cannot change answers after submitting.",
+      cMode:"Switching mode will reset your current attempt. Continue?",
+      res:"Your result",un:"Not attempted",taken:"Time taken",acc:"Accuracy",auto:"Time over – test submitted automatically.",
+      resNote:"Answers and full explanations are now shown below each question. Read the explanation of every wrong and unattempted question.",
+      att:"Attempted",c:"Correct",w:"Wrong",s:"Score",show:"Show all answers",hide:"Hide unattempted answers",reset:"Reset",
+      ans:"Correct answer",yours:"Your answer is wrong.",right:"Your answer is correct.",num:"Simple numericals",
+      lv:{e:"Easy",p:"PYQ level",h:"Higher",t:"Tough"},
+      foot:"Original work, free for personal study. Share as it is with the channel link – no re-branding."},
+  hi:{title:"मटीरियल साइंस स्मार्ट MCQ – सेट 4",
+      sub:"स्टील, कास्ट आयरन, पदनाम, मिश्रधातु स्टील एवं मिश्र तत्व · RRB JE CBT-2 (मैकेनिकल एवं संबद्ध) · RRB JE PYQ आधारित",
+      rules:"25 प्रश्न · 20 मिनट (RRB CBT-2 गति: 120 मिनट में 150 प्रश्न) · सही +1, गलत −1/3",
+      stT:"टेस्ट शुरू करें",stTs:"20 मिनट · टाइमर · सबमिट · पूरा परिणाम",stP:"प्रैक्टिस मोड",stPs:"कोई टाइमर नहीं · उत्तर व व्याख्या तुरंत",stSub:"यह सेट कैसे हल करना है, चुनें",
+      rulesP:"प्रैक्टिस मोड · कोई टाइमर नहीं · विकल्प पर टैप करें, उत्तर और पूरी व्याख्या तुरंत दिखेगी",
+      test:"टेस्ट",prac:"प्रैक्टिस",submit:"टेस्ट सबमिट करें",time:"शेष समय",
+      cSub:"क्या अभी टेस्ट सबमिट करें? सबमिट के बाद उत्तर नहीं बदल सकेंगे।",
+      cMode:"मोड बदलने पर आपका वर्तमान प्रयास रीसेट हो जाएगा। जारी रखें?",
+      res:"आपका परिणाम",un:"बिना प्रयास",taken:"लिया गया समय",acc:"सटीकता",auto:"समय समाप्त – टेस्ट स्वतः सबमिट हो गया।",
+      resNote:"अब हर प्रश्न के नीचे उत्तर और पूरी व्याख्या दिख रही है। हर गलत और बिना प्रयास वाले प्रश्न की व्याख्या ज़रूर पढ़ें।",
+      att:"प्रयास",c:"सही",w:"गलत",s:"स्कोर",show:"सभी उत्तर दिखाएँ",hide:"बिना प्रयास वाले उत्तर छिपाएँ",reset:"रीसेट",
+      ans:"सही उत्तर",yours:"आपका उत्तर गलत है।",right:"आपका उत्तर सही है।",num:"सरल न्यूमेरिकल",
+      lv:{e:"आसान",p:"PYQ स्तर",h:"उच्च",t:"कठिन"},
+      foot:"मौलिक कार्य, व्यक्तिगत अध्ययन हेतु निःशुल्क। चैनल लिंक सहित जैसा है वैसा ही शेयर करें – री-ब्रांडिंग नहीं।"}
+};
+
+const Q = [
+/* 1 */ {ans:1, lv:"e", tag:{en:"Dead mild steel",hi:"डेड माइल्ड स्टील"},
+en:{q:"Steel containing less than about 0.15 % carbon, used for wires, rivets and nails, is called:",
+o:["medium carbon steel","dead mild steel","tool steel","high carbon steel"],
+e:"Classification of plain carbon steels by carbon (notes Sec 5):<br>• <b>dead mild – below 0.15 %</b> – very soft and ductile: wire, sheets, rivets, nails (RRB-CBT2'19);<br>• low carbon or mild – 0.15–0.30 % – best weldability: structural sections, bolts, pipes;<br>• medium carbon – 0.30–0.60 % – axles, shafts, gears, connecting rods;<br>• high carbon – 0.60–1.5 % – springs, rails, drills, chisels;<br>• tool steel – about 0.9–1.4 % – files, cutters, dies.<br><b>Why not the others:</b> (a), (c) and (d) all have much more carbon."},
+hi:{q:"लगभग 0.15 % से कम कार्बन वाला स्टील, जो तार, रिवेट व कीलों हेतु प्रयुक्त होता है, कहलाता है:",
+o:["मध्यम कार्बन स्टील","डेड माइल्ड स्टील","टूल स्टील","उच्च कार्बन स्टील"],
+e:"कार्बन के अनुसार सादे कार्बन स्टील का वर्गीकरण (नोट्स Sec 5):<br>• <b>डेड माइल्ड – 0.15 % से कम</b> – बहुत नरम व तन्य: तार, चादर, रिवेट, कील (RRB-CBT2'19);<br>• कम कार्बन या माइल्ड – 0.15–0.30 % – सर्वोत्तम वेल्डेबिलिटी: संरचनात्मक सेक्शन, बोल्ट, पाइप;<br>• मध्यम कार्बन – 0.30–0.60 % – एक्सल, शाफ़्ट, गियर, कनेक्टिंग रॉड;<br>• उच्च कार्बन – 0.60–1.5 % – स्प्रिंग, रेल, ड्रिल, छेनी;<br>• टूल स्टील – लगभग 0.9–1.4 % – रेती, कटर, डाई।<br><b>अन्य क्यों नहीं:</b> (a), (c) व (d) में कहीं अधिक कार्बन है।"}},
+
+/* 2 */ {ans:0, lv:"p", tag:{en:"Medium carbon steel",hi:"मध्यम कार्बन स्टील"},
+en:{q:"Railway axles, crankshafts and connecting rods are commonly made of:",
+o:["medium carbon steel","dead mild steel","grey cast iron","austenitic stainless steel"],
+e:"<b>Medium carbon steel (0.30–0.60 % C)</b> is stronger than mild steel and can be <b>hardened and tempered</b>, while keeping good toughness – ideal for <b>axles, shafts, crankshafts, gears and connecting rods</b> (notes Sec 5; GMB'17; OPSC'19: connecting rod → medium carbon steel).<br><b>Why not the others:</b> (b) dead mild steel is too soft; (c) grey cast iron is weak in tension and fatigue; (d) austenitic stainless is costly and cannot be hardened by quenching.<br><b>Ladder:</b> mild for structures → medium for shafts and axles → high for springs and tools."},
+hi:{q:"रेलवे एक्सल, क्रैंकशाफ़्ट व कनेक्टिंग रॉड सामान्यतः किससे बनते हैं?",
+o:["मध्यम कार्बन स्टील","डेड माइल्ड स्टील","ग्रे कास्ट आयरन","ऑस्टेनिटिक स्टेनलेस स्टील"],
+e:"<b>मध्यम कार्बन स्टील (0.30–0.60 % C)</b> माइल्ड स्टील से मज़बूत है और अच्छा चीमड़पन रखते हुए <b>हार्डन व टेम्पर</b> किया जा सकता है – <b>एक्सल, शाफ़्ट, क्रैंकशाफ़्ट, गियर व कनेक्टिंग रॉड</b> हेतु आदर्श (नोट्स Sec 5; GMB'17; OPSC'19: कनेक्टिंग रॉड → मध्यम कार्बन स्टील)।<br><b>अन्य क्यों नहीं:</b> (b) डेड माइल्ड स्टील बहुत नरम; (c) ग्रे कास्ट आयरन तनन व थकान में कमज़ोर; (d) ऑस्टेनिटिक स्टेनलेस महँगा और क्वेंचिंग से हार्डन नहीं होता।<br><b>सीढ़ी:</b> संरचना हेतु माइल्ड → शाफ़्ट व एक्सल हेतु मध्यम → स्प्रिंग व टूल हेतु उच्च।"}},
+
+/* 3 */ {ans:3, lv:"h", num:1, tag:{en:"Numerical – AISI designation",hi:"न्यूमेरिकल – AISI पदनाम"},
+en:{q:"A drawing specifies AISI 1045 steel for a shaft. The average carbon content of this steel is:",
+o:["10.45 %","4.5 %","1.045 %","0.45 %"],
+e:"AISI / SAE <b>10XX</b> = <b>plain carbon steel</b>; the <b>last two digits give carbon in hundredths of a per cent</b> (notes Sec 5 designation table).<br>1045 → 45 ÷ 100 = <b>0.45 % C</b> – a medium carbon steel, good for shafts and gears.<br><b>Distractor check:</b> (a) all four digits read as a per cent; (b) last two digits ÷ 10 instead of ÷ 100; (c) the number ÷ 1000.<br><b>Alloy series:</b> 2xxx Ni · 3xxx Ni–Cr · 4xxx Mo · 5xxx Cr · 6xxx Cr–V · 9xxx Si–Mn."},
+hi:{q:"एक ड्रॉइंग में शाफ़्ट हेतु AISI 1045 स्टील निर्दिष्ट है। इस स्टील में औसत कार्बन मात्रा है:",
+o:["10.45 %","4.5 %","1.045 %","0.45 %"],
+e:"AISI / SAE <b>10XX</b> = <b>सादा कार्बन स्टील</b>; <b>अंतिम दो अंक कार्बन को प्रतिशत के सौवें भाग में</b> देते हैं (नोट्स Sec 5 पदनाम तालिका)।<br>1045 → 45 ÷ 100 = <b>0.45 % C</b> – मध्यम कार्बन स्टील, शाफ़्ट व गियर हेतु अच्छा।<br><b>गलत विकल्प कैसे बने:</b> (a) चारों अंक प्रतिशत मान लिए; (b) अंतिम दो अंक ÷ 100 की जगह ÷ 10; (c) संख्या ÷ 1000।<br><b>मिश्रधातु श्रेणी:</b> 2xxx Ni · 3xxx Ni–Cr · 4xxx Mo · 5xxx Cr · 6xxx Cr–V · 9xxx Si–Mn।"}},
+
+/* 4 */ {ans:3, lv:"p", tag:{en:"Weldable steel · scenario",hi:"वेल्ड योग्य स्टील · परिस्थिति"},
+en:{q:"The girders of a railway foot-over-bridge are to be fabricated by extensive site welding and must have good ductility. The most suitable material is:",
+o:["high carbon steel","white cast iron","high speed steel","low carbon mild steel"],
+e:"For heavy welding with good ductility, <b>low-carbon mild steel with minimal alloying</b> is chosen – low carbon means no hard brittle martensite forms in the heat-affected zone, so it gives the <b>best weldability</b> (notes Sec 5; RRB-CBT2 Jul'26; mild steel is easier to weld than alloy steel – Old Rly).<br><b>Why not the others:</b> (a) high carbon steel cracks after welding; (b) white cast iron is hard, brittle and practically unweldable; (c) HSS is a tool material, costly and hard to weld.<br><b>Rule:</b> carbon ↑ → weldability ↓."},
+hi:{q:"रेलवे फ़ुट-ओवर-ब्रिज के गर्डर स्थल पर व्यापक वेल्डिंग से बनने हैं और उनमें अच्छी तन्यता होनी चाहिए। सबसे उपयुक्त पदार्थ है:",
+o:["उच्च कार्बन स्टील","सफ़ेद कास्ट आयरन","हाई स्पीड स्टील","कम कार्बन माइल्ड स्टील"],
+e:"अधिक वेल्डिंग व अच्छी तन्यता हेतु <b>न्यूनतम मिश्रण वाला कम-कार्बन माइल्ड स्टील</b> चुना जाता है – कम कार्बन से ऊष्मा-प्रभावित क्षेत्र में कठोर भंगुर मार्टेंसाइट नहीं बनता, अतः <b>सर्वोत्तम वेल्डेबिलिटी</b> (नोट्स Sec 5; RRB-CBT2 Jul'26; माइल्ड स्टील मिश्रधातु स्टील से आसानी से वेल्ड होता – पुराना रेलवे)।<br><b>अन्य क्यों नहीं:</b> (a) उच्च कार्बन स्टील वेल्डिंग के बाद चटकता है; (b) सफ़ेद कास्ट आयरन कठोर, भंगुर व लगभग अवेल्डनीय; (c) HSS टूल पदार्थ, महँगा व वेल्ड में कठिन।<br><b>नियम:</b> कार्बन ↑ → वेल्डेबिलिटी ↓।"}},
+
+/* 5 */ {ans:2, lv:"p", tag:{en:"Silicon steel",hi:"सिलिकॉन स्टील"},
+en:{q:"The laminated cores of electrical transformers are made of:",
+o:["high speed steel","Hadfield manganese steel","silicon steel","18/8 stainless steel"],
+e:"<b>Silicon steel</b> (about 1–4 % Si) has high electrical resistivity and low hysteresis loss, which cut <b>eddy-current and core losses</b> – the standard material for <b>transformer laminations</b>, motors and generators (notes Sec 6; RRB-CBT2'19: silicon steel widely used for transformers; Rly JE'09).<br><b>Why not the others:</b> (a) HSS is for cutting tools; (b) Hadfield steel is for wear under impact; (d) 18/8 stainless is non-magnetic – useless as a magnetic core.<br><b>Silicon also:</b> deoxidiser in steelmaking; adds strength and elasticity in spring steel."},
+hi:{q:"विद्युत ट्रांसफ़ॉर्मर के पटलित कोर किससे बनते हैं?",
+o:["हाई स्पीड स्टील","हैडफ़ील्ड मैंगनीज़ स्टील","सिलिकॉन स्टील","18/8 स्टेनलेस स्टील"],
+e:"<b>सिलिकॉन स्टील</b> (लगभग 1–4 % Si) में उच्च विद्युत प्रतिरोधकता व कम हिस्टेरिसिस हानि होती है, जो <b>एडी-धारा व कोर हानि</b> घटाती है – <b>ट्रांसफ़ॉर्मर पटलों</b>, मोटर व जनित्र हेतु मानक पदार्थ (नोट्स Sec 6; RRB-CBT2'19: ट्रांसफ़ॉर्मर हेतु सिलिकॉन स्टील; Rly JE'09)।<br><b>अन्य क्यों नहीं:</b> (a) HSS कटिंग टूल हेतु; (b) हैडफ़ील्ड स्टील आघात में घिसाव हेतु; (d) 18/8 स्टेनलेस अचुंबकीय – चुंबकीय कोर हेतु बेकार।<br><b>सिलिकॉन यह भी:</b> स्टील निर्माण में डीऑक्सीडाइज़र; स्प्रिंग स्टील में सामर्थ्य व प्रत्यास्थता।"}},
+
+/* 6 */ {ans:1, lv:"h", tag:{en:"Alloying elements · statements",hi:"मिश्र तत्व · कथन"},
+en:{q:"Consider these statements:<br>I. Phosphorus in steel causes hot shortness.<br>II. Titanium or niobium is added to stainless steel to reduce weld decay.<br>III. Lead is one of the primary alloying elements of stainless steel.<br>Which of these are correct?",
+o:["I only","II only","I and III only","all three statements"],
+e:"<b>I – wrong:</b> <b>phosphorus</b> causes <b>cold shortness</b> (brittleness at low temperature); <b>sulphur</b> causes <b>hot shortness</b> (notes Sec 6).<br><b>II – correct:</b> titanium or niobium ties up carbon as stable carbides, so chromium carbides do not form at grain boundaries – this <b>stabilises stainless steel against weld decay</b> (intergranular corrosion).<br><b>III – wrong:</b> <b>lead is NOT</b> an alloying element of stainless steel (RRB-CBT2 Jun'25); its main elements are Cr, Ni, C and sometimes Mo.<br><b>So the answer is 'II only'</b>.<br><b>Exam tip:</b> two statements can be false at once."},
+hi:{q:"निम्न कथनों पर विचार करें:<br>I. स्टील में फ़ॉस्फ़ोरस हॉट शॉर्टनेस उत्पन्न करता है।<br>II. वेल्ड क्षय घटाने हेतु स्टेनलेस स्टील में टाइटेनियम या नायोबियम मिलाया जाता है।<br>III. सीसा स्टेनलेस स्टील के प्राथमिक मिश्र तत्वों में से एक है।<br>इनमें से कौन-से सही हैं?",
+o:["केवल I","केवल II","केवल I और III","तीनों कथन"],
+e:"<b>I – गलत:</b> <b>फ़ॉस्फ़ोरस</b> <b>कोल्ड शॉर्टनेस</b> (कम ताप पर भंगुरता) देता है; <b>सल्फ़र</b> <b>हॉट शॉर्टनेस</b> देता है (नोट्स Sec 6)।<br><b>II – सही:</b> टाइटेनियम या नायोबियम कार्बन को स्थिर कार्बाइड रूप में बाँध लेते हैं, अतः ग्रेन सीमाओं पर क्रोमियम कार्बाइड नहीं बनते – यह <b>स्टेनलेस स्टील को वेल्ड क्षय</b> (अंतराकणिक संक्षारण) से स्थिर करता है।<br><b>III – गलत:</b> <b>सीसा</b> स्टेनलेस स्टील का मिश्र तत्व <b>नहीं</b> है (RRB-CBT2 Jun'25); मुख्य तत्व Cr, Ni, C व कभी-कभी Mo।<br><b>अतः उत्तर 'केवल II'</b>।<br><b>परीक्षा सुझाव:</b> एक साथ दो कथन भी गलत हो सकते हैं।"}},
+
+/* 7 */ {ans:0, lv:"p", tag:{en:"IS designation",hi:"IS पदनाम"},
+en:{q:"As per the Indian Standard designation, the steel 40C8 contains on average:",
+o:["0.40 % carbon and 0.8 % manganese","40 % carbon and 8 % chromium","0.40 % chromium and 0.8 % carbon","4.0 % carbon and 0.8 % nickel"],
+e:"IS designation of plain carbon steels (notes Sec 5 table): the <b>first number ÷ 100 = average carbon %</b>, the letter <b>C</b> shows carbon steel, and the number after C ÷ 10 = average <b>manganese %</b>.<br><b>40C8</b> → <b>0.40 % C</b> (range 0.35–0.45) and <b>0.8 % Mn</b>.<br><b>Why not the others:</b> (b) 40 % carbon is impossible – steel has at most about 2 %; (c) C stands for carbon, not chromium; (d) 4 % carbon would be cast iron.<br><b>Others:</b> C14, C40, C65 – plain carbon steel with 0.14, 0.40, 0.65 % C."},
+hi:{q:"भारतीय मानक पदनाम के अनुसार स्टील 40C8 में औसतन होता है:",
+o:["0.40 % कार्बन व 0.8 % मैंगनीज़","40 % कार्बन व 8 % क्रोमियम","0.40 % क्रोमियम व 0.8 % कार्बन","4.0 % कार्बन व 0.8 % निकल"],
+e:"सादे कार्बन स्टील का IS पदनाम (नोट्स Sec 5 तालिका): <b>पहली संख्या ÷ 100 = औसत कार्बन %</b>, अक्षर <b>C</b> कार्बन स्टील दर्शाता है, और C के बाद की संख्या ÷ 10 = औसत <b>मैंगनीज़ %</b>।<br><b>40C8</b> → <b>0.40 % C</b> (सीमा 0.35–0.45) व <b>0.8 % Mn</b>।<br><b>अन्य क्यों नहीं:</b> (b) 40 % कार्बन असंभव – स्टील में अधिकतम लगभग 2 %; (c) C कार्बन है, क्रोमियम नहीं; (d) 4 % कार्बन कास्ट आयरन होगा।<br><b>अन्य:</b> C14, C40, C65 – 0.14, 0.40, 0.65 % C वाले सादे कार्बन स्टील।"}},
+
+/* 8 */ {ans:1, lv:"p", tag:{en:"Chilled cast iron",hi:"चिल्ड कास्ट आयरन"},
+en:{q:"Rolling-mill rolls need a very hard, wear-resistant surface with a softer grey-iron core. This is obtained by making them of:",
+o:["malleable cast iron","chilled cast iron","SG iron","wrought iron"],
+e:"<b>Chilled cast iron</b> is made by casting against metal <b>chills</b> so that the surface <b>cools quickly</b>; carbon there stays combined as <b>cementite</b> – a hard white-iron skin – while the slowly cooled core stays grey (notes Sec 5; RRB-CBT2'19: chilled cast iron by quick cooling; Rly SSE'09: high resistance to wear).<br><b>Why not the others:</b> (a) malleable iron is annealed for ductility, not surface hardness; (c) SG iron is for strength with ductility; (d) wrought iron is soft.<br><b>Mottled cast iron</b> – carbon partly free and partly combined (Metro'19)."},
+hi:{q:"रोलिंग-मिल रोल को नरम ग्रे-आयरन कोर के साथ बहुत कठोर, घिसाव-रोधी सतह चाहिए। यह उन्हें किससे बनाकर मिलता है?",
+o:["मैलिएबल कास्ट आयरन","चिल्ड कास्ट आयरन","SG आयरन","पिटवाँ लोहा"],
+e:"<b>चिल्ड कास्ट आयरन</b> धातु के <b>चिल</b> पर ढालकर बनता है ताकि सतह <b>तेज़ी से ठंडी</b> हो; वहाँ कार्बन <b>सीमेंटाइट</b> रूप में रहता है – कठोर सफ़ेद-आयरन परत – जबकि धीरे ठंडा कोर ग्रे रहता है (नोट्स Sec 5; RRB-CBT2'19: तेज़ ठंडा करने से चिल्ड कास्ट आयरन; Rly SSE'09: उच्च घिसाव प्रतिरोध)।<br><b>अन्य क्यों नहीं:</b> (a) मैलिएबल आयरन तन्यता हेतु एनील होता है; (c) SG आयरन सामर्थ्य व तन्यता हेतु; (d) पिटवाँ लोहा नरम है।<br><b>मॉटल्ड कास्ट आयरन</b> – कार्बन आंशिक मुक्त व आंशिक संयुक्त (Metro'19)।"}},
+
+/* 9 */ {ans:3, lv:"h", num:1, tag:{en:"Numerical – hyper-eutectoid steel",hi:"न्यूमेरिकल – हाइपर-यूटेक्टॉइड स्टील"},
+en:{q:"A 1.2 % carbon steel is cooled slowly to room temperature. Taking pearlite as 0.8 % C and cementite as 6.67 % C, the percentage of pearlite in it is about:",
+o:["80 %","12 %","88 %","93 %"],
+e:"A 1.2 % C steel is <b>hyper-eutectoid</b> – its structure is <b>pearlite + proeutectoid cementite</b> (notes Sec 4).<br>Lever rule between pearlite (0.8) and cementite (6.67):<br>pearlite = (6.67 − 1.2) ÷ (6.67 − 0.8) = 5.47 ÷ 5.87 ≈ <b>0.93 → 93 %</b>; proeutectoid cementite ≈ 7 %.<br><b>Distractor check:</b> (a) 80 % – a rough guess; (b) 12 % – the cementite share inside pearlite; (c) 88 % – the ferrite share inside pearlite (notes S4).<br><b>Rule:</b> even a high-carbon steel is mostly pearlite – only a thin network of cementite surrounds the grains, which makes it hard but brittle."},
+hi:{q:"1.2 % कार्बन स्टील को कक्ष ताप तक धीरे ठंडा किया गया। पर्लाइट को 0.8 % C व सीमेंटाइट को 6.67 % C मानें तो इसमें पर्लाइट का प्रतिशत लगभग है:",
+o:["80 %","12 %","88 %","93 %"],
+e:"1.2 % C स्टील <b>हाइपर-यूटेक्टॉइड</b> है – इसकी संरचना <b>पर्लाइट + प्रो-यूटेक्टॉइड सीमेंटाइट</b> (नोट्स Sec 4)।<br>पर्लाइट (0.8) व सीमेंटाइट (6.67) के बीच लीवर नियम:<br>पर्लाइट = (6.67 − 1.2) ÷ (6.67 − 0.8) = 5.47 ÷ 5.87 ≈ <b>0.93 → 93 %</b>; प्रो-यूटेक्टॉइड सीमेंटाइट ≈ 7 %।<br><b>गलत विकल्प कैसे बने:</b> (a) 80 % – मोटा अनुमान; (b) 12 % – पर्लाइट के भीतर सीमेंटाइट का भाग; (c) 88 % – पर्लाइट के भीतर फ़ेराइट का भाग (नोट्स S4)।<br><b>नियम:</b> उच्च-कार्बन स्टील भी अधिकतर पर्लाइट ही होता है – ग्रेनों के चारों ओर सीमेंटाइट का पतला जाल उसे कठोर पर भंगुर बनाता है।"}},
+
+/* 10 */ {ans:2, lv:"p", tag:{en:"Cast irons · match",hi:"कास्ट आयरन · मिलान"},
+en:{q:"Match each cast iron (List-I) with the form of carbon in it (List-II):<br>P. Grey cast iron<br>Q. White cast iron<br>R. Malleable cast iron<br>S. Nodular cast iron<br>1. graphite rosettes<br>2. graphite spheroids<br>3. cementite<br>4. graphite flakes",
+o:["P-3 Q-4 R-1 S-2","P-4 Q-3 R-2 S-1","P-4 Q-3 R-1 S-2","P-4 Q-1 R-3 S-2"],
+e:"Form of carbon decides the cast iron (notes Sec 5 and 12):<br><b>P – 4: Grey</b> – <b>graphite flakes</b> (DMRC'13) – machinable, high damping, strong in compression.<br><b>Q – 3: White</b> – carbon combined as <b>cementite</b> – hard and brittle.<br><b>R – 1: Malleable</b> – <b>graphite rosettes</b> from annealing white iron (GPSC'21).<br><b>S – 2: Nodular or SG</b> – <b>graphite spheroids</b> from Mg or Ce treatment.<br><b>Traps:</b> (a) swaps grey and white; (b) swaps malleable and nodular; (d) swaps white and malleable."},
+hi:{q:"प्रत्येक कास्ट आयरन (सूची-I) का उसमें कार्बन के रूप (सूची-II) से मिलान करें:<br>P. ग्रे कास्ट आयरन<br>Q. सफ़ेद कास्ट आयरन<br>R. मैलिएबल कास्ट आयरन<br>S. नोड्यूलर कास्ट आयरन<br>1. ग्रेफ़ाइट रोज़ेट<br>2. ग्रेफ़ाइट गोलाभ<br>3. सीमेंटाइट<br>4. ग्रेफ़ाइट फ़्लेक",
+o:["P-3 Q-4 R-1 S-2","P-4 Q-3 R-2 S-1","P-4 Q-3 R-1 S-2","P-4 Q-1 R-3 S-2"],
+e:"कार्बन का रूप कास्ट आयरन तय करता है (नोट्स Sec 5 व 12):<br><b>P – 4: ग्रे</b> – <b>ग्रेफ़ाइट फ़्लेक</b> (DMRC'13) – मशीनेबल, उच्च डैम्पिंग, संपीडन में मज़बूत।<br><b>Q – 3: सफ़ेद</b> – कार्बन <b>सीमेंटाइट</b> रूप में संयुक्त – कठोर व भंगुर।<br><b>R – 1: मैलिएबल</b> – सफ़ेद आयरन की एनीलिंग से <b>ग्रेफ़ाइट रोज़ेट</b> (GPSC'21)।<br><b>S – 2: नोड्यूलर या SG</b> – Mg या Ce उपचार से <b>ग्रेफ़ाइट गोलाभ</b>।<br><b>चालें:</b> (a) ग्रे व सफ़ेद उलटे; (b) मैलिएबल व नोड्यूलर उलटे; (d) सफ़ेद व मैलिएबल उलटे।"}},
+
+/* 11 */ {ans:3, lv:"h", tag:{en:"SG iron · scenario",hi:"SG आयरन · परिस्थिति"},
+en:{q:"A foundry wants a cast iron crankshaft that has good strength and some ductility in tension. Before pouring, the molten grey iron should be treated with:",
+o:["sulphur and phosphorus","extra silicon only","lead and bismuth","magnesium or cerium"],
+e:"Adding small amounts of <b>magnesium or cerium</b> makes the graphite grow as <b>spheroids (nodules)</b> instead of flakes. Spheroids do not act as sharp cracks, so <b>SG (spheroidal-graphite or ductile) iron</b> has <b>high strength and ductility in tension</b> – used for crankshafts, gears and pipes (notes Sec 5; RPSC'21; ESE'18: Mg increases ductility and tensile strength).<br><b>Why not the others:</b> (a) sulphur and phosphorus make iron brittle; (b) silicon promotes graphite but still as flakes; (c) lead and bismuth are machinability or graphite-poisoning additions, not nodularisers.<br><b>Cast iron family:</b> flakes – grey · cementite – white · rosettes – malleable · spheroids – SG."},
+hi:{q:"एक फ़ाउंड्री को कास्ट आयरन क्रैंकशाफ़्ट चाहिए जिसमें तनन में अच्छी सामर्थ्य व कुछ तन्यता हो। ढलाई से पहले पिघले ग्रे आयरन में मिलाना चाहिए:",
+o:["सल्फ़र व फ़ॉस्फ़ोरस","केवल अतिरिक्त सिलिकॉन","सीसा व बिस्मथ","मैग्नीशियम या सीरियम"],
+e:"थोड़ा <b>मैग्नीशियम या सीरियम</b> मिलाने से ग्रेफ़ाइट फ़्लेक की जगह <b>गोलाभ (नोड्यूल)</b> बनता है। गोलाभ तीखी दरार की तरह काम नहीं करते, अतः <b>SG (स्फ़ेरॉइडल-ग्रेफ़ाइट या डक्टाइल) आयरन</b> में <b>तनन में उच्च सामर्थ्य व तन्यता</b> होती है – क्रैंकशाफ़्ट, गियर व पाइप हेतु (नोट्स Sec 5; RPSC'21; ESE'18: Mg तन्यता व तनन सामर्थ्य बढ़ाता)।<br><b>अन्य क्यों नहीं:</b> (a) सल्फ़र व फ़ॉस्फ़ोरस लोहे को भंगुर बनाते; (b) सिलिकॉन ग्रेफ़ाइट बढ़ाता है पर फ़्लेक रूप में ही; (c) सीसा व बिस्मथ नोड्यूलराइज़र नहीं।<br><b>कास्ट आयरन परिवार:</b> फ़्लेक – ग्रे · सीमेंटाइट – सफ़ेद · रोज़ेट – मैलिएबल · गोलाभ – SG।"}},
+
+/* 12 */ {ans:0, lv:"h", tag:{en:"Alloy steel · assertion–reason",hi:"मिश्रधातु स्टील · कथन–कारण"},
+en:{q:"Assertion (A): Alloy steels are preferred over mild steel for steam-turbine shafts.<br>Reason (R): Elements such as chromium molybdenum and vanadium help steel retain its strength and hardness at high temperature and under cyclic stress.",
+o:["Both A and R are true and R explains A","Both are true but R does not explain A","A is true but R is false","A is false but R is true"],
+e:"<b>A is true:</b> turbine shafts and precision gears are made of alloy steel rather than mild steel (notes Sec 6; RRB-CBT2 Jul'26).<br><b>R is true and is the reason:</b> Cr, Mo, V and Ni give <b>hot strength, creep resistance and fatigue resistance</b>, so alloy steels <b>retain mechanical integrity and hardness at elevated temperature and under cyclic stress</b> – exactly what a turbine shaft needs (RRB-CBT2 Jul'26: alloy steel maintains higher strength at elevated temperature).<br><b>So the answer is (a)</b>.<br><b>Trade-off:</b> alloy steel costs more and is harder to weld than mild steel."},
+hi:{q:"कथन (A): भाप-टर्बाइन शाफ़्ट हेतु माइल्ड स्टील की तुलना में मिश्रधातु स्टील पसंद किए जाते हैं।<br>कारण (R): क्रोमियम मॉलिब्डेनम व वैनेडियम जैसे तत्व स्टील को उच्च ताप व चक्रीय प्रतिबल में सामर्थ्य व कठोरता बनाए रखने में सहायता करते हैं।",
+o:["A व R दोनों सत्य और R से A की व्याख्या होती है","दोनों सत्य पर R से A की व्याख्या नहीं होती","A सत्य है पर R असत्य है","A असत्य है पर R सत्य है"],
+e:"<b>A सत्य:</b> टर्बाइन शाफ़्ट व परिशुद्ध गियर माइल्ड स्टील की जगह मिश्रधातु स्टील से बनते हैं (नोट्स Sec 6; RRB-CBT2 Jul'26)।<br><b>R सत्य और यही कारण है:</b> Cr, Mo, V व Ni <b>उच्च-ताप सामर्थ्य, क्रीप प्रतिरोध व थकान प्रतिरोध</b> देते हैं, अतः मिश्रधातु स्टील <b>उच्च ताप व चक्रीय प्रतिबल में यांत्रिक अखंडता व कठोरता बनाए रखते</b> हैं – ठीक वही जो टर्बाइन शाफ़्ट को चाहिए (RRB-CBT2 Jul'26: मिश्रधातु स्टील उच्च ताप पर अधिक सामर्थ्य रखता)।<br><b>अतः उत्तर (a)</b>।<br><b>तुलना:</b> मिश्रधातु स्टील महँगा और माइल्ड स्टील से वेल्ड में कठिन।"}},
+
+/* 13 */ {ans:3, lv:"p", tag:{en:"Blast furnace",hi:"ब्लास्ट फ़र्नेस"},
+en:{q:"In a blast furnace, coke serves as the fuel and also as the:",
+o:["flux that removes silica","a source of chromium","a shielding gas for metal","reducing agent for iron ore"],
+e:"Blast-furnace charge: <b>iron ore + coke + limestone</b> (notes Sec 5 furnace table).<br>• <b>Coke</b> – burns to give heat (fuel) and forms CO, which <b>reduces the iron oxide</b> to iron (Rly JE'09; DMRC'13: coke used as fuel);<br>• <b>limestone</b> – the <b>flux</b>, combines with silica and other gangue to form slag.<br>Product: <b>pig iron</b> (Rly JE'09; KRCL'15).<br><b>Why not the others:</b> (a) the flux is limestone; (b) chromium is added only in alloy steelmaking; (c) shielding gas belongs to welding.<br><b>Other furnaces:</b> cupola → cast iron; LD converter, open hearth, electric arc → steel."},
+hi:{q:"ब्लास्ट फ़र्नेस में कोक ईंधन के साथ-साथ किसका भी काम करता है?",
+o:["सिलिका हटाने वाले फ़्लक्स का","क्रोमियम के स्रोत का","शील्डिंग गैस का","लौह अयस्क के अपचायक का"],
+e:"ब्लास्ट फ़र्नेस का चार्ज: <b>लौह अयस्क + कोक + चूना पत्थर</b> (नोट्स Sec 5 भट्ठी तालिका)।<br>• <b>कोक</b> – जलकर ऊष्मा देता (ईंधन) और CO बनाता है जो <b>आयरन ऑक्साइड को लोहे में अपचयित</b> करती है (Rly JE'09; DMRC'13: कोक ईंधन के रूप में);<br>• <b>चूना पत्थर</b> – <b>फ़्लक्स</b>, सिलिका व अन्य गैंग से मिलकर स्लैग बनाता है।<br>उत्पाद: <b>पिग आयरन</b> (Rly JE'09; KRCL'15)।<br><b>अन्य क्यों नहीं:</b> (a) फ़्लक्स चूना पत्थर है; (b) क्रोमियम केवल मिश्रधातु स्टील निर्माण में मिलाया जाता; (c) शील्डिंग गैस वेल्डिंग की है।<br><b>अन्य भट्ठियाँ:</b> क्यूपोला → कास्ट आयरन; LD कन्वर्टर, ओपन हर्थ, इलेक्ट्रिक आर्क → स्टील।"}},
+
+/* 14 */ {ans:0, lv:"p", tag:{en:"Malleable cast iron",hi:"मैलिएबल कास्ट आयरन"},
+en:{q:"Malleable cast iron is produced by:",
+o:["long annealing of white cast iron","adding magnesium to grey iron","quick chilling of the casting surface","adding 18 % chromium to grey iron"],
+e:"<b>Malleable cast iron</b> = <b>white cast iron annealed</b> for a long time at about 850–950 °C; the cementite breaks down into <b>graphite rosettes (temper carbon)</b>, giving some ductility (notes Sec 5; RRB-CBT2'19: from white cast iron by annealing; GPSC'21: carbon in rosette form; APGENCO'17).<br><b>Why not the others:</b> (b) magnesium or cerium gives <b>SG (nodular)</b> iron; (c) quick chilling of the surface gives <b>chilled</b> cast iron; (d) such chromium content would make a heat- or corrosion-resisting alloy, not malleable iron.<br><b>Use:</b> pipe fittings, brackets, small automotive parts."},
+hi:{q:"मैलिएबल कास्ट आयरन बनाया जाता है:",
+o:["सफ़ेद कास्ट आयरन की लंबी एनीलिंग से","ग्रे आयरन में मैग्नीशियम मिलाकर","कास्टिंग सतह को तेज़ी से ठंडा करके","ग्रे आयरन में 18 % क्रोमियम मिलाकर"],
+e:"<b>मैलिएबल कास्ट आयरन</b> = <b>सफ़ेद कास्ट आयरन</b> को लगभग 850–950 °C पर लंबे समय <b>एनील</b> करना; सीमेंटाइट टूटकर <b>ग्रेफ़ाइट रोज़ेट (टेम्पर कार्बन)</b> बनता है, जिससे कुछ तन्यता आती है (नोट्स Sec 5; RRB-CBT2'19: सफ़ेद कास्ट आयरन की एनीलिंग से; GPSC'21: कार्बन रोज़ेट रूप में; APGENCO'17)।<br><b>अन्य क्यों नहीं:</b> (b) मैग्नीशियम या सीरियम से <b>SG (नोड्यूलर)</b> आयरन; (c) सतह को तेज़ी से ठंडा करने से <b>चिल्ड</b> कास्ट आयरन; (d) इतना क्रोमियम ऊष्मा- या संक्षारण-रोधी मिश्रधातु बनाएगा, मैलिएबल आयरन नहीं।<br><b>उपयोग:</b> पाइप फ़िटिंग, ब्रैकेट, छोटे ऑटोमोबाइल पुर्ज़े।"}},
+
+/* 15 */ {ans:1, lv:"h", tag:{en:"High-alloy designation",hi:"उच्च-मिश्रधातु पदनाम"},
+en:{q:"In the IS designation X15Cr25Ni12, the letter X and the numbers indicate a:",
+o:["low-alloy steel with 15 % carbon","high-alloy steel 0.15 % C 25 % Cr 12 % Ni","free-cutting steel with 25 % sulphur","plain carbon steel with 1.5 % carbon"],
+e:"In IS designations, the prefix <b>X</b> marks a <b>high-alloy steel</b>; the number after X ÷ 100 = <b>carbon %</b>; then each alloying element symbol is followed by its <b>actual percentage</b> (notes Sec 5 table).<br>X15Cr25Ni12 → <b>0.15 % C, 25 % Cr, 12 % Ni</b> – a heat-resisting austenitic stainless steel.<br><b>Why not the others:</b> (a) 15 % carbon is impossible and X means high alloy; (c) no sulphur is mentioned; (d) the steel is highly alloyed, not plain carbon.<br><b>Similar:</b> 30Cr13 → about 0.3 % C, 13 % Cr – martensitic stainless."},
+hi:{q:"IS पदनाम X15Cr25Ni12 में अक्षर X व संख्याएँ दर्शाती हैं:",
+o:["15 % कार्बन वाला निम्न-मिश्रधातु स्टील","उच्च-मिश्रधातु स्टील 0.15 % C 25 % Cr 12 % Ni","25 % सल्फ़र वाला फ़्री-कटिंग स्टील","1.5 % कार्बन वाला सादा कार्बन स्टील"],
+e:"IS पदनाम में उपसर्ग <b>X</b> <b>उच्च-मिश्रधातु स्टील</b> दर्शाता है; X के बाद की संख्या ÷ 100 = <b>कार्बन %</b>; फिर हर मिश्र तत्व के चिह्न के बाद उसका <b>वास्तविक प्रतिशत</b> (नोट्स Sec 5 तालिका)।<br>X15Cr25Ni12 → <b>0.15 % C, 25 % Cr, 12 % Ni</b> – ऊष्मा-रोधी ऑस्टेनिटिक स्टेनलेस स्टील।<br><b>अन्य क्यों नहीं:</b> (a) 15 % कार्बन असंभव और X का अर्थ उच्च मिश्रधातु; (c) सल्फ़र का उल्लेख नहीं; (d) स्टील अत्यधिक मिश्रित है, सादा कार्बन नहीं।<br><b>समान:</b> 30Cr13 → लगभग 0.3 % C, 13 % Cr – मार्टेंसिटिक स्टेनलेस।"}},
+
+/* 16 */ {ans:1, lv:"p", tag:{en:"High speed steel",hi:"हाई स्पीड स्टील"},
+en:{q:"In the common 18-4-1 high speed steel, the element present in the largest amount after iron is:",
+o:["chromium","tungsten","vanadium","cobalt"],
+e:"<b>HSS 18-4-1</b> = <b>18 % tungsten, 4 % chromium, 1 % vanadium</b>, with about 0.6–1 % carbon (notes Sec 6; DMRC'13; KRCL'17; Rly SSE'12: 4 % Cr in 18-4-1). Tungsten gives the <b>red (hot) hardness</b> that lets HSS cut at high speeds.<br><b>Why not the others:</b> (a) chromium is 4 %; (c) vanadium is 1 %; (d) cobalt is added only in super HSS grades to raise red hardness further.<br><b>Molybdenum HSS (M-series):</b> 6 % W, 5 % Mo, 4 % Cr, 2 % V – Mo partly replaces W (DMRC'18)."},
+hi:{q:"सामान्य 18-4-1 हाई स्पीड स्टील में लोहे के बाद सबसे अधिक मात्रा में कौन-सा तत्व है?",
+o:["क्रोमियम","टंगस्टन","वैनेडियम","कोबाल्ट"],
+e:"<b>HSS 18-4-1</b> = <b>18 % टंगस्टन, 4 % क्रोमियम, 1 % वैनेडियम</b>, लगभग 0.6–1 % कार्बन के साथ (नोट्स Sec 6; DMRC'13; KRCL'17; Rly SSE'12: 18-4-1 में 4 % Cr)। टंगस्टन <b>रेड (हॉट) हार्डनेस</b> देता है जिससे HSS उच्च गति पर काटता है।<br><b>अन्य क्यों नहीं:</b> (a) क्रोमियम 4 %; (c) वैनेडियम 1 %; (d) कोबाल्ट केवल सुपर HSS ग्रेड में रेड हार्डनेस और बढ़ाने हेतु।<br><b>मॉलिब्डेनम HSS (M-श्रेणी):</b> 6 % W, 5 % Mo, 4 % Cr, 2 % V – Mo आंशिक रूप से W की जगह (DMRC'18)।"}},
+
+/* 17 */ {ans:2, lv:"p", tag:{en:"Stainless – minimum chromium",hi:"स्टेनलेस – न्यूनतम क्रोमियम"},
+en:{q:"For a steel to be called stainless, it must contain at least about:",
+o:["2 % chromium","5 % nickel","10.5 % chromium","18 % nickel"],
+e:"With <b>at least about 10.5–12 % chromium</b>, a thin, adherent, self-healing <b>chromium-oxide (Cr₂O₃) passive film</b> forms on the surface and stops further rusting (notes Sec 6; RRB-CBT2 Apr'25-II: protective chromium oxide layer; KRCL'15: chromium is responsible for corrosion resistance).<br><b>Why not the others:</b> (a) 2 % Cr is a low-alloy steel – it still rusts; (b) and (d) nickel alone does not make steel stainless – it stabilises austenite and adds toughness.<br><b>Linked:</b> mild steel rusts because it has no protective Cr or Ni (RRB-CBT2 Jul'26)."},
+hi:{q:"किसी स्टील को स्टेनलेस कहलाने हेतु उसमें कम से कम लगभग होना चाहिए:",
+o:["2 % क्रोमियम","5 % निकल","10.5 % क्रोमियम","18 % निकल"],
+e:"<b>कम से कम लगभग 10.5–12 % क्रोमियम</b> से सतह पर पतली, चिपकी, स्वयं-भरने वाली <b>क्रोमियम-ऑक्साइड (Cr₂O₃) निष्क्रिय परत</b> बनती है जो आगे जंग रोकती है (नोट्स Sec 6; RRB-CBT2 Apr'25-II: सुरक्षात्मक क्रोमियम ऑक्साइड परत; KRCL'15: क्रोमियम संक्षारण प्रतिरोध हेतु उत्तरदायी)।<br><b>अन्य क्यों नहीं:</b> (a) 2 % Cr निम्न-मिश्रधातु स्टील है – फिर भी जंग लगता है; (b) व (d) केवल निकल स्टील को स्टेनलेस नहीं बनाता – यह ऑस्टेनाइट स्थिर करता व चीमड़पन देता है।<br><b>संबंधित:</b> माइल्ड स्टील में सुरक्षात्मक Cr या Ni नहीं, इसलिए जंग लगता है (RRB-CBT2 Jul'26)।"}},
+
+/* 18 */ {ans:0, lv:"h", tag:{en:"Austenitic stainless · scenario",hi:"ऑस्टेनिटिक स्टेनलेस · परिस्थिति"},
+en:{q:"A small magnet does not stick to a kitchen sink made of 18/8 stainless steel. The reason is that this steel:",
+o:["has an austenitic FCC structure","contains no iron at all","is coated with a non-magnetic paint","has a martensitic structure"],
+e:"<b>18/8 stainless</b> = <b>18 % Cr + 8 % Ni</b> (RRB-CBT2'19; KRCL'15). Nickel keeps the <b>austenite (FCC)</b> structure stable at room temperature, and austenite is <b>non-magnetic</b> (notes Sec 6; Rly JE'08: 18 % Cr and 8 % Ni → austenitic stainless).<br><b>Why not the others:</b> (b) it is about 70 % iron; (c) sinks are not painted; (d) martensitic stainless is magnetic and hardenable – used for cutlery.<br><b>Facts:</b> austenitic stainless cannot be hardened by quenching and is not normalized (RRB-CBT2 Apr'25-II)."},
+hi:{q:"18/8 स्टेनलेस स्टील के रसोई सिंक पर छोटा चुंबक नहीं चिपकता। इसका कारण है कि यह स्टील:",
+o:["ऑस्टेनिटिक FCC संरचना वाला है","में बिल्कुल लोहा नहीं होता","अचुंबकीय पेंट से लेपित है","मार्टेंसिटिक संरचना वाला है"],
+e:"<b>18/8 स्टेनलेस</b> = <b>18 % Cr + 8 % Ni</b> (RRB-CBT2'19; KRCL'15)। निकल कक्ष ताप पर <b>ऑस्टेनाइट (FCC)</b> संरचना स्थिर रखता है, और ऑस्टेनाइट <b>अचुंबकीय</b> है (नोट्स Sec 6; Rly JE'08: 18 % Cr व 8 % Ni → ऑस्टेनिटिक स्टेनलेस)।<br><b>अन्य क्यों नहीं:</b> (b) इसमें लगभग 70 % लोहा है; (c) सिंक पेंट नहीं होते; (d) मार्टेंसिटिक स्टेनलेस चुंबकीय व हार्डन योग्य – कटलरी हेतु।<br><b>तथ्य:</b> ऑस्टेनिटिक स्टेनलेस क्वेंचिंग से हार्डन नहीं होता और नॉर्मलाइज़ नहीं किया जाता (RRB-CBT2 Apr'25-II)।"}},
+
+/* 19 */ {ans:3, lv:"e", tag:{en:"Invar",hi:"इनवार"},
+en:{q:"Precision measuring tapes and pendulum rods are made of Invar because it has:",
+o:["very high hardness","very high electrical resistance","excellent weldability","nearly zero thermal expansion"],
+e:"<b>Invar</b> – steel with about <b>36 % nickel</b> – has a <b>nearly zero coefficient of thermal expansion</b> near room temperature, so its length hardly changes with temperature (notes Sec 6; RRB-CBT2'19; Old Rly). It is <b>copper-free</b> (TNPSC'17).<br><b>Uses:</b> measuring tapes, gauges, clock pendulums, precision instruments.<br><b>Why not the others:</b> (a) it is not specially hard; (b) high electrical resistance is <b>Nichrome</b> – heating elements (Rly SSE'12); (c) weldability is not its purpose."},
+hi:{q:"परिशुद्ध मापन टेप व पेंडुलम छड़ें इनवार से बनती हैं क्योंकि इसका:",
+o:["बहुत उच्च कठोरता","बहुत उच्च विद्युत प्रतिरोध","उत्कृष्ट वेल्डेबिलिटी","लगभग शून्य ऊष्मीय प्रसार"],
+e:"<b>इनवार</b> – लगभग <b>36 % निकल</b> वाला स्टील – कक्ष ताप के पास <b>लगभग शून्य ऊष्मीय प्रसार गुणांक</b> रखता है, अतः ताप से इसकी लंबाई लगभग नहीं बदलती (नोट्स Sec 6; RRB-CBT2'19; पुराना रेलवे)। यह <b>तांबा-मुक्त</b> है (TNPSC'17)।<br><b>उपयोग:</b> मापन टेप, गेज, घड़ी के पेंडुलम, परिशुद्ध उपकरण।<br><b>अन्य क्यों नहीं:</b> (a) यह विशेष कठोर नहीं; (b) उच्च विद्युत प्रतिरोध <b>नाइक्रोम</b> का – हीटिंग एलिमेंट (Rly SSE'12); (c) वेल्डेबिलिटी इसका उद्देश्य नहीं।"}},
+
+/* 20 */ {ans:2, lv:"p", tag:{en:"White cast iron",hi:"सफ़ेद कास्ट आयरन"},
+en:{q:"A cast iron in which almost all the carbon is present as cementite, giving a white fracture and very high hardness, is:",
+o:["grey cast iron","nodular cast iron","white cast iron","malleable cast iron"],
+e:"In <b>white cast iron</b> the carbon is <b>combined as cementite (Fe₃C)</b>; the fracture looks silvery-white. It is <b>hard, brittle and wear-resistant</b> but almost unmachinable, and is the <b>raw material for malleable iron</b> (notes Sec 5; Rajasthan'16; APPSC'12: white cast iron – carbon as cementite).<br><b>Why not the others:</b> (a) grey – graphite flakes, grey fracture; (b) nodular – graphite spheroids; (d) malleable – graphite rosettes made by annealing white iron.<br><b>Ledeburite</b> is found in white cast iron."},
+hi:{q:"वह कास्ट आयरन जिसमें लगभग सारा कार्बन सीमेंटाइट के रूप में होता है, जिससे सफ़ेद टूटन व बहुत उच्च कठोरता मिलती है:",
+o:["ग्रे कास्ट आयरन","नोड्यूलर कास्ट आयरन","सफ़ेद कास्ट आयरन","मैलिएबल कास्ट आयरन"],
+e:"<b>सफ़ेद कास्ट आयरन</b> में कार्बन <b>सीमेंटाइट (Fe₃C) के रूप में संयुक्त</b> होता है; टूटन चाँदी जैसी सफ़ेद दिखती है। यह <b>कठोर, भंगुर व घिसाव-रोधी</b> पर लगभग अमशीनी है, और <b>मैलिएबल आयरन का कच्चा माल</b> है (नोट्स Sec 5; Rajasthan'16; APPSC'12: सफ़ेद कास्ट आयरन – कार्बन सीमेंटाइट रूप में)।<br><b>अन्य क्यों नहीं:</b> (a) ग्रे – ग्रेफ़ाइट फ़्लेक, धूसर टूटन; (b) नोड्यूलर – ग्रेफ़ाइट गोलाभ; (d) मैलिएबल – सफ़ेद आयरन की एनीलिंग से ग्रेफ़ाइट रोज़ेट।<br><b>लेडेब्यूराइट</b> सफ़ेद कास्ट आयरन में मिलता है।"}},
+
+/* 21 */ {ans:2, lv:"p", tag:{en:"High carbon steel",hi:"उच्च कार्बन स्टील"},
+en:{q:"Hand files, cold chisels and twist drills for wood are usually made of:",
+o:["dead mild steel","wrought iron","high carbon steel","grey cast iron"],
+e:"Cutting and striking tools need <b>high hardness and wear resistance</b> after hardening – given by <b>high carbon steel</b> (0.6–1.5 % C) and plain carbon tool steel (about 0.9–1.4 % C) (notes Sec 5; DMRC'18: drills → high carbon steel; tool steel ≈ 0.9 % C).<br><b>Why not the others:</b> (a) dead mild steel cannot be hardened much; (b) wrought iron is the purest, softest commercial iron; (d) grey cast iron is brittle and cannot take an edge.<br><b>Other high-carbon uses:</b> springs, rails, razors."},
+hi:{q:"हाथ की रेती, कोल्ड छेनी व लकड़ी हेतु ट्विस्ट ड्रिल सामान्यतः किससे बनती हैं?",
+o:["डेड माइल्ड स्टील","पिटवाँ लोहा","उच्च कार्बन स्टील","ग्रे कास्ट आयरन"],
+e:"काटने व प्रहार वाले टूलों को हार्डनिंग के बाद <b>उच्च कठोरता व घिसाव प्रतिरोध</b> चाहिए – जो <b>उच्च कार्बन स्टील</b> (0.6–1.5 % C) व सादा कार्बन टूल स्टील (लगभग 0.9–1.4 % C) देता है (नोट्स Sec 5; DMRC'18: ड्रिल → उच्च कार्बन स्टील; टूल स्टील ≈ 0.9 % C)।<br><b>अन्य क्यों नहीं:</b> (a) डेड माइल्ड स्टील अधिक हार्डन नहीं होता; (b) पिटवाँ लोहा सबसे शुद्ध, नरम व्यावसायिक लोहा; (d) ग्रे कास्ट आयरन भंगुर, धार नहीं बनती।<br><b>उच्च-कार्बन के अन्य उपयोग:</b> स्प्रिंग, रेल, उस्तरे।"}},
+
+/* 22 */ {ans:3, lv:"p", tag:{en:"Martensitic stainless",hi:"मार्टेंसिटिक स्टेनलेस"},
+en:{q:"Stainless-steel knives and surgical blades that must be hardened to keep a sharp edge are made of:",
+o:["austenitic stainless steel","ferritic stainless steel","18/8 stainless steel","martensitic stainless steel"],
+e:"<b>Martensitic stainless steel</b> – about <b>11–14 % Cr with about 0.35 % C</b> (Rly SSE'10) – has enough carbon to be <b>hardened by quenching</b> and tempered, so it holds a sharp edge: <b>cutlery, knives, surgical tools, turbine blades</b> (notes Sec 6).<br><b>Why not the others:</b> (a) and (c) austenitic 18/8 is non-hardenable by quenching; (b) ferritic stainless (about 17 % Cr, low C) is not hardenable – used for automotive trim.<br><b>Three families:</b> austenitic – sinks, chemical plant · ferritic – trim · martensitic – cutlery."},
+hi:{q:"स्टेनलेस-स्टील के चाकू व सर्जिकल ब्लेड, जिन्हें तेज़ धार हेतु हार्डन करना होता है, किससे बनते हैं?",
+o:["ऑस्टेनिटिक स्टेनलेस स्टील","फ़ेरिटिक स्टेनलेस स्टील","18/8 स्टेनलेस स्टील","मार्टेंसिटिक स्टेनलेस स्टील"],
+e:"<b>मार्टेंसिटिक स्टेनलेस स्टील</b> – लगभग <b>11–14 % Cr व लगभग 0.35 % C</b> (Rly SSE'10) – में <b>क्वेंचिंग से हार्डन</b> होने लायक कार्बन होता है और टेम्पर किया जाता है, अतः तेज़ धार रखता है: <b>कटलरी, चाकू, सर्जिकल उपकरण, टर्बाइन ब्लेड</b> (नोट्स Sec 6)।<br><b>अन्य क्यों नहीं:</b> (a) व (c) ऑस्टेनिटिक 18/8 क्वेंचिंग से हार्डन नहीं होता; (b) फ़ेरिटिक स्टेनलेस (लगभग 17 % Cr, कम C) हार्डन योग्य नहीं – ऑटोमोबाइल ट्रिम हेतु।<br><b>तीन परिवार:</b> ऑस्टेनिटिक – सिंक, रासायनिक संयंत्र · फ़ेरिटिक – ट्रिम · मार्टेंसिटिक – कटलरी।"}},
+
+/* 23 */ {ans:1, lv:"e", tag:{en:"Wrought iron",hi:"पिटवाँ लोहा"},
+en:{q:"The purest form of commercial iron, with the least carbon content, is:",
+o:["pig iron","wrought iron","white cast iron","grey cast iron"],
+e:"<b>Wrought iron</b> is the <b>purest commercial iron</b> with the <b>least carbon</b> (below about 0.05 %), plus some fibrous slag – soft, ductile and easily forge-welded (notes Sec 5; DMRC'17; DMRC'13).<br><b>Why not the others:</b> (a) pig iron – the first product of the blast furnace – has 3.5–4.5 % carbon and many impurities; (c) and (d) cast irons have 2–4 % carbon.<br><b>Order of carbon:</b> wrought iron &lt; steel &lt; cast iron &lt; pig iron."},
+hi:{q:"सबसे कम कार्बन वाला व्यावसायिक लोहे का सबसे शुद्ध रूप है:",
+o:["पिग आयरन","पिटवाँ लोहा","सफ़ेद कास्ट आयरन","ग्रे कास्ट आयरन"],
+e:"<b>पिटवाँ लोहा (रॉट आयरन)</b> <b>सबसे शुद्ध व्यावसायिक लोहा</b> है जिसमें <b>सबसे कम कार्बन</b> (लगभग 0.05 % से कम) व कुछ रेशेदार स्लैग होता है – नरम, तन्य व आसानी से फ़ोर्ज-वेल्ड (नोट्स Sec 5; DMRC'17; DMRC'13)।<br><b>अन्य क्यों नहीं:</b> (a) पिग आयरन – ब्लास्ट फ़र्नेस का पहला उत्पाद – में 3.5–4.5 % कार्बन व कई अशुद्धियाँ; (c) व (d) कास्ट आयरन में 2–4 % कार्बन।<br><b>कार्बन क्रम:</b> पिटवाँ लोहा &lt; स्टील &lt; कास्ट आयरन &lt; पिग आयरन।"}},
+
+/* 24 */ {ans:0, lv:"h", tag:{en:"Hadfield steel · scenario",hi:"हैडफ़ील्ड स्टील · परिस्थिति"},
+en:{q:"Railway crossings and rock-crusher jaws face heavy impact along with severe abrasion. A steel that hardens at the surface under such impact and is used for them is:",
+o:["Hadfield manganese steel","silicon transformer steel","free-cutting sulphur steel","Invar nickel steel"],
+e:"<b>Hadfield steel</b> contains <b>12–14 % manganese</b> with about 1.2 % carbon. It is austenitic and tough, and its surface <b>work-hardens under impact</b>, giving excellent <b>wear resistance</b> – used for railway crossings and points, crusher jaws, excavator teeth (notes Sec 6 alloying table).<br><b>Why not the others:</b> (b) silicon steel is for transformer cores (RRB-CBT2'19); (c) free-cutting steel is for easy machining; (d) Invar has nearly zero thermal expansion.<br><b>Manganese also:</b> removes sulphur as MnS and prevents hot shortness; raises strength and hardenability."},
+hi:{q:"रेलवे क्रॉसिंग व रॉक-क्रशर जबड़ों पर भारी आघात के साथ तीव्र घर्षण होता है। ऐसे आघात से सतह पर कठोर होने वाला व इनमें प्रयुक्त स्टील है:",
+o:["हैडफ़ील्ड मैंगनीज़ स्टील","सिलिकॉन ट्रांसफ़ॉर्मर स्टील","फ़्री-कटिंग सल्फ़र स्टील","इनवार निकल स्टील"],
+e:"<b>हैडफ़ील्ड स्टील</b> में लगभग 1.2 % कार्बन के साथ <b>12–14 % मैंगनीज़</b> होता है। यह ऑस्टेनिटिक व चीमड़ है, और इसकी सतह <b>आघात से वर्क-हार्डन</b> होती है, जिससे उत्कृष्ट <b>घिसाव प्रतिरोध</b> मिलता है – रेलवे क्रॉसिंग व पॉइंट, क्रशर जबड़े, खुदाई मशीन के दाँत (नोट्स Sec 6 मिश्र तत्व तालिका)।<br><b>अन्य क्यों नहीं:</b> (b) सिलिकॉन स्टील ट्रांसफ़ॉर्मर कोर हेतु (RRB-CBT2'19); (c) फ़्री-कटिंग स्टील आसान मशीनिंग हेतु; (d) इनवार का ऊष्मीय प्रसार लगभग शून्य।<br><b>मैंगनीज़ यह भी:</b> सल्फ़र को MnS रूप में हटाकर हॉट शॉर्टनेस रोकता; सामर्थ्य व हार्डनेबिलिटी बढ़ाता।"}},
+
+/* 25 */ {ans:2, lv:"h", tag:{en:"Molybdenum",hi:"मॉलिब्डेनम"},
+en:{q:"An alloying element added to steels for high-temperature pipes mainly to raise creep resistance and reduce temper brittleness is:",
+o:["sulphur","silicon","molybdenum","copper"],
+e:"<b>Molybdenum</b> raises <b>hot strength and creep resistance</b>, increases hardenability and <b>reduces temper brittleness</b>; it can also replace part of the tungsten in HSS (notes Sec 6 alloying table). Cr–Mo steels are standard for boiler tubes and high-temperature piping.<br><b>Why not the others:</b> (a) sulphur improves machinability but causes hot shortness; (b) silicon is a deoxidiser and gives elasticity for springs; (d) copper improves atmospheric corrosion resistance – weathering steel.<br><b>Why alloy steels for turbine shafts:</b> they keep strength at high temperature and under cyclic stress (RRB-CBT2 Jul'26)."},
+hi:{q:"उच्च-ताप पाइप वाले स्टील में मुख्यतः क्रीप प्रतिरोध बढ़ाने व टेम्पर भंगुरता घटाने हेतु मिलाया जाने वाला तत्व है:",
+o:["सल्फ़र","सिलिकॉन","मॉलिब्डेनम","तांबा"],
+e:"<b>मॉलिब्डेनम</b> <b>उच्च-ताप सामर्थ्य व क्रीप प्रतिरोध</b> बढ़ाता है, हार्डनेबिलिटी बढ़ाता है और <b>टेम्पर भंगुरता घटाता</b> है; HSS में टंगस्टन का भाग भी बदल सकता है (नोट्स Sec 6 मिश्र तत्व तालिका)। बॉयलर ट्यूब व उच्च-ताप पाइपिंग हेतु Cr–Mo स्टील मानक हैं।<br><b>अन्य क्यों नहीं:</b> (a) सल्फ़र मशीनेबिलिटी बढ़ाता पर हॉट शॉर्टनेस देता; (b) सिलिकॉन डीऑक्सीडाइज़र, स्प्रिंग हेतु प्रत्यास्थता; (d) तांबा वायुमंडलीय संक्षारण प्रतिरोध – वेदरिंग स्टील।<br><b>टर्बाइन शाफ़्ट हेतु मिश्रधातु स्टील क्यों:</b> उच्च ताप व चक्रीय प्रतिबल में सामर्थ्य बनाए रखते हैं (RRB-CBT2 Jul'26)।"}}
+];
+
+const LIMIT = 20*60;
+let lang = "en";
+let mode = "test";
+let picked = new Array(Q.length).fill(null);
+let showAll = false;
+let submitted = false;
+let autoSub = false;
+let left = LIMIT;
+let tick = null;
+const L = ["a","b","c","d"];
+const $ = id => document.getElementById(id);
+
+function fmt(t){ const m=Math.floor(t/60), s=t%60; return String(m).padStart(2,"0")+":"+String(s).padStart(2,"0"); }
+
+function startTimer(){
+  stopTimer();
+  if(mode!=="test" || submitted) return;
+  tick = setInterval(()=>{
+    left--;
+    if(left<=0){ left=0; autoSub=true; doSubmit(); return; }
+    paintTimer();
+  },1000);
+}
+function stopTimer(){ if(tick){clearInterval(tick); tick=null;} }
+function paintTimer(){
+  const t=$("timer"), u=UI[lang];
+  if(mode!=="test"){ t.classList.add("hidden"); return; }
+  t.classList.remove("hidden");
+  t.textContent = submitted ? u.taken+": "+fmt(LIMIT-left) : u.time+": "+fmt(left);
+  t.classList.toggle("low", !submitted && left<=120);
+}
+
+function isRevealed(i){ return mode==="practice" ? (picked[i]!==null || showAll) : submitted; }
+
+function render(){
+  const u = UI[lang];
+  document.documentElement.lang = lang;
+  $("title").textContent = u.title;
+  $("subtitle").textContent = u.sub;
+  $("rules").textContent = mode==="test" ? u.rules : u.rulesP;
+  $("foot").textContent = u.foot;
+  $("mTest").textContent = u.test; $("mPrac").textContent = u.prac;
+  $("mTest").setAttribute("aria-pressed", mode==="test");
+  $("mPrac").setAttribute("aria-pressed", mode==="practice");
+  $("bSubmit").textContent = u.submit;
+  $("bSubmit").classList.toggle("hidden", !(mode==="test" && !submitted));
+  $("bShow").textContent = showAll ? u.hide : u.show;
+  $("bShow").classList.toggle("hidden", mode!=="practice");
+  $("bReset").textContent = u.reset;
+  $("bEn").setAttribute("aria-pressed", lang==="en");
+  $("bHi").setAttribute("aria-pressed", lang==="hi");
+
+  let html = "";
+  Q.forEach((q,i)=>{
+    if(q.num && i>0 && !Q[i-1].num) html += `<div class="sec">${u.num}</div>`;
+    const d = q[lang], p = picked[i], rev = isRevealed(i);
+    const lvClass = q.lv==="t" ? "lv-t" : q.lv==="h" ? "lv-h" : "";
+    html += `<article class="q" id="q${i}">
+      <div class="qhead"><span class="qno">Q${i+1}.</span><span class="chip">${q.tag[lang]}</span><span class="chip ${lvClass}">${u.lv[q.lv]}</span></div>
+      <div class="qtext">${d.q}</div><div class="opts">`;
+    d.o.forEach((o,j)=>{
+      let cls = "opt";
+      if(rev && j===q.ans) cls += " right";
+      if(rev && p===j && p!==q.ans) cls += " wrong";
+      if(!rev && p===j) cls += " sel";
+      html += `<button class="${cls}" data-q="${i}" data-o="${j}" ${rev?"disabled":""} aria-pressed="${p===j}"><span class="l">(${L[j]})</span><span>${o}</span></button>`;
+    });
+    html += `</div>`;
+    if(rev){
+      let v = "";
+      if(p!==null) v = p===q.ans ? `<div>${u.right}</div>` : `<div class="verdict-bad">${u.yours}</div>`;
+      else if(mode==="test") v = `<div class="verdict-bad">${u.un}</div>`;
+      html += `<div class="ex">${v}<div class="ans">${u.ans}: (${L[q.ans]})</div>${d.e}</div>`;
+    }
+    html += `</article>`;
+  });
+  $("list").innerHTML = html;
+  stats(); paintTimer(); result();
+}
+
+function counts(){
+  let c=0,w=0,a=0;
+  picked.forEach((p,i)=>{ if(p!==null){a++; if(p===Q[i].ans)c++; else w++;} });
+  return {c,w,a,s:(c-w/3).toFixed(2)};
+}
+
+function stats(){
+  const u = UI[lang], k = counts();
+  const hide = mode==="test" && !submitted;
+  $("sAtt").textContent = `${u.att}: ${k.a}/${Q.length}`;
+  $("sC").textContent = `${u.c}: ${k.c}`;
+  $("sW").textContent = `${u.w}: ${k.w}`;
+  $("sS").textContent = `${u.s}: ${k.s}`;
+  ["sC","sW","sS"].forEach(id=>$(id).classList.toggle("hidden", hide));
+}
+
+function result(){
+  const box = $("result");
+  if(!(mode==="test" && submitted)){ box.innerHTML=""; return; }
+  const u = UI[lang], k = counts();
+  const acc = k.a ? Math.round(k.c*100/k.a) : 0;
+  box.innerHTML = `<section class="result" aria-live="polite">
+    <h2>${u.res}: ${k.s} / ${Q.length}</h2>
+    <div class="rgrid">
+      <div>${u.c}<b>${k.c}</b></div><div>${u.w}<b>${k.w}</b></div>
+      <div>${u.un}<b>${Q.length-k.a}</b></div><div>${u.acc}<b>${acc}%</b></div>
+      <div>${u.taken}<b>${fmt(LIMIT-left)}</b></div>
+    </div>
+    <p>${autoSub ? u.auto+" " : ""}${u.resNote}</p></section>`;
+}
+
+function doSubmit(){
+  submitted = true; stopTimer(); render();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function resetAll(){
+  picked = new Array(Q.length).fill(null);
+  showAll=false; submitted=false; autoSub=false; left=LIMIT;
+  render(); startTimer(); window.scrollTo({top:0});
+}
+
+$("list").addEventListener("click", e=>{
+  const b = e.target.closest(".opt");
+  if(!b || b.disabled) return;
+  const i = +b.dataset.q, j = +b.dataset.o;
+  if(mode==="test"){ picked[i] = picked[i]===j ? null : j; }
+  else { if(picked[i]!==null) return; picked[i] = j; }
+  render();
+  const btn = document.querySelector(`#q${i} .opt[data-o="${j}"]`) || document.querySelector(`#q${i} .opt`);
+  if(btn) btn.focus({preventScroll:true});
+});
+$("bEn").onclick = ()=>{ lang="en"; render(); };
+$("bHi").onclick = ()=>{ lang="hi"; render(); };
+function setMode(m){
+  if(m===mode) return;
+  const dirty = picked.some(p=>p!==null) || submitted;
+  if(dirty && !confirm(UI[lang].cMode)) return;
+  mode = m; resetAll();
+}
+$("mTest").onclick = ()=>setMode("test");
+$("mPrac").onclick = ()=>setMode("practice");
+$("bSubmit").onclick = ()=>{ if(confirm(UI[lang].cSub)) doSubmit(); };
+$("bShow").onclick = ()=>{ showAll=!showAll; render(); };
+$("bReset").onclick = resetAll;
+
+function paintStart(){
+  const u=UI[lang];
+  $("stTitle").textContent=u.title;
+  $("stSub").textContent=u.stSub;
+  $("stTest").innerHTML=u.stT+"<small>"+u.stTs+"</small>";
+  $("stPrac").innerHTML=u.stP+"<small>"+u.stPs+"</small>";
+  $("stEn").setAttribute("aria-pressed",lang==="en");
+  $("stHi").setAttribute("aria-pressed",lang==="hi");
+}
+function begin(m){ mode=m; $("start").classList.add("hidden"); resetAll(); }
+$("stTest").onclick=()=>begin("test");
+$("stPrac").onclick=()=>begin("practice");
+$("stEn").onclick=()=>{ lang="en"; render(); paintStart(); };
+$("stHi").onclick=()=>{ lang="hi"; render(); paintStart(); };
+$("bEn").addEventListener("click",paintStart);
+$("bHi").addEventListener("click",paintStart);
+render(); paintStart(); $("stTest").focus();
+</script>
+</body>
+</html>
