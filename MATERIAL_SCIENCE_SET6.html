@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Material Science Smart MCQ Set 6 – Corrosion, Non-ferrous, Polymers &amp; Composites + Revision | THE EXAM ENGINEER</title>
+<style>
+:root{
+  --navy:#12306b; --navy-deep:#0c2350; --orange:#f07f1a;
+  --bg:#f3f6fb; --card:#ffffff; --text:#16213a; --muted:#5b6782;
+  --line:#d9e0ec; --opt:#f7f9fd; --opt-hover:#eaf0fa;
+  --ok:#17803d; --ok-bg:#e6f6ec; --bad:#c0272d; --bad-bg:#fdecec;
+  --ex-bg:#fff7ee; --ex-line:#f3c58f; --chip:#e9eef8;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --navy:#2b4f9a; --navy-deep:#16264a; --orange:#ff9a3d;
+    --bg:#0f1524; --card:#18213a; --text:#e8edf8; --muted:#a3aec6;
+    --line:#2c3857; --opt:#1e2944; --opt-hover:#26345a;
+    --ok:#4cd17e; --ok-bg:#163a26; --bad:#ff6b70; --bad-bg:#3d1a1e;
+    --ex-bg:#2a2216; --ex-line:#6b4b22; --chip:#25304d;
+    color-scheme: dark;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:"Segoe UI","Noto Sans","Nirmala UI","Mangal",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  line-height:1.6;font-size:16px}
+header{background:var(--navy-deep);color:#fff;padding:22px 16px 18px}
+.wrap{max-width:860px;margin:0 auto}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand a{color:var(--orange);font-weight:700;text-decoration:none}
+.brand a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.channel{font-weight:800;letter-spacing:.5px}
+h1{margin:14px 0 4px;font-size:clamp(1.4rem,4.5vw,2rem);line-height:1.2}
+.sub{margin:0;color:#c9d5ee;font-size:.95rem}
+.rules{margin-top:10px;font-size:.88rem;color:#c9d5ee}
+.bar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:3px solid var(--orange);
+  box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 16px}
+.seg{display:inline-flex;border:2px solid var(--navy);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:transparent;color:var(--text);padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.stats{display:flex;gap:12px;flex-wrap:wrap;font-size:.9rem;font-weight:600}
+.stats .c{color:var(--ok)} .stats .w{color:var(--bad)} .stats .s{color:var(--orange)}
+.tools button{border:1px solid var(--line);background:var(--opt);color:var(--text);border-radius:8px;
+  padding:6px 10px;font:inherit;font-size:.85rem;cursor:pointer}
+.tools button:hover{background:var(--opt-hover)}
+button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+main{padding:18px 16px 40px}
+.q{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--navy);
+  border-radius:10px;padding:16px 16px 14px;margin:0 0 16px}
+.qhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.qno{font-weight:800;color:var(--navy)}
+@media (prefers-color-scheme: dark){.qno{color:#8fb0f5}}
+.chip{background:var(--chip);color:var(--muted);font-size:.75rem;font-weight:700;padding:2px 9px;border-radius:999px}
+.chip.lv-t{background:var(--bad-bg);color:var(--bad)}
+.chip.lv-h{background:var(--ex-bg);color:var(--orange)}
+.qtext{font-weight:600;margin:4px 0 12px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;border:1.5px solid var(--line);
+  background:var(--opt);color:var(--text);border-radius:8px;padding:9px 12px;font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){background:var(--opt-hover)}
+.opt:disabled{cursor:default}
+.opt .l{font-weight:800;min-width:1.8em;color:var(--muted)}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.opt.right .l{color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt.wrong .l{color:var(--bad)}
+.opt.sel{border-color:var(--navy);background:var(--opt-hover);box-shadow:inset 0 0 0 1px var(--navy)}
+.opt.sel .l{color:var(--navy)}
+@media (prefers-color-scheme: dark){.opt.sel .l{color:#8fb0f5}.opt.sel{border-color:#8fb0f5;box-shadow:inset 0 0 0 1px #8fb0f5}}
+.timer{font-variant-numeric:tabular-nums;font-weight:800}
+.timer.low{color:var(--bad)}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+.tools button.primary{background:var(--orange);border-color:var(--orange);color:#fff;font-weight:700}
+.tools button.primary:hover{filter:brightness(1.05);background:var(--orange)}
+.hidden{display:none !important}
+.result{background:var(--card);border:2px solid var(--orange);border-radius:12px;padding:16px;margin-bottom:18px}
+.result h2{margin:0 0 10px;font-size:1.2rem;color:var(--orange)}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.rgrid div{background:var(--opt);border-radius:8px;padding:8px 10px}
+.rgrid b{display:block;font-size:1.3rem}
+.result p{margin:10px 0 0;color:var(--muted);font-size:.9rem}
+.start{position:fixed;inset:0;z-index:20;background:rgba(8,18,40,.78);display:flex;align-items:center;justify-content:center;padding:16px}
+.start .card{background:var(--card);color:var(--text);border-top:6px solid var(--orange);border-radius:14px;max-width:440px;width:100%;padding:22px 20px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.start h2{margin:0 0 6px;font-size:1.3rem;color:var(--navy)}
+@media (prefers-color-scheme: dark){.start h2{color:#8fb0f5}}
+.start p{margin:0 0 16px;color:var(--muted);font-size:.92rem}
+.start .big{display:block;width:100%;margin:10px 0;padding:14px;border-radius:10px;font:inherit;font-size:1.05rem;font-weight:800;cursor:pointer;border:2px solid var(--navy);background:var(--opt);color:var(--text)}
+.start .big.primary{background:var(--orange);border-color:var(--orange);color:#fff}
+.start .big small{display:block;font-weight:500;font-size:.82rem;opacity:.9;margin-top:2px}
+.start .seg{margin-top:10px}
+.ex{margin-top:12px;background:var(--ex-bg);border:1px solid var(--ex-line);border-radius:8px;padding:12px 14px;font-size:.95rem}
+.ex .ans{font-weight:800;color:var(--ok);margin-bottom:4px}
+.ex .verdict-bad{color:var(--bad)}
+.sec{margin:24px 0 12px;font-weight:800;color:var(--orange);font-size:1.05rem;border-bottom:2px solid var(--line);padding-bottom:4px}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:10px 16px 30px}
+footer a{color:var(--orange)}
+@media (prefers-reduced-motion: no-preference){.ex{animation:show .25s ease-out}
+  @keyframes show{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<div class="start" id="start" role="dialog" aria-modal="true" aria-labelledby="stTitle">
+  <div class="card">
+    <h2 id="stTitle"></h2>
+    <p id="stSub"></p>
+    <button class="big primary" id="stTest"></button>
+    <button class="big" id="stPrac"></button>
+    <div class="seg" role="group" aria-label="Language">
+      <button id="stEn" aria-pressed="true">English</button>
+      <button id="stHi" aria-pressed="false">हिंदी</button>
+    </div>
+  </div>
+</div>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <span class="channel">THE EXAM ENGINEER</span>
+      <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a>
+    </div>
+    <h1 id="title"></h1>
+    <p class="sub" id="subtitle"></p>
+    <p class="rules" id="rules"></p>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="seg" role="group" aria-label="Language">
+      <button id="bEn" aria-pressed="true">English</button>
+      <button id="bHi" aria-pressed="false">हिंदी</button>
+    </div>
+    <div class="seg" role="group" aria-label="Mode">
+      <button id="mTest" aria-pressed="true"></button>
+      <button id="mPrac" aria-pressed="false"></button>
+    </div>
+    <div class="stats" aria-live="polite">
+      <span class="timer" id="timer"></span>
+      <span id="sAtt"></span><span class="c" id="sC"></span><span class="w" id="sW"></span><span class="s" id="sS"></span>
+    </div>
+    <div class="tools">
+      <button id="bSubmit" class="primary"></button>
+      <button id="bShow"></button>
+      <button id="bReset"></button>
+    </div>
+  </div>
+</div>
+
+<main><div class="wrap"><div id="result"></div><div id="list"></div></div></main>
+
+<footer>
+  <div id="foot"></div>
+  <div>© 2026 THE EXAM ENGINEER · <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a> · theexamengineer1@gmail.com</div>
+  <div>SSC JE AIR 14 · RRB JE 2025 (DMS)</div>
+</footer>
+
+<script>
+const UI = {
+  en:{title:"Material Science Smart MCQ – Set 6",
+      sub:"Corrosion, Strengthening, Non-ferrous Alloys, Polymers, Ceramics, Composites & Revision · RRB JE CBT-2 (Mechanical & Allied) · RRB JE PYQ based",
+      rules:"25 questions · 20 minutes (RRB CBT-2 pace: 150 Qs in 120 min) · +1 correct, −1/3 wrong",
+      stT:"Start Test",stTs:"20 minutes · timer · submit · full result",stP:"Practice Mode",stPs:"no timer · answer and explanation instantly",stSub:"Choose how you want to attempt this set",
+      rulesP:"Practice mode · no timer · tap an option to see the answer with full explanation instantly",
+      test:"Test",prac:"Practice",submit:"Submit test",time:"Time left",
+      cSub:"Submit the test now? You cannot change answers after submitting.",
+      cMode:"Switching mode will reset your current attempt. Continue?",
+      res:"Your result",un:"Not attempted",taken:"Time taken",acc:"Accuracy",auto:"Time over – test submitted automatically.",
+      resNote:"Answers and full explanations are now shown below each question. Read the explanation of every wrong and unattempted question.",
+      att:"Attempted",c:"Correct",w:"Wrong",s:"Score",show:"Show all answers",hide:"Hide unattempted answers",reset:"Reset",
+      ans:"Correct answer",yours:"Your answer is wrong.",right:"Your answer is correct.",num:"Simple numericals",
+      lv:{e:"Easy",p:"PYQ level",h:"Higher",t:"Tough"},
+      foot:"Original work, free for personal study. Share as it is with the channel link – no re-branding."},
+  hi:{title:"मटीरियल साइंस स्मार्ट MCQ – सेट 6",
+      sub:"संक्षारण, सुदृढ़ीकरण, अलौह मिश्रधातुएँ, पॉलिमर, सिरेमिक, कंपोज़िट एवं पुनरावृत्ति · RRB JE CBT-2 (मैकेनिकल एवं संबद्ध) · RRB JE PYQ आधारित",
+      rules:"25 प्रश्न · 20 मिनट (RRB CBT-2 गति: 120 मिनट में 150 प्रश्न) · सही +1, गलत −1/3",
+      stT:"टेस्ट शुरू करें",stTs:"20 मिनट · टाइमर · सबमिट · पूरा परिणाम",stP:"प्रैक्टिस मोड",stPs:"कोई टाइमर नहीं · उत्तर व व्याख्या तुरंत",stSub:"यह सेट कैसे हल करना है, चुनें",
+      rulesP:"प्रैक्टिस मोड · कोई टाइमर नहीं · विकल्प पर टैप करें, उत्तर और पूरी व्याख्या तुरंत दिखेगी",
+      test:"टेस्ट",prac:"प्रैक्टिस",submit:"टेस्ट सबमिट करें",time:"शेष समय",
+      cSub:"क्या अभी टेस्ट सबमिट करें? सबमिट के बाद उत्तर नहीं बदल सकेंगे।",
+      cMode:"मोड बदलने पर आपका वर्तमान प्रयास रीसेट हो जाएगा। जारी रखें?",
+      res:"आपका परिणाम",un:"बिना प्रयास",taken:"लिया गया समय",acc:"सटीकता",auto:"समय समाप्त – टेस्ट स्वतः सबमिट हो गया।",
+      resNote:"अब हर प्रश्न के नीचे उत्तर और पूरी व्याख्या दिख रही है। हर गलत और बिना प्रयास वाले प्रश्न की व्याख्या ज़रूर पढ़ें।",
+      att:"प्रयास",c:"सही",w:"गलत",s:"स्कोर",show:"सभी उत्तर दिखाएँ",hide:"बिना प्रयास वाले उत्तर छिपाएँ",reset:"रीसेट",
+      ans:"सही उत्तर",yours:"आपका उत्तर गलत है।",right:"आपका उत्तर सही है।",num:"सरल न्यूमेरिकल",
+      lv:{e:"आसान",p:"PYQ स्तर",h:"उच्च",t:"कठिन"},
+      foot:"मौलिक कार्य, व्यक्तिगत अध्ययन हेतु निःशुल्क। चैनल लिंक सहित जैसा है वैसा ही शेयर करें – री-ब्रांडिंग नहीं।"}
+};
+
+const Q = [
+/* 1 */ {ans:1, lv:"p", tag:{en:"Wet corrosion",hi:"आर्द्र संक्षारण"},
+en:{q:"In the electrochemical (wet) corrosion of a steel part, the metal is actually lost at the:",
+o:["cathode where electrons are consumed","anode where iron goes into solution","electrolyte away from the metal","oxide layer on the cathode"],
+e:"<b>Wet (electrochemical) corrosion</b> needs an <b>anode, a cathode, an electrolyte</b> and an electrical path (notes Sec 9 table).<br>• At the <b>anode</b> the metal is oxidised and dissolves: <b>Fe → Fe²⁺ + 2e⁻</b> – this is where metal is lost;<br>• the electrons flow to the <b>cathode</b>, which is protected – oxygen or hydrogen ions take them up there.<br><b>Why not the others:</b> (a) the cathode is protected; (c) the electrolyte only carries ions; (d) an oxide layer on the cathode is a product, not where loss occurs.<br><b>Prevention:</b> Cr/Ni alloying, coatings, passivation (RRB-CBT2 Jul'26), cathodic protection."},
+hi:{q:"स्टील पुर्ज़े के विद्युत-रासायनिक (आर्द्र) संक्षारण में धातु वास्तव में कहाँ नष्ट होती है?",
+o:["कैथोड पर जहाँ इलेक्ट्रॉन खपते हैं","एनोड पर जहाँ लोहा विलयन में जाता है","धातु से दूर विद्युत-अपघट्य में","कैथोड की ऑक्साइड परत पर"],
+e:"<b>आर्द्र (विद्युत-रासायनिक) संक्षारण</b> हेतु <b>एनोड, कैथोड, विद्युत-अपघट्य</b> व विद्युत पथ चाहिए (नोट्स Sec 9 तालिका)।<br>• <b>एनोड</b> पर धातु ऑक्सीकृत होकर घुलती है: <b>Fe → Fe²⁺ + 2e⁻</b> – यहीं धातु नष्ट होती है;<br>• इलेक्ट्रॉन <b>कैथोड</b> तक जाते हैं, जो सुरक्षित रहता है – वहाँ ऑक्सीजन या हाइड्रोजन आयन इन्हें लेते हैं।<br><b>अन्य क्यों नहीं:</b> (a) कैथोड सुरक्षित रहता है; (c) विद्युत-अपघट्य केवल आयन ले जाता; (d) कैथोड की ऑक्साइड परत उत्पाद है, हानि का स्थान नहीं।<br><b>रोकथाम:</b> Cr/Ni मिश्रण, कोटिंग, निष्क्रियण (RRB-CBT2 Jul'26), कैथोडिक संरक्षण।"}},
+
+/* 2 */ {ans:2, lv:"p", tag:{en:"Babbitt metal",hi:"बैबिट धातु"},
+en:{q:"The thin lining of a plain journal bearing is often made of Babbitt (white) metal because this alloy is:",
+o:["very hard so it never wears","magnetic and easy to inspect","soft enough to conform and embed dirt","a ceramic with high melting point"],
+e:"<b>Babbitt (white) metal</b> – <b>tin + antimony + copper</b> (with or without lead) (Vadodara'18; UKPSC'07) – is a <b>soft, low-melting bearing alloy</b>. Its softness lets it <b>conform</b> to the shaft, <b>embed dirt</b> particles so they do not score the journal, and run well with oil – so it is used as a <b>bearing liner</b> (notes Sec 10; JPSC'21; NPSC'18).<br><b>Why not the others:</b> (a) a very hard lining would score the shaft; (b) it is non-magnetic; (d) it is a metal alloy, not a ceramic.<br><b>Babbitt on bronze shells</b> – bronze gives strength, Babbitt the running surface (KPSC'17)."},
+hi:{q:"सादे जर्नल बेयरिंग की पतली लाइनिंग प्रायः बैबिट (सफ़ेद) धातु की होती है क्योंकि यह मिश्रधातु:",
+o:["बहुत कठोर है अतः कभी नहीं घिसती","चुंबकीय व जाँचने में आसान है","अनुरूप होने व धूल समाने लायक नरम","उच्च गलनांक वाला सिरेमिक है"],
+e:"<b>बैबिट (सफ़ेद) धातु</b> – <b>टिन + एंटीमनी + तांबा</b> (सीसा सहित या रहित) (Vadodara'18; UKPSC'07) – <b>नरम, कम गलनांक वाली बेयरिंग मिश्रधातु</b> है। नरम होने से यह शाफ़्ट के <b>अनुरूप</b> होती, <b>धूल कण समाहित</b> करती ताकि जर्नल पर खरोंच न आए, और तेल के साथ अच्छी चलती है – अतः <b>बेयरिंग लाइनर</b> (नोट्स Sec 10; JPSC'21; NPSC'18)।<br><b>अन्य क्यों नहीं:</b> (a) बहुत कठोर लाइनिंग शाफ़्ट को खरोंचेगी; (b) यह अचुंबकीय है; (d) यह धातु मिश्रधातु है, सिरेमिक नहीं।<br><b>कांसे के खोल पर बैबिट</b> – कांसा सामर्थ्य, बैबिट चलने की सतह (KPSC'17)।"}},
+
+/* 3 */ {ans:2, lv:"p", tag:{en:"Thermoplastics",hi:"थर्मोप्लास्टिक"},
+en:{q:"A plastic that can be softened by heating and remoulded many times, so that its scrap can be recycled, is a:",
+o:["thermoset","ceramic","thermoplastic","vulcanised elastomer"],
+e:"<b>Thermoplastics</b> have <b>linear or branched chains</b> held by weak secondary bonds; heating weakens these bonds so the plastic <b>softens and can be reshaped again and again</b> – it is <b>recyclable</b> (notes Sec 10). Examples: polyethylene, PVC, polypropylene, nylon, PTFE (Teflon), polystyrene, acrylic.<br><b>Why not the others:</b> (a) thermosets set permanently; (b) ceramics are inorganic and do not soften like this; (d) vulcanised rubber is cross-linked by sulphur and cannot be remelted.<br><b>Confusion killer:</b> thermoplastic – softens and remoulds · thermoset – sets once, chars on reheating."},
+hi:{q:"वह प्लास्टिक जिसे गर्म करके नरम व बार-बार पुनः ढाला जा सके, ताकि उसका कचरा पुनर्चक्रित हो सके:",
+o:["थर्मोसेट","सिरेमिक","थर्मोप्लास्टिक","वल्कनीकृत इलास्टोमर"],
+e:"<b>थर्मोप्लास्टिक</b> में दुर्बल द्वितीयक बंधों से जुड़ी <b>रैखिक या शाखित श्रृंखलाएँ</b> होती हैं; गर्म करने पर ये बंध कमज़ोर होते हैं, अतः प्लास्टिक <b>नरम होकर बार-बार नया आकार ले सकता</b> है – <b>पुनर्चक्रण योग्य</b> (नोट्स Sec 10)। उदाहरण: पॉलीएथिलीन, PVC, पॉलीप्रोपिलीन, नायलॉन, PTFE (टेफ़्लॉन), पॉलीस्टाइरीन, एक्रिलिक।<br><b>अन्य क्यों नहीं:</b> (a) थर्मोसेट स्थायी रूप से जमते; (b) सिरेमिक अकार्बनिक, ऐसे नरम नहीं होते; (d) वल्कनीकृत रबर सल्फ़र से क्रॉस-लिंक्ड, पुनः पिघलता नहीं।<br><b>भ्रम दूर करें:</b> थर्मोप्लास्टिक – नरम व पुनः ढलाई · थर्मोसेट – एक बार जमता, पुनः गर्म करने पर जलता।"}},
+
+/* 4 */ {ans:1, lv:"p", tag:{en:"Pitting",hi:"पिटिंग"},
+en:{q:"A stainless-steel pump shaft working in sea water shows small deep holes on an otherwise bright surface. This localised attack is called:",
+o:["uniform corrosion","pitting corrosion","erosion of grain size","hydrogen embrittlement"],
+e:"<b>Pitting</b> is <b>localised corrosion</b> that makes small, deep holes while the rest of the surface looks unaffected. <b>Chloride ions</b> in sea water break the passive film of stainless steel at weak spots, and the tiny anode inside each pit corrodes fast (notes Sec 9 corrosion table: pitting and crevice – stainless in chlorides).<br><b>Why not the others:</b> (a) uniform corrosion – general rusting of mild steel; (c) there is no such corrosion type; (d) hydrogen embrittlement causes cracking, not pits.<br><b>Remedy:</b> molybdenum-bearing stainless grades, avoid crevices and stagnant sea water."},
+hi:{q:"समुद्री जल में चलने वाले स्टेनलेस-स्टील पंप शाफ़्ट की चमकदार सतह पर छोटे गहरे छेद दिखते हैं। यह स्थानीय आक्रमण कहलाता है:",
+o:["समान संक्षारण","पिटिंग संक्षारण","ग्रेन आकार का अपरदन","हाइड्रोजन भंगुरता"],
+e:"<b>पिटिंग</b> <b>स्थानीय संक्षारण</b> है जो छोटे, गहरे छेद बनाता है जबकि शेष सतह अप्रभावित दिखती है। समुद्री जल के <b>क्लोराइड आयन</b> कमज़ोर स्थानों पर स्टेनलेस की निष्क्रिय परत तोड़ते हैं, और हर गड्ढे के भीतर का छोटा एनोड तेज़ी से संक्षारित होता है (नोट्स Sec 9 तालिका: पिटिंग व दरार – क्लोराइड में स्टेनलेस)।<br><b>अन्य क्यों नहीं:</b> (a) समान संक्षारण – माइल्ड स्टील का सामान्य जंग; (c) ऐसा कोई संक्षारण प्रकार नहीं; (d) हाइड्रोजन भंगुरता दरार देती है, गड्ढे नहीं।<br><b>उपाय:</b> मॉलिब्डेनम युक्त स्टेनलेस ग्रेड, दरारों व स्थिर समुद्री जल से बचें।"}},
+
+/* 5 */ {ans:3, lv:"p", tag:{en:"Thermoset · scenario",hi:"थर्मोसेट · परिस्थिति"},
+en:{q:"Electrical switch housings must not soften or melt even if they get hot in service. The suitable plastic for them is:",
+o:["polyethylene","PVC","nylon","Bakelite"],
+e:"<b>Thermosets</b> have a <b>3-D cross-linked</b> structure – once cured they <b>set permanently</b> and do not soften on reheating (they char instead). <b>Bakelite</b> = <b>phenol-formaldehyde</b> (BPSC'12; GPSC'21; UPRUVNL'11) – hard, heat-resistant and a good electrical insulator: switches, plugs, handles (notes Sec 10).<br><b>Why not the others:</b> (a) polyethylene, (b) PVC and (c) nylon are <b>thermoplastics</b> – linear chains that soften on heating and can be remoulded.<br><b>Other thermosets:</b> epoxy, melamine, polyester resins."},
+hi:{q:"विद्युत स्विच के आवरण सेवा में गर्म होने पर भी नरम या पिघलने नहीं चाहिए। इनके लिए उपयुक्त प्लास्टिक है:",
+o:["पॉलीएथिलीन","PVC","नायलॉन","बैकेलाइट"],
+e:"<b>थर्मोसेट</b> की <b>3-D क्रॉस-लिंक्ड</b> संरचना होती है – एक बार क्योर होकर <b>स्थायी रूप से जम</b> जाते हैं और पुनः गर्म करने पर नरम नहीं होते (जल जाते हैं)। <b>बैकेलाइट</b> = <b>फ़ीनॉल-फ़ॉर्मेल्डिहाइड</b> (BPSC'12; GPSC'21; UPRUVNL'11) – कठोर, ऊष्मा-रोधी व अच्छा विद्युत कुचालक: स्विच, प्लग, हैंडल (नोट्स Sec 10)।<br><b>अन्य क्यों नहीं:</b> (a) पॉलीएथिलीन, (b) PVC व (c) नायलॉन <b>थर्मोप्लास्टिक</b> हैं – रैखिक श्रृंखलाएँ जो गर्म होने पर नरम होतीं और पुनः ढाली जा सकती हैं।<br><b>अन्य थर्मोसेट:</b> एपॉक्सी, मेलामाइन, पॉलिएस्टर रेज़िन।"}},
+
+/* 6 */ {ans:2, lv:"h", tag:{en:"Cermets · assertion–reason",hi:"सर्मेट · कथन–कारण"},
+en:{q:"Assertion (A): Cemented carbide cermets are widely used as cutting-tool tips.<br>Reason (R): A cermet is a purely ceramic material containing no metal.",
+o:["Both A and R are true and R explains A","Both are true but R does not explain A","A is true but R is false","A is false but R is true"],
+e:"<b>A is true:</b> cemented carbide – <b>tungsten carbide bonded with cobalt</b> – is the most common cutting-tool tip material; it combines the hardness and hot hardness of the carbide with the toughness of the metal binder (notes Sec 10; RRB-CBT2'19: binding material in cemented carbide tools → cobalt).<br><b>R is false:</b> a <b>cermet</b> is a <b>metal–ceramic composite</b> (APPSC'12) – by definition it contains a metal binder.<br><b>So the answer is (c)</b>."},
+hi:{q:"कथन (A): सीमेंटेड कार्बाइड सर्मेट कटिंग-टूल टिप के रूप में व्यापक रूप से प्रयुक्त होते हैं।<br>कारण (R): सर्मेट बिना किसी धातु वाला शुद्ध सिरेमिक पदार्थ है।",
+o:["A व R दोनों सत्य और R से A की व्याख्या होती है","दोनों सत्य पर R से A की व्याख्या नहीं होती","A सत्य है पर R असत्य है","A असत्य है पर R सत्य है"],
+e:"<b>A सत्य:</b> सीमेंटेड कार्बाइड – <b>कोबाल्ट से बँधा टंगस्टन कार्बाइड</b> – सबसे सामान्य कटिंग-टूल टिप पदार्थ है; यह कार्बाइड की कठोरता व हॉट हार्डनेस को धातु बाइंडर के चीमड़पन से जोड़ता है (नोट्स Sec 10; RRB-CBT2'19: सीमेंटेड कार्बाइड टूल में बाइंडर → कोबाल्ट)।<br><b>R असत्य:</b> <b>सर्मेट</b> <b>धातु–सिरेमिक कंपोज़िट</b> है (APPSC'12) – परिभाषा से इसमें धातु बाइंडर होता है।<br><b>अतः उत्तर (c)</b>।"}},
+
+/* 7 */ {ans:0, lv:"p", tag:{en:"Stress-corrosion cracking",hi:"स्ट्रेस-संक्षारण दरार"},
+en:{q:"Cracking of a metal caused by the combined action of a tensile stress and a corrosive environment, even when neither alone would cause failure, is called:",
+o:["stress-corrosion cracking","fatigue cracking","creep rupture","galvanic corrosion"],
+e:"<b>Stress-corrosion cracking (SCC)</b> = <b>tensile stress + a specific corrosive medium → cracks</b> (notes Sec 9 corrosion table). The stress may be residual – from welding or cold work. Classic cases: brass in ammonia ('season cracking'), austenitic stainless in hot chloride solutions, boiler steel in caustic water.<br><b>Why not the others:</b> (b) fatigue needs cyclic loading; (c) creep needs high temperature and time; (d) galvanic corrosion needs two dissimilar metals, not stress.<br><b>Prevention:</b> stress relieving after welding, change of alloy or environment."},
+hi:{q:"तनन प्रतिबल व संक्षारक वातावरण की संयुक्त क्रिया से धातु में दरार, जबकि अकेले कोई भी विफलता न दे, कहलाती है:",
+o:["स्ट्रेस-संक्षारण दरार","थकान दरार","क्रीप टूटन","गैल्वेनिक संक्षारण"],
+e:"<b>स्ट्रेस-संक्षारण दरार (SCC)</b> = <b>तनन प्रतिबल + विशेष संक्षारक माध्यम → दरारें</b> (नोट्स Sec 9 तालिका)। प्रतिबल अवशिष्ट भी हो सकता है – वेल्डिंग या कोल्ड वर्क से। उदाहरण: अमोनिया में पीतल ('सीज़न क्रैकिंग'), गर्म क्लोराइड विलयन में ऑस्टेनिटिक स्टेनलेस, कॉस्टिक जल में बॉयलर स्टील।<br><b>अन्य क्यों नहीं:</b> (b) थकान हेतु चक्रीय भार; (c) क्रीप हेतु उच्च ताप व समय; (d) गैल्वेनिक हेतु दो भिन्न धातुएँ, प्रतिबल नहीं।<br><b>रोकथाम:</b> वेल्डिंग के बाद स्ट्रेस रिलीविंग, मिश्रधातु या वातावरण बदलना।"}},
+
+/* 8 */ {ans:1, lv:"p", tag:{en:"Revision – mixed",hi:"पुनरावृत्ति – मिश्रित"},
+en:{q:"Which of the following pairs is NOT correctly matched?",
+o:["Nitriding – no quenching needed","Austempering – 100 % martensite","Charpy test – notched bar struck at middle","Rockwell C – diamond cone indenter"],
+e:"Check each pair (notes Sec 3, 7, 8 and 12):<br>• <b>Nitriding – no quenching</b> ✓ (RRB-CBT2'19);<br>• <b>Austempering – 100 % martensite</b> ✗ – austempering gives <b>100 % bainite</b> (RPSC'20); martensite with low distortion is <b>martempering</b>;<br>• <b>Charpy</b> – notched rectangular bar, simply supported and struck at the middle ✓ (RRB-CBT2 Apr'25-II);<br>• <b>Rockwell C</b> – 120° diamond cone ✓ (RRB-CBT2 Apr'25-I).<br><b>So the mismatched pair is (b)</b>.<br><b>Exam tip:</b> in 'not correctly matched' questions, read all four – only one is wrong."},
+hi:{q:"निम्न में से कौन-सी जोड़ी सही सुमेलित नहीं है?",
+o:["नाइट्राइडिंग – क्वेंच की ज़रूरत नहीं","ऑस्टेम्परिंग – 100 % मार्टेंसाइट","शार्पी परीक्षण – बीच में प्रहारित नॉच छड़","रॉकवेल C – हीरे का कोन इंडेंटर"],
+e:"हर जोड़ी जाँचें (नोट्स Sec 3, 7, 8 व 12):<br>• <b>नाइट्राइडिंग – क्वेंच नहीं</b> ✓ (RRB-CBT2'19);<br>• <b>ऑस्टेम्परिंग – 100 % मार्टेंसाइट</b> ✗ – ऑस्टेम्परिंग <b>100 % बेनाइट</b> देती (RPSC'20); कम विकृति वाला मार्टेंसाइट <b>मार्टेम्परिंग</b> है;<br>• <b>शार्पी</b> – नॉच वाली आयताकार छड़, सरल आधारित व बीच में प्रहार ✓ (RRB-CBT2 Apr'25-II);<br>• <b>रॉकवेल C</b> – 120° हीरे का कोन ✓ (RRB-CBT2 Apr'25-I)।<br><b>अतः बेमेल जोड़ी (b)</b>।<br><b>परीक्षा सुझाव:</b> 'सही सुमेलित नहीं' प्रश्नों में चारों पढ़ें – केवल एक गलत होती है।"}},
+
+/* 9 */ {ans:3, lv:"e", tag:{en:"Revision – plywood",hi:"पुनरावृत्ति – प्लाईवुड"},
+en:{q:"Plywood, made of thin wood veneers glued with their grains at right angles, is an example of a:",
+o:["particle-reinforced composite","metal matrix composite","ceramic matrix composite","laminated or sandwich composite"],
+e:"<b>Plywood</b> is a <b>laminated (sandwich-type) structural composite</b> – thin layers glued with grain directions crossed, so strength is more uniform in the plane (notes Sec 10; NPSC'16; NPSC'17: plywood → sandwich).<br><b>Why not the others:</b> (a) particle-reinforced – e.g. concrete, cermets; (b) metal matrix – e.g. SiC particles in aluminium; (c) ceramic matrix – e.g. SiC fibres in a ceramic.<br><b>Other sandwich panels:</b> honeycomb cores between thin skins – aircraft floors."},
+hi:{q:"दानों को लंबवत रखकर चिपकाई पतली लकड़ी की परतों से बना प्लाईवुड किसका उदाहरण है?",
+o:["कण-प्रबलित कंपोज़िट","धातु मैट्रिक्स कंपोज़िट","सिरेमिक मैट्रिक्स कंपोज़िट","परतदार या सैंडविच कंपोज़िट"],
+e:"<b>प्लाईवुड</b> <b>परतदार (सैंडविच-प्रकार) संरचनात्मक कंपोज़िट</b> है – पतली परतें दानों की दिशा क्रॉस करके चिपकाई जाती हैं, अतः तल में सामर्थ्य अधिक समान (नोट्स Sec 10; NPSC'16; NPSC'17: प्लाईवुड → सैंडविच)।<br><b>अन्य क्यों नहीं:</b> (a) कण-प्रबलित – जैसे कंक्रीट, सर्मेट; (b) धातु मैट्रिक्स – जैसे एल्युमिनियम में SiC कण; (c) सिरेमिक मैट्रिक्स – जैसे सिरेमिक में SiC रेशे।<br><b>अन्य सैंडविच पैनल:</b> पतली परतों के बीच हनीकॉम्ब कोर – विमान फ़र्श।"}},
+
+/* 10 */ {ans:3, lv:"p", tag:{en:"Revision – carbon effect",hi:"पुनरावृत्ति – कार्बन प्रभाव"},
+en:{q:"Mild steel shows poor corrosion resistance compared with stainless steel mainly because mild steel:",
+o:["contains too much chromium","has an FCC structure","is always cold worked","has no protective Cr or Ni"],
+e:"Mild steel has <b>no protective chromium or nickel</b>, so no passive Cr₂O₃ film forms; its iron oxide (rust) is porous and flakes off, exposing fresh metal (notes Sec 5 and 6; RRB-CBT2 Jul'26: mild steel lacks protective elements like Cr or Ni).<br>Stainless steel, with at least about 10.5 % Cr, forms a thin, self-healing chromium-oxide film (RRB-CBT2 Apr'25-II).<br><b>Why not the others:</b> (a) it has almost no chromium; (b) mild steel is BCC ferrite; (d) cold work is not the reason.<br><b>Protection for mild steel:</b> painting, galvanizing, coatings or cathodic protection."},
+hi:{q:"स्टेनलेस स्टील की तुलना में माइल्ड स्टील का संक्षारण प्रतिरोध खराब मुख्यतः इसलिए है क्योंकि माइल्ड स्टील:",
+o:["में बहुत अधिक क्रोमियम है","की FCC संरचना है","सदा कोल्ड वर्क होता है","में रक्षक Cr या Ni नहीं"],
+e:"माइल्ड स्टील में <b>सुरक्षात्मक क्रोमियम या निकल नहीं</b>, अतः निष्क्रिय Cr₂O₃ परत नहीं बनती; उसका आयरन ऑक्साइड (जंग) सरंध्र होकर झड़ता है और नई धातु खुलती है (नोट्स Sec 5 व 6; RRB-CBT2 Jul'26: माइल्ड स्टील में Cr या Ni जैसे सुरक्षात्मक तत्व नहीं)।<br>कम से कम लगभग 10.5 % Cr वाला स्टेनलेस स्टील पतली, स्वयं-भरने वाली क्रोमियम-ऑक्साइड परत बनाता है (RRB-CBT2 Apr'25-II)।<br><b>अन्य क्यों नहीं:</b> (a) इसमें लगभग क्रोमियम नहीं; (b) माइल्ड स्टील BCC फ़ेराइट है; (c) कोल्ड वर्क कारण नहीं।<br><b>माइल्ड स्टील का संरक्षण:</b> पेंट, गैल्वनाइज़िंग, कोटिंग या कैथोडिक संरक्षण।"}},
+
+/* 11 */ {ans:1, lv:"p", tag:{en:"Elastomers",hi:"इलास्टोमर"},
+en:{q:"Natural rubber is heated with sulphur to make vehicle tyres. This process, which lightly cross-links the chains and makes rubber stronger and less sticky, is called:",
+o:["galvanizing","vulcanisation","sherardizing","sintering"],
+e:"<b>Vulcanisation</b> – heating raw rubber with <b>sulphur</b> – forms a few <b>cross-links</b> between the long chains. The rubber becomes stronger, more elastic, less sticky and less temperature-sensitive (notes Sec 10 polymer table).<br><b>Elastomers</b> are lightly cross-linked polymers with very large, <b>non-linear elastic</b> strain (UKPSC'07: rubber shows non-linear elastic behaviour). Examples: natural rubber, neoprene, silicone rubber.<br><b>Why not the others:</b> (a) galvanizing and (c) sherardizing are zinc coatings on steel; (d) sintering bonds powder particles by heating – powder metallurgy and ceramics."},
+hi:{q:"वाहन टायर बनाने हेतु प्राकृतिक रबर को सल्फ़र के साथ गर्म किया जाता है। श्रृंखलाओं को हल्का क्रॉस-लिंक कर रबर को मज़बूत व कम चिपचिपा बनाने वाली यह प्रक्रिया कहलाती है:",
+o:["गैल्वनाइज़िंग","वल्कनीकरण","शेरार्डाइज़िंग","सिंटरिंग"],
+e:"<b>वल्कनीकरण</b> – कच्चे रबर को <b>सल्फ़र</b> के साथ गर्म करना – लंबी श्रृंखलाओं के बीच कुछ <b>क्रॉस-लिंक</b> बनाता है। रबर अधिक मज़बूत, अधिक प्रत्यास्थ, कम चिपचिपा व ताप के प्रति कम संवेदनशील होता है (नोट्स Sec 10 पॉलिमर तालिका)।<br><b>इलास्टोमर</b> हल्के क्रॉस-लिंक्ड पॉलिमर हैं जिनमें बहुत बड़ी, <b>अरैखिक प्रत्यास्थ</b> विकृति होती है (UKPSC'07: रबर अरैखिक प्रत्यास्थ)। उदाहरण: प्राकृतिक रबर, नियोप्रीन, सिलिकॉन रबर।<br><b>अन्य क्यों नहीं:</b> (a) गैल्वनाइज़िंग व (c) शेरार्डाइज़िंग स्टील पर ज़िंक कोटिंग; (d) सिंटरिंग चूर्ण कणों को तापन से जोड़ना – चूर्ण धातुकर्म व सिरेमिक।"}},
+
+/* 12 */ {ans:0, lv:"p", tag:{en:"Non-ferrous alloys · match",hi:"अलौह मिश्रधातुएँ · मिलान"},
+en:{q:"Match each alloy (List-I) with its main use (List-II):<br>P. Gun metal<br>Q. Duralumin<br>R. Nichrome<br>S. Invar<br>1. electric heating elements<br>2. aircraft structures<br>3. measuring tapes and clock pendulums<br>4. journal bearings and valves",
+o:["P-4 Q-2 R-1 S-3","P-2 Q-4 R-1 S-3","P-4 Q-2 R-3 S-1","P-4 Q-1 R-2 S-3"],
+e:"Alloys and uses (notes Sec 6 and 10):<br><b>P – 4: Gun metal</b> – 88 Cu–10 Sn–2 Zn – <b>journal bearings, valves</b>, gears (RPSC'21; ISRO'17).<br><b>Q – 2: Duralumin</b> – Al–Cu–Mg–Mn, age hardened – <b>aircraft</b> structures.<br><b>R – 1: Nichrome</b> – Ni–Cr – <b>heating elements</b> (Rly SSE'12).<br><b>S – 3: Invar</b> – 36 % Ni steel, nearly zero expansion – <b>measuring tapes, pendulums</b>.<br><b>Traps:</b> (b) swaps gun metal and duralumin; (c) swaps nichrome and Invar; (d) swaps duralumin and nichrome."},
+hi:{q:"प्रत्येक मिश्रधातु (सूची-I) का उसके मुख्य उपयोग (सूची-II) से मिलान करें:<br>P. गन मेटल<br>Q. ड्यूरालुमिन<br>R. नाइक्रोम<br>S. इनवार<br>1. विद्युत हीटिंग एलिमेंट<br>2. विमान संरचनाएँ<br>3. मापन टेप व घड़ी के पेंडुलम<br>4. जर्नल बेयरिंग व वाल्व",
+o:["P-4 Q-2 R-1 S-3","P-2 Q-4 R-1 S-3","P-4 Q-2 R-3 S-1","P-4 Q-1 R-2 S-3"],
+e:"मिश्रधातुएँ व उपयोग (नोट्स Sec 6 व 10):<br><b>P – 4: गन मेटल</b> – 88 Cu–10 Sn–2 Zn – <b>जर्नल बेयरिंग, वाल्व</b>, गियर (RPSC'21; ISRO'17)।<br><b>Q – 2: ड्यूरालुमिन</b> – Al–Cu–Mg–Mn, एज हार्डन – <b>विमान</b> संरचनाएँ।<br><b>R – 1: नाइक्रोम</b> – Ni–Cr – <b>हीटिंग एलिमेंट</b> (Rly SSE'12)।<br><b>S – 3: इनवार</b> – 36 % Ni स्टील, लगभग शून्य प्रसार – <b>मापन टेप, पेंडुलम</b>।<br><b>चालें:</b> (b) गन मेटल व ड्यूरालुमिन उलटे; (c) नाइक्रोम व इनवार उलटे; (d) ड्यूरालुमिन व नाइक्रोम उलटे।"}},
+
+/* 13 */ {ans:2, lv:"p", tag:{en:"Age hardening",hi:"एज हार्डनिंग"},
+en:{q:"Duralumin used in aircraft gains its high strength mainly by:",
+o:["quenching to form martensite","cold rolling alone","precipitation or age hardening","nitriding of the surface"],
+e:"<b>Duralumin</b> (Al + about 4 % Cu + Mg + Mn) is strengthened by <b>precipitation (age) hardening</b> (notes Sec 9 and 10; Rly JE'09; DMRC'17; TSGENCO'15):<br>① solution treatment – heat to dissolve copper in aluminium;<br>② quench – keep it as a supersaturated solution;<br>③ ageing – at room or slightly raised temperature, <b>fine precipitates</b> form and block dislocations.<br><b>Why not the others:</b> (a) martensite is a steel transformation; (b) cold work adds some strength but is not the main mechanism; (d) nitriding is a steel surface process.<br><b>Strengthening list:</b> grain refinement, solid solution, strain hardening, precipitation, martensitic transformation."},
+hi:{q:"विमानों में प्रयुक्त ड्यूरालुमिन अपनी उच्च सामर्थ्य मुख्यतः किससे पाता है?",
+o:["क्वेंच कर मार्टेंसाइट बनाना","केवल कोल्ड रोलिंग","प्रेसिपिटेशन या एज हार्डनिंग","सतह की नाइट्राइडिंग"],
+e:"<b>ड्यूरालुमिन</b> (Al + लगभग 4 % Cu + Mg + Mn) <b>प्रेसिपिटेशन (एज) हार्डनिंग</b> से सुदृढ़ होता है (नोट्स Sec 9 व 10; Rly JE'09; DMRC'17; TSGENCO'15):<br>① विलयन उपचार – एल्युमिनियम में तांबा घोलने हेतु गर्म;<br>② क्वेंच – अतिसंतृप्त विलयन बनाए रखना;<br>③ एजिंग – कक्ष या थोड़े अधिक ताप पर <b>महीन अवक्षेप</b> बनते हैं जो डिस्लोकेशन रोकते हैं।<br><b>अन्य क्यों नहीं:</b> (a) मार्टेंसाइट स्टील का रूपांतरण; (b) कोल्ड वर्क कुछ सामर्थ्य देता पर मुख्य तंत्र नहीं; (d) नाइट्राइडिंग स्टील की सतह प्रक्रिया।<br><b>सुदृढ़ीकरण सूची:</b> ग्रेन परिष्करण, ठोस विलयन, स्ट्रेन हार्डनिंग, प्रेसिपिटेशन, मार्टेंसिटिक रूपांतरण।"}},
+
+/* 14 */ {ans:0, lv:"h", tag:{en:"Non-metals · statements",hi:"अधातु पदार्थ · कथन"},
+en:{q:"Consider these statements:<br>I. Thermosetting plastics can be softened and remoulded many times.<br>II. Duralumin is hardened by quenching it to form martensite.<br>III. Babbitt metal is soft enough to embed small dirt particles.<br>Which of these are correct?",
+o:["III only","I and III only","II and III only","all three statements"],
+e:"<b>I – wrong:</b> <b>thermosets</b> are cross-linked and set permanently – they char on reheating. It is <b>thermoplastics</b> that can be remoulded.<br><b>II – wrong:</b> duralumin is strengthened by <b>precipitation (age) hardening</b> – solution treat, quench, age. Martensite belongs to steels.<br><b>III – correct:</b> Babbitt is soft and conformable, so it <b>embeds dirt</b> and protects the journal.<br><b>So the answer is 'III only'</b> (notes Sec 9 and 10).<br><b>Exam tip:</b> when two statements are false, look for the option with a single statement."},
+hi:{q:"निम्न कथनों पर विचार करें:<br>I. थर्मोसेटिंग प्लास्टिक को बार-बार नरम कर पुनः ढाला जा सकता है।<br>II. ड्यूरालुमिन को क्वेंच कर मार्टेंसाइट बनाकर कठोर किया जाता है।<br>III. बैबिट धातु छोटे धूल कण समाहित करने लायक नरम होती है।<br>इनमें से कौन-से सही हैं?",
+o:["केवल III","केवल I और III","केवल II और III","तीनों कथन"],
+e:"<b>I – गलत:</b> <b>थर्मोसेट</b> क्रॉस-लिंक्ड होकर स्थायी रूप से जमते – पुनः गर्म करने पर जलते। पुनः ढलाई <b>थर्मोप्लास्टिक</b> की होती है।<br><b>II – गलत:</b> ड्यूरालुमिन <b>प्रेसिपिटेशन (एज) हार्डनिंग</b> से सुदृढ़ होता – विलयन उपचार, क्वेंच, एजिंग। मार्टेंसाइट स्टील का है।<br><b>III – सही:</b> बैबिट नरम व अनुरूप होने से <b>धूल समाहित</b> कर जर्नल को बचाती है।<br><b>अतः उत्तर 'केवल III'</b> (नोट्स Sec 9 व 10)।<br><b>परीक्षा सुझाव:</b> जब दो कथन गलत हों, एकल कथन वाला विकल्प देखें।"}},
+
+/* 15 */ {ans:2, lv:"h", num:1, tag:{en:"Numerical – rule of mixtures",hi:"न्यूमेरिकल – मिश्रण नियम"},
+en:{q:"A unidirectional glass-fibre composite has 60 % fibres by volume. The fibres have a modulus of 70 GPa and the epoxy matrix 3 GPa. The modulus of the composite along the fibres is about:",
+o:["36.5 GPa","73 GPa","43.2 GPa","29.2 GPa"],
+e:"Along the fibres, fibre and matrix strain equally, so the <b>rule of mixtures</b> applies: <b>E_c = V_f E_f + V_m E_m</b> (notes Sec 10: strength along fibres is set mainly by the fibres – OPSC'19).<br>E_c = 0.6 × 70 + 0.4 × 3 = 42 + 1.2 = <b>43.2 GPa</b>.<br><b>Distractor check:</b> (a) 36.5 GPa = (70 + 3) ÷ 2 – a plain average; (b) 73 GPa = 70 + 3 – moduli simply added; (d) 29.2 GPa = 0.4 × 70 + 0.6 × 3 – volume fractions swapped.<br><b>Note:</b> across the fibres the composite is much less stiff – composites are anisotropic."},
+hi:{q:"एक दिशीय काँच-रेशा कंपोज़िट में आयतन से 60 % रेशे हैं। रेशों का मापांक 70 GPa व एपॉक्सी मैट्रिक्स का 3 GPa है। रेशों की दिशा में कंपोज़िट का मापांक लगभग है:",
+o:["36.5 GPa","73 GPa","43.2 GPa","29.2 GPa"],
+e:"रेशों की दिशा में रेशा व मैट्रिक्स समान विकृत होते हैं, अतः <b>मिश्रण नियम</b> लागू: <b>E_c = V_f E_f + V_m E_m</b> (नोट्स Sec 10: रेशों की दिशा में सामर्थ्य मुख्यतः रेशों से – OPSC'19)।<br>E_c = 0.6 × 70 + 0.4 × 3 = 42 + 1.2 = <b>43.2 GPa</b>।<br><b>गलत विकल्प कैसे बने:</b> (a) 36.5 GPa = (70 + 3) ÷ 2 – साधारण औसत; (b) 73 GPa = 70 + 3 – मापांक सीधे जोड़े; (d) 29.2 GPa = 0.4 × 70 + 0.6 × 3 – आयतन अंश उलटे।<br><b>नोट:</b> रेशों के लंबवत कंपोज़िट बहुत कम दृढ़ – कंपोज़िट विषमदैशिक होते हैं।"}},
+
+/* 16 */ {ans:1, lv:"p", tag:{en:"Monel and German silver",hi:"मोनेल व जर्मन सिल्वर"},
+en:{q:"Pump parts and propeller shafts working in sea water are often made of Monel metal, which is an alloy mainly of:",
+o:["copper zinc and nickel","nickel and copper","aluminium and magnesium","iron and manganese"],
+e:"<b>Monel</b> ≈ <b>68 % nickel + 29 % copper</b> + small Fe and Mn (notes Sec 10; NPSC'18; KPSC'14; UPRVUNL'21) – excellent resistance to <b>sea water and acids</b>, good strength – used for marine pumps, valves and propeller shafts.<br><b>Why not the others:</b> (a) Cu + Zn + Ni is <b>German silver</b> – contains no silver at all; used for utensils and decorative ware (Rly JE'10); (c) Al + Mg are light alloys; (d) Fe + Mn is Hadfield-type steel.<br><b>Other nickel alloys:</b> Invar (36 % Ni steel), Nichrome (Ni–Cr heating wire)."},
+hi:{q:"समुद्री जल में चलने वाले पंप पुर्ज़े व प्रोपेलर शाफ़्ट प्रायः मोनेल धातु से बनते हैं, जो मुख्यतः किसकी मिश्रधातु है?",
+o:["तांबा ज़िंक व निकल","निकल व तांबा","एल्युमिनियम व मैग्नीशियम","लोहा व मैंगनीज़"],
+e:"<b>मोनेल</b> ≈ <b>68 % निकल + 29 % तांबा</b> + थोड़ा Fe व Mn (नोट्स Sec 10; NPSC'18; KPSC'14; UPRVUNL'21) – <b>समुद्री जल व अम्लों</b> के प्रति उत्कृष्ट प्रतिरोध, अच्छी सामर्थ्य – समुद्री पंप, वाल्व व प्रोपेलर शाफ़्ट हेतु।<br><b>अन्य क्यों नहीं:</b> (a) Cu + Zn + Ni = <b>जर्मन सिल्वर</b> – इसमें चाँदी बिल्कुल नहीं; बर्तन व सजावटी वस्तुएँ (Rly JE'10); (c) Al + Mg हल्की मिश्रधातुएँ; (d) Fe + Mn हैडफ़ील्ड-प्रकार स्टील।<br><b>अन्य निकल मिश्रधातुएँ:</b> इनवार (36 % Ni स्टील), नाइक्रोम (Ni–Cr हीटिंग तार)।"}},
+
+/* 17 */ {ans:1, lv:"h", tag:{en:"Solid-solution strengthening",hi:"ठोस-विलयन सुदृढ़ीकरण"},
+en:{q:"Brass is noticeably stronger than pure copper even in the annealed state. The main strengthening mechanism is:",
+o:["martensitic transformation","solid-solution strengthening","precipitation of carbides","coarse grain growth"],
+e:"In brass, <b>zinc atoms dissolve substitutionally</b> in the FCC copper lattice. Being a different size, they <b>distort the lattice</b> and make dislocation movement harder – <b>solid-solution strengthening</b> (notes Sec 9 strengthening table). So brass is stronger than pure copper even when annealed.<br><b>Why not the others:</b> (a) copper alloys do not form martensite like steel; (c) brass has no carbides; (d) grain growth makes a metal weaker, not stronger.<br><b>Crystal structure of brass:</b> FCC (GPSC'19)."},
+hi:{q:"पीतल एनील्ड अवस्था में भी शुद्ध तांबे से स्पष्ट रूप से मज़बूत होता है। मुख्य सुदृढ़ीकरण तंत्र है:",
+o:["मार्टेंसिटिक रूपांतरण","ठोस-विलयन सुदृढ़ीकरण","कार्बाइड का अवक्षेपण","ग्रेन वृद्धि"],
+e:"पीतल में <b>ज़िंक परमाणु</b> FCC तांबा जालक में <b>प्रतिस्थापी रूप से घुलते</b> हैं। भिन्न आकार के होने से वे <b>जालक विकृत</b> करते और डिस्लोकेशन की गति कठिन बनाते हैं – <b>ठोस-विलयन सुदृढ़ीकरण</b> (नोट्स Sec 9 तालिका)। अतः एनील्ड होने पर भी पीतल शुद्ध तांबे से मज़बूत।<br><b>अन्य क्यों नहीं:</b> (a) तांबा मिश्रधातुएँ स्टील जैसा मार्टेंसाइट नहीं बनातीं; (c) पीतल में कार्बाइड नहीं; (d) ग्रेन वृद्धि धातु को कमज़ोर करती है।<br><b>पीतल की क्रिस्टल संरचना:</b> FCC (GPSC'19)।"}},
+
+/* 18 */ {ans:3, lv:"e", tag:{en:"Ceramics",hi:"सिरेमिक"},
+en:{q:"Oxides, nitrides, carbides and silicates of metals, which are hard, brittle, high-melting and good insulators, are classed as:",
+o:["thermoplastics","ferrous alloys","elastomers","ceramic materials"],
+e:"<b>Ceramics</b> = inorganic compounds of metals with non-metals – <b>oxides, nitrides, carbides, silicates</b> (GPSC'20). Typical properties: <b>very hard, brittle, high melting point, good thermal and electrical insulators</b>, strong in compression (notes Sec 10). Examples: alumina, silicon carbide, silicon nitride, porcelain, glass.<br><b>Why not the others:</b> (a) and (c) are polymers; (b) ferrous alloys are iron-based metals – ductile and conductive.<br><b>Glass</b> is an amorphous ceramic – it breaks suddenly in tension (NPSC'16); Griffith crack theory explains its failure (NLCIL'20)."},
+hi:{q:"धातुओं के ऑक्साइड, नाइट्राइड, कार्बाइड व सिलिकेट, जो कठोर, भंगुर, उच्च गलनांक वाले व अच्छे कुचालक होते हैं, वर्गीकृत होते हैं:",
+o:["थर्मोप्लास्टिक","लौह मिश्रधातु","इलास्टोमर","सिरेमिक पदार्थ"],
+e:"<b>सिरेमिक</b> = धातुओं के अधातुओं से बने अकार्बनिक यौगिक – <b>ऑक्साइड, नाइट्राइड, कार्बाइड, सिलिकेट</b> (GPSC'20)। सामान्य गुण: <b>बहुत कठोर, भंगुर, उच्च गलनांक, अच्छे ऊष्मा व विद्युत कुचालक</b>, संपीडन में मज़बूत (नोट्स Sec 10)। उदाहरण: एल्युमिना, सिलिकॉन कार्बाइड, सिलिकॉन नाइट्राइड, पोर्सिलेन, काँच।<br><b>अन्य क्यों नहीं:</b> (a) व (c) पॉलिमर हैं; (b) लौह मिश्रधातुएँ लोहा-आधारित धातुएँ – तन्य व चालक।<br><b>काँच</b> अक्रिस्टलीय सिरेमिक है – तनन में अचानक टूटता (NPSC'16); इसकी विफलता ग्रिफ़िथ दरार सिद्धांत से समझाई जाती है (NLCIL'20)।"}},
+
+/* 19 */ {ans:0, lv:"p", tag:{en:"Composites",hi:"कंपोज़िट"},
+en:{q:"Most composite materials are made of just two phases. These are called the:",
+o:["matrix and dispersed phase","anode and cathode","ferrite and pearlite","solute and solvent"],
+e:"A <b>composite</b> combines a continuous <b>matrix</b> phase – polymer, metal or ceramic – with a <b>dispersed (reinforcing)</b> phase – fibres, particles or layers (notes Sec 10; NPSC'17). The matrix holds and protects the reinforcement and transfers load; the reinforcement provides strength and stiffness.<br><b>Examples:</b> FRP – glass or carbon fibre in polymer (carbon fibre in tennis rackets – CGPSC'16); <b>sandwich</b> – plywood and honeycomb panels (NPSC'16); <b>cermet</b> – WC–Co tool tips (APPSC'12).<br><b>Why not the others:</b> (b) electrodes of a corrosion cell; (c) phases of steel; (d) parts of a solution."},
+hi:{q:"अधिकांश कंपोज़िट पदार्थ केवल दो प्रावस्थाओं से बने होते हैं। ये कहलाती हैं:",
+o:["मैट्रिक्स व परिक्षिप्त भाग","एनोड व कैथोड इलेक्ट्रोड","फ़ेराइट व पर्लाइट प्रावस्था","विलेय व विलायक अंश"],
+e:"<b>कंपोज़िट</b> एक सतत <b>मैट्रिक्स</b> प्रावस्था – पॉलिमर, धातु या सिरेमिक – को <b>परिक्षिप्त (प्रबलन)</b> प्रावस्था – रेशे, कण या परतें – से जोड़ता है (नोट्स Sec 10; NPSC'17)। मैट्रिक्स प्रबलन को पकड़ता, बचाता व भार स्थानांतरित करता; प्रबलन सामर्थ्य व दृढ़ता देता है।<br><b>उदाहरण:</b> FRP – पॉलिमर में काँच या कार्बन रेशा (टेनिस रैकेट में कार्बन रेशा – CGPSC'16); <b>सैंडविच</b> – प्लाईवुड व हनीकॉम्ब पैनल (NPSC'16); <b>सर्मेट</b> – WC–Co टूल टिप (APPSC'12)।<br><b>अन्य क्यों नहीं:</b> (b) संक्षारण सेल के इलेक्ट्रोड; (c) स्टील की प्रावस्थाएँ; (d) विलयन के भाग।"}},
+
+/* 20 */ {ans:3, lv:"p", tag:{en:"Galvanic corrosion · scenario",hi:"गैल्वेनिक संक्षारण · परिस्थिति"},
+en:{q:"Plain steel bolts are used to fasten copper sheets on a roof exposed to rain. After some time, which part corrodes faster?",
+o:["the copper sheet near the bolts","both metals at the same rate","neither metal because both are wet","the steel bolts"],
+e:"When two dissimilar metals touch in an electrolyte, a <b>galvanic cell</b> forms: the <b>less noble (more active) metal becomes the anode and corrodes</b>, the more noble one is protected (notes Sec 9 table). Steel is less noble than copper, so the <b>steel bolts corrode</b> rapidly – especially as the small anode faces a large cathode.<br><b>Why not the others:</b> (a) copper is the cathode – protected; (b) a galvanic couple does not corrode both equally; (c) water is exactly the electrolyte that drives the cell.<br><b>Design rule:</b> avoid dissimilar-metal contact or insulate the joint; use fasteners at least as noble as the sheet."},
+hi:{q:"बारिश में खुली छत पर तांबे की चादरें सादे स्टील बोल्टों से कसी गई हैं। कुछ समय बाद कौन-सा भाग तेज़ी से संक्षारित होगा?",
+o:["बोल्टों के पास तांबे की चादर","दोनों धातुएँ समान दर से","कोई नहीं क्योंकि दोनों गीली हैं","स्टील बोल्ट"],
+e:"विद्युत-अपघट्य में दो भिन्न धातुएँ छूने पर <b>गैल्वेनिक सेल</b> बनता है: <b>कम उत्कृष्ट (अधिक सक्रिय) धातु एनोड बनकर संक्षारित</b> होती है, अधिक उत्कृष्ट सुरक्षित रहती है (नोट्स Sec 9 तालिका)। स्टील तांबे से कम उत्कृष्ट है, अतः <b>स्टील बोल्ट</b> तेज़ी से संक्षारित होते हैं – विशेषकर जब छोटा एनोड बड़े कैथोड के सामने हो।<br><b>अन्य क्यों नहीं:</b> (a) तांबा कैथोड – सुरक्षित; (b) गैल्वेनिक जोड़ी दोनों को समान संक्षारित नहीं करती; (c) जल ही वह विद्युत-अपघट्य है जो सेल चलाता है।<br><b>डिज़ाइन नियम:</b> भिन्न धातु संपर्क से बचें या जोड़ को कुचालक करें।"}},
+
+/* 21 */ {ans:3, lv:"p", tag:{en:"Bronze",hi:"कांसा"},
+en:{q:"Springs and bushes that need good corrosion resistance and wear resistance are often made of phosphor bronze, which is basically an alloy of:",
+o:["copper and zinc","aluminium and magnesium","iron and phosphorus","copper and tin"],
+e:"<b>Bronze = copper + tin</b>; <b>phosphor bronze</b> adds a little phosphorus as deoxidiser, giving good strength, elasticity, corrosion and wear resistance – used for <b>springs, bushes and bearings</b> (notes Sec 10). Aluminium bronze and silicon bronze are other varieties.<br><b>Why not the others:</b> (a) copper + zinc is brass; (b) Al + Mg are light alloys; (c) phosphorus in iron causes cold shortness – not an alloy for springs.<br><b>Gun metal</b> – 88 % Cu, 10 % Sn, 2 % Zn – a bronze for bearings and valves (RPSC'21; RRB-CBT2'19)."},
+hi:{q:"अच्छे संक्षारण व घिसाव प्रतिरोध वाले स्प्रिंग व बुश प्रायः फ़ॉस्फ़र कांसे से बनते हैं, जो मूलतः किसकी मिश्रधातु है?",
+o:["तांबा व ज़िंक","एल्युमिनियम व मैग्नीशियम","लोहा व फ़ॉस्फ़ोरस","तांबा व टिन"],
+e:"<b>कांसा = तांबा + टिन</b>; <b>फ़ॉस्फ़र कांसे</b> में डीऑक्सीडाइज़र के रूप में थोड़ा फ़ॉस्फ़ोरस, जिससे अच्छी सामर्थ्य, प्रत्यास्थता, संक्षारण व घिसाव प्रतिरोध – <b>स्प्रिंग, बुश व बेयरिंग</b> हेतु (नोट्स Sec 10)। एल्युमिनियम कांसा व सिलिकॉन कांसा अन्य प्रकार।<br><b>अन्य क्यों नहीं:</b> (a) तांबा + ज़िंक = पीतल; (b) Al + Mg हल्की मिश्रधातुएँ; (c) लोहे में फ़ॉस्फ़ोरस कोल्ड शॉर्टनेस देता – स्प्रिंग मिश्रधातु नहीं।<br><b>गन मेटल</b> – 88 % Cu, 10 % Sn, 2 % Zn – बेयरिंग व वाल्व हेतु कांसा (RPSC'21; RRB-CBT2'19)।"}},
+
+/* 22 */ {ans:0, lv:"h", tag:{en:"Galvanizing",hi:"गैल्वनाइज़िंग"},
+en:{q:"A galvanized steel sheet gets a scratch that exposes the steel, yet the exposed steel does not rust for a long time. The reason is that zinc:",
+o:["corrodes sacrificially as the anode","forms a chromium-oxide film","is more noble than iron","turns the steel austenitic"],
+e:"In <b>galvanizing</b> steel is coated with <b>zinc</b>, which is <b>more active (less noble) than iron</b>. At a scratch, zinc and steel form a galvanic cell in which <b>zinc is the anode and corrodes</b> while the exposed steel is the protected cathode – <b>sacrificial (anodic) protection</b> (notes Sec 9 protection table).<br><b>Why not the others:</b> (b) chromium oxide is the stainless-steel mechanism; (c) zinc is less noble – that is exactly why it sacrifices itself; (d) zinc does not change the steel's structure.<br><b>Compare:</b> tin plating is a barrier only – once scratched, steel rusts faster because tin is more noble.<br><b>Sherardizing</b> is a zinc diffusion process (DMRC'18)."},
+hi:{q:"एक गैल्वनाइज़्ड स्टील चादर पर खरोंच से स्टील खुल जाता है, फिर भी खुला स्टील लंबे समय तक जंग नहीं खाता। कारण है कि ज़िंक:",
+o:["एनोड बनकर स्वयं संक्षारित होता है","क्रोमियम-ऑक्साइड परत बनाता है","लोहे से अधिक उत्कृष्ट है","स्टील को ऑस्टेनिटिक बना देता है"],
+e:"<b>गैल्वनाइज़िंग</b> में स्टील पर <b>ज़िंक</b> की परत चढ़ती है, जो <b>लोहे से अधिक सक्रिय (कम उत्कृष्ट)</b> है। खरोंच पर ज़िंक व स्टील गैल्वेनिक सेल बनाते हैं जिसमें <b>ज़िंक एनोड बनकर संक्षारित</b> होता है और खुला स्टील सुरक्षित कैथोड – <b>बलिदानी (एनोडिक) संरक्षण</b> (नोट्स Sec 9 संरक्षण तालिका)।<br><b>अन्य क्यों नहीं:</b> (b) क्रोमियम ऑक्साइड स्टेनलेस स्टील का तंत्र है; (c) ज़िंक कम उत्कृष्ट है – इसीलिए स्वयं बलिदान होता है; (d) ज़िंक स्टील की संरचना नहीं बदलता।<br><b>तुलना:</b> टिन प्लेटिंग केवल अवरोध है – खरोंच पर स्टील और तेज़ी से जंग खाता क्योंकि टिन अधिक उत्कृष्ट है।<br><b>शेरार्डाइज़िंग</b> ज़िंक विसरण प्रक्रिया है (DMRC'18)।"}},
+
+/* 23 */ {ans:2, lv:"p", tag:{en:"Cathodic protection",hi:"कैथोडिक संरक्षण"},
+en:{q:"Long buried steel pipelines and ship hulls are commonly protected from corrosion by connecting them to blocks of magnesium or zinc. This method is:",
+o:["anodizing","passivation by nitric acid","cathodic protection","phosphating"],
+e:"<b>Cathodic protection</b> makes the structure the <b>cathode</b> of a cell. With a <b>sacrificial anode</b> of a more active metal – <b>Mg or Zn</b> – the anode block corrodes instead of the pipe or hull; alternatively an <b>impressed current</b> from a DC source does the same job (notes Sec 9 protection table).<br><b>Why not the others:</b> (a) anodizing grows an oxide film on <b>aluminium</b>; (b) passivation forms a protective oxide on stainless steel; (d) phosphating is a conversion coating used as a paint base.<br><b>Used for:</b> pipelines, ships, jetties, underground tanks, water heaters."},
+hi:{q:"लंबी दबी स्टील पाइपलाइनें व जहाज़ के ढाँचे मैग्नीशियम या ज़िंक के टुकड़ों से जोड़कर संक्षारण से बचाए जाते हैं। यह विधि है:",
+o:["एनोडाइज़िंग","नाइट्रिक अम्ल से निष्क्रियण","कैथोडिक संरक्षण","फ़ॉस्फ़ेटिंग"],
+e:"<b>कैथोडिक संरक्षण</b> संरचना को सेल का <b>कैथोड</b> बनाता है। अधिक सक्रिय धातु – <b>Mg या Zn</b> – के <b>बलिदानी एनोड</b> से पाइप या ढाँचे की जगह एनोड ब्लॉक संक्षारित होता है; या DC स्रोत से <b>आरोपित धारा</b> यही काम करती है (नोट्स Sec 9 संरक्षण तालिका)।<br><b>अन्य क्यों नहीं:</b> (a) एनोडाइज़िंग <b>एल्युमिनियम</b> पर ऑक्साइड परत बढ़ाती; (b) निष्क्रियण स्टेनलेस स्टील पर सुरक्षात्मक ऑक्साइड बनाता; (d) फ़ॉस्फ़ेटिंग पेंट आधार हेतु रूपांतरण कोटिंग।<br><b>उपयोग:</b> पाइपलाइन, जहाज़, जेटी, भूमिगत टंकियाँ, वॉटर हीटर।"}},
+
+/* 24 */ {ans:3, lv:"h", tag:{en:"Weld decay",hi:"वेल्ड क्षय"},
+en:{q:"A welded 18/8 stainless-steel tank corroded along a narrow band a little away from the weld, mainly at grain boundaries. The cause of this weld decay is:",
+o:["too much nickel in the steel","formation of martensite at the weld","too little carbon in the steel","chromium carbide at grain boundaries"],
+e:"In the heat-affected zone, stainless steel stays for some time in about <b>500–850 °C</b>. Carbon combines with chromium as <b>chromium carbide at the grain boundaries</b>, leaving the regions next to them short of chromium (below about 12 %). These depleted boundaries corrode – <b>intergranular corrosion or weld decay</b> (notes Sec 9 corrosion table).<br><b>Remedies:</b> low-carbon 'L' grades, or <b>titanium or niobium stabilised</b> grades (notes Sec 6), or solution annealing after welding.<br><b>Why not the others:</b> (a) nickel does not cause it; (b) austenitic stainless does not form martensite on welding; (c) it is <b>too much</b> carbon, not too little."},
+hi:{q:"एक वेल्ड किया 18/8 स्टेनलेस-स्टील टैंक वेल्ड से थोड़ी दूर एक संकरी पट्टी में, मुख्यतः ग्रेन सीमाओं पर, संक्षारित हुआ। इस वेल्ड क्षय का कारण है:",
+o:["स्टील में बहुत अधिक निकल","वेल्ड पर मार्टेंसाइट बनना","स्टील में बहुत कम कार्बन","ग्रेन सीमाओं पर क्रोमियम कार्बाइड"],
+e:"ऊष्मा-प्रभावित क्षेत्र में स्टेनलेस स्टील कुछ समय लगभग <b>500–850 °C</b> में रहता है। कार्बन क्रोमियम से मिलकर <b>ग्रेन सीमाओं पर क्रोमियम कार्बाइड</b> बनाता है, जिससे पास के क्षेत्र में क्रोमियम कम (लगभग 12 % से कम) रह जाता है। ये क्षीण सीमाएँ संक्षारित होती हैं – <b>अंतराकणिक संक्षारण या वेल्ड क्षय</b> (नोट्स Sec 9 तालिका)।<br><b>उपाय:</b> कम-कार्बन 'L' ग्रेड, या <b>टाइटेनियम या नायोबियम स्थिरीकृत</b> ग्रेड (नोट्स Sec 6), या वेल्डिंग के बाद विलयन एनीलिंग।<br><b>अन्य क्यों नहीं:</b> (a) निकल कारण नहीं; (b) ऑस्टेनिटिक स्टेनलेस वेल्डिंग पर मार्टेंसाइट नहीं बनाता; (c) कारण <b>अधिक</b> कार्बन है, कम नहीं।"}},
+
+/* 25 */ {ans:0, lv:"e", tag:{en:"Brass",hi:"पीतल"},
+en:{q:"Brass is an alloy of:",
+o:["copper and zinc","copper and tin","aluminium and copper","nickel and chromium"],
+e:"<b>Brass = copper + zinc</b> (notes Sec 10; RPSC'18; SJVN'19). Common grades: <b>70/30 cartridge brass</b> – very ductile, deep drawn; <b>60/40 Muntz metal</b> – stronger, hot worked; <b>naval brass</b> = Muntz metal + about 1 % tin for sea-water resistance (ESE'19).<br><b>Why not the others:</b> (b) copper + tin is <b>bronze</b>; (c) aluminium + copper is the base of duralumin; (d) nickel + chromium is <b>nichrome</b>.<br><b>HOOK:</b> brass has Zn · bronze has Sn."},
+hi:{q:"पीतल किसकी मिश्रधातु है?",
+o:["तांबा व ज़िंक","तांबा व टिन","एल्युमिनियम व तांबा","निकल व क्रोमियम"],
+e:"<b>पीतल = तांबा + ज़िंक</b> (नोट्स Sec 10; RPSC'18; SJVN'19)। सामान्य ग्रेड: <b>70/30 कार्ट्रिज पीतल</b> – बहुत तन्य, डीप ड्रॉइंग; <b>60/40 मंट्ज़ धातु</b> – अधिक मज़बूत, हॉट वर्क; <b>नेवल पीतल</b> = मंट्ज़ धातु + लगभग 1 % टिन, समुद्री जल प्रतिरोध हेतु (ESE'19)।<br><b>अन्य क्यों नहीं:</b> (b) तांबा + टिन = <b>कांसा</b>; (c) एल्युमिनियम + तांबा ड्यूरालुमिन का आधार; (d) निकल + क्रोमियम = <b>नाइक्रोम</b>।<br><b>याद रखें:</b> पीतल में Zn, कांसे में Sn।"}}
+];
+
+const LIMIT = 20*60;
+let lang = "en";
+let mode = "test";
+let picked = new Array(Q.length).fill(null);
+let showAll = false;
+let submitted = false;
+let autoSub = false;
+let left = LIMIT;
+let tick = null;
+const L = ["a","b","c","d"];
+const $ = id => document.getElementById(id);
+
+function fmt(t){ const m=Math.floor(t/60), s=t%60; return String(m).padStart(2,"0")+":"+String(s).padStart(2,"0"); }
+
+function startTimer(){
+  stopTimer();
+  if(mode!=="test" || submitted) return;
+  tick = setInterval(()=>{
+    left--;
+    if(left<=0){ left=0; autoSub=true; doSubmit(); return; }
+    paintTimer();
+  },1000);
+}
+function stopTimer(){ if(tick){clearInterval(tick); tick=null;} }
+function paintTimer(){
+  const t=$("timer"), u=UI[lang];
+  if(mode!=="test"){ t.classList.add("hidden"); return; }
+  t.classList.remove("hidden");
+  t.textContent = submitted ? u.taken+": "+fmt(LIMIT-left) : u.time+": "+fmt(left);
+  t.classList.toggle("low", !submitted && left<=120);
+}
+
+function isRevealed(i){ return mode==="practice" ? (picked[i]!==null || showAll) : submitted; }
+
+function render(){
+  const u = UI[lang];
+  document.documentElement.lang = lang;
+  $("title").textContent = u.title;
+  $("subtitle").textContent = u.sub;
+  $("rules").textContent = mode==="test" ? u.rules : u.rulesP;
+  $("foot").textContent = u.foot;
+  $("mTest").textContent = u.test; $("mPrac").textContent = u.prac;
+  $("mTest").setAttribute("aria-pressed", mode==="test");
+  $("mPrac").setAttribute("aria-pressed", mode==="practice");
+  $("bSubmit").textContent = u.submit;
+  $("bSubmit").classList.toggle("hidden", !(mode==="test" && !submitted));
+  $("bShow").textContent = showAll ? u.hide : u.show;
+  $("bShow").classList.toggle("hidden", mode!=="practice");
+  $("bReset").textContent = u.reset;
+  $("bEn").setAttribute("aria-pressed", lang==="en");
+  $("bHi").setAttribute("aria-pressed", lang==="hi");
+
+  let html = "";
+  Q.forEach((q,i)=>{
+    if(q.num && i>0 && !Q[i-1].num) html += `<div class="sec">${u.num}</div>`;
+    const d = q[lang], p = picked[i], rev = isRevealed(i);
+    const lvClass = q.lv==="t" ? "lv-t" : q.lv==="h" ? "lv-h" : "";
+    html += `<article class="q" id="q${i}">
+      <div class="qhead"><span class="qno">Q${i+1}.</span><span class="chip">${q.tag[lang]}</span><span class="chip ${lvClass}">${u.lv[q.lv]}</span></div>
+      <div class="qtext">${d.q}</div><div class="opts">`;
+    d.o.forEach((o,j)=>{
+      let cls = "opt";
+      if(rev && j===q.ans) cls += " right";
+      if(rev && p===j && p!==q.ans) cls += " wrong";
+      if(!rev && p===j) cls += " sel";
+      html += `<button class="${cls}" data-q="${i}" data-o="${j}" ${rev?"disabled":""} aria-pressed="${p===j}"><span class="l">(${L[j]})</span><span>${o}</span></button>`;
+    });
+    html += `</div>`;
+    if(rev){
+      let v = "";
+      if(p!==null) v = p===q.ans ? `<div>${u.right}</div>` : `<div class="verdict-bad">${u.yours}</div>`;
+      else if(mode==="test") v = `<div class="verdict-bad">${u.un}</div>`;
+      html += `<div class="ex">${v}<div class="ans">${u.ans}: (${L[q.ans]})</div>${d.e}</div>`;
+    }
+    html += `</article>`;
+  });
+  $("list").innerHTML = html;
+  stats(); paintTimer(); result();
+}
+
+function counts(){
+  let c=0,w=0,a=0;
+  picked.forEach((p,i)=>{ if(p!==null){a++; if(p===Q[i].ans)c++; else w++;} });
+  return {c,w,a,s:(c-w/3).toFixed(2)};
+}
+
+function stats(){
+  const u = UI[lang], k = counts();
+  const hide = mode==="test" && !submitted;
+  $("sAtt").textContent = `${u.att}: ${k.a}/${Q.length}`;
+  $("sC").textContent = `${u.c}: ${k.c}`;
+  $("sW").textContent = `${u.w}: ${k.w}`;
+  $("sS").textContent = `${u.s}: ${k.s}`;
+  ["sC","sW","sS"].forEach(id=>$(id).classList.toggle("hidden", hide));
+}
+
+function result(){
+  const box = $("result");
+  if(!(mode==="test" && submitted)){ box.innerHTML=""; return; }
+  const u = UI[lang], k = counts();
+  const acc = k.a ? Math.round(k.c*100/k.a) : 0;
+  box.innerHTML = `<section class="result" aria-live="polite">
+    <h2>${u.res}: ${k.s} / ${Q.length}</h2>
+    <div class="rgrid">
+      <div>${u.c}<b>${k.c}</b></div><div>${u.w}<b>${k.w}</b></div>
+      <div>${u.un}<b>${Q.length-k.a}</b></div><div>${u.acc}<b>${acc}%</b></div>
+      <div>${u.taken}<b>${fmt(LIMIT-left)}</b></div>
+    </div>
+    <p>${autoSub ? u.auto+" " : ""}${u.resNote}</p></section>`;
+}
+
+function doSubmit(){
+  submitted = true; stopTimer(); render();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function resetAll(){
+  picked = new Array(Q.length).fill(null);
+  showAll=false; submitted=false; autoSub=false; left=LIMIT;
+  render(); startTimer(); window.scrollTo({top:0});
+}
+
+$("list").addEventListener("click", e=>{
+  const b = e.target.closest(".opt");
+  if(!b || b.disabled) return;
+  const i = +b.dataset.q, j = +b.dataset.o;
+  if(mode==="test"){ picked[i] = picked[i]===j ? null : j; }
+  else { if(picked[i]!==null) return; picked[i] = j; }
+  render();
+  const btn = document.querySelector(`#q${i} .opt[data-o="${j}"]`) || document.querySelector(`#q${i} .opt`);
+  if(btn) btn.focus({preventScroll:true});
+});
+$("bEn").onclick = ()=>{ lang="en"; render(); };
+$("bHi").onclick = ()=>{ lang="hi"; render(); };
+function setMode(m){
+  if(m===mode) return;
+  const dirty = picked.some(p=>p!==null) || submitted;
+  if(dirty && !confirm(UI[lang].cMode)) return;
+  mode = m; resetAll();
+}
+$("mTest").onclick = ()=>setMode("test");
+$("mPrac").onclick = ()=>setMode("practice");
+$("bSubmit").onclick = ()=>{ if(confirm(UI[lang].cSub)) doSubmit(); };
+$("bShow").onclick = ()=>{ showAll=!showAll; render(); };
+$("bReset").onclick = resetAll;
+
+function paintStart(){
+  const u=UI[lang];
+  $("stTitle").textContent=u.title;
+  $("stSub").textContent=u.stSub;
+  $("stTest").innerHTML=u.stT+"<small>"+u.stTs+"</small>";
+  $("stPrac").innerHTML=u.stP+"<small>"+u.stPs+"</small>";
+  $("stEn").setAttribute("aria-pressed",lang==="en");
+  $("stHi").setAttribute("aria-pressed",lang==="hi");
+}
+function begin(m){ mode=m; $("start").classList.add("hidden"); resetAll(); }
+$("stTest").onclick=()=>begin("test");
+$("stPrac").onclick=()=>begin("practice");
+$("stEn").onclick=()=>{ lang="en"; render(); paintStart(); };
+$("stHi").onclick=()=>{ lang="hi"; render(); paintStart(); };
+$("bEn").addEventListener("click",paintStart);
+$("bHi").addEventListener("click",paintStart);
+render(); paintStart(); $("stTest").focus();
+</script>
+</body>
+</html>
