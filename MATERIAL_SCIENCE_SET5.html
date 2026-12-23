@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Material Science Smart MCQ Set 5 – Heat Treatment, TTT &amp; Case Hardening | THE EXAM ENGINEER</title>
+<style>
+:root{
+  --navy:#12306b; --navy-deep:#0c2350; --orange:#f07f1a;
+  --bg:#f3f6fb; --card:#ffffff; --text:#16213a; --muted:#5b6782;
+  --line:#d9e0ec; --opt:#f7f9fd; --opt-hover:#eaf0fa;
+  --ok:#17803d; --ok-bg:#e6f6ec; --bad:#c0272d; --bad-bg:#fdecec;
+  --ex-bg:#fff7ee; --ex-line:#f3c58f; --chip:#e9eef8;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --navy:#2b4f9a; --navy-deep:#16264a; --orange:#ff9a3d;
+    --bg:#0f1524; --card:#18213a; --text:#e8edf8; --muted:#a3aec6;
+    --line:#2c3857; --opt:#1e2944; --opt-hover:#26345a;
+    --ok:#4cd17e; --ok-bg:#163a26; --bad:#ff6b70; --bad-bg:#3d1a1e;
+    --ex-bg:#2a2216; --ex-line:#6b4b22; --chip:#25304d;
+    color-scheme: dark;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:"Segoe UI","Noto Sans","Nirmala UI","Mangal",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  line-height:1.6;font-size:16px}
+header{background:var(--navy-deep);color:#fff;padding:22px 16px 18px}
+.wrap{max-width:860px;margin:0 auto}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand a{color:var(--orange);font-weight:700;text-decoration:none}
+.brand a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.channel{font-weight:800;letter-spacing:.5px}
+h1{margin:14px 0 4px;font-size:clamp(1.4rem,4.5vw,2rem);line-height:1.2}
+.sub{margin:0;color:#c9d5ee;font-size:.95rem}
+.rules{margin-top:10px;font-size:.88rem;color:#c9d5ee}
+.bar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:3px solid var(--orange);
+  box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 16px}
+.seg{display:inline-flex;border:2px solid var(--navy);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:transparent;color:var(--text);padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.stats{display:flex;gap:12px;flex-wrap:wrap;font-size:.9rem;font-weight:600}
+.stats .c{color:var(--ok)} .stats .w{color:var(--bad)} .stats .s{color:var(--orange)}
+.tools button{border:1px solid var(--line);background:var(--opt);color:var(--text);border-radius:8px;
+  padding:6px 10px;font:inherit;font-size:.85rem;cursor:pointer}
+.tools button:hover{background:var(--opt-hover)}
+button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+main{padding:18px 16px 40px}
+.q{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--navy);
+  border-radius:10px;padding:16px 16px 14px;margin:0 0 16px}
+.qhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.qno{font-weight:800;color:var(--navy)}
+@media (prefers-color-scheme: dark){.qno{color:#8fb0f5}}
+.chip{background:var(--chip);color:var(--muted);font-size:.75rem;font-weight:700;padding:2px 9px;border-radius:999px}
+.chip.lv-t{background:var(--bad-bg);color:var(--bad)}
+.chip.lv-h{background:var(--ex-bg);color:var(--orange)}
+.qtext{font-weight:600;margin:4px 0 12px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;border:1.5px solid var(--line);
+  background:var(--opt);color:var(--text);border-radius:8px;padding:9px 12px;font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){background:var(--opt-hover)}
+.opt:disabled{cursor:default}
+.opt .l{font-weight:800;min-width:1.8em;color:var(--muted)}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.opt.right .l{color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt.wrong .l{color:var(--bad)}
+.opt.sel{border-color:var(--navy);background:var(--opt-hover);box-shadow:inset 0 0 0 1px var(--navy)}
+.opt.sel .l{color:var(--navy)}
+@media (prefers-color-scheme: dark){.opt.sel .l{color:#8fb0f5}.opt.sel{border-color:#8fb0f5;box-shadow:inset 0 0 0 1px #8fb0f5}}
+.timer{font-variant-numeric:tabular-nums;font-weight:800}
+.timer.low{color:var(--bad)}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+.tools button.primary{background:var(--orange);border-color:var(--orange);color:#fff;font-weight:700}
+.tools button.primary:hover{filter:brightness(1.05);background:var(--orange)}
+.hidden{display:none !important}
+.result{background:var(--card);border:2px solid var(--orange);border-radius:12px;padding:16px;margin-bottom:18px}
+.result h2{margin:0 0 10px;font-size:1.2rem;color:var(--orange)}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.rgrid div{background:var(--opt);border-radius:8px;padding:8px 10px}
+.rgrid b{display:block;font-size:1.3rem}
+.result p{margin:10px 0 0;color:var(--muted);font-size:.9rem}
+.start{position:fixed;inset:0;z-index:20;background:rgba(8,18,40,.78);display:flex;align-items:center;justify-content:center;padding:16px}
+.start .card{background:var(--card);color:var(--text);border-top:6px solid var(--orange);border-radius:14px;max-width:440px;width:100%;padding:22px 20px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.start h2{margin:0 0 6px;font-size:1.3rem;color:var(--navy)}
+@media (prefers-color-scheme: dark){.start h2{color:#8fb0f5}}
+.start p{margin:0 0 16px;color:var(--muted);font-size:.92rem}
+.start .big{display:block;width:100%;margin:10px 0;padding:14px;border-radius:10px;font:inherit;font-size:1.05rem;font-weight:800;cursor:pointer;border:2px solid var(--navy);background:var(--opt);color:var(--text)}
+.start .big.primary{background:var(--orange);border-color:var(--orange);color:#fff}
+.start .big small{display:block;font-weight:500;font-size:.82rem;opacity:.9;margin-top:2px}
+.start .seg{margin-top:10px}
+.ex{margin-top:12px;background:var(--ex-bg);border:1px solid var(--ex-line);border-radius:8px;padding:12px 14px;font-size:.95rem}
+.ex .ans{font-weight:800;color:var(--ok);margin-bottom:4px}
+.ex .verdict-bad{color:var(--bad)}
+.sec{margin:24px 0 12px;font-weight:800;color:var(--orange);font-size:1.05rem;border-bottom:2px solid var(--line);padding-bottom:4px}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:10px 16px 30px}
+footer a{color:var(--orange)}
+@media (prefers-reduced-motion: no-preference){.ex{animation:show .25s ease-out}
+  @keyframes show{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<div class="start" id="start" role="dialog" aria-modal="true" aria-labelledby="stTitle">
+  <div class="card">
+    <h2 id="stTitle"></h2>
+    <p id="stSub"></p>
+    <button class="big primary" id="stTest"></button>
+    <button class="big" id="stPrac"></button>
+    <div class="seg" role="group" aria-label="Language">
+      <button id="stEn" aria-pressed="true">English</button>
+      <button id="stHi" aria-pressed="false">हिंदी</button>
+    </div>
+  </div>
+</div>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <span class="channel">THE EXAM ENGINEER</span>
+      <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a>
+    </div>
+    <h1 id="title"></h1>
+    <p class="sub" id="subtitle"></p>
+    <p class="rules" id="rules"></p>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="seg" role="group" aria-label="Language">
+      <button id="bEn" aria-pressed="true">English</button>
+      <button id="bHi" aria-pressed="false">हिंदी</button>
+    </div>
+    <div class="seg" role="group" aria-label="Mode">
+      <button id="mTest" aria-pressed="true"></button>
+      <button id="mPrac" aria-pressed="false"></button>
+    </div>
+    <div class="stats" aria-live="polite">
+      <span class="timer" id="timer"></span>
+      <span id="sAtt"></span><span class="c" id="sC"></span><span class="w" id="sW"></span><span class="s" id="sS"></span>
+    </div>
+    <div class="tools">
+      <button id="bSubmit" class="primary"></button>
+      <button id="bShow"></button>
+      <button id="bReset"></button>
+    </div>
+  </div>
+</div>
+
+<main><div class="wrap"><div id="result"></div><div id="list"></div></div></main>
+
+<footer>
+  <div id="foot"></div>
+  <div>© 2026 THE EXAM ENGINEER · <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a> · theexamengineer1@gmail.com</div>
+  <div>SSC JE AIR 14 · RRB JE 2025 (DMS)</div>
+</footer>
+
+<script>
+const UI = {
+  en:{title:"Material Science Smart MCQ – Set 5",
+      sub:"Annealing, Normalizing, Hardening, Tempering, TTT & Case Hardening · RRB JE CBT-2 (Mechanical & Allied) · RRB JE PYQ based",
+      rules:"25 questions · 20 minutes (RRB CBT-2 pace: 150 Qs in 120 min) · +1 correct, −1/3 wrong",
+      stT:"Start Test",stTs:"20 minutes · timer · submit · full result",stP:"Practice Mode",stPs:"no timer · answer and explanation instantly",stSub:"Choose how you want to attempt this set",
+      rulesP:"Practice mode · no timer · tap an option to see the answer with full explanation instantly",
+      test:"Test",prac:"Practice",submit:"Submit test",time:"Time left",
+      cSub:"Submit the test now? You cannot change answers after submitting.",
+      cMode:"Switching mode will reset your current attempt. Continue?",
+      res:"Your result",un:"Not attempted",taken:"Time taken",acc:"Accuracy",auto:"Time over – test submitted automatically.",
+      resNote:"Answers and full explanations are now shown below each question. Read the explanation of every wrong and unattempted question.",
+      att:"Attempted",c:"Correct",w:"Wrong",s:"Score",show:"Show all answers",hide:"Hide unattempted answers",reset:"Reset",
+      ans:"Correct answer",yours:"Your answer is wrong.",right:"Your answer is correct.",num:"Simple numericals",
+      lv:{e:"Easy",p:"PYQ level",h:"Higher",t:"Tough"},
+      foot:"Original work, free for personal study. Share as it is with the channel link – no re-branding."},
+  hi:{title:"मटीरियल साइंस स्मार्ट MCQ – सेट 5",
+      sub:"एनीलिंग, नॉर्मलाइज़िंग, हार्डनिंग, टेम्परिंग, TTT एवं केस हार्डनिंग · RRB JE CBT-2 (मैकेनिकल एवं संबद्ध) · RRB JE PYQ आधारित",
+      rules:"25 प्रश्न · 20 मिनट (RRB CBT-2 गति: 120 मिनट में 150 प्रश्न) · सही +1, गलत −1/3",
+      stT:"टेस्ट शुरू करें",stTs:"20 मिनट · टाइमर · सबमिट · पूरा परिणाम",stP:"प्रैक्टिस मोड",stPs:"कोई टाइमर नहीं · उत्तर व व्याख्या तुरंत",stSub:"यह सेट कैसे हल करना है, चुनें",
+      rulesP:"प्रैक्टिस मोड · कोई टाइमर नहीं · विकल्प पर टैप करें, उत्तर और पूरी व्याख्या तुरंत दिखेगी",
+      test:"टेस्ट",prac:"प्रैक्टिस",submit:"टेस्ट सबमिट करें",time:"शेष समय",
+      cSub:"क्या अभी टेस्ट सबमिट करें? सबमिट के बाद उत्तर नहीं बदल सकेंगे।",
+      cMode:"मोड बदलने पर आपका वर्तमान प्रयास रीसेट हो जाएगा। जारी रखें?",
+      res:"आपका परिणाम",un:"बिना प्रयास",taken:"लिया गया समय",acc:"सटीकता",auto:"समय समाप्त – टेस्ट स्वतः सबमिट हो गया।",
+      resNote:"अब हर प्रश्न के नीचे उत्तर और पूरी व्याख्या दिख रही है। हर गलत और बिना प्रयास वाले प्रश्न की व्याख्या ज़रूर पढ़ें।",
+      att:"प्रयास",c:"सही",w:"गलत",s:"स्कोर",show:"सभी उत्तर दिखाएँ",hide:"बिना प्रयास वाले उत्तर छिपाएँ",reset:"रीसेट",
+      ans:"सही उत्तर",yours:"आपका उत्तर गलत है।",right:"आपका उत्तर सही है।",num:"सरल न्यूमेरिकल",
+      lv:{e:"आसान",p:"PYQ स्तर",h:"उच्च",t:"कठिन"},
+      foot:"मौलिक कार्य, व्यक्तिगत अध्ययन हेतु निःशुल्क। चैनल लिंक सहित जैसा है वैसा ही शेयर करें – री-ब्रांडिंग नहीं।"}
+};
+
+const Q = [
+/* 1 */ {ans:2, lv:"e", tag:{en:"Heat treatment – meaning",hi:"ऊष्मा उपचार – अर्थ"},
+en:{q:"Heat treatment of steel is best described as controlled heating and cooling in the solid state to change its:",
+o:["chemical composition only","overall shape and size","microstructure and properties","colour and surface finish"],
+e:"<b>Heat treatment</b> = controlled heating and cooling of a metal <b>in the solid state</b> to change its <b>microstructure and hence its properties</b> – without changing shape or composition (notes Sec 7).<br><b>Purposes:</b> relieve stresses, soften for machining, refine grain, raise hardness and wear resistance, improve toughness, restore ductility after cold work, homogenise castings (Rly SSE'09; Metro'17).<br><b>Why not the others:</b> (a) composition stays the same – except in case hardening, where C or N is added at the surface; (b) shape is set by forming or machining; (d) colour and finish are incidental."},
+hi:{q:"स्टील के ऊष्मा उपचार को सबसे अच्छी तरह ठोस अवस्था में नियंत्रित तापन व शीतलन के रूप में बताया जाता है, जिससे बदलता है:",
+o:["रासायनिक संघटन","आकार व माप","सूक्ष्म संरचना व गुण","रंग व सतह फ़िनिश"],
+e:"<b>ऊष्मा उपचार</b> = धातु का <b>ठोस अवस्था में</b> नियंत्रित तापन व शीतलन ताकि उसकी <b>सूक्ष्म संरचना और अतः गुण</b> बदलें – आकार या संघटन बदले बिना (नोट्स Sec 7)।<br><b>उद्देश्य:</b> प्रतिबल हटाना, मशीनिंग हेतु नरम करना, ग्रेन परिष्करण, कठोरता व घिसाव प्रतिरोध बढ़ाना, चीमड़पन सुधारना, कोल्ड वर्क के बाद तन्यता लौटाना, कास्टिंग को समांगी बनाना (Rly SSE'09; Metro'17)।<br><b>अन्य क्यों नहीं:</b> (a) संघटन समान रहता है – केवल केस हार्डनिंग में सतह पर C या N जुड़ता है; (b) आकार रूपण या मशीनिंग से तय होता; (d) रंग व फ़िनिश आनुषंगिक हैं।"}},
+
+/* 2 */ {ans:2, lv:"p", tag:{en:"Tempering",hi:"टेम्परिंग"},
+en:{q:"A freshly quenched steel punch is too brittle for use. To reduce brittleness and improve toughness with only a small loss of hardness, it should be:",
+o:["fully annealed","normalized","tempered","spheroidized"],
+e:"<b>Tempering</b> = reheating hardened steel to a temperature <b>below A1</b> and cooling – it relieves quench stresses, <b>reduces brittleness and improves toughness and ductility</b> while keeping most of the hardness (notes Sec 7; GPSC'18; GATE'06; PPSC'17).<br>• low 150–250 °C – tools, keeps high hardness;<br>• medium 350–450 °C – <b>troostite</b> (RRB-CBT2'19: martensite warmed to about 400 °C);<br>• high 500–650 °C – <b>sorbite</b>, tougher.<br><b>Why not the others:</b> (a), (b) and (d) heat higher or longer and would throw away the hardness.<br><b>Objective of tempering:</b> improve ductility (APPSC'13)."},
+hi:{q:"ताज़ा क्वेंच स्टील पंच उपयोग हेतु बहुत भंगुर है। कठोरता में थोड़ी कमी के साथ भंगुरता घटाने व चीमड़पन सुधारने हेतु इसे करना चाहिए:",
+o:["फ़ुल एनील","नॉर्मलाइज़","टेम्पर","स्फ़ेरॉइडाइज़"],
+e:"<b>टेम्परिंग</b> = हार्डन स्टील को <b>A1 से नीचे</b> के ताप तक पुनः गर्म कर ठंडा करना – क्वेंच प्रतिबल हटाता, <b>भंगुरता घटाता और चीमड़पन व तन्यता सुधारता</b> है, अधिकांश कठोरता बनाए रखते हुए (नोट्स Sec 7; GPSC'18; GATE'06; PPSC'17)।<br>• निम्न 150–250 °C – टूल, उच्च कठोरता;<br>• मध्यम 350–450 °C – <b>ट्रूस्टाइट</b> (RRB-CBT2'19: मार्टेंसाइट को लगभग 400 °C पर);<br>• उच्च 500–650 °C – <b>सॉर्बाइट</b>, अधिक चीमड़।<br><b>अन्य क्यों नहीं:</b> (a), (b) व (d) अधिक ताप या समय – कठोरता खो जाएगी।<br><b>टेम्परिंग का उद्देश्य:</b> तन्यता सुधारना (APPSC'13)।"}},
+
+/* 3 */ {ans:3, lv:"p", tag:{en:"Case hardening · match",hi:"केस हार्डनिंग · मिलान"},
+en:{q:"Match each surface-hardening process (List-I) with its heating medium (List-II):<br>P. Pack carburizing<br>Q. Nitriding<br>R. Cyaniding<br>S. Flame hardening<br>1. molten sodium-cyanide bath<br>2. oxy-acetylene flame<br>3. ammonia gas<br>4. charcoal with energiser in a sealed box",
+o:["P-3 Q-4 R-1 S-2","P-4 Q-1 R-3 S-2","P-4 Q-3 R-2 S-1","P-4 Q-3 R-1 S-2"],
+e:"Media of case-hardening processes (notes Sec 8):<br><b>P – 4: Pack carburizing</b> – parts packed in <b>charcoal</b> with an energiser such as barium carbonate in a sealed box, about 900–950 °C.<br><b>Q – 3: Nitriding</b> – <b>ammonia gas</b>, 500–550 °C, no quench.<br><b>R – 1: Cyaniding</b> – <b>molten sodium-cyanide bath</b>, 800–870 °C, C + N.<br><b>S – 2: Flame hardening</b> – <b>oxy-acetylene flame</b> then water spray.<br><b>Traps:</b> (a) swaps carburizing and nitriding; (b) swaps nitriding and cyaniding; (c) swaps cyaniding and flame hardening."},
+hi:{q:"प्रत्येक सतह-कठोरीकरण प्रक्रिया (सूची-I) का उसके तापन माध्यम (सूची-II) से मिलान करें:<br>P. पैक कार्बुराइज़िंग<br>Q. नाइट्राइडिंग<br>R. सायनाइडिंग<br>S. फ़्लेम हार्डनिंग<br>1. पिघला सोडियम-सायनाइड स्नान<br>2. ऑक्सी-एसिटिलीन ज्वाला<br>3. अमोनिया गैस<br>4. बंद डिब्बे में ऊर्जक सहित चारकोल",
+o:["P-3 Q-4 R-1 S-2","P-4 Q-1 R-3 S-2","P-4 Q-3 R-2 S-1","P-4 Q-3 R-1 S-2"],
+e:"केस-हार्डनिंग प्रक्रियाओं के माध्यम (नोट्स Sec 8):<br><b>P – 4: पैक कार्बुराइज़िंग</b> – बंद डिब्बे में बेरियम कार्बोनेट जैसे ऊर्जक सहित <b>चारकोल</b> में पैक, लगभग 900–950 °C।<br><b>Q – 3: नाइट्राइडिंग</b> – <b>अमोनिया गैस</b>, 500–550 °C, क्वेंच नहीं।<br><b>R – 1: सायनाइडिंग</b> – <b>पिघला सोडियम-सायनाइड स्नान</b>, 800–870 °C, C + N।<br><b>S – 2: फ़्लेम हार्डनिंग</b> – <b>ऑक्सी-एसिटिलीन ज्वाला</b> फिर जल फुहार।<br><b>चालें:</b> (a) कार्बुराइज़िंग व नाइट्राइडिंग उलटे; (b) नाइट्राइडिंग व सायनाइडिंग उलटे; (c) सायनाइडिंग व फ़्लेम हार्डनिंग उलटे।"}},
+
+/* 4 */ {ans:2, lv:"h", tag:{en:"Hardenability · scenario",hi:"हार्डनेबिलिटी · परिस्थिति"},
+en:{q:"A 100 mm diameter plain carbon steel shaft, after water quenching, is hard only near the surface while the centre stays soft. To get hardness deeper into the section, the designer should choose a steel with:",
+o:["lower carbon content","a coarser grain size","higher hardenability","more sulphur for machinability"],
+e:"<b>Hardness</b> = how hard the steel can get; <b>hardenability</b> = the <b>depth</b> to which it hardens on quenching (notes Sec 7 and 12). In a thick plain carbon steel the centre cools too slowly to beat the critical cooling rate. <b>Alloying elements – Cr, Mo, Mn, Ni, V and B</b> – shift the TTT nose to the right, lowering the critical cooling rate and so <b>raising hardenability</b> (BPSC'12; ESE'00: vanadium improves hardenability).<br><b>Why not the others:</b> (a) less carbon lowers the hardness itself; (b) coarse grains slightly raise hardenability but ruin toughness – not the design route; (d) sulphur is for machining only.<br><b>Measured by:</b> Jominy end-quench test."},
+hi:{q:"100 mm व्यास का सादा कार्बन स्टील शाफ़्ट जल क्वेंच के बाद केवल सतह के पास कठोर है जबकि केंद्र नरम रहता है। खंड में गहराई तक कठोरता हेतु डिज़ाइनर को स्टील चुनना चाहिए जिसमें:",
+o:["कम कार्बन मात्रा","मोटा ग्रेन आकार","अधिक हार्डनेबिलिटी","मशीनेबिलिटी हेतु अधिक सल्फ़र"],
+e:"<b>कठोरता</b> = स्टील कितना कठोर हो सकता है; <b>हार्डनेबिलिटी</b> = क्वेंच पर कितनी <b>गहराई</b> तक कठोर होता है (नोट्स Sec 7 व 12)। मोटे सादे कार्बन स्टील में केंद्र इतना धीरे ठंडा होता है कि क्रांतिक दर पार नहीं होती। <b>मिश्र तत्व – Cr, Mo, Mn, Ni, V व B</b> – TTT नोक को दाईं ओर खिसकाकर क्रांतिक शीतलन दर घटाते और <b>हार्डनेबिलिटी बढ़ाते</b> हैं (BPSC'12; ESE'00: वैनेडियम हार्डनेबिलिटी बढ़ाता)।<br><b>अन्य क्यों नहीं:</b> (a) कम कार्बन स्वयं कठोरता घटाता; (b) मोटे ग्रेन हार्डनेबिलिटी थोड़ी बढ़ाते पर चीमड़पन बिगाड़ते – डिज़ाइन का तरीका नहीं; (d) सल्फ़र केवल मशीनिंग हेतु।<br><b>माप:</b> जोमिनी एंड-क्वेंच परीक्षण।"}},
+
+/* 5 */ {ans:0, lv:"p", tag:{en:"Spheroidizing",hi:"स्फ़ेरॉइडाइज़िंग"},
+en:{q:"A high-carbon steel bar is held just below the lower critical temperature for many hours so that its cementite becomes globular. The main aim is to:",
+o:["improve its machinability","raise its surface hardness","make it non-magnetic","remove segregation in castings"],
+e:"<b>Spheroidizing</b> – long holding just below A1 – changes the lamellar cementite of pearlite into <b>globules (spheroidite)</b> in a soft ferrite matrix (Metro'17). It gives the <b>softest structure</b> and the <b>best machinability of high-carbon steel</b> (notes Sec 7; GPSC'18; JWM'17).<br><b>Why not the others:</b> (b) surface hardness needs case hardening or quench hardening; (c) steel stays magnetic below 768 °C; (d) segregation is removed by diffusion annealing at 1000–1200 °C (RRB-CBT2'19).<br><b>Hardness order:</b> spheroidite is the softest of the steel structures."},
+hi:{q:"एक उच्च-कार्बन स्टील छड़ को निम्न क्रांतिक ताप के ठीक नीचे कई घंटे रखा जाता है ताकि उसका सीमेंटाइट गोलाकार हो जाए। मुख्य उद्देश्य है:",
+o:["इसकी मशीनेबिलिटी सुधारना","इसकी सतह कठोरता बढ़ाना","इसे अचुंबकीय बनाना","कास्टिंग का पृथक्करण हटाना"],
+e:"<b>स्फ़ेरॉइडाइज़िंग</b> – A1 के ठीक नीचे लंबे समय रखना – पर्लाइट के परतदार सीमेंटाइट को नरम फ़ेराइट में <b>गोलिकाओं (स्फ़ेरॉइडाइट)</b> में बदलता है (Metro'17)। इससे <b>सबसे नरम संरचना</b> और <b>उच्च-कार्बन स्टील की सर्वोत्तम मशीनेबिलिटी</b> मिलती है (नोट्स Sec 7; GPSC'18; JWM'17)।<br><b>अन्य क्यों नहीं:</b> (b) सतह कठोरता हेतु केस या क्वेंच हार्डनिंग; (c) 768 °C से नीचे स्टील चुंबकीय रहता; (d) पृथक्करण 1000–1200 °C पर डिफ़्यूज़न एनीलिंग से हटता (RRB-CBT2'19)।<br><b>कठोरता क्रम:</b> स्टील संरचनाओं में स्फ़ेरॉइडाइट सबसे नरम।"}},
+
+/* 6 */ {ans:3, lv:"p", tag:{en:"Carburizing",hi:"कार्बुराइज़िंग"},
+en:{q:"Carburizing is normally applied to low-carbon steel parts such as gears and cam followers because it gives:",
+o:["a uniformly hard section throughout","a soft surface over a hard core","a non-magnetic austenitic surface","a hard surface over a tough core"],
+e:"<b>Carburizing</b>: low-carbon steel is heated to about <b>900–950 °C</b> in a carbon-rich medium – pack (charcoal), liquid (salt bath) or gas (CO, CH₄); <b>carbon diffuses</b> into the surface (RRB-CBT2'19: diffusing element – carbon), then the part is quenched and tempered. Result: a <b>hard, wear-resistant case 0.5–2 mm deep over a soft, tough core</b> (notes Sec 8; Rly SSE'12: case hardening → soft ductile interior with very hard surface).<br><b>Why not the others:</b> (a) through-hardening of a section is quench hardening of medium or high-carbon steel; (b) is the reverse; (c) the case is martensitic and magnetic.<br><b>Gas carburizing</b> has the highest production rate (RRB-CBT2'19)."},
+hi:{q:"कार्बुराइज़िंग सामान्यतः गियर व कैम फ़ॉलोअर जैसे कम-कार्बन स्टील पुर्ज़ों पर की जाती है क्योंकि इससे मिलती है:",
+o:["पूरे खंड में समान कठोरता","कठोर कोर पर नरम सतह","अचुंबकीय ऑस्टेनिटिक सतह","चीमड़ कोर पर कठोर सतह"],
+e:"<b>कार्बुराइज़िंग</b>: कम-कार्बन स्टील को कार्बन-समृद्ध माध्यम – पैक (चारकोल), द्रव (लवण स्नान) या गैस (CO, CH₄) – में लगभग <b>900–950 °C</b> तक गर्म किया जाता है; <b>कार्बन सतह में विसरित</b> होता है (RRB-CBT2'19: विसरित तत्व – कार्बन), फिर क्वेंच व टेम्पर। परिणाम: <b>नरम, चीमड़ कोर पर 0.5–2 mm गहरी कठोर, घिसाव-रोधी परत</b> (नोट्स Sec 8; Rly SSE'12: केस हार्डनिंग → नरम तन्य भीतरी भाग व बहुत कठोर सतह)।<br><b>अन्य क्यों नहीं:</b> (a) पूरे खंड की कठोरता मध्यम या उच्च-कार्बन स्टील की क्वेंच हार्डनिंग है; (b) उल्टा है; (c) परत मार्टेंसिटिक व चुंबकीय होती है।<br><b>गैस कार्बुराइज़िंग</b> की उत्पादन दर सर्वाधिक (RRB-CBT2'19)।"}},
+
+/* 7 */ {ans:3, lv:"p", tag:{en:"Full annealing · scenario",hi:"फ़ुल एनीलिंग · परिस्थिति"},
+en:{q:"A medium-carbon steel forging is heated 30–50 °C above its upper critical temperature and then left to cool inside the switched-off furnace. The process and its result are:",
+o:["hardening giving martensite","normalizing giving fine pearlite","tempering giving sorbite","annealing giving coarse pearlite"],
+e:"Heating 30–50 °C above A3 (hypo-eutectoid) and cooling <b>very slowly inside the furnace</b> is <b>full annealing</b> (notes Sec 7; RRB-CBT2 Apr'25-I: full annealing – slow cooling inside a furnace). It gives <b>coarse pearlite</b> – the <b>softest, most ductile</b> condition; it restores ductility and improves machinability (Rly JE'09).<br><b>Why not the others:</b> (a) hardening needs rapid quenching; (b) normalizing cools in still air; (c) tempering reheats already-hardened steel below A1.<br><b>Not the purpose of annealing:</b> increasing hardness (RPSC'20)."},
+hi:{q:"एक मध्यम-कार्बन स्टील फ़ोर्जिंग को ऊपरी क्रांतिक ताप से 30–50 °C ऊपर गर्म कर बंद भट्ठी के अंदर ही ठंडा होने दिया गया। प्रक्रिया व उसका परिणाम हैं:",
+o:["हार्डनिंग से मार्टेंसाइट","नॉर्मलाइज़िंग से महीन पर्लाइट","टेम्परिंग से सॉर्बाइट","फ़ुल एनीलिंग से मोटा पर्लाइट"],
+e:"A3 (हाइपो-यूटेक्टॉइड) से 30–50 °C ऊपर गर्म कर <b>भट्ठी के अंदर बहुत धीरे</b> ठंडा करना <b>फ़ुल एनीलिंग</b> है (नोट्स Sec 7; RRB-CBT2 Apr'25-I: फ़ुल एनीलिंग – भट्ठी में धीमा शीतलन)। इससे <b>मोटा पर्लाइट</b> बनता है – <b>सबसे नरम, सबसे तन्य</b> अवस्था; तन्यता लौटती व मशीनेबिलिटी सुधरती है (Rly JE'09)।<br><b>अन्य क्यों नहीं:</b> (a) हार्डनिंग में तीव्र क्वेंच; (b) नॉर्मलाइज़िंग में स्थिर वायु; (c) टेम्परिंग पहले से हार्डन स्टील को A1 से नीचे पुनः गर्म करना।<br><b>एनीलिंग का उद्देश्य नहीं:</b> कठोरता बढ़ाना (RPSC'20)।"}},
+
+/* 8 */ {ans:2, lv:"p", tag:{en:"Induction vs flame",hi:"इंडक्शन बनाम फ़्लेम"},
+en:{q:"Crankpins and gear teeth of medium-carbon steel are surface hardened very quickly in mass production by a high-frequency current followed by a quench. The process is:",
+o:["flame hardening","pack carburizing","induction hardening","nitriding"],
+e:"<b>Induction hardening</b>: a coil carrying <b>high-frequency current</b> induces eddy currents that heat only a thin surface layer in seconds; it is then quenched by a water spray. It is the <b>fastest</b> surface-hardening method (Rly JE'09; TNPSC'18), localised and easy to automate – gears, shafts, crankpins (notes Sec 8; ISRO'08: hardening the surface for wear resistance).<br><b>Why not the others:</b> (a) flame hardening uses an oxy-acetylene flame – for large parts like <b>machine-tool guideways</b> (TRB'12); (b) pack carburizing takes hours and needs low-carbon steel; (d) nitriding takes 20–100 hours.<br><b>Both flame and induction</b> need medium-carbon steel – no carbon is added."},
+hi:{q:"मध्यम-कार्बन स्टील के क्रैंकपिन व गियर दाँत बड़े उत्पादन में उच्च-आवृत्ति धारा व फिर क्वेंच द्वारा बहुत तेज़ी से सतह-कठोर किए जाते हैं। प्रक्रिया है:",
+o:["फ़्लेम हार्डनिंग","पैक कार्बुराइज़िंग","इंडक्शन हार्डनिंग","नाइट्राइडिंग"],
+e:"<b>इंडक्शन हार्डनिंग</b>: <b>उच्च-आवृत्ति धारा</b> वाली कुंडली एडी धाराएँ प्रेरित कर सेकंडों में केवल पतली सतह परत गर्म करती है; फिर जल फुहार से क्वेंच। यह <b>सबसे तेज़</b> सतह-कठोरीकरण विधि है (Rly JE'09; TNPSC'18), स्थानीय व स्वचालन में आसान – गियर, शाफ़्ट, क्रैंकपिन (नोट्स Sec 8; ISRO'08: घिसाव प्रतिरोध हेतु सतह कठोर करना)।<br><b>अन्य क्यों नहीं:</b> (a) फ़्लेम हार्डनिंग ऑक्सी-एसिटिलीन ज्वाला से – <b>मशीन-टूल गाइडवे</b> जैसे बड़े पुर्ज़ों हेतु (TRB'12); (b) पैक कार्बुराइज़िंग में घंटों लगते और कम-कार्बन स्टील चाहिए; (d) नाइट्राइडिंग में 20–100 घंटे।<br><b>फ़्लेम व इंडक्शन दोनों</b> हेतु मध्यम-कार्बन स्टील – कोई कार्बन नहीं जुड़ता।"}},
+
+/* 9 */ {ans:1, lv:"p", tag:{en:"TTT diagram",hi:"TTT आरेख"},
+en:{q:"On a TTT diagram, if austenite is cooled faster than the critical cooling rate so that the cooling curve misses the nose, the product is:",
+o:["100 % coarse pearlite","100 % martensite","a mixture of ferrite and pearlite","100 % bainite"],
+e:"A <b>TTT (time–temperature–transformation)</b> diagram shows the time needed for austenite to transform at each temperature – it is drawn under <b>isothermal, non-equilibrium</b> conditions (notes Sec 7; Rly SSE'12; CGPSC'16).<br>The <b>critical cooling rate</b> is the slowest rate that just misses the nose; cooling at or faster than it changes <b>all the austenite into martensite</b> (notes Sec 7; GPSC'16; APPSC'13).<br><b>Why not the others:</b> (a) and (c) need slow cooling that cuts the pearlite region; (d) bainite needs isothermal holding above Ms – austempering.<br><b>Fe–C diagram vs TTT:</b> equilibrium vs non-equilibrium (KPSC'17)."},
+hi:{q:"TTT आरेख पर यदि ऑस्टेनाइट को क्रांतिक शीतलन दर से तेज़ ठंडा किया जाए कि शीतलन वक्र नोक से बच निकले, तो उत्पाद है:",
+o:["100 % मोटा पर्लाइट","100 % मार्टेंसाइट","फ़ेराइट व पर्लाइट का मिश्रण","100 % बेनाइट"],
+e:"<b>TTT (समय–ताप–रूपांतरण)</b> आरेख हर ताप पर ऑस्टेनाइट के रूपांतरण का समय दिखाता है – यह <b>समतापी, असाम्य</b> स्थितियों में बनता है (नोट्स Sec 7; Rly SSE'12; CGPSC'16)।<br><b>क्रांतिक शीतलन दर</b> वह सबसे धीमी दर है जो नोक से बच निकले; इस दर या इससे तेज़ ठंडा करने पर <b>सारा ऑस्टेनाइट मार्टेंसाइट</b> बनता है (नोट्स Sec 7; GPSC'16; APPSC'13)।<br><b>अन्य क्यों नहीं:</b> (a) व (c) हेतु धीमा शीतलन जो पर्लाइट क्षेत्र काटे; (d) बेनाइट हेतु Ms से ऊपर समतापी रोक – ऑस्टेम्परिंग।<br><b>Fe–C आरेख बनाम TTT:</b> साम्य बनाम असाम्य (KPSC'17)।"}},
+
+/* 10 */ {ans:1, lv:"p", tag:{en:"Nitriding",hi:"नाइट्राइडिंग"},
+en:{q:"Which surface-hardening process is carried out at about 500–550 °C in ammonia gas, needs no quenching afterwards and gives the least distortion?",
+o:["carburizing","nitriding","cyaniding","flame hardening"],
+e:"<b>Nitriding</b>: the part is heated in <b>ammonia (NH₃)</b> at about <b>500–550 °C for 20–100 hours</b>; nitrogen forms very hard nitrides with Al, Cr and Mo in special <b>nitralloy</b> steels (GPSC'16; CGPSC'16: nitriding → alloy steel). As the temperature is below A1 and <b>no quench is needed</b> (RRB-CBT2'19; DMRC'13), distortion is the least, and it gives the <b>maximum surface hardness</b> (Rly SSE'08; APPSC'20).<br>Types: gas, salt-bath (liquid) and plasma or ion – <b>vacuum nitriding is not a type</b> (RRB-CBT2 Jun'25).<br><b>Why not the others:</b> (a) 900–950 °C then quench; (c) 800–870 °C cyanide bath then quench; (d) flame heating then water spray."},
+hi:{q:"कौन-सी सतह-कठोरीकरण प्रक्रिया अमोनिया गैस में लगभग 500–550 °C पर होती है, बाद में क्वेंच की ज़रूरत नहीं और सबसे कम विकृति देती है?",
+o:["कार्बुराइज़िंग","नाइट्राइडिंग","सायनाइडिंग","फ़्लेम हार्डनिंग"],
+e:"<b>नाइट्राइडिंग</b>: पुर्ज़े को <b>अमोनिया (NH₃)</b> में लगभग <b>500–550 °C पर 20–100 घंटे</b> गर्म किया जाता है; नाइट्रोजन विशेष <b>नाइट्रलॉय</b> स्टील के Al, Cr व Mo से बहुत कठोर नाइट्राइड बनाता है (GPSC'16; CGPSC'16: नाइट्राइडिंग → मिश्रधातु स्टील)। ताप A1 से नीचे है और <b>क्वेंच नहीं चाहिए</b> (RRB-CBT2'19; DMRC'13), अतः विकृति सबसे कम, और <b>अधिकतम सतह कठोरता</b> (Rly SSE'08; APPSC'20)।<br>प्रकार: गैस, लवण-स्नान (द्रव) व प्लाज़्मा या आयन – <b>वैक्यूम नाइट्राइडिंग कोई प्रकार नहीं</b> (RRB-CBT2 Jun'25)।<br><b>अन्य क्यों नहीं:</b> (a) 900–950 °C फिर क्वेंच; (c) 800–870 °C सायनाइड स्नान फिर क्वेंच; (d) ज्वाला तापन फिर जल फुहार।"}},
+
+/* 11 */ {ans:3, lv:"p", tag:{en:"Stress relieving",hi:"स्ट्रेस रिलीविंग"},
+en:{q:"After welding, a large steel pressure vessel is heated uniformly to about 600 °C and cooled slowly without any change in its microstructure. The purpose is to:",
+o:["harden the weld metal","produce a martensitic case","refine grains by recrystallisation","remove residual stresses"],
+e:"<b>Stress relieving</b> – heating to about <b>550–650 °C (below A1)</b> and slow cooling – lowers the yield strength enough that locked-in <b>residual stresses</b> from welding, casting or cold forming relax, <b>without a phase change</b> (notes Sec 7; Rly SSE'12: cold-formed steel balls → stress relieving).<br><b>Why not the others:</b> (a) and (b) hardening needs austenitising and quenching; (c) recrystallisation is the aim of process annealing of cold-worked metal.<br><b>Why it matters:</b> residual stresses can cause distortion, stress-corrosion cracking and lower fatigue life."},
+hi:{q:"वेल्डिंग के बाद एक बड़े स्टील दाब पात्र को लगभग 600 °C तक समान रूप से गर्म कर बिना सूक्ष्म संरचना बदले धीरे ठंडा किया गया। उद्देश्य है:",
+o:["वेल्ड धातु को कठोर करना","मार्टेंसिटिक केस बनाना","पुनःक्रिस्टलन से ग्रेन परिष्करण","अवशिष्ट प्रतिबल हटाना"],
+e:"<b>स्ट्रेस रिलीविंग</b> – लगभग <b>550–650 °C (A1 से नीचे)</b> गर्म कर धीमा शीतलन – यील्ड सामर्थ्य इतनी घटाता है कि वेल्डिंग, कास्टिंग या कोल्ड फ़ॉर्मिंग के बंद <b>अवशिष्ट प्रतिबल</b> ढीले हो जाएँ, <b>बिना प्रावस्था बदलाव</b> (नोट्स Sec 7; Rly SSE'12: कोल्ड-फ़ॉर्म्ड स्टील गेंदें → स्ट्रेस रिलीविंग)।<br><b>अन्य क्यों नहीं:</b> (a) व (b) हार्डनिंग हेतु ऑस्टेनाइटीकरण व क्वेंच; (c) पुनःक्रिस्टलन कोल्ड-वर्क धातु की प्रोसेस एनीलिंग का उद्देश्य।<br><b>महत्व:</b> अवशिष्ट प्रतिबल विकृति, स्ट्रेस-संक्षारण दरार व कम थकान आयु दे सकते हैं।"}},
+
+/* 12 */ {ans:0, lv:"e", tag:{en:"Hardened steel",hi:"हार्डन स्टील"},
+en:{q:"The essential constituent of a fully hardened steel is:",
+o:["martensite","ferrite","pearlite","austenite"],
+e:"Quench hardening converts austenite into <b>martensite</b> – a supersaturated solution of carbon in BCT iron – the <b>hardest constituent</b> of steel (notes Sec 7; DMRC'18: essential constituent of hardened steel → martensite; Rly JE'09: water quench → martensite).<br><b>Why not the others:</b> (b) ferrite is the softest phase; (c) pearlite forms on slow cooling; (d) austenite exists only at high temperature in plain steel – any left after quenching is 'retained austenite', a defect.<br><b>Next step:</b> temper the martensite to reduce brittleness."},
+hi:{q:"पूर्णतः हार्डन स्टील का अनिवार्य घटक है:",
+o:["मार्टेंसाइट","फ़ेराइट","पर्लाइट","ऑस्टेनाइट"],
+e:"क्वेंच हार्डनिंग ऑस्टेनाइट को <b>मार्टेंसाइट</b> में बदलती है – BCT लोहे में कार्बन का अतिसंतृप्त विलयन – स्टील का <b>सबसे कठोर घटक</b> (नोट्स Sec 7; DMRC'18: हार्डन स्टील का अनिवार्य घटक → मार्टेंसाइट; Rly JE'09: जल क्वेंच → मार्टेंसाइट)।<br><b>अन्य क्यों नहीं:</b> (b) फ़ेराइट सबसे नरम प्रावस्था; (c) पर्लाइट धीमे शीतलन पर बनता; (d) सादे स्टील में ऑस्टेनाइट केवल उच्च ताप पर – क्वेंच के बाद बचा हुआ 'रिटेन्ड ऑस्टेनाइट' दोष है।<br><b>अगला चरण:</b> भंगुरता घटाने हेतु मार्टेंसाइट को टेम्पर करें।"}},
+
+/* 13 */ {ans:1, lv:"p", tag:{en:"Normalizing",hi:"नॉर्मलाइज़िंग"},
+en:{q:"Compared with the same steel in the fully annealed condition, a normalized steel generally has:",
+o:["coarser grains and lower strength","finer pearlite and higher strength","a fully martensitic structure","exactly the same properties"],
+e:"<b>Normalizing</b> – heating 30–50 °C above A3 or Acm and cooling in <b>still air</b> (Rly SSE'12). Air cooling is faster than furnace cooling, so it gives <b>finer pearlite and finer grains</b> → <b>harder and stronger</b>, slightly less ductile than annealed steel (notes Sec 7 table). It refines grain after forging or rolling, removes internal stresses and is cheaper and quicker (RRB-CBT2'19; Rly SSE'09).<br><b>Why not the others:</b> (a) is the annealed condition; (c) martensite needs a rapid quench; (d) cooling rate differs, so properties differ.<br><b>Not normalized:</b> austenitic stainless steel – no pearlite to refine (RRB-CBT2 Apr'25-II)."},
+hi:{q:"उसी स्टील की फ़ुल एनील्ड अवस्था की तुलना में नॉर्मलाइज़्ड स्टील में सामान्यतः होता है:",
+o:["मोटे ग्रेन व कम सामर्थ्य","महीन पर्लाइट व अधिक सामर्थ्य","पूर्णतः मार्टेंसिटिक संरचना","बिल्कुल समान गुण"],
+e:"<b>नॉर्मलाइज़िंग</b> – A3 या Acm से 30–50 °C ऊपर गर्म कर <b>स्थिर वायु</b> में ठंडा करना (Rly SSE'12)। वायु शीतलन भट्ठी से तेज़ है, अतः <b>महीन पर्लाइट व महीन ग्रेन</b> → एनील्ड स्टील से <b>कठोर व मज़बूत</b>, थोड़ा कम तन्य (नोट्स Sec 7 तालिका)। यह फ़ोर्जिंग या रोलिंग के बाद ग्रेन परिष्कृत करता, आंतरिक प्रतिबल हटाता और सस्ता व तेज़ है (RRB-CBT2'19; Rly SSE'09)।<br><b>अन्य क्यों नहीं:</b> (a) एनील्ड अवस्था है; (c) मार्टेंसाइट हेतु तीव्र क्वेंच चाहिए; (d) शीतलन दर अलग, अतः गुण अलग।<br><b>नॉर्मलाइज़ नहीं:</b> ऑस्टेनिटिक स्टेनलेस स्टील – परिष्कृत करने हेतु पर्लाइट नहीं (RRB-CBT2 Apr'25-II)।"}},
+
+/* 14 */ {ans:2, lv:"p", tag:{en:"Process annealing · scenario",hi:"प्रोसेस एनीलिंग · परिस्थिति"},
+en:{q:"Low-carbon steel wire becomes too hard to draw further after a few passes. Between passes it is heated to about 600 °C – below the lower critical temperature – and air cooled. This treatment is:",
+o:["full annealing","normalizing","process annealing","hardening"],
+e:"<b>Process (sub-critical) annealing</b> – heating to about <b>550–650 °C, below A1</b>, and air cooling – recrystallises the cold-worked grains and <b>relieves cold-work stresses</b>, restoring ductility so drawing or pressing can continue (notes Sec 7; KRCL'17: below the lower critical temperature; Rly JE'09).<br>No phase change takes place, so it is quick and causes little scaling.<br><b>Why not the others:</b> (a) and (b) heat above the upper critical line; (d) hardening needs austenitising and quenching – it would make the wire brittle.<br><b>Cold working</b> is done below the recrystallisation temperature (Rly JE'08)."},
+hi:{q:"कम-कार्बन स्टील तार कुछ पास के बाद आगे खींचने हेतु बहुत कठोर हो जाता है। पासों के बीच इसे लगभग 600 °C – निम्न क्रांतिक ताप से नीचे – गर्म कर वायु में ठंडा किया जाता है। यह उपचार है:",
+o:["फ़ुल एनीलिंग","नॉर्मलाइज़िंग","प्रोसेस एनीलिंग","हार्डनिंग"],
+e:"<b>प्रोसेस (उप-क्रांतिक) एनीलिंग</b> – लगभग <b>550–650 °C, A1 से नीचे</b>, गर्म कर वायु शीतलन – कोल्ड-वर्क ग्रेनों को पुनःक्रिस्टलित कर <b>कोल्ड-वर्क प्रतिबल हटाती</b> है, तन्यता लौटाती है ताकि ड्रॉइंग या प्रेसिंग जारी रहे (नोट्स Sec 7; KRCL'17: निम्न क्रांतिक ताप से नीचे; Rly JE'09)।<br>कोई प्रावस्था बदलाव नहीं, अतः तेज़ व कम स्केलिंग।<br><b>अन्य क्यों नहीं:</b> (a) व (b) ऊपरी क्रांतिक रेखा से ऊपर गर्म करते; (d) हार्डनिंग में ऑस्टेनाइटीकरण व क्वेंच – तार भंगुर होगा।<br><b>कोल्ड वर्किंग</b> पुनःक्रिस्टलन ताप से नीचे होती है (Rly JE'08)।"}},
+
+/* 15 */ {ans:3, lv:"h", tag:{en:"Low-carbon steel for carburizing",hi:"कार्बुराइज़िंग हेतु कम-कार्बन स्टील"},
+en:{q:"For carburized gears, a low-carbon steel of about 0.15–0.2 % C is chosen as the base material mainly so that:",
+o:["the case does not absorb carbon","the part can be nitrided later","the gear becomes non-magnetic","the core remains tough after quenching"],
+e:"After carburizing, the <b>surface</b> has about 0.8–1 % C and becomes hard martensite on quenching; the <b>core</b> keeps the original <b>low carbon</b>, so it does not form hard brittle martensite and <b>stays soft and tough</b> to take shocks (notes Sec 8 HOOK: hard skin + tough core).<br>Starting with medium or high carbon steel would make the core hard and brittle too.<br><b>Why not the others:</b> (a) it is the low-carbon surface that absorbs carbon readily; (b) nitriding needs special Al–Cr–Mo steels, not plain low-carbon steel; (c) carburized steel stays magnetic.<br><b>Trap:</b> excessive carburizing raises surface carbon too high and leaves retained austenite (RRB-CBT2 Jul'26)."},
+hi:{q:"कार्बुराइज़्ड गियर हेतु आधार पदार्थ के रूप में लगभग 0.15–0.2 % C वाला कम-कार्बन स्टील मुख्यतः इसलिए चुना जाता है ताकि:",
+o:["परत कार्बन न सोखे","पुर्ज़े को बाद में नाइट्राइड किया जा सके","गियर अचुंबकीय हो जाए","क्वेंच के बाद कोर चीमड़ रहे"],
+e:"कार्बुराइज़िंग के बाद <b>सतह</b> में लगभग 0.8–1 % C होता है और क्वेंच पर कठोर मार्टेंसाइट बनता है; <b>कोर</b> में मूल <b>कम कार्बन</b> रहता है, अतः कठोर भंगुर मार्टेंसाइट नहीं बनता और कोर झटके सहने हेतु <b>नरम व चीमड़</b> रहता है (नोट्स Sec 8 HOOK: कठोर परत + चीमड़ कोर)।<br>मध्यम या उच्च कार्बन स्टील से शुरू करने पर कोर भी कठोर व भंगुर होगा।<br><b>अन्य क्यों नहीं:</b> (a) कम-कार्बन सतह ही आसानी से कार्बन सोखती है; (b) नाइट्राइडिंग हेतु विशेष Al–Cr–Mo स्टील चाहिए; (c) कार्बुराइज़्ड स्टील चुंबकीय रहता है।<br><b>चाल:</b> अत्यधिक कार्बुराइज़िंग सतह कार्बन बहुत बढ़ाकर रिटेन्ड ऑस्टेनाइट छोड़ती है (RRB-CBT2 Jul'26)।"}},
+
+/* 16 */ {ans:0, lv:"h", tag:{en:"Hardness order",hi:"कठोरता क्रम"},
+en:{q:"The correct order of steel structures in increasing hardness is:",
+o:["spheroidite → coarse pearlite → fine pearlite → bainite → martensite","coarse pearlite → spheroidite → bainite → fine pearlite → martensite","martensite → bainite → fine pearlite → coarse pearlite → spheroidite","spheroidite → fine pearlite → coarse pearlite → martensite → bainite"],
+e:"Increasing hardness (notes Sec 7; Rly SSE'10; GPSC'18; GATE'03):<br><b>spheroidite &lt; coarse pearlite &lt; fine pearlite &lt; bainite &lt; martensite</b>.<br>• globular cementite in spheroidite gives the softest structure;<br>• finer lamellae of pearlite mean harder steel;<br>• martensite, with carbon trapped in a BCT lattice, is the hardest.<br><b>Why not the others:</b> (b) puts coarse pearlite below spheroidite and bainite below fine pearlite; (c) is the decreasing order; (d) swaps fine and coarse pearlite and puts martensite below bainite."},
+hi:{q:"बढ़ती कठोरता में स्टील संरचनाओं का सही क्रम है:",
+o:["स्फ़ेरॉइडाइट → मोटा पर्लाइट → महीन पर्लाइट → बेनाइट → मार्टेंसाइट","मोटा पर्लाइट → स्फ़ेरॉइडाइट → बेनाइट → महीन पर्लाइट → मार्टेंसाइट","मार्टेंसाइट → बेनाइट → महीन पर्लाइट → मोटा पर्लाइट → स्फ़ेरॉइडाइट","स्फ़ेरॉइडाइट → महीन पर्लाइट → मोटा पर्लाइट → मार्टेंसाइट → बेनाइट"],
+e:"बढ़ती कठोरता (नोट्स Sec 7; Rly SSE'10; GPSC'18; GATE'03):<br><b>स्फ़ेरॉइडाइट &lt; मोटा पर्लाइट &lt; महीन पर्लाइट &lt; बेनाइट &lt; मार्टेंसाइट</b>।<br>• स्फ़ेरॉइडाइट का गोलाकार सीमेंटाइट सबसे नरम संरचना देता;<br>• पर्लाइट की परतें जितनी महीन, स्टील उतना कठोर;<br>• BCT जालक में फँसे कार्बन वाला मार्टेंसाइट सबसे कठोर।<br><b>अन्य क्यों नहीं:</b> (b) मोटे पर्लाइट को स्फ़ेरॉइडाइट से नीचे और बेनाइट को महीन पर्लाइट से नीचे रखा; (c) घटता क्रम है; (d) महीन व मोटा पर्लाइट उलटे और मार्टेंसाइट बेनाइट से नीचे।"}},
+
+/* 17 */ {ans:0, lv:"p", tag:{en:"Cyaniding",hi:"सायनाइडिंग"},
+en:{q:"Small steel parts dipped in a molten sodium-cyanide bath at about 850 °C and then quenched get a thin hard case because the surface absorbs:",
+o:["both carbon and nitrogen","nitrogen only from the bath","carbon only from the bath","chromium and nickel"],
+e:"<b>Cyaniding</b>: parts are held in a <b>molten sodium-cyanide bath at about 800–870 °C</b>, then quenched; the surface absorbs <b>carbon and nitrogen</b> together, giving a <b>thin, very hard case</b> – used for small parts like screws, nuts and small gears (notes Sec 8; RRB-CBT2'19: mild steel absorbs carbon and nitrogen → cyaniding; RPSC'21).<br><b>Carbonitriding</b> does the same with a <b>gas</b> mixture of carbon-bearing gas and ammonia.<br><b>Why not the others:</b> (b) only nitrogen – nitriding; (c) only carbon – carburizing; (d) chromium and nickel are alloying elements, not case-hardening media.<br><b>HOOK:</b> Carburizing – C · Nitriding – N, no quench · Cyaniding – C + N."},
+hi:{q:"छोटे स्टील पुर्ज़ों को लगभग 850 °C के पिघले सोडियम-सायनाइड स्नान में डुबोकर फिर क्वेंच करने से पतली कठोर परत मिलती है क्योंकि सतह सोखती है:",
+o:["कार्बन व नाइट्रोजन दोनों","केवल स्नान की नाइट्रोजन","केवल स्नान का कार्बन","क्रोमियम व निकल"],
+e:"<b>सायनाइडिंग</b>: पुर्ज़े <b>लगभग 800–870 °C के पिघले सोडियम-सायनाइड स्नान</b> में रखकर क्वेंच; सतह <b>कार्बन व नाइट्रोजन</b> साथ सोखती है, जिससे <b>पतली, बहुत कठोर परत</b> – छोटे पुर्ज़े जैसे पेंच, नट व छोटे गियर हेतु (नोट्स Sec 8; RRB-CBT2'19: माइल्ड स्टील कार्बन व नाइट्रोजन सोखता → सायनाइडिंग; RPSC'21)।<br><b>कार्बोनाइट्राइडिंग</b> यही कार्बनयुक्त गैस व अमोनिया के <b>गैस</b> मिश्रण से करती है।<br><b>अन्य क्यों नहीं:</b> (b) केवल नाइट्रोजन – नाइट्राइडिंग; (c) केवल कार्बन – कार्बुराइज़िंग; (d) क्रोमियम व निकल मिश्र तत्व हैं, केस-हार्डनिंग माध्यम नहीं।<br><b>याद रखें:</b> कार्बुराइज़िंग – C · नाइट्राइडिंग – N, क्वेंच नहीं · सायनाइडिंग – C + N।"}},
+
+/* 18 */ {ans:1, lv:"p", tag:{en:"Diffusion annealing",hi:"डिफ़्यूज़न एनीलिंग"},
+en:{q:"Heavy steel castings with chemical segregation are heated to about 1000–1200 °C and held for a long time to make the austenite uniform. This is called:",
+o:["spheroidizing","diffusion annealing","stress relieving","austempering"],
+e:"<b>Diffusion (homogenising) annealing</b> – heating to <b>1000–1200 °C</b> and holding long so that atoms diffuse and <b>remove segregation</b>, making the austenitic grains homogeneous in heavy castings and ingots (notes Sec 7; RRB-CBT2'19: annealing in heavy casting to make austenitic grains homogeneous → diffusion annealing).<br>It is often followed by normalizing to refine the coarse grains it produces.<br><b>Why not the others:</b> (a) spheroidizing is just below A1; (c) stress relieving is about 550–650 °C; (d) austempering is an isothermal quench above Ms."},
+hi:{q:"रासायनिक पृथक्करण वाली भारी स्टील कास्टिंग को ऑस्टेनाइट समान बनाने हेतु लगभग 1000–1200 °C तक गर्म कर लंबे समय रखा जाता है। यह कहलाता है:",
+o:["स्फ़ेरॉइडाइज़िंग","डिफ़्यूज़न एनीलिंग","स्ट्रेस रिलीविंग","ऑस्टेम्परिंग"],
+e:"<b>डिफ़्यूज़न (समांगीकरण) एनीलिंग</b> – <b>1000–1200 °C</b> तक गर्म कर लंबे समय रखना ताकि परमाणु विसरित होकर <b>पृथक्करण हटाएँ</b>, भारी कास्टिंग व इनगॉट में ऑस्टेनिटिक ग्रेन समांगी हों (नोट्स Sec 7; RRB-CBT2'19: भारी कास्टिंग में ऑस्टेनिटिक ग्रेन समांगी करने हेतु → डिफ़्यूज़न एनीलिंग)।<br>इससे बने मोटे ग्रेन परिष्कृत करने हेतु प्रायः बाद में नॉर्मलाइज़िंग।<br><b>अन्य क्यों नहीं:</b> (a) स्फ़ेरॉइडाइज़िंग A1 के ठीक नीचे; (c) स्ट्रेस रिलीविंग लगभग 550–650 °C; (d) ऑस्टेम्परिंग Ms से ऊपर समतापी क्वेंच।"}},
+
+/* 19 */ {ans:0, lv:"p", tag:{en:"Quenching media",hi:"क्वेंचिंग माध्यम"},
+en:{q:"The correct order of quenching media from the fastest cooling to the slowest is:",
+o:["brine → water → oil → air","water → brine → air → oil","oil → water → brine → air","air → oil → water → brine"],
+e:"Quench severity, fastest → slowest (notes Sec 7): <b>brine > water > oil > air > furnace</b>.<br>• <b>Brine</b> (salt water) is fastest – salt crystals break up the vapour blanket on the hot steel (Rly SSE'12; BPSC'17);<br>• oil is milder – less cracking and distortion, used for alloy steels;<br>• still air is used in normalizing (Rly JE'09: slowest – air);<br>• furnace cooling is the slowest – full annealing.<br><b>Why not the others:</b> (b) puts water above brine and air above oil; (c) puts oil first; (d) is the reverse order."},
+hi:{q:"सबसे तेज़ से सबसे धीमे शीतलन तक क्वेंचिंग माध्यमों का सही क्रम है:",
+o:["लवण जल → जल → तेल → वायु","जल → लवण जल → वायु → तेल","तेल → जल → लवण जल → वायु","वायु → तेल → जल → लवण जल"],
+e:"क्वेंच तीव्रता, सबसे तेज़ → सबसे धीमा (नोट्स Sec 7): <b>लवण जल > जल > तेल > वायु > भट्ठी</b>।<br>• <b>लवण जल</b> (ब्राइन) सबसे तेज़ – नमक के क्रिस्टल गर्म स्टील पर भाप की परत तोड़ते हैं (Rly SSE'12; BPSC'17);<br>• तेल नरम – कम दरार व विकृति, मिश्रधातु स्टील हेतु;<br>• स्थिर वायु नॉर्मलाइज़िंग में (Rly JE'09: सबसे धीमा – वायु);<br>• भट्ठी शीतलन सबसे धीमा – फ़ुल एनीलिंग।<br><b>अन्य क्यों नहीं:</b> (b) जल को लवण जल से और वायु को तेल से ऊपर रखा; (c) तेल पहले रखा; (d) उल्टा क्रम है।"}},
+
+/* 20 */ {ans:3, lv:"h", tag:{en:"Martempering · scenario",hi:"मार्टेम्परिंग · परिस्थिति"},
+en:{q:"Complex-shaped dies kept cracking when quenched directly in water. The best treatment to get a fully martensitic structure with minimum distortion and cracking is:",
+o:["normalizing","full annealing","process annealing","martempering"],
+e:"<b>Martempering (marquenching)</b>: quench into a bath just <b>above Ms</b>, hold until the <b>temperature equalises</b> across the section, then cool through Ms in air. Since inside and outside transform to martensite together, thermal and transformation stresses are small – <b>martensite throughout the section without cracking or distortion</b>; the part is then tempered (notes Sec 7; RRB-CBT2'19: marquenching; Old Rly).<br><b>Why not the others:</b> (a), (b) and (c) do not give martensite at all – they soften the steel.<br><b>Linked:</b> the critical cooling rate must still be beaten – i.e. the nose of the TTT curve must be missed."},
+hi:{q:"जटिल आकार की डाइयाँ सीधे जल में क्वेंच करने पर बार-बार चटक रही थीं। न्यूनतम विकृति व दरार के साथ पूर्ण मार्टेंसिटिक संरचना पाने हेतु सर्वोत्तम उपचार है:",
+o:["नॉर्मलाइज़िंग","फ़ुल एनीलिंग","प्रोसेस एनीलिंग","मार्टेम्परिंग"],
+e:"<b>मार्टेम्परिंग (मारक्वेंचिंग)</b>: <b>Ms के ठीक ऊपर</b> स्नान में क्वेंच, पूरे खंड में <b>ताप समान होने</b> तक रखें, फिर वायु में Ms से नीचे ठंडा करें। अंदर व बाहर साथ-साथ मार्टेंसाइट बनते हैं, अतः ऊष्मीय व रूपांतरण प्रतिबल कम – <b>पूरे खंड में बिना दरार या विकृति के मार्टेंसाइट</b>; फिर टेम्पर किया जाता है (नोट्स Sec 7; RRB-CBT2'19: मारक्वेंचिंग; पुराना रेलवे)।<br><b>अन्य क्यों नहीं:</b> (a), (b) व (c) मार्टेंसाइट देते ही नहीं – स्टील को नरम करते हैं।<br><b>संबंधित:</b> क्रांतिक शीतलन दर फिर भी पार करनी होती है – यानी TTT वक्र की नोक से बचना।"}},
+
+/* 21 */ {ans:1, lv:"h", tag:{en:"Hardening needs carbon · scenario",hi:"हार्डनिंग हेतु कार्बन · परिस्थिति"},
+en:{q:"A 0.1 % carbon mild-steel pin is heated into the austenite range and quenched in water, but its hardness hardly rises. The main reason is that:",
+o:["water is too slow a quenchant","its carbon content is too low","it was heated above A3","mild steel has no ferrite"],
+e:"Quench hardening forms <b>martensite</b>, whose hardness comes from <b>carbon trapped</b> in the iron lattice. Steel needs <b>at least about 0.3 % carbon</b> to harden usefully by quenching (notes Sec 7 table). With only 0.1 % C there is too little carbon, so the quenched pin stays fairly soft.<br><b>Remedy:</b> <b>carburize</b> the surface first, then quench – case hardening.<br><b>Why not the others:</b> (a) water is a fast quenchant; (c) heating above A3 is correct for hardening; (d) mild steel is mostly ferrite.<br><b>Martensite</b> is the hardest constituent (Rly JE'08), about 65 HRC."},
+hi:{q:"0.1 % कार्बन वाली माइल्ड-स्टील पिन को ऑस्टेनाइट सीमा में गर्म कर जल में क्वेंच किया गया, पर उसकी कठोरता लगभग नहीं बढ़ी। मुख्य कारण है कि:",
+o:["जल बहुत धीमा क्वेंचेंट है","इसकी कार्बन मात्रा बहुत कम है","इसे A3 से ऊपर गर्म किया गया","माइल्ड स्टील में फ़ेराइट नहीं होता"],
+e:"क्वेंच हार्डनिंग से <b>मार्टेंसाइट</b> बनता है, जिसकी कठोरता लोहे के जालक में <b>फँसे कार्बन</b> से आती है। क्वेंचिंग से उपयोगी कठोरता हेतु स्टील में <b>कम से कम लगभग 0.3 % कार्बन</b> चाहिए (नोट्स Sec 7 तालिका)। केवल 0.1 % C में कार्बन बहुत कम है, अतः क्वेंच पिन काफ़ी नरम रहती है।<br><b>उपाय:</b> पहले सतह को <b>कार्बुराइज़</b> करें, फिर क्वेंच – केस हार्डनिंग।<br><b>अन्य क्यों नहीं:</b> (a) जल तेज़ क्वेंचेंट है; (c) हार्डनिंग हेतु A3 से ऊपर गर्म करना सही है; (d) माइल्ड स्टील अधिकतर फ़ेराइट है।<br><b>मार्टेंसाइट</b> सबसे कठोर घटक (Rly JE'08), लगभग 65 HRC।"}},
+
+/* 22 */ {ans:0, lv:"p", tag:{en:"Austempering",hi:"ऑस्टेम्परिंग"},
+en:{q:"Steel is quenched from the austenite range into a salt bath held just above the martensite-start temperature and kept there until transformation is complete. The structure obtained is:",
+o:["bainite","martensite","coarse pearlite","spheroidite"],
+e:"This is <b>austempering</b> – an <b>isothermal</b> treatment: holding just above Ms lets austenite transform fully to <b>100 % bainite</b> (notes Sec 7; RPSC'20; KPSC'15; Rly SSE'12; KRCL'17: isothermal hardening → bainite). Bainite is <b>strong and tough</b>, with little distortion and no need for tempering (TNPSC'19; CIL'20: austempering improves toughness).<br><b>Why not the others:</b> (b) martensite forms only when cooled through Ms – martempering then tempering; (c) and (d) need slow cooling or long holding below A1.<br><b>Confusion killer:</b> austempering → bainite · martempering → martensite with low distortion."},
+hi:{q:"स्टील को ऑस्टेनाइट सीमा से मार्टेंसाइट-प्रारंभ ताप के ठीक ऊपर रखे लवण स्नान में क्वेंच कर रूपांतरण पूरा होने तक वहीं रखा जाता है। प्राप्त संरचना है:",
+o:["बेनाइट","मार्टेंसाइट","मोटा पर्लाइट","स्फ़ेरॉइडाइट"],
+e:"यह <b>ऑस्टेम्परिंग</b> है – एक <b>समतापी</b> उपचार: Ms के ठीक ऊपर रखने से ऑस्टेनाइट पूरा <b>100 % बेनाइट</b> में बदलता है (नोट्स Sec 7; RPSC'20; KPSC'15; Rly SSE'12; KRCL'17: समतापी हार्डनिंग → बेनाइट)। बेनाइट <b>मज़बूत व चीमड़</b> है, कम विकृति और टेम्परिंग की ज़रूरत नहीं (TNPSC'19; CIL'20: ऑस्टेम्परिंग चीमड़पन बढ़ाती)।<br><b>अन्य क्यों नहीं:</b> (b) मार्टेंसाइट केवल Ms से नीचे ठंडा करने पर – मार्टेम्परिंग फिर टेम्परिंग; (c) व (d) हेतु धीमा शीतलन या A1 से नीचे लंबा समय।<br><b>भ्रम दूर करें:</b> ऑस्टेम्परिंग → बेनाइट · मार्टेम्परिंग → कम विकृति वाला मार्टेंसाइट।"}},
+
+/* 23 */ {ans:1, lv:"p", tag:{en:"Hot working",hi:"हॉट वर्किंग"},
+en:{q:"Working of a metal above its recrystallisation temperature is called:",
+o:["cold working","hot working","strain ageing","precipitation hardening"],
+e:"<b>Hot working</b> = plastic working <b>above the recrystallisation temperature</b> – new strain-free grains form continuously, so the metal does not strain-harden and large deformations are possible (notes Sec 7 background; Rly JE'08). Steel is hot forged at about 950–1200 °C (DMRC'18).<br><b>Cold working</b> is done below the recrystallisation temperature – the metal strain-hardens and its ductility falls (Rly JE'08; Rly JE'10).<br><b>Why not the others:</b> (c) strain ageing is a slow hardening after cold work; (d) precipitation hardening is a heat treatment – e.g. duralumin."},
+hi:{q:"धातु को उसके पुनःक्रिस्टलन ताप से ऊपर कार्य करना कहलाता है:",
+o:["कोल्ड वर्किंग","हॉट वर्किंग","स्ट्रेन एजिंग","प्रेसिपिटेशन हार्डनिंग"],
+e:"<b>हॉट वर्किंग</b> = <b>पुनःक्रिस्टलन ताप से ऊपर</b> प्लास्टिक कार्य – नए विकृति-मुक्त ग्रेन लगातार बनते हैं, अतः धातु स्ट्रेन-हार्डन नहीं होती और बड़ा विरूपण संभव (नोट्स Sec 7 पृष्ठभूमि; Rly JE'08)। स्टील की हॉट फ़ोर्जिंग लगभग 950–1200 °C पर (DMRC'18)।<br><b>कोल्ड वर्किंग</b> पुनःक्रिस्टलन ताप से नीचे – धातु स्ट्रेन-हार्डन होती व तन्यता घटती (Rly JE'08; Rly JE'10)।<br><b>अन्य क्यों नहीं:</b> (c) स्ट्रेन एजिंग कोल्ड वर्क के बाद धीमी कठोरता; (d) प्रेसिपिटेशन हार्डनिंग ऊष्मा उपचार – जैसे ड्यूरालुमिन।"}},
+
+/* 24 */ {ans:3, lv:"h", tag:{en:"Case hardening · assertion–reason",hi:"केस हार्डनिंग · कथन–कारण"},
+en:{q:"Assertion (A): Normalizing is one of the case-hardening processes.<br>Reason (R): Case hardening produces a hard wear-resistant surface over a soft tough core.",
+o:["Both A and R are true and R explains A","Both are true but R does not explain A","A is true but R is false","A is false but R is true"],
+e:"<b>A is false:</b> normalizing heats the <b>whole section</b> above A3 and cools it in air to refine the grain – it does not harden the surface. It is <b>not a case-hardening process</b> (notes Sec 8 HOOK; Rly SSE'12).<br><b>R is true:</b> case hardening – carburizing, nitriding, cyaniding, carbonitriding, flame and induction hardening – gives a <b>hard, wear-resistant skin with a soft, tough core</b> (Old Rly; Rly SSE'12).<br><b>So the answer is (d)</b>."},
+hi:{q:"कथन (A): नॉर्मलाइज़िंग केस-हार्डनिंग प्रक्रियाओं में से एक है।<br>कारण (R): केस हार्डनिंग नरम चीमड़ कोर पर कठोर घिसाव-रोधी सतह बनाती है।",
+o:["A व R दोनों सत्य और R से A की व्याख्या होती है","दोनों सत्य पर R से A की व्याख्या नहीं होती","A सत्य है पर R असत्य है","A असत्य है पर R सत्य है"],
+e:"<b>A असत्य:</b> नॉर्मलाइज़िंग <b>पूरे खंड</b> को A3 से ऊपर गर्म कर वायु में ठंडा करती है ताकि ग्रेन परिष्कृत हों – यह सतह को कठोर नहीं करती। यह <b>केस-हार्डनिंग प्रक्रिया नहीं</b> है (नोट्स Sec 8 HOOK; Rly SSE'12)।<br><b>R सत्य:</b> केस हार्डनिंग – कार्बुराइज़िंग, नाइट्राइडिंग, सायनाइडिंग, कार्बोनाइट्राइडिंग, फ़्लेम व इंडक्शन हार्डनिंग – <b>नरम, चीमड़ कोर पर कठोर, घिसाव-रोधी परत</b> देती है (पुराना रेलवे; Rly SSE'12)।<br><b>अतः उत्तर (d)</b>।"}},
+
+/* 25 */ {ans:2, lv:"h", tag:{en:"Surface hardening · statements",hi:"सतह कठोरीकरण · कथन"},
+en:{q:"Consider these statements:<br>I. Nitrided parts do not need quenching after the treatment.<br>II. Carburizing is normally carried out at about 500 °C.<br>III. Induction hardening heats only a thin surface layer of the part.<br>Which of these are correct?",
+o:["I and II only","II and III only","I and III only","all three statements"],
+e:"<b>I – correct:</b> nitriding needs <b>no quench</b> – hard nitrides form directly at 500–550 °C (RRB-CBT2'19; DMRC'13).<br><b>II – wrong:</b> carburizing is done at about <b>900–950 °C</b>, in the austenite range, where carbon can dissolve and diffuse; <b>500–550 °C is nitriding</b> (notes Sec 8 and 12).<br><b>III – correct:</b> high-frequency current heats only a <b>thin surface layer</b> (skin effect), so only the surface hardens.<br><b>So the answer is 'I and III only'</b>.<br><b>Confusion killer:</b> carburizing – C, 900 °C, quench · nitriding – N, 500 °C, no quench, hardest."},
+hi:{q:"निम्न कथनों पर विचार करें:<br>I. नाइट्राइड किए पुर्ज़ों को उपचार के बाद क्वेंच की ज़रूरत नहीं होती।<br>II. कार्बुराइज़िंग सामान्यतः लगभग 500 °C पर की जाती है।<br>III. इंडक्शन हार्डनिंग पुर्ज़े की केवल पतली सतह परत गर्म करती है।<br>इनमें से कौन-से सही हैं?",
+o:["केवल I और II","केवल II और III","केवल I और III","तीनों कथन"],
+e:"<b>I – सही:</b> नाइट्राइडिंग में <b>क्वेंच नहीं</b> – 500–550 °C पर सीधे कठोर नाइट्राइड बनते हैं (RRB-CBT2'19; DMRC'13)।<br><b>II – गलत:</b> कार्बुराइज़िंग लगभग <b>900–950 °C</b> पर, ऑस्टेनाइट सीमा में, होती है जहाँ कार्बन घुलकर विसरित हो सके; <b>500–550 °C नाइट्राइडिंग</b> है (नोट्स Sec 8 व 12)।<br><b>III – सही:</b> उच्च-आवृत्ति धारा केवल <b>पतली सतह परत</b> (स्किन प्रभाव) गर्म करती है, अतः केवल सतह कठोर होती है।<br><b>अतः उत्तर 'केवल I और III'</b>।<br><b>भ्रम दूर करें:</b> कार्बुराइज़िंग – C, 900 °C, क्वेंच · नाइट्राइडिंग – N, 500 °C, क्वेंच नहीं, सबसे कठोर।"}}
+];
+
+const LIMIT = 20*60;
+let lang = "en";
+let mode = "test";
+let picked = new Array(Q.length).fill(null);
+let showAll = false;
+let submitted = false;
+let autoSub = false;
+let left = LIMIT;
+let tick = null;
+const L = ["a","b","c","d"];
+const $ = id => document.getElementById(id);
+
+function fmt(t){ const m=Math.floor(t/60), s=t%60; return String(m).padStart(2,"0")+":"+String(s).padStart(2,"0"); }
+
+function startTimer(){
+  stopTimer();
+  if(mode!=="test" || submitted) return;
+  tick = setInterval(()=>{
+    left--;
+    if(left<=0){ left=0; autoSub=true; doSubmit(); return; }
+    paintTimer();
+  },1000);
+}
+function stopTimer(){ if(tick){clearInterval(tick); tick=null;} }
+function paintTimer(){
+  const t=$("timer"), u=UI[lang];
+  if(mode!=="test"){ t.classList.add("hidden"); return; }
+  t.classList.remove("hidden");
+  t.textContent = submitted ? u.taken+": "+fmt(LIMIT-left) : u.time+": "+fmt(left);
+  t.classList.toggle("low", !submitted && left<=120);
+}
+
+function isRevealed(i){ return mode==="practice" ? (picked[i]!==null || showAll) : submitted; }
+
+function render(){
+  const u = UI[lang];
+  document.documentElement.lang = lang;
+  $("title").textContent = u.title;
+  $("subtitle").textContent = u.sub;
+  $("rules").textContent = mode==="test" ? u.rules : u.rulesP;
+  $("foot").textContent = u.foot;
+  $("mTest").textContent = u.test; $("mPrac").textContent = u.prac;
+  $("mTest").setAttribute("aria-pressed", mode==="test");
+  $("mPrac").setAttribute("aria-pressed", mode==="practice");
+  $("bSubmit").textContent = u.submit;
+  $("bSubmit").classList.toggle("hidden", !(mode==="test" && !submitted));
+  $("bShow").textContent = showAll ? u.hide : u.show;
+  $("bShow").classList.toggle("hidden", mode!=="practice");
+  $("bReset").textContent = u.reset;
+  $("bEn").setAttribute("aria-pressed", lang==="en");
+  $("bHi").setAttribute("aria-pressed", lang==="hi");
+
+  let html = "";
+  Q.forEach((q,i)=>{
+    if(q.num && i>0 && !Q[i-1].num) html += `<div class="sec">${u.num}</div>`;
+    const d = q[lang], p = picked[i], rev = isRevealed(i);
+    const lvClass = q.lv==="t" ? "lv-t" : q.lv==="h" ? "lv-h" : "";
+    html += `<article class="q" id="q${i}">
+      <div class="qhead"><span class="qno">Q${i+1}.</span><span class="chip">${q.tag[lang]}</span><span class="chip ${lvClass}">${u.lv[q.lv]}</span></div>
+      <div class="qtext">${d.q}</div><div class="opts">`;
+    d.o.forEach((o,j)=>{
+      let cls = "opt";
+      if(rev && j===q.ans) cls += " right";
+      if(rev && p===j && p!==q.ans) cls += " wrong";
+      if(!rev && p===j) cls += " sel";
+      html += `<button class="${cls}" data-q="${i}" data-o="${j}" ${rev?"disabled":""} aria-pressed="${p===j}"><span class="l">(${L[j]})</span><span>${o}</span></button>`;
+    });
+    html += `</div>`;
+    if(rev){
+      let v = "";
+      if(p!==null) v = p===q.ans ? `<div>${u.right}</div>` : `<div class="verdict-bad">${u.yours}</div>`;
+      else if(mode==="test") v = `<div class="verdict-bad">${u.un}</div>`;
+      html += `<div class="ex">${v}<div class="ans">${u.ans}: (${L[q.ans]})</div>${d.e}</div>`;
+    }
+    html += `</article>`;
+  });
+  $("list").innerHTML = html;
+  stats(); paintTimer(); result();
+}
+
+function counts(){
+  let c=0,w=0,a=0;
+  picked.forEach((p,i)=>{ if(p!==null){a++; if(p===Q[i].ans)c++; else w++;} });
+  return {c,w,a,s:(c-w/3).toFixed(2)};
+}
+
+function stats(){
+  const u = UI[lang], k = counts();
+  const hide = mode==="test" && !submitted;
+  $("sAtt").textContent = `${u.att}: ${k.a}/${Q.length}`;
+  $("sC").textContent = `${u.c}: ${k.c}`;
+  $("sW").textContent = `${u.w}: ${k.w}`;
+  $("sS").textContent = `${u.s}: ${k.s}`;
+  ["sC","sW","sS"].forEach(id=>$(id).classList.toggle("hidden", hide));
+}
+
+function result(){
+  const box = $("result");
+  if(!(mode==="test" && submitted)){ box.innerHTML=""; return; }
+  const u = UI[lang], k = counts();
+  const acc = k.a ? Math.round(k.c*100/k.a) : 0;
+  box.innerHTML = `<section class="result" aria-live="polite">
+    <h2>${u.res}: ${k.s} / ${Q.length}</h2>
+    <div class="rgrid">
+      <div>${u.c}<b>${k.c}</b></div><div>${u.w}<b>${k.w}</b></div>
+      <div>${u.un}<b>${Q.length-k.a}</b></div><div>${u.acc}<b>${acc}%</b></div>
+      <div>${u.taken}<b>${fmt(LIMIT-left)}</b></div>
+    </div>
+    <p>${autoSub ? u.auto+" " : ""}${u.resNote}</p></section>`;
+}
+
+function doSubmit(){
+  submitted = true; stopTimer(); render();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function resetAll(){
+  picked = new Array(Q.length).fill(null);
+  showAll=false; submitted=false; autoSub=false; left=LIMIT;
+  render(); startTimer(); window.scrollTo({top:0});
+}
+
+$("list").addEventListener("click", e=>{
+  const b = e.target.closest(".opt");
+  if(!b || b.disabled) return;
+  const i = +b.dataset.q, j = +b.dataset.o;
+  if(mode==="test"){ picked[i] = picked[i]===j ? null : j; }
+  else { if(picked[i]!==null) return; picked[i] = j; }
+  render();
+  const btn = document.querySelector(`#q${i} .opt[data-o="${j}"]`) || document.querySelector(`#q${i} .opt`);
+  if(btn) btn.focus({preventScroll:true});
+});
+$("bEn").onclick = ()=>{ lang="en"; render(); };
+$("bHi").onclick = ()=>{ lang="hi"; render(); };
+function setMode(m){
+  if(m===mode) return;
+  const dirty = picked.some(p=>p!==null) || submitted;
+  if(dirty && !confirm(UI[lang].cMode)) return;
+  mode = m; resetAll();
+}
+$("mTest").onclick = ()=>setMode("test");
+$("mPrac").onclick = ()=>setMode("practice");
+$("bSubmit").onclick = ()=>{ if(confirm(UI[lang].cSub)) doSubmit(); };
+$("bShow").onclick = ()=>{ showAll=!showAll; render(); };
+$("bReset").onclick = resetAll;
+
+function paintStart(){
+  const u=UI[lang];
+  $("stTitle").textContent=u.title;
+  $("stSub").textContent=u.stSub;
+  $("stTest").innerHTML=u.stT+"<small>"+u.stTs+"</small>";
+  $("stPrac").innerHTML=u.stP+"<small>"+u.stPs+"</small>";
+  $("stEn").setAttribute("aria-pressed",lang==="en");
+  $("stHi").setAttribute("aria-pressed",lang==="hi");
+}
+function begin(m){ mode=m; $("start").classList.add("hidden"); resetAll(); }
+$("stTest").onclick=()=>begin("test");
+$("stPrac").onclick=()=>begin("practice");
+$("stEn").onclick=()=>{ lang="en"; render(); paintStart(); };
+$("stHi").onclick=()=>{ lang="hi"; render(); paintStart(); };
+$("bEn").addEventListener("click",paintStart);
+$("bHi").addEventListener("click",paintStart);
+render(); paintStart(); $("stTest").focus();
+</script>
+</body>
+</html>
