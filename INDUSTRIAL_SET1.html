@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Industrial Management Smart MCQ Set 1 – Job Analysis, Motivation, Job Evaluation &amp; Wages | THE EXAM ENGINEER</title>
+<style>
+:root{
+  --navy:#12306b; --navy-deep:#0c2350; --orange:#f07f1a;
+  --bg:#f3f6fb; --card:#ffffff; --text:#16213a; --muted:#5b6782;
+  --line:#d9e0ec; --opt:#f7f9fd; --opt-hover:#eaf0fa;
+  --ok:#17803d; --ok-bg:#e6f6ec; --bad:#c0272d; --bad-bg:#fdecec;
+  --ex-bg:#fff7ee; --ex-line:#f3c58f; --chip:#e9eef8;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --navy:#2b4f9a; --navy-deep:#16264a; --orange:#ff9a3d;
+    --bg:#0f1524; --card:#18213a; --text:#e8edf8; --muted:#a3aec6;
+    --line:#2c3857; --opt:#1e2944; --opt-hover:#26345a;
+    --ok:#4cd17e; --ok-bg:#163a26; --bad:#ff6b70; --bad-bg:#3d1a1e;
+    --ex-bg:#2a2216; --ex-line:#6b4b22; --chip:#25304d;
+    color-scheme: dark;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:"Segoe UI","Noto Sans","Nirmala UI","Mangal",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  line-height:1.6;font-size:16px}
+header{background:var(--navy-deep);color:#fff;padding:22px 16px 18px}
+.wrap{max-width:860px;margin:0 auto}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand a{color:var(--orange);font-weight:700;text-decoration:none}
+.brand a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.channel{font-weight:800;letter-spacing:.5px}
+h1{margin:14px 0 4px;font-size:clamp(1.4rem,4.5vw,2rem);line-height:1.2}
+.sub{margin:0;color:#c9d5ee;font-size:.95rem}
+.rules{margin-top:10px;font-size:.88rem;color:#c9d5ee}
+.bar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:3px solid var(--orange);
+  box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 16px}
+.seg{display:inline-flex;border:2px solid var(--navy);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:transparent;color:var(--text);padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.stats{display:flex;gap:12px;flex-wrap:wrap;font-size:.9rem;font-weight:600}
+.stats .c{color:var(--ok)} .stats .w{color:var(--bad)} .stats .s{color:var(--orange)}
+.tools button{border:1px solid var(--line);background:var(--opt);color:var(--text);border-radius:8px;
+  padding:6px 10px;font:inherit;font-size:.85rem;cursor:pointer}
+.tools button:hover{background:var(--opt-hover)}
+button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+main{padding:18px 16px 40px}
+.q{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--navy);
+  border-radius:10px;padding:16px 16px 14px;margin:0 0 16px}
+.qhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.qno{font-weight:800;color:var(--navy)}
+@media (prefers-color-scheme: dark){.qno{color:#8fb0f5}}
+.chip{background:var(--chip);color:var(--muted);font-size:.75rem;font-weight:700;padding:2px 9px;border-radius:999px}
+.chip.lv-t{background:var(--bad-bg);color:var(--bad)}
+.chip.lv-h{background:var(--ex-bg);color:var(--orange)}
+.qtext{font-weight:600;margin:4px 0 12px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;border:1.5px solid var(--line);
+  background:var(--opt);color:var(--text);border-radius:8px;padding:9px 12px;font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){background:var(--opt-hover)}
+.opt:disabled{cursor:default}
+.opt .l{font-weight:800;min-width:1.8em;color:var(--muted)}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.opt.right .l{color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt.wrong .l{color:var(--bad)}
+.opt.sel{border-color:var(--navy);background:var(--opt-hover);box-shadow:inset 0 0 0 1px var(--navy)}
+.opt.sel .l{color:var(--navy)}
+@media (prefers-color-scheme: dark){.opt.sel .l{color:#8fb0f5}.opt.sel{border-color:#8fb0f5;box-shadow:inset 0 0 0 1px #8fb0f5}}
+.timer{font-variant-numeric:tabular-nums;font-weight:800}
+.timer.low{color:var(--bad)}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+.tools button.primary{background:var(--orange);border-color:var(--orange);color:#fff;font-weight:700}
+.tools button.primary:hover{filter:brightness(1.05);background:var(--orange)}
+.hidden{display:none !important}
+.result{background:var(--card);border:2px solid var(--orange);border-radius:12px;padding:16px;margin-bottom:18px}
+.result h2{margin:0 0 10px;font-size:1.2rem;color:var(--orange)}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.rgrid div{background:var(--opt);border-radius:8px;padding:8px 10px}
+.rgrid b{display:block;font-size:1.3rem}
+.result p{margin:10px 0 0;color:var(--muted);font-size:.9rem}
+.start{position:fixed;inset:0;z-index:20;background:rgba(8,18,40,.78);display:flex;align-items:center;justify-content:center;padding:16px}
+.start .card{background:var(--card);color:var(--text);border-top:6px solid var(--orange);border-radius:14px;max-width:440px;width:100%;padding:22px 20px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.start h2{margin:0 0 6px;font-size:1.3rem;color:var(--navy)}
+@media (prefers-color-scheme: dark){.start h2{color:#8fb0f5}}
+.start p{margin:0 0 16px;color:var(--muted);font-size:.92rem}
+.start .big{display:block;width:100%;margin:10px 0;padding:14px;border-radius:10px;font:inherit;font-size:1.05rem;font-weight:800;cursor:pointer;border:2px solid var(--navy);background:var(--opt);color:var(--text)}
+.start .big.primary{background:var(--orange);border-color:var(--orange);color:#fff}
+.start .big small{display:block;font-weight:500;font-size:.82rem;opacity:.9;margin-top:2px}
+.start .seg{margin-top:10px}
+.ex{margin-top:12px;background:var(--ex-bg);border:1px solid var(--ex-line);border-radius:8px;padding:12px 14px;font-size:.95rem}
+.ex .ans{font-weight:800;color:var(--ok);margin-bottom:4px}
+.ex .verdict-bad{color:var(--bad)}
+.sec{margin:24px 0 12px;font-weight:800;color:var(--orange);font-size:1.05rem;border-bottom:2px solid var(--line);padding-bottom:4px}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:10px 16px 30px}
+footer a{color:var(--orange)}
+@media (prefers-reduced-motion: no-preference){.ex{animation:show .25s ease-out}
+  @keyframes show{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<div class="start" id="start" role="dialog" aria-modal="true" aria-labelledby="stTitle">
+  <div class="card">
+    <h2 id="stTitle"></h2>
+    <p id="stSub"></p>
+    <button class="big primary" id="stTest"></button>
+    <button class="big" id="stPrac"></button>
+    <div class="seg" role="group" aria-label="Language">
+      <button id="stEn" aria-pressed="true">English</button>
+      <button id="stHi" aria-pressed="false">हिंदी</button>
+    </div>
+  </div>
+</div>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <span class="channel">THE EXAM ENGINEER</span>
+      <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a>
+    </div>
+    <h1 id="title"></h1>
+    <p class="sub" id="subtitle"></p>
+    <p class="rules" id="rules"></p>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="seg" role="group" aria-label="Language">
+      <button id="bEn" aria-pressed="true">English</button>
+      <button id="bHi" aria-pressed="false">हिंदी</button>
+    </div>
+    <div class="seg" role="group" aria-label="Mode">
+      <button id="mTest" aria-pressed="true"></button>
+      <button id="mPrac" aria-pressed="false"></button>
+    </div>
+    <div class="stats" aria-live="polite">
+      <span class="timer" id="timer"></span>
+      <span id="sAtt"></span><span class="c" id="sC"></span><span class="w" id="sW"></span><span class="s" id="sS"></span>
+    </div>
+    <div class="tools">
+      <button id="bSubmit" class="primary"></button>
+      <button id="bShow"></button>
+      <button id="bReset"></button>
+    </div>
+  </div>
+</div>
+
+<main><div class="wrap"><div id="result"></div><div id="list"></div></div></main>
+
+<footer>
+  <div id="foot"></div>
+  <div>© 2026 THE EXAM ENGINEER · <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a> · theexamengineer1@gmail.com</div>
+  <div>SSC JE AIR 14 · RRB JE 2025 (DMS)</div>
+</footer>
+
+<script>
+const UI = {
+  en:{title:"Industrial Management Smart MCQ – Set 1",
+      sub:"Job Analysis, Motivation Theories, Job Evaluation, Work Study & Wage Plans · RRB JE CBT-2 (Mechanical & Allied) · RRB JE PYQ based",
+      rules:"25 questions · 20 minutes (RRB CBT-2 pace: 150 Qs in 120 min) · +1 correct, −1/3 wrong",
+      stT:"Start Test",stTs:"20 minutes · timer · submit · full result",stP:"Practice Mode",stPs:"no timer · answer and explanation instantly",stSub:"Choose how you want to attempt this set",
+      rulesP:"Practice mode · no timer · tap an option to see the answer with full explanation instantly",
+      test:"Test",prac:"Practice",submit:"Submit test",time:"Time left",
+      cSub:"Submit the test now? You cannot change answers after submitting.",
+      cMode:"Switching mode will reset your current attempt. Continue?",
+      res:"Your result",un:"Not attempted",taken:"Time taken",acc:"Accuracy",auto:"Time over – test submitted automatically.",
+      resNote:"Answers and full explanations are now shown below each question. Read the explanation of every wrong and unattempted question.",
+      att:"Attempted",c:"Correct",w:"Wrong",s:"Score",show:"Show all answers",hide:"Hide unattempted answers",reset:"Reset",
+      ans:"Correct answer",yours:"Your answer is wrong.",right:"Your answer is correct.",num:"Simple numericals",
+      lv:{e:"Easy",p:"PYQ level",h:"Higher",t:"Tough"},
+      foot:"Original work, free for personal study. Share as it is with the channel link – no re-branding."},
+  hi:{title:"इंडस्ट्रियल मैनेजमेंट स्मार्ट MCQ – सेट 1",
+      sub:"जॉब विश्लेषण, प्रेरणा सिद्धांत, जॉब मूल्यांकन, वर्क स्टडी एवं वेतन योजनाएँ · RRB JE CBT-2 (मैकेनिकल एवं संबद्ध) · RRB JE PYQ आधारित",
+      rules:"25 प्रश्न · 20 मिनट (RRB CBT-2 गति: 120 मिनट में 150 प्रश्न) · सही +1, गलत −1/3",
+      stT:"टेस्ट शुरू करें",stTs:"20 मिनट · टाइमर · सबमिट · पूरा परिणाम",stP:"प्रैक्टिस मोड",stPs:"कोई टाइमर नहीं · उत्तर व व्याख्या तुरंत",stSub:"यह सेट कैसे हल करना है, चुनें",
+      rulesP:"प्रैक्टिस मोड · कोई टाइमर नहीं · विकल्प पर टैप करें, उत्तर और पूरी व्याख्या तुरंत दिखेगी",
+      test:"टेस्ट",prac:"प्रैक्टिस",submit:"टेस्ट सबमिट करें",time:"शेष समय",
+      cSub:"क्या अभी टेस्ट सबमिट करें? सबमिट के बाद उत्तर नहीं बदल सकेंगे।",
+      cMode:"मोड बदलने पर आपका वर्तमान प्रयास रीसेट हो जाएगा। जारी रखें?",
+      res:"आपका परिणाम",un:"बिना प्रयास",taken:"लिया गया समय",acc:"सटीकता",auto:"समय समाप्त – टेस्ट स्वतः सबमिट हो गया।",
+      resNote:"अब हर प्रश्न के नीचे उत्तर और पूरी व्याख्या दिख रही है। हर गलत और बिना प्रयास वाले प्रश्न की व्याख्या ज़रूर पढ़ें।",
+      att:"प्रयास",c:"सही",w:"गलत",s:"स्कोर",show:"सभी उत्तर दिखाएँ",hide:"बिना प्रयास वाले उत्तर छिपाएँ",reset:"रीसेट",
+      ans:"सही उत्तर",yours:"आपका उत्तर गलत है।",right:"आपका उत्तर सही है।",num:"सरल न्यूमेरिकल",
+      lv:{e:"आसान",p:"PYQ स्तर",h:"उच्च",t:"कठिन"},
+      foot:"मौलिक कार्य, व्यक्तिगत अध्ययन हेतु निःशुल्क। चैनल लिंक सहित जैसा है वैसा ही शेयर करें – री-ब्रांडिंग नहीं।"}
+};
+
+const Q = [
+/* 1 */ {ans:2, lv:"e", tag:{en:"Job analysis",hi:"जॉब विश्लेषण"},
+en:{q:"The two main outputs of a job analysis are:",
+o:["merit rating and promotion list","wage incentive and bonus plan","job description and job specification","time study and motion study"],
+e:"<b>Job analysis</b> = systematic collection of information about a job – its tasks, duties and working conditions. Its output is the <b>job description</b> (WHAT the job is) and the <b>job specification</b> (WHO can do it – skills, education, experience) (notes Sec 1).<br>It is used in recruitment, training, job evaluation, human-resource planning and performance appraisal (Old Rly).<br><b>Why not the others:</b> (a) merit rating rates the worker, not the job; (b) incentives come after job evaluation and work measurement; (d) time and motion study are parts of work study.<br><b>Chain:</b> job analysis → description → specification → job evaluation → pay structure."},
+hi:{q:"जॉब विश्लेषण के दो मुख्य परिणाम हैं:",
+o:["मेरिट रेटिंग व पदोन्नति सूची","वेतन प्रोत्साहन व बोनस योजना","जॉब विवरण व जॉब विनिर्देश","टाइम स्टडी व मोशन स्टडी"],
+e:"<b>जॉब विश्लेषण</b> = किसी जॉब – उसके कार्य, कर्तव्य व कार्य दशाओं – की जानकारी का व्यवस्थित संग्रह। इसका परिणाम <b>जॉब विवरण</b> (जॉब क्या है) व <b>जॉब विनिर्देश</b> (कौन कर सकता है – कौशल, शिक्षा, अनुभव) (नोट्स Sec 1)।<br>भर्ती, प्रशिक्षण, जॉब मूल्यांकन, मानव संसाधन नियोजन व कार्य मूल्यांकन में प्रयुक्त (पुराना रेलवे)।<br><b>अन्य क्यों नहीं:</b> (a) मेरिट रेटिंग कर्मचारी को आँकती है, जॉब को नहीं; (b) प्रोत्साहन जॉब मूल्यांकन व कार्य मापन के बाद; (d) टाइम व मोशन स्टडी वर्क स्टडी के भाग हैं।<br><b>श्रृंखला:</b> जॉब विश्लेषण → विवरण → विनिर्देश → जॉब मूल्यांकन → वेतन संरचना।"}},
+
+/* 2 */ {ans:2, lv:"h", num:1, tag:{en:"Numerical – Halsey plan",hi:"न्यूमेरिकल – हैल्से योजना"},
+en:{q:"A job has a standard time of 10 hours and a worker completes it in 8 hours. If his hourly rate is ₹50, his total earnings under the Halsey 50 % premium plan are:",
+o:["₹400","₹500","₹450","₹480"],
+e:"<b>Halsey premium plan</b>: <b>W = RT + 0.5 (S − T) R</b> (notes Sec 3 and 11).<br>Time wage = 50 × 8 = ₹400; bonus = 0.5 × (10 − 8) × 50 = ₹50.<br>Total = <b>₹450</b>.<br><b>Distractor check:</b> (a) ₹400 – time wage only; (b) ₹500 = 50 × 10 – paid for the full standard time; (d) ₹480 – the <b>Rowan</b> plan answer.<br><b>Feature:</b> time wage is guaranteed; the bonus is a share (usually 50 %) of the time saved."},
+hi:{q:"एक जॉब का मानक समय 10 घंटे है और कर्मचारी उसे 8 घंटे में पूरा करता है। उसकी घंटे की दर ₹50 हो, तो हैल्से 50 % प्रीमियम योजना में उसकी कुल कमाई है:",
+o:["₹400","₹500","₹450","₹480"],
+e:"<b>हैल्से प्रीमियम योजना</b>: <b>W = RT + 0.5 (S − T) R</b> (नोट्स Sec 3 व 11)।<br>समय वेतन = 50 × 8 = ₹400; बोनस = 0.5 × (10 − 8) × 50 = ₹50।<br>कुल = <b>₹450</b>।<br><b>गलत विकल्प कैसे बने:</b> (a) ₹400 – केवल समय वेतन; (b) ₹500 = 50 × 10 – पूरे मानक समय का भुगतान; (d) ₹480 – <b>रोवन</b> योजना का उत्तर।<br><b>विशेषता:</b> समय वेतन गारंटीड; बोनस बचाए समय का हिस्सा (प्रायः 50 %)।"}},
+
+/* 3 */ {ans:1, lv:"h", tag:{en:"Halsey · assertion–reason",hi:"हैल्से · कथन–कारण"},
+en:{q:"Assertion (A): Under the Halsey premium plan a slow worker still receives his full time wage.<br>Reason (R): Under the Halsey plan the bonus is a share of about 50 % of the time saved.",
+o:["Both A and R are true and R explains A","Both are true but R does not explain A","A is true but R is false","A is false but R is true"],
+e:"<b>A is true:</b> the Halsey plan <b>guarantees the time wage</b> RT – a worker who takes longer than the standard time still gets paid for the hours he worked (notes Sec 3 table; Other exams).<br><b>R is true:</b> the bonus = 0.5 × (S − T) × R – about <b>50 % of the time saved</b> (33–50 % in practice).<br><b>But R does not explain A:</b> R describes how the bonus is shared for <b>fast</b> workers; the guarantee for slow workers is a separate feature of the plan.<br><b>So the answer is (b)</b>."},
+hi:{q:"कथन (A): हैल्से प्रीमियम योजना में धीमे कर्मचारी को भी पूरा समय वेतन मिलता है।<br>कारण (R): हैल्से योजना में बोनस बचाए समय का लगभग 50 % हिस्सा होता है।",
+o:["A व R दोनों सत्य और R से A की व्याख्या होती है","दोनों सत्य पर R से A की व्याख्या नहीं होती","A सत्य है पर R असत्य है","A असत्य है पर R सत्य है"],
+e:"<b>A सत्य:</b> हैल्से योजना <b>समय वेतन RT गारंटी</b> करती है – मानक समय से अधिक लेने वाले को भी कार्य घंटों का भुगतान मिलता है (नोट्स Sec 3 तालिका; अन्य परीक्षाएँ)।<br><b>R सत्य:</b> बोनस = 0.5 × (S − T) × R – <b>बचाए समय का लगभग 50 %</b> (व्यवहार में 33–50 %)।<br><b>पर R से A की व्याख्या नहीं होती:</b> R <b>तेज़</b> कर्मचारियों हेतु बोनस का बँटवारा बताता है; धीमों की गारंटी योजना की अलग विशेषता है।<br><b>अतः उत्तर (b)</b>।"}},
+
+/* 4 */ {ans:1, lv:"h", num:1, tag:{en:"Numerical – Rowan plan",hi:"न्यूमेरिकल – रोवन योजना"},
+en:{q:"For the same job – standard time 10 hours, actual time 8 hours, rate ₹50 per hour – the worker's earnings under the Rowan plan are:",
+o:["₹450","₹480","₹500","₹420"],
+e:"<b>Rowan plan</b>: <b>W = RT + [(S − T) ÷ S] × T × R</b> – the bonus percentage equals the time saved as a percentage of the standard time (notes Sec 3 and 11; Old Rly).<br>Time wage = 50 × 8 = ₹400; bonus = (2 ÷ 10) × 8 × 50 = ₹80.<br>Total = <b>₹480</b>.<br><b>Distractor check:</b> (a) ₹450 – the Halsey answer; (c) ₹500 – full standard-time pay; (d) ₹420 – bonus taken as 2 ÷ 10 × 2 × 50.<br><b>Compare:</b> Rowan pays more than Halsey for moderate time saving, but its bonus can never exceed the time wage."},
+hi:{q:"उसी जॉब हेतु – मानक समय 10 घंटे, वास्तविक समय 8 घंटे, दर ₹50 प्रति घंटा – रोवन योजना में कर्मचारी की कमाई है:",
+o:["₹450","₹480","₹500","₹420"],
+e:"<b>रोवन योजना</b>: <b>W = RT + [(S − T) ÷ S] × T × R</b> – बोनस प्रतिशत = मानक समय के प्रतिशत के रूप में बचा समय (नोट्स Sec 3 व 11; पुराना रेलवे)।<br>समय वेतन = 50 × 8 = ₹400; बोनस = (2 ÷ 10) × 8 × 50 = ₹80।<br>कुल = <b>₹480</b>।<br><b>गलत विकल्प कैसे बने:</b> (a) ₹450 – हैल्से उत्तर; (c) ₹500 – पूरे मानक समय का वेतन; (d) ₹420 – बोनस 2 ÷ 10 × 2 × 50 लिया।<br><b>तुलना:</b> मध्यम समय बचत पर रोवन हैल्से से अधिक देती है, पर उसका बोनस समय वेतन से अधिक नहीं हो सकता।"}},
+
+/* 5 */ {ans:3, lv:"p", tag:{en:"McGregor X and Y",hi:"मैकग्रेगर X व Y"},
+en:{q:"A supervisor believes that workers dislike work, avoid responsibility and must be closely controlled and threatened to get results. This view is described by:",
+o:["Theory Y of McGregor","Vroom's expectancy theory","Maslow's esteem need","Theory X of McGregor"],
+e:"<b>McGregor's Theory X and Theory Y</b> (notes Sec 2):<br>• <b>Theory X</b> – workers <b>dislike work</b>, avoid responsibility, need <b>close control, direction and threat</b>;<br>• <b>Theory Y</b> – workers <b>like work</b>, are self-directed, seek responsibility and are creative when committed.<br>The supervisor's belief matches <b>Theory X</b>.<br><b>Why not the others:</b> (a) is the opposite view; (b) Vroom explains motivation as V × I × E; (c) esteem is one level of Maslow's hierarchy.<br><b>HOOK:</b> X – eXternal control · Y – Yes, I like work."},
+hi:{q:"एक पर्यवेक्षक मानता है कि कर्मचारी कार्य नापसंद करते, उत्तरदायित्व से बचते और परिणाम हेतु कड़े नियंत्रण व धमकी चाहिए। यह विचार किससे वर्णित है?",
+o:["मैकग्रेगर का थ्योरी Y","व्रूम का अपेक्षा सिद्धांत","मास्लो की सम्मान आवश्यकता","मैकग्रेगर का थ्योरी X"],
+e:"<b>मैकग्रेगर का थ्योरी X व थ्योरी Y</b> (नोट्स Sec 2):<br>• <b>थ्योरी X</b> – कर्मचारी <b>कार्य नापसंद</b> करते, उत्तरदायित्व से बचते, <b>कड़ा नियंत्रण, निर्देश व धमकी</b> चाहिए;<br>• <b>थ्योरी Y</b> – कर्मचारी <b>कार्य पसंद</b> करते, स्व-निर्देशित, उत्तरदायित्व चाहते और प्रतिबद्ध होने पर रचनात्मक।<br>पर्यवेक्षक का विश्वास <b>थ्योरी X</b> से मेल खाता है।<br><b>अन्य क्यों नहीं:</b> (a) विपरीत विचार; (b) व्रूम प्रेरणा को V × I × E से समझाता; (c) सम्मान मास्लो पदानुक्रम का एक स्तर।<br><b>याद रखें:</b> X – बाहरी नियंत्रण · Y – हाँ, मुझे कार्य पसंद।"}},
+
+/* 6 */ {ans:3, lv:"e", tag:{en:"Work study",hi:"वर्क स्टडी"},
+en:{q:"Work study consists of:",
+o:["job evaluation and merit rating","forecasting and scheduling","routing and dispatching","method study and work measurement"],
+e:"<b>Work study = method study + work measurement</b> (notes Sec 3; Other exams).<br>• <b>Method study</b> – finds the easier, better way to do the job: select → record → examine → develop → install → maintain;<br>• <b>work measurement</b> – time study to set the <b>standard time</b> for the job done by the improved method.<br><b>Why not the others:</b> (a) are personnel functions; (b) and (c) are functions of production planning and control.<br><b>Purpose:</b> higher productivity from the same resources."},
+hi:{q:"वर्क स्टडी में सम्मिलित हैं:",
+o:["जॉब मूल्यांकन व मेरिट रेटिंग","पूर्वानुमान व शेड्यूलिंग","रूटिंग व डिस्पैचिंग","मेथड स्टडी व वर्क मेज़रमेंट"],
+e:"<b>वर्क स्टडी = मेथड स्टडी + वर्क मेज़रमेंट</b> (नोट्स Sec 3; अन्य परीक्षाएँ)।<br>• <b>मेथड स्टडी</b> – कार्य करने का आसान, बेहतर तरीका: चुनें → रिकॉर्ड → जाँचें → विकसित करें → स्थापित करें → बनाए रखें;<br>• <b>वर्क मेज़रमेंट</b> – सुधरी विधि से कार्य हेतु <b>मानक समय</b> तय करने हेतु टाइम स्टडी।<br><b>अन्य क्यों नहीं:</b> (a) कार्मिक कार्य; (b) व (c) उत्पादन नियोजन व नियंत्रण के कार्य।<br><b>उद्देश्य:</b> समान संसाधनों से अधिक उत्पादकता।"}},
+
+/* 7 */ {ans:2, lv:"p", tag:{en:"Point rating method",hi:"पॉइंट रेटिंग विधि"},
+en:{q:"The job-evaluation method in which points are given to each job for factors such as skill, effort, responsibility and working conditions, and which is the most widely used quantitative method, is:",
+o:["ranking method","grading method","point rating method","factor comparison in money"],
+e:"Job-evaluation methods (notes Sec 3 table):<br>• <b>ranking</b> – whole jobs ranked; simplest, non-quantitative;<br>• <b>grading (classification)</b> – jobs placed into predefined grades;<br>• <b>factor comparison</b> – key jobs compared factor by factor directly in money;<br>• <b>point rating</b> – points for <b>skill, effort, responsibility, working conditions</b>; total points fix the pay grade – the <b>most used, quantitative</b> method.<br><b>Why not the others:</b> (a) and (b) are non-quantitative; (d) uses money values, not points."},
+hi:{q:"वह जॉब-मूल्यांकन विधि जिसमें हर जॉब को कौशल, प्रयास, उत्तरदायित्व व कार्य दशाओं जैसे कारकों हेतु अंक दिए जाते हैं, और जो सबसे अधिक प्रयुक्त मात्रात्मक विधि है:",
+o:["रैंकिंग विधि","ग्रेडिंग विधि","पॉइंट रेटिंग विधि","धन में कारक तुलना"],
+e:"जॉब-मूल्यांकन विधियाँ (नोट्स Sec 3 तालिका):<br>• <b>रैंकिंग</b> – पूरे जॉब क्रम में; सबसे सरल, अमात्रात्मक;<br>• <b>ग्रेडिंग (वर्गीकरण)</b> – जॉब पूर्वनिर्धारित ग्रेडों में;<br>• <b>कारक तुलना</b> – मुख्य जॉबों की कारक-दर-कारक सीधे धन में तुलना;<br>• <b>पॉइंट रेटिंग</b> – <b>कौशल, प्रयास, उत्तरदायित्व, कार्य दशाओं</b> हेतु अंक; कुल अंक वेतन ग्रेड तय करते – <b>सबसे अधिक प्रयुक्त, मात्रात्मक</b> विधि।<br><b>अन्य क्यों नहीं:</b> (a) व (b) अमात्रात्मक; (d) अंक नहीं, धन मान लेती है।"}},
+
+/* 8 */ {ans:3, lv:"p", tag:{en:"Motivation theories · match",hi:"प्रेरणा सिद्धांत · मिलान"},
+en:{q:"Match each theory (List-I) with its key idea (List-II):<br>P. Alderfer<br>Q. McClelland<br>R. Porter and Lawler<br>S. Herzberg<br>1. needs for achievement affiliation and power<br>2. performance leads to rewards and then satisfaction<br>3. existence relatedness and growth<br>4. hygiene factors and motivators",
+o:["P-1 Q-3 R-2 S-4","P-3 Q-2 R-1 S-4","P-3 Q-1 R-4 S-2","P-3 Q-1 R-2 S-4"],
+e:"Motivation theories (notes Sec 2 table):<br><b>P – 3: Alderfer</b> – <b>ERG</b>: existence, relatedness, growth (Old Rly).<br><b>Q – 1: McClelland</b> – acquired needs: <b>achievement, affiliation, power</b> – a content theory.<br><b>R – 2: Porter and Lawler</b> – <b>performance → rewards → satisfaction</b> – a process theory (Old Rly).<br><b>S – 4: Herzberg</b> – <b>hygiene factors and motivators</b> (two-factor theory).<br><b>Traps:</b> (a) swaps Alderfer and McClelland; (b) swaps McClelland and Porter–Lawler; (c) swaps Porter–Lawler and Herzberg."},
+hi:{q:"प्रत्येक सिद्धांत (सूची-I) का उसके मुख्य विचार (सूची-II) से मिलान करें:<br>P. एल्डरफ़र<br>Q. मैक्लेलैंड<br>R. पोर्टर व लॉलर<br>S. हर्ज़बर्ग<br>1. उपलब्धि संबद्धता व शक्ति की आवश्यकताएँ<br>2. प्रदर्शन से पुरस्कार फिर संतोष<br>3. अस्तित्व संबंध व विकास<br>4. हाइजीन कारक व मोटिवेटर",
+o:["P-1 Q-3 R-2 S-4","P-3 Q-2 R-1 S-4","P-3 Q-1 R-4 S-2","P-3 Q-1 R-2 S-4"],
+e:"प्रेरणा सिद्धांत (नोट्स Sec 2 तालिका):<br><b>P – 3: एल्डरफ़र</b> – <b>ERG</b>: अस्तित्व, संबंध, विकास (पुराना रेलवे)।<br><b>Q – 1: मैक्लेलैंड</b> – अर्जित आवश्यकताएँ: <b>उपलब्धि, संबद्धता, शक्ति</b> – सामग्री सिद्धांत।<br><b>R – 2: पोर्टर व लॉलर</b> – <b>प्रदर्शन → पुरस्कार → संतोष</b> – प्रक्रिया सिद्धांत (पुराना रेलवे)।<br><b>S – 4: हर्ज़बर्ग</b> – <b>हाइजीन कारक व मोटिवेटर</b> (द्वि-कारक)।<br><b>चालें:</b> (a) एल्डरफ़र व मैक्लेलैंड उलटे; (b) मैक्लेलैंड व पोर्टर–लॉलर उलटे; (c) पोर्टर–लॉलर व हर्ज़बर्ग उलटे।"}},
+
+/* 9 */ {ans:3, lv:"p", tag:{en:"Job enrichment · scenario",hi:"जॉब एनरिचमेंट · परिस्थिति"},
+en:{q:"A machine operator is given the extra responsibility of planning his own work, checking his own quality and ordering tools. This vertical expansion of the job is called:",
+o:["job rotation","job enlargement","job simplification","job enrichment"],
+e:"<b>Job enrichment</b> adds <b>responsibility and control</b> – planning, checking, decision-making – a <b>vertical</b> expansion of the job. It is based on <b>Herzberg's</b> motivators: responsibility, achievement, recognition (notes Sec 1).<br><b>Why not the others:</b> (a) job rotation moves the worker between jobs; (b) job enlargement adds <b>more tasks of the same level</b> – a horizontal expansion; (c) job simplification breaks the job into smaller, easier parts – the opposite.<br><b>HOOK:</b> enlargement – wider · enrichment – deeper."},
+hi:{q:"एक मशीन ऑपरेटर को अपना कार्य नियोजित करने, अपनी गुणवत्ता स्वयं जाँचने व टूल मँगाने का अतिरिक्त उत्तरदायित्व दिया गया। जॉब का यह ऊर्ध्वाधर विस्तार कहलाता है:",
+o:["जॉब रोटेशन","जॉब एनलार्जमेंट","जॉब सिम्प्लिफ़िकेशन","जॉब एनरिचमेंट"],
+e:"<b>जॉब एनरिचमेंट</b> <b>उत्तरदायित्व व नियंत्रण</b> – नियोजन, जाँच, निर्णय – जोड़ता है, जॉब का <b>ऊर्ध्वाधर</b> विस्तार। यह <b>हर्ज़बर्ग</b> के मोटिवेटर – उत्तरदायित्व, उपलब्धि, मान्यता – पर आधारित है (नोट्स Sec 1)।<br><b>अन्य क्यों नहीं:</b> (a) जॉब रोटेशन कर्मचारी को जॉबों के बीच घुमाता; (b) जॉब एनलार्जमेंट <b>उसी स्तर के अधिक कार्य</b> जोड़ता – क्षैतिज विस्तार; (c) सिम्प्लिफ़िकेशन जॉब को छोटे, आसान भागों में बाँटता – उल्टा।<br><b>याद रखें:</b> एनलार्जमेंट – चौड़ा · एनरिचमेंट – गहरा।"}},
+
+/* 10 */ {ans:1, lv:"p", tag:{en:"Maslow – lower need · scenario",hi:"मास्लो – निचली आवश्यकता · परिस्थिति"},
+en:{q:"After basic food and shelter are assured, a contract worker's main concern becomes a permanent job, pension and safe working conditions. In Maslow's terms, he is now seeking:",
+o:["esteem needs","safety needs","social needs","self-actualisation needs"],
+e:"Maslow's second level, just above physiological needs, is <b>safety (security) needs</b> – protection from danger, <b>job security, pension, safe working conditions</b> (notes Sec 2).<br>Once food and shelter (physiological needs – RRB-CBT2 Apr'25-II) are met, they no longer motivate, and the next level – safety – takes over.<br><b>Why not the others:</b> (a) esteem – status, recognition; (c) social – belonging, friendship; (d) self-actualisation – realising full potential.<br><b>Order:</b> physiological → safety → social → esteem → self-actualisation."},
+hi:{q:"मूल भोजन व आश्रय सुनिश्चित होने के बाद एक ठेका कर्मचारी की मुख्य चिंता स्थायी नौकरी, पेंशन व सुरक्षित कार्य दशाएँ हो जाती है। मास्लो के अनुसार अब वह खोज रहा है:",
+o:["सम्मान आवश्यकताएँ","सुरक्षा आवश्यकताएँ","सामाजिक आवश्यकताएँ","आत्म-सिद्धि आवश्यकताएँ"],
+e:"मास्लो का दूसरा स्तर, शारीरिक आवश्यकताओं के ठीक ऊपर, <b>सुरक्षा आवश्यकताएँ</b> हैं – खतरे से बचाव, <b>नौकरी की सुरक्षा, पेंशन, सुरक्षित कार्य दशाएँ</b> (नोट्स Sec 2)।<br>भोजन व आश्रय (शारीरिक आवश्यकताएँ – RRB-CBT2 Apr'25-II) पूरे होने पर वे प्रेरित नहीं करतीं, और अगला स्तर – सुरक्षा – प्रमुख हो जाता है।<br><b>अन्य क्यों नहीं:</b> (a) सम्मान – प्रतिष्ठा, मान्यता; (c) सामाजिक – अपनापन, मित्रता; (d) आत्म-सिद्धि – पूर्ण क्षमता पाना।<br><b>क्रम:</b> शारीरिक → सुरक्षा → सामाजिक → सम्मान → आत्म-सिद्धि।"}},
+
+/* 11 */ {ans:1, lv:"p", tag:{en:"Job evaluation vs merit rating",hi:"जॉब मूल्यांकन बनाम मेरिट रेटिंग"},
+en:{q:"The main difference between job evaluation and merit rating is that job evaluation rates the:",
+o:["worker while merit rating rates the job","job while merit rating rates the worker","machine while merit rating rates the method","product while merit rating rates the process"],
+e:"<b>Job evaluation</b> determines the <b>relative worth of jobs</b> (RRB-CBT2 Apr'25-II) so that a fair wage structure can be fixed – it rates the <b>job, not the person</b> doing it (notes Sec 3).<br><b>Merit rating</b> (performance rating) rates the <b>individual worker</b> – his performance, ability and conduct – for promotions, increments and transfers (notes Sec 1).<br><b>Why not the others:</b> (a) is the reverse; (c) and (d) have nothing to do with either.<br><b>Steps of job evaluation:</b> job analysis → job description → rating of the job (Old Rly)."},
+hi:{q:"जॉब मूल्यांकन व मेरिट रेटिंग में मुख्य अंतर यह है कि जॉब मूल्यांकन आँकता है:",
+o:["कर्मचारी को जबकि मेरिट रेटिंग जॉब को","जॉब को जबकि मेरिट रेटिंग कर्मचारी को","मशीन को जबकि मेरिट रेटिंग विधि को","उत्पाद को जबकि मेरिट रेटिंग प्रक्रिया को"],
+e:"<b>जॉब मूल्यांकन</b> <b>जॉबों का सापेक्ष मूल्य</b> तय करता है (RRB-CBT2 Apr'25-II) ताकि उचित वेतन संरचना बने – यह <b>जॉब को आँकता है, उसे करने वाले व्यक्ति को नहीं</b> (नोट्स Sec 3)।<br><b>मेरिट रेटिंग</b> (प्रदर्शन रेटिंग) <b>व्यक्तिगत कर्मचारी</b> – उसका प्रदर्शन, क्षमता व आचरण – आँकती है, पदोन्नति, वेतनवृद्धि व स्थानांतरण हेतु (नोट्स Sec 1)।<br><b>अन्य क्यों नहीं:</b> (a) उल्टा; (c) व (d) का दोनों से संबंध नहीं।<br><b>जॉब मूल्यांकन के चरण:</b> जॉब विश्लेषण → जॉब विवरण → जॉब की रेटिंग (पुराना रेलवे)।"}},
+
+/* 12 */ {ans:0, lv:"p", tag:{en:"Herzberg motivator",hi:"हर्ज़बर्ग मोटिवेटर"},
+en:{q:"Which of the following is a motivator and not a hygiene factor in Herzberg's theory?",
+o:["recognition","salary and wages","working conditions","company policy"],
+e:"<b>Motivators</b> (satisfiers) are linked to the <b>job content</b> – <b>achievement, recognition</b>, responsibility, the work itself, advancement and growth (notes Sec 2; Old Rly).<br><b>Hygiene factors</b> are linked to the <b>job context</b> – <b>salary</b> (RRB-CBT2 Jun'25: hygiene factor causing dissatisfaction → salary), working conditions, company policy, supervision, relations with co-workers.<br><b>Why not the others:</b> (b), (c) and (d) are all hygiene factors.<br><b>TRAP:</b> examiners love to put 'salary' as a motivator – it is a hygiene factor."},
+hi:{q:"हर्ज़बर्ग सिद्धांत में निम्न में से कौन मोटिवेटर है, हाइजीन कारक नहीं?",
+o:["मान्यता","वेतन व मज़दूरी","कार्य दशाएँ","कंपनी नीति"],
+e:"<b>मोटिवेटर</b> (संतोषकारक) <b>जॉब सामग्री</b> से जुड़े हैं – <b>उपलब्धि, मान्यता</b>, उत्तरदायित्व, कार्य स्वयं, उन्नति व विकास (नोट्स Sec 2; पुराना रेलवे)।<br><b>हाइजीन कारक</b> <b>जॉब संदर्भ</b> से जुड़े हैं – <b>वेतन</b> (RRB-CBT2 Jun'25: असंतोष देने वाला हाइजीन कारक → वेतन), कार्य दशाएँ, कंपनी नीति, पर्यवेक्षण, सहकर्मी संबंध।<br><b>अन्य क्यों नहीं:</b> (b), (c) व (d) सभी हाइजीन कारक।<br><b>चाल:</b> परीक्षक 'वेतन' को मोटिवेटर बताना पसंद करते हैं – यह हाइजीन कारक है।"}},
+
+/* 13 */ {ans:2, lv:"h", tag:{en:"Herzberg · scenario",hi:"हर्ज़बर्ग · परिस्थिति"},
+en:{q:"A plant improves canteen facilities, safety and company policies. Workers stop complaining but do not become more enthusiastic about their work. According to Herzberg, these factors are:",
+o:["motivators","self-actualisation needs","hygiene factors","expectancy factors"],
+e:"<b>Herzberg's two-factor theory</b> (notes Sec 2):<br>• <b>hygiene (maintenance) factors</b> – <b>salary</b> (RRB-CBT2 Jun'25), company policy, supervision, working conditions, job security – their absence causes <b>dissatisfaction</b>; improving them only removes dissatisfaction, it does not motivate;<br>• <b>motivators</b> – achievement, recognition, responsibility, the work itself, growth – these create <b>satisfaction</b> and motivation.<br>Here complaints stop but enthusiasm does not rise – exactly the effect of <b>hygiene factors</b>.<br><b>Why not the others:</b> (a) motivators would raise enthusiasm; (b) is Maslow's top need; (d) expectancy belongs to Vroom."},
+hi:{q:"एक संयंत्र कैंटीन सुविधाएँ, सुरक्षा व कंपनी नीतियाँ सुधारता है। कर्मचारी शिकायत करना बंद कर देते हैं पर कार्य के प्रति अधिक उत्साही नहीं होते। हर्ज़बर्ग के अनुसार ये कारक हैं:",
+o:["मोटिवेटर","आत्म-सिद्धि आवश्यकताएँ","हाइजीन कारक","अपेक्षा कारक"],
+e:"<b>हर्ज़बर्ग का द्वि-कारक सिद्धांत</b> (नोट्स Sec 2):<br>• <b>हाइजीन (अनुरक्षण) कारक</b> – <b>वेतन</b> (RRB-CBT2 Jun'25), कंपनी नीति, पर्यवेक्षण, कार्य दशाएँ, नौकरी सुरक्षा – इनकी कमी <b>असंतोष</b> देती; सुधारने से केवल असंतोष हटता है, प्रेरणा नहीं मिलती;<br>• <b>मोटिवेटर</b> – उपलब्धि, मान्यता, उत्तरदायित्व, कार्य स्वयं, विकास – ये <b>संतोष</b> व प्रेरणा देते।<br>यहाँ शिकायतें रुकीं पर उत्साह नहीं बढ़ा – ठीक <b>हाइजीन कारकों</b> का प्रभाव।<br><b>अन्य क्यों नहीं:</b> (a) मोटिवेटर उत्साह बढ़ाते; (b) मास्लो की शीर्ष आवश्यकता; (d) अपेक्षा व्रूम की है।"}},
+
+/* 14 */ {ans:1, lv:"p", tag:{en:"Maslow – top need",hi:"मास्लो – शीर्ष आवश्यकता"},
+en:{q:"In Maslow's hierarchy of needs, the need at the top of the hierarchy is:",
+o:["esteem need","self-actualisation need","social need","safety need"],
+e:"Maslow's five needs, from bottom to top (notes Sec 2):<br>① <b>physiological</b> – food, water, sleep (RRB-CBT2 Apr'25-II) → ② <b>safety</b> – security, job safety → ③ <b>social</b> – belonging, friendship → ④ <b>esteem</b> – status, recognition → ⑤ <b>self-actualisation</b> – realising one's full potential.<br>A lower need must be largely satisfied before the next one motivates; a <b>satisfied need no longer motivates</b>.<br><b>Why not the others:</b> (a), (c) and (d) are lower levels.<br><b>Maslow</b> is a <b>content</b> theory – what motivates."},
+hi:{q:"मास्लो के आवश्यकता पदानुक्रम में शीर्ष पर आवश्यकता है:",
+o:["सम्मान आवश्यकता","आत्म-सिद्धि आवश्यकता","सामाजिक आवश्यकता","सुरक्षा आवश्यकता"],
+e:"मास्लो की पाँच आवश्यकताएँ, नीचे से ऊपर (नोट्स Sec 2):<br>① <b>शारीरिक</b> – भोजन, जल, नींद (RRB-CBT2 Apr'25-II) → ② <b>सुरक्षा</b> – सुरक्षा, नौकरी की सुरक्षा → ③ <b>सामाजिक</b> – अपनापन, मित्रता → ④ <b>सम्मान</b> – प्रतिष्ठा, मान्यता → ⑤ <b>आत्म-सिद्धि</b> – अपनी पूर्ण क्षमता पाना।<br>निचली आवश्यकता काफ़ी हद तक पूरी होने पर ही अगली प्रेरित करती है; <b>पूरी हुई आवश्यकता प्रेरित नहीं करती</b>।<br><b>अन्य क्यों नहीं:</b> (a), (c) व (d) निचले स्तर हैं।<br><b>मास्लो</b> एक <b>सामग्री (कंटेंट)</b> सिद्धांत है – क्या प्रेरित करता है।"}},
+
+/* 15 */ {ans:2, lv:"p", tag:{en:"Equity theory · scenario",hi:"समता सिद्धांत · परिस्थिति"},
+en:{q:"A fitter loses interest in his work after learning that a colleague doing the same work with less effort earns more. This reaction is best explained by:",
+o:["Maslow's need hierarchy","McGregor's Theory Y","Adams' equity theory","Herzberg's motivators"],
+e:"<b>Adams' equity theory</b> – a person compares the ratio of <b>his own inputs (effort, skill) to outcomes (pay, recognition)</b> with that of others. If he feels under-rewarded, he is <b>demotivated</b> and may reduce effort or demand more (notes Sec 2; Old Rly).<br>Here the fitter sees his input/outcome ratio as unfair compared with his colleague – classic inequity.<br><b>Why not the others:</b> (a) Maslow deals with levels of needs; (b) Theory Y is a manager's assumption; (d) motivators are job-content factors.<br><b>Equity</b> is a <b>process</b> theory, like Vroom and Porter–Lawler."},
+hi:{q:"एक फ़िटर यह जानकर कार्य में रुचि खो देता है कि वही कार्य कम प्रयास से करने वाला सहकर्मी अधिक कमाता है। यह प्रतिक्रिया सबसे अच्छी तरह किससे समझाई जाती है?",
+o:["मास्लो का आवश्यकता पदानुक्रम","मैकग्रेगर का थ्योरी Y","एडम्स का समता सिद्धांत","हर्ज़बर्ग के मोटिवेटर"],
+e:"<b>एडम्स का समता सिद्धांत</b> – व्यक्ति <b>अपने इनपुट (प्रयास, कौशल) व आउटपुट (वेतन, मान्यता)</b> के अनुपात की दूसरों से तुलना करता है। कम पुरस्कृत महसूस करने पर <b>हतोत्साहित</b> होकर प्रयास घटा या अधिक माँग सकता है (नोट्स Sec 2; पुराना रेलवे)।<br>यहाँ फ़िटर अपना अनुपात सहकर्मी की तुलना में अनुचित पाता है – स्पष्ट असमता।<br><b>अन्य क्यों नहीं:</b> (a) मास्लो आवश्यकताओं के स्तर बताता; (b) थ्योरी Y प्रबंधक की धारणा; (d) मोटिवेटर जॉब-सामग्री कारक।<br><b>समता</b> एक <b>प्रक्रिया</b> सिद्धांत है, व्रूम व पोर्टर–लॉलर की तरह।"}},
+
+/* 16 */ {ans:3, lv:"p", tag:{en:"Method study steps",hi:"मेथड स्टडी चरण"},
+en:{q:"The correct sequence of the basic steps of method study is:",
+o:["record → select → develop → examine → install → maintain","select → examine → record → install → develop → maintain","examine → select → record → develop → maintain → install","select → record → examine → develop → install → maintain"],
+e:"Method study steps (notes Sec 3; Other exams):<br>① <b>Select</b> the job to be studied → ② <b>Record</b> the present method – process charts, flow diagrams → ③ <b>Examine</b> critically – what, where, when, who, how → ④ <b>Develop</b> the improved method → ⑤ <b>Install</b> it → ⑥ <b>Maintain</b> it by regular checks.<br><b>HOOK:</b> SREDIM.<br><b>Why not the others:</b> (a) starts with recording before selection; (b) examines before recording; (c) starts with examining and installs last."},
+hi:{q:"मेथड स्टडी के मूल चरणों का सही क्रम है:",
+o:["रिकॉर्ड → चुनें → विकसित → जाँचें → स्थापित → बनाए रखें","चुनें → जाँचें → रिकॉर्ड → स्थापित → विकसित → बनाए रखें","जाँचें → चुनें → रिकॉर्ड → विकसित → बनाए रखें → स्थापित","चुनें → रिकॉर्ड → जाँचें → विकसित → स्थापित → बनाए रखें"],
+e:"मेथड स्टडी के चरण (नोट्स Sec 3; अन्य परीक्षाएँ):<br>① अध्ययन हेतु जॉब <b>चुनें</b> → ② वर्तमान विधि <b>रिकॉर्ड</b> करें – प्रोसेस चार्ट, फ़्लो डायग्राम → ③ आलोचनात्मक <b>जाँच</b> – क्या, कहाँ, कब, कौन, कैसे → ④ सुधरी विधि <b>विकसित</b> करें → ⑤ <b>स्थापित</b> करें → ⑥ नियमित जाँच से <b>बनाए रखें</b>।<br><b>याद रखें:</b> SREDIM।<br><b>अन्य क्यों नहीं:</b> (a) चुनने से पहले रिकॉर्ड; (b) रिकॉर्ड से पहले जाँच; (c) जाँच से शुरू और स्थापना अंत में।"}},
+
+/* 17 */ {ans:2, lv:"h", tag:{en:"Reward systems · statements",hi:"पुरस्कार प्रणाली · कथन"},
+en:{q:"Consider these statements:<br>I. Job evaluation fixes the relative worth of jobs and not of individual workers.<br>II. According to Herzberg, salary is a motivator that creates job satisfaction.<br>III. In the Porter–Lawler model, performance leads to rewards which lead to satisfaction.<br>Which of these are correct?",
+o:["I and II only","II and III only","I and III only","all three statements"],
+e:"<b>I – correct:</b> job evaluation rates the <b>job</b> to fix a fair pay structure (RRB-CBT2 Apr'25-II).<br><b>II – wrong:</b> salary is a <b>hygiene factor</b> – lack of it causes dissatisfaction, but it is not a motivator (RRB-CBT2 Jun'25).<br><b>III – correct:</b> Porter and Lawler – <b>performance → rewards → satisfaction</b>, a process theory (Old Rly).<br><b>So the answer is 'I and III only'</b> (notes Sec 1–3)."},
+hi:{q:"निम्न कथनों पर विचार करें:<br>I. जॉब मूल्यांकन जॉबों का सापेक्ष मूल्य तय करता है, व्यक्तिगत कर्मचारियों का नहीं।<br>II. हर्ज़बर्ग के अनुसार वेतन एक मोटिवेटर है जो जॉब संतोष देता है।<br>III. पोर्टर–लॉलर मॉडल में प्रदर्शन से पुरस्कार और पुरस्कार से संतोष होता है।<br>इनमें से कौन-से सही हैं?",
+o:["केवल I और II","केवल II और III","केवल I और III","तीनों कथन"],
+e:"<b>I – सही:</b> जॉब मूल्यांकन उचित वेतन संरचना हेतु <b>जॉब</b> को आँकता है (RRB-CBT2 Apr'25-II)।<br><b>II – गलत:</b> वेतन <b>हाइजीन कारक</b> है – इसकी कमी असंतोष देती, पर यह मोटिवेटर नहीं (RRB-CBT2 Jun'25)।<br><b>III – सही:</b> पोर्टर व लॉलर – <b>प्रदर्शन → पुरस्कार → संतोष</b>, प्रक्रिया सिद्धांत (पुराना रेलवे)।<br><b>अतः उत्तर 'केवल I और III'</b> (नोट्स Sec 1–3)।"}},
+
+/* 18 */ {ans:0, lv:"p", tag:{en:"Taylor differential piece rate",hi:"टेलर अंतरीय पीस रेट"},
+en:{q:"A wage plan that pays a low piece rate to workers below the standard output and a high piece rate to those reaching it, thus penalising slow workers, is:",
+o:["Taylor differential piece rate","Gantt task and bonus plan","Rowan premium plan","Halsey premium plan"],
+e:"<b>Taylor's differential piece-rate system</b> uses <b>two piece rates</b> – a <b>low rate</b> if output is below standard and a <b>high rate</b> if output reaches or exceeds standard. There is <b>no guaranteed time wage</b>, so slow workers are penalised strongly (notes Sec 3 table).<br><b>Why not the others:</b> (b) Gantt guarantees the time wage below standard and pays a bonus of about 20 % on reaching the task – and pays the supervisor too; (c) and (d) guarantee the time wage and add a bonus for time saved.<br><b>Other plans:</b> Emerson efficiency – bonus from about 66.67 % efficiency; Merrick – three-rate; Bedaux – point system."},
+hi:{q:"वह वेतन योजना जो मानक उत्पादन से नीचे वालों को कम पीस दर और पहुँचने वालों को उच्च पीस दर देती है, अतः धीमे कर्मचारियों को दंडित करती है:",
+o:["टेलर की अंतरीय पीस-रेट प्रणाली","गैंट टास्क व बोनस योजना","रोवन प्रीमियम योजना","हैल्से प्रीमियम योजना"],
+e:"<b>टेलर की अंतरीय पीस-रेट प्रणाली</b> में <b>दो पीस दरें</b> – मानक से नीचे <b>कम दर</b> व मानक या अधिक पर <b>उच्च दर</b>। <b>कोई गारंटीड समय वेतन नहीं</b>, अतः धीमे कर्मचारी कड़े दंडित होते (नोट्स Sec 3 तालिका)।<br><b>अन्य क्यों नहीं:</b> (b) गैंट मानक से नीचे समय वेतन गारंटी करता और कार्य पूरा होने पर लगभग 20 % बोनस – पर्यवेक्षक को भी; (c) व (d) समय वेतन गारंटी कर बचाए समय पर बोनस।<br><b>अन्य योजनाएँ:</b> इमर्सन दक्षता – लगभग 66.67 % दक्षता से बोनस; मेरिक – तीन-दर; बेडॉक्स – पॉइंट प्रणाली।"}},
+
+/* 19 */ {ans:0, lv:"h", num:1, tag:{en:"Numerical – standard time",hi:"न्यूमेरिकल – मानक समय"},
+en:{q:"In a time study, the observed time for an operation is 2.0 minutes and the worker is rated at 110 %. If allowances are 10 % of normal time, the standard time is:",
+o:["2.42 min","2.20 min","2.40 min","2.00 min"],
+e:"Time-study steps (notes Sec 3 and 11):<br>• <b>Normal time = observed time × rating</b> = 2.0 × 1.10 = 2.2 min;<br>• <b>Standard time = normal time × (1 + allowance)</b> = 2.2 × 1.10 = <b>2.42 min</b>.<br><b>Distractor check:</b> (b) 2.20 min – normal time only, allowances left out; (c) 2.40 min = 2.0 × 1.2 – rating and allowance added as 20 % on observed time; (d) 2.00 min – observed time itself.<br><b>Allowances</b> cover personal needs, fatigue and unavoidable delays."},
+hi:{q:"टाइम स्टडी में किसी संक्रिया का प्रेक्षित समय 2.0 मिनट है और कर्मचारी की रेटिंग 110 % है। यदि अलाउंस सामान्य समय का 10 % है, तो मानक समय है:",
+o:["2.42 मिनट","2.20 मिनट","2.40 मिनट","2.00 मिनट"],
+e:"टाइम-स्टडी के चरण (नोट्स Sec 3 व 11):<br>• <b>सामान्य समय = प्रेक्षित समय × रेटिंग</b> = 2.0 × 1.10 = 2.2 मिनट;<br>• <b>मानक समय = सामान्य समय × (1 + अलाउंस)</b> = 2.2 × 1.10 = <b>2.42 मिनट</b>।<br><b>गलत विकल्प कैसे बने:</b> (b) 2.20 – केवल सामान्य समय, अलाउंस छूटा; (c) 2.40 = 2.0 × 1.2 – रेटिंग व अलाउंस को प्रेक्षित समय पर 20 % जोड़ा; (d) 2.00 – स्वयं प्रेक्षित समय।<br><b>अलाउंस</b> व्यक्तिगत आवश्यकता, थकान व अपरिहार्य विलंब हेतु।"}},
+
+/* 20 */ {ans:1, lv:"p", tag:{en:"Vroom",hi:"व्रूम"},
+en:{q:"In Vroom's expectancy theory, motivational force is the product of:",
+o:["hygiene and motivator factors","valence instrumentality and expectancy","existence relatedness and growth","inputs and outcomes of co-workers"],
+e:"<b>Vroom's expectancy (VIE) theory</b> – also called instrumentality theory (Old Rly): <b>Motivation = Valence × Instrumentality × Expectancy</b> (notes Sec 2).<br>• <b>Expectancy</b> – effort will lead to performance;<br>• <b>Instrumentality</b> – performance will lead to reward (first- and second-level outcomes);<br>• <b>Valence</b> – how much the person values the reward.<br>If any one is zero, motivation is zero. It is a <b>process</b> theory.<br><b>Why not the others:</b> (a) Herzberg; (c) Alderfer's ERG; (d) Adams' equity theory."},
+hi:{q:"व्रूम के अपेक्षा सिद्धांत में प्रेरक बल किसका गुणनफल है?",
+o:["हाइजीन व मोटिवेटर कारक","वैलेंस इंस्ट्रुमेंटैलिटी व अपेक्षा","अस्तित्व संबंध व विकास","सहकर्मियों के इनपुट व आउटपुट"],
+e:"<b>व्रूम का अपेक्षा (VIE) सिद्धांत</b> – इंस्ट्रुमेंटैलिटी सिद्धांत भी (पुराना रेलवे): <b>प्रेरणा = वैलेंस × इंस्ट्रुमेंटैलिटी × अपेक्षा</b> (नोट्स Sec 2)।<br>• <b>अपेक्षा</b> – प्रयास से प्रदर्शन होगा;<br>• <b>इंस्ट्रुमेंटैलिटी</b> – प्रदर्शन से पुरस्कार मिलेगा (प्रथम व द्वितीय स्तर परिणाम);<br>• <b>वैलेंस</b> – व्यक्ति पुरस्कार को कितना महत्व देता।<br>कोई एक शून्य हो तो प्रेरणा शून्य। यह <b>प्रक्रिया</b> सिद्धांत है।<br><b>अन्य क्यों नहीं:</b> (a) हर्ज़बर्ग; (c) एल्डरफ़र का ERG; (d) एडम्स का समता सिद्धांत।"}},
+
+/* 21 */ {ans:3, lv:"p", tag:{en:"Time wage · scenario",hi:"समय वेतन · परिस्थिति"},
+en:{q:"A maintenance fitter is paid the same daily amount whether he finishes two jobs or five jobs in the day. His wage system is the:",
+o:["straight piece-rate system","Taylor differential piece rate","Halsey premium plan","time rate or day rate system"],
+e:"Under the <b>time rate (flat day rate)</b> system, <b>W = hours worked × hourly rate</b> – wages depend only on the <b>hours worked</b> (RRB-CBT2 Apr'25-II), not on output (notes Sec 3 table). It gives no direct incentive, but suits work where output is hard to measure or quality matters most – maintenance, inspection, tool room.<br><b>Why not the others:</b> (a) piece rate pays per piece – no guaranteed minimum; (b) Taylor gives a low rate below standard and a high rate above; (c) Halsey adds a bonus for time saved.<br><b>Linked:</b> 'factor considered for wage determination in time-wage system → hours worked'."},
+hi:{q:"एक रखरखाव फ़िटर को दिन में दो जॉब पूरे करे या पाँच, समान दैनिक राशि मिलती है। उसकी वेतन प्रणाली है:",
+o:["सीधी पीस-रेट प्रणाली","टेलर अंतरीय पीस रेट","हैल्से प्रीमियम योजना","समय दर या दैनिक दर प्रणाली"],
+e:"<b>समय दर (फ़्लैट दैनिक दर)</b> प्रणाली में <b>W = कार्य घंटे × घंटे की दर</b> – वेतन केवल <b>कार्य घंटों</b> पर निर्भर (RRB-CBT2 Apr'25-II), उत्पादन पर नहीं (नोट्स Sec 3 तालिका)। इसमें सीधा प्रोत्साहन नहीं, पर जहाँ उत्पादन मापना कठिन या गुणवत्ता सर्वोपरि हो – रखरखाव, निरीक्षण, टूल रूम – वहाँ उपयुक्त।<br><b>अन्य क्यों नहीं:</b> (a) पीस रेट प्रति नग भुगतान – कोई गारंटीड न्यूनतम नहीं; (b) टेलर मानक से नीचे कम व ऊपर अधिक दर; (c) हैल्से बचाए समय पर बोनस।<br><b>संबंधित:</b> 'समय-वेतन प्रणाली में वेतन निर्धारण का कारक → कार्य घंटे'।"}},
+
+/* 22 */ {ans:0, lv:"e", tag:{en:"Job satisfaction",hi:"जॉब संतोष"},
+en:{q:"Low job satisfaction among workers in a factory is most likely to show up as:",
+o:["high absenteeism and labour turnover","lower inventory carrying cost","shorter machine set-up times","higher break-even output"],
+e:"<b>Job satisfaction</b> = the attitude of a worker towards his job – pay, the work itself, supervision, co-workers, promotion chances. <b>Low satisfaction</b> shows up as <b>absenteeism, high labour turnover</b>, grievances and lower productivity (notes Sec 1).<br><b>Why not the others:</b> (b) inventory cost, (c) set-up time and (d) break-even output are production and cost measures, not direct effects of worker attitude.<br><b>Remedy:</b> fair pay structure via job evaluation, rewards, recognition, job enrichment."},
+hi:{q:"किसी कारख़ाने में कर्मचारियों का कम जॉब संतोष सबसे संभावित रूप से किस रूप में दिखेगा?",
+o:["उच्च अनुपस्थिति व श्रमिक पलायन","कम इन्वेंटरी वहन लागत","कम मशीन सेट-अप समय","अधिक ब्रेक-ईवन उत्पादन"],
+e:"<b>जॉब संतोष</b> = कर्मचारी का अपने जॉब के प्रति दृष्टिकोण – वेतन, कार्य स्वयं, पर्यवेक्षण, सहकर्मी, पदोन्नति अवसर। <b>कम संतोष</b> <b>अनुपस्थिति, उच्च श्रमिक पलायन</b>, शिकायतों व कम उत्पादकता के रूप में दिखता है (नोट्स Sec 1)।<br><b>अन्य क्यों नहीं:</b> (b) इन्वेंटरी लागत, (c) सेट-अप समय व (d) ब्रेक-ईवन उत्पादन उत्पादन व लागत माप हैं, कर्मचारी दृष्टिकोण के सीधे प्रभाव नहीं।<br><b>उपाय:</b> जॉब मूल्यांकन से उचित वेतन संरचना, पुरस्कार, मान्यता, जॉब एनरिचमेंट।"}},
+
+/* 23 */ {ans:3, lv:"p", tag:{en:"Emerson plan",hi:"इमर्सन योजना"},
+en:{q:"In the Emerson efficiency bonus plan, a worker starts getting a bonus when his efficiency exceeds about:",
+o:["100 %","90 %","50 %","66.67 %"],
+e:"<b>Emerson's efficiency plan</b> guarantees the time wage; a small bonus starts at about <b>66.67 % efficiency</b> and <b>rises with efficiency</b>, becoming about 20 % at 100 % efficiency and more beyond it (notes Sec 3 table; Other exams). It rewards workers whose performance exceeds a set level (Old Rly).<br>Efficiency = standard time ÷ actual time × 100.<br><b>Why not the others:</b> (a) at 100 % the bonus is already about 20 %; (b) and (c) are not the starting point of this plan.<br><b>Merit:</b> even average workers earn some bonus, so it motivates beginners."},
+hi:{q:"इमर्सन दक्षता बोनस योजना में कर्मचारी को बोनस तब मिलना शुरू होता है जब उसकी दक्षता लगभग से अधिक हो:",
+o:["100 %","90 %","50 %","66.67 %"],
+e:"<b>इमर्सन की दक्षता योजना</b> समय वेतन गारंटी करती है; थोड़ा बोनस लगभग <b>66.67 % दक्षता</b> से शुरू होकर <b>दक्षता के साथ बढ़ता</b> है, 100 % दक्षता पर लगभग 20 % और उससे आगे अधिक (नोट्स Sec 3 तालिका; अन्य परीक्षाएँ)। यह निर्धारित स्तर से ऊपर प्रदर्शन करने वालों को पुरस्कृत करती है (पुराना रेलवे)।<br>दक्षता = मानक समय ÷ वास्तविक समय × 100।<br><b>अन्य क्यों नहीं:</b> (a) 100 % पर बोनस पहले से लगभग 20 %; (b) व (c) इस योजना का प्रारंभ बिंदु नहीं।<br><b>गुण:</b> औसत कर्मचारी भी कुछ बोनस पाते हैं, अतः नए लोगों को प्रेरणा।"}},
+
+/* 24 */ {ans:0, lv:"h", tag:{en:"Content vs process",hi:"सामग्री बनाम प्रक्रिया"},
+en:{q:"Which of the following is a process theory of motivation rather than a content theory?",
+o:["Vroom's expectancy theory","Maslow's need hierarchy","Alderfer's ERG theory","McClelland's acquired needs theory"],
+e:"<b>Content theories</b> explain <b>WHAT</b> motivates – the needs: <b>Maslow, Herzberg, McGregor, Alderfer ERG, McClelland</b>.<br><b>Process theories</b> explain <b>HOW</b> motivation works – the thinking process: <b>Vroom expectancy, Porter–Lawler, Adams equity, Locke goal-setting, Skinner reinforcement</b> (notes Sec 2 tree).<br><b>Why not the others:</b> (b), (c) and (d) are all content theories.<br><b>TRAP:</b> 'acquired-needs theory is a process theory' is false (Old Rly)."},
+hi:{q:"निम्न में से कौन प्रेरणा का सामग्री सिद्धांत नहीं बल्कि प्रक्रिया सिद्धांत है?",
+o:["व्रूम का अपेक्षा सिद्धांत","मास्लो का आवश्यकता पदानुक्रम","एल्डरफ़र का ERG सिद्धांत","मैक्लेलैंड का अर्जित आवश्यकता सिद्धांत"],
+e:"<b>सामग्री सिद्धांत</b> बताते हैं <b>क्या</b> प्रेरित करता है – आवश्यकताएँ: <b>मास्लो, हर्ज़बर्ग, मैकग्रेगर, एल्डरफ़र ERG, मैक्लेलैंड</b>।<br><b>प्रक्रिया सिद्धांत</b> बताते हैं प्रेरणा <b>कैसे</b> काम करती है – सोच प्रक्रिया: <b>व्रूम अपेक्षा, पोर्टर–लॉलर, एडम्स समता, लॉक लक्ष्य-निर्धारण, स्किनर सुदृढ़ीकरण</b> (नोट्स Sec 2 वृक्ष)।<br><b>अन्य क्यों नहीं:</b> (b), (c) व (d) सभी सामग्री सिद्धांत।<br><b>चाल:</b> 'अर्जित-आवश्यकता सिद्धांत प्रक्रिया सिद्धांत है' गलत है (पुराना रेलवे)।"}},
+
+/* 25 */ {ans:0, lv:"p", tag:{en:"Job specification",hi:"जॉब विनिर्देश"},
+en:{q:"A statement that lists the minimum education, skills and experience a person must have to do a particular job is called the:",
+o:["job specification","job description","job evaluation","job rotation"],
+e:"<b>Job specification</b> = the human requirements of a job – <b>WHO can do it</b>: education, skills, experience, physical and mental qualities (notes Sec 1 flowchart).<br><b>Job description</b> = <b>WHAT the job is</b> – duties, tools, responsibilities and working conditions.<br><b>Why not the others:</b> (b) describes the job, not the person; (c) job evaluation finds the relative worth of jobs; (d) job rotation moves workers between jobs.<br><b>HOOK:</b> description – the job · specification – the person."},
+hi:{q:"वह कथन जो किसी जॉब को करने हेतु व्यक्ति में न्यूनतम शिक्षा, कौशल व अनुभव बताता है, कहलाता है:",
+o:["जॉब विनिर्देश","जॉब विवरण","जॉब मूल्यांकन","जॉब रोटेशन"],
+e:"<b>जॉब विनिर्देश</b> = जॉब की मानवीय आवश्यकताएँ – <b>कौन कर सकता है</b>: शिक्षा, कौशल, अनुभव, शारीरिक व मानसिक गुण (नोट्स Sec 1 फ़्लोचार्ट)।<br><b>जॉब विवरण</b> = <b>जॉब क्या है</b> – कर्तव्य, उपकरण, उत्तरदायित्व व कार्य दशाएँ।<br><b>अन्य क्यों नहीं:</b> (b) जॉब का वर्णन, व्यक्ति का नहीं; (c) जॉब मूल्यांकन जॉबों का सापेक्ष मूल्य; (d) जॉब रोटेशन कर्मचारियों को जॉबों के बीच घुमाना।<br><b>याद रखें:</b> विवरण – जॉब · विनिर्देश – व्यक्ति।"}}
+];
+
+const LIMIT = 20*60;
+let lang = "en";
+let mode = "test";
+let picked = new Array(Q.length).fill(null);
+let showAll = false;
+let submitted = false;
+let autoSub = false;
+let left = LIMIT;
+let tick = null;
+const L = ["a","b","c","d"];
+const $ = id => document.getElementById(id);
+
+function fmt(t){ const m=Math.floor(t/60), s=t%60; return String(m).padStart(2,"0")+":"+String(s).padStart(2,"0"); }
+
+function startTimer(){
+  stopTimer();
+  if(mode!=="test" || submitted) return;
+  tick = setInterval(()=>{
+    left--;
+    if(left<=0){ left=0; autoSub=true; doSubmit(); return; }
+    paintTimer();
+  },1000);
+}
+function stopTimer(){ if(tick){clearInterval(tick); tick=null;} }
+function paintTimer(){
+  const t=$("timer"), u=UI[lang];
+  if(mode!=="test"){ t.classList.add("hidden"); return; }
+  t.classList.remove("hidden");
+  t.textContent = submitted ? u.taken+": "+fmt(LIMIT-left) : u.time+": "+fmt(left);
+  t.classList.toggle("low", !submitted && left<=120);
+}
+
+function isRevealed(i){ return mode==="practice" ? (picked[i]!==null || showAll) : submitted; }
+
+function render(){
+  const u = UI[lang];
+  document.documentElement.lang = lang;
+  $("title").textContent = u.title;
+  $("subtitle").textContent = u.sub;
+  $("rules").textContent = mode==="test" ? u.rules : u.rulesP;
+  $("foot").textContent = u.foot;
+  $("mTest").textContent = u.test; $("mPrac").textContent = u.prac;
+  $("mTest").setAttribute("aria-pressed", mode==="test");
+  $("mPrac").setAttribute("aria-pressed", mode==="practice");
+  $("bSubmit").textContent = u.submit;
+  $("bSubmit").classList.toggle("hidden", !(mode==="test" && !submitted));
+  $("bShow").textContent = showAll ? u.hide : u.show;
+  $("bShow").classList.toggle("hidden", mode!=="practice");
+  $("bReset").textContent = u.reset;
+  $("bEn").setAttribute("aria-pressed", lang==="en");
+  $("bHi").setAttribute("aria-pressed", lang==="hi");
+
+  let html = "";
+  Q.forEach((q,i)=>{
+    if(q.num && i>0 && !Q[i-1].num) html += `<div class="sec">${u.num}</div>`;
+    const d = q[lang], p = picked[i], rev = isRevealed(i);
+    const lvClass = q.lv==="t" ? "lv-t" : q.lv==="h" ? "lv-h" : "";
+    html += `<article class="q" id="q${i}">
+      <div class="qhead"><span class="qno">Q${i+1}.</span><span class="chip">${q.tag[lang]}</span><span class="chip ${lvClass}">${u.lv[q.lv]}</span></div>
+      <div class="qtext">${d.q}</div><div class="opts">`;
+    d.o.forEach((o,j)=>{
+      let cls = "opt";
+      if(rev && j===q.ans) cls += " right";
+      if(rev && p===j && p!==q.ans) cls += " wrong";
+      if(!rev && p===j) cls += " sel";
+      html += `<button class="${cls}" data-q="${i}" data-o="${j}" ${rev?"disabled":""} aria-pressed="${p===j}"><span class="l">(${L[j]})</span><span>${o}</span></button>`;
+    });
+    html += `</div>`;
+    if(rev){
+      let v = "";
+      if(p!==null) v = p===q.ans ? `<div>${u.right}</div>` : `<div class="verdict-bad">${u.yours}</div>`;
+      else if(mode==="test") v = `<div class="verdict-bad">${u.un}</div>`;
+      html += `<div class="ex">${v}<div class="ans">${u.ans}: (${L[q.ans]})</div>${d.e}</div>`;
+    }
+    html += `</article>`;
+  });
+  $("list").innerHTML = html;
+  stats(); paintTimer(); result();
+}
+
+function counts(){
+  let c=0,w=0,a=0;
+  picked.forEach((p,i)=>{ if(p!==null){a++; if(p===Q[i].ans)c++; else w++;} });
+  return {c,w,a,s:(c-w/3).toFixed(2)};
+}
+
+function stats(){
+  const u = UI[lang], k = counts();
+  const hide = mode==="test" && !submitted;
+  $("sAtt").textContent = `${u.att}: ${k.a}/${Q.length}`;
+  $("sC").textContent = `${u.c}: ${k.c}`;
+  $("sW").textContent = `${u.w}: ${k.w}`;
+  $("sS").textContent = `${u.s}: ${k.s}`;
+  ["sC","sW","sS"].forEach(id=>$(id).classList.toggle("hidden", hide));
+}
+
+function result(){
+  const box = $("result");
+  if(!(mode==="test" && submitted)){ box.innerHTML=""; return; }
+  const u = UI[lang], k = counts();
+  const acc = k.a ? Math.round(k.c*100/k.a) : 0;
+  box.innerHTML = `<section class="result" aria-live="polite">
+    <h2>${u.res}: ${k.s} / ${Q.length}</h2>
+    <div class="rgrid">
+      <div>${u.c}<b>${k.c}</b></div><div>${u.w}<b>${k.w}</b></div>
+      <div>${u.un}<b>${Q.length-k.a}</b></div><div>${u.acc}<b>${acc}%</b></div>
+      <div>${u.taken}<b>${fmt(LIMIT-left)}</b></div>
+    </div>
+    <p>${autoSub ? u.auto+" " : ""}${u.resNote}</p></section>`;
+}
+
+function doSubmit(){
+  submitted = true; stopTimer(); render();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function resetAll(){
+  picked = new Array(Q.length).fill(null);
+  showAll=false; submitted=false; autoSub=false; left=LIMIT;
+  render(); startTimer(); window.scrollTo({top:0});
+}
+
+$("list").addEventListener("click", e=>{
+  const b = e.target.closest(".opt");
+  if(!b || b.disabled) return;
+  const i = +b.dataset.q, j = +b.dataset.o;
+  if(mode==="test"){ picked[i] = picked[i]===j ? null : j; }
+  else { if(picked[i]!==null) return; picked[i] = j; }
+  render();
+  const btn = document.querySelector(`#q${i} .opt[data-o="${j}"]`) || document.querySelector(`#q${i} .opt`);
+  if(btn) btn.focus({preventScroll:true});
+});
+$("bEn").onclick = ()=>{ lang="en"; render(); };
+$("bHi").onclick = ()=>{ lang="hi"; render(); };
+function setMode(m){
+  if(m===mode) return;
+  const dirty = picked.some(p=>p!==null) || submitted;
+  if(dirty && !confirm(UI[lang].cMode)) return;
+  mode = m; resetAll();
+}
+$("mTest").onclick = ()=>setMode("test");
+$("mPrac").onclick = ()=>setMode("practice");
+$("bSubmit").onclick = ()=>{ if(confirm(UI[lang].cSub)) doSubmit(); };
+$("bShow").onclick = ()=>{ showAll=!showAll; render(); };
+$("bReset").onclick = resetAll;
+
+function paintStart(){
+  const u=UI[lang];
+  $("stTitle").textContent=u.title;
+  $("stSub").textContent=u.stSub;
+  $("stTest").innerHTML=u.stT+"<small>"+u.stTs+"</small>";
+  $("stPrac").innerHTML=u.stP+"<small>"+u.stPs+"</small>";
+  $("stEn").setAttribute("aria-pressed",lang==="en");
+  $("stHi").setAttribute("aria-pressed",lang==="hi");
+}
+function begin(m){ mode=m; $("start").classList.add("hidden"); resetAll(); }
+$("stTest").onclick=()=>begin("test");
+$("stPrac").onclick=()=>begin("practice");
+$("stEn").onclick=()=>{ lang="en"; render(); paintStart(); };
+$("stHi").onclick=()=>{ lang="hi"; render(); paintStart(); };
+$("bEn").addEventListener("click",paintStart);
+$("bHi").addEventListener("click",paintStart);
+render(); paintStart(); $("stTest").focus();
+</script>
+</body>
+</html>
