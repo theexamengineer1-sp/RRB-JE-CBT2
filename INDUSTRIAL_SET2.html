@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Industrial Management Smart MCQ Set 2 – Production Systems &amp; Plant Layout | THE EXAM ENGINEER</title>
+<style>
+:root{
+  --navy:#12306b; --navy-deep:#0c2350; --orange:#f07f1a;
+  --bg:#f3f6fb; --card:#ffffff; --text:#16213a; --muted:#5b6782;
+  --line:#d9e0ec; --opt:#f7f9fd; --opt-hover:#eaf0fa;
+  --ok:#17803d; --ok-bg:#e6f6ec; --bad:#c0272d; --bad-bg:#fdecec;
+  --ex-bg:#fff7ee; --ex-line:#f3c58f; --chip:#e9eef8;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --navy:#2b4f9a; --navy-deep:#16264a; --orange:#ff9a3d;
+    --bg:#0f1524; --card:#18213a; --text:#e8edf8; --muted:#a3aec6;
+    --line:#2c3857; --opt:#1e2944; --opt-hover:#26345a;
+    --ok:#4cd17e; --ok-bg:#163a26; --bad:#ff6b70; --bad-bg:#3d1a1e;
+    --ex-bg:#2a2216; --ex-line:#6b4b22; --chip:#25304d;
+    color-scheme: dark;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:"Segoe UI","Noto Sans","Nirmala UI","Mangal",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  line-height:1.6;font-size:16px}
+header{background:var(--navy-deep);color:#fff;padding:22px 16px 18px}
+.wrap{max-width:860px;margin:0 auto}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand a{color:var(--orange);font-weight:700;text-decoration:none}
+.brand a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.channel{font-weight:800;letter-spacing:.5px}
+h1{margin:14px 0 4px;font-size:clamp(1.4rem,4.5vw,2rem);line-height:1.2}
+.sub{margin:0;color:#c9d5ee;font-size:.95rem}
+.rules{margin-top:10px;font-size:.88rem;color:#c9d5ee}
+.bar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:3px solid var(--orange);
+  box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 16px}
+.seg{display:inline-flex;border:2px solid var(--navy);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:transparent;color:var(--text);padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.stats{display:flex;gap:12px;flex-wrap:wrap;font-size:.9rem;font-weight:600}
+.stats .c{color:var(--ok)} .stats .w{color:var(--bad)} .stats .s{color:var(--orange)}
+.tools button{border:1px solid var(--line);background:var(--opt);color:var(--text);border-radius:8px;
+  padding:6px 10px;font:inherit;font-size:.85rem;cursor:pointer}
+.tools button:hover{background:var(--opt-hover)}
+button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+main{padding:18px 16px 40px}
+.q{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--navy);
+  border-radius:10px;padding:16px 16px 14px;margin:0 0 16px}
+.qhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.qno{font-weight:800;color:var(--navy)}
+@media (prefers-color-scheme: dark){.qno{color:#8fb0f5}}
+.chip{background:var(--chip);color:var(--muted);font-size:.75rem;font-weight:700;padding:2px 9px;border-radius:999px}
+.chip.lv-t{background:var(--bad-bg);color:var(--bad)}
+.chip.lv-h{background:var(--ex-bg);color:var(--orange)}
+.qtext{font-weight:600;margin:4px 0 12px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;border:1.5px solid var(--line);
+  background:var(--opt);color:var(--text);border-radius:8px;padding:9px 12px;font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){background:var(--opt-hover)}
+.opt:disabled{cursor:default}
+.opt .l{font-weight:800;min-width:1.8em;color:var(--muted)}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.opt.right .l{color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt.wrong .l{color:var(--bad)}
+.opt.sel{border-color:var(--navy);background:var(--opt-hover);box-shadow:inset 0 0 0 1px var(--navy)}
+.opt.sel .l{color:var(--navy)}
+@media (prefers-color-scheme: dark){.opt.sel .l{color:#8fb0f5}.opt.sel{border-color:#8fb0f5;box-shadow:inset 0 0 0 1px #8fb0f5}}
+.timer{font-variant-numeric:tabular-nums;font-weight:800}
+.timer.low{color:var(--bad)}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+.tools button.primary{background:var(--orange);border-color:var(--orange);color:#fff;font-weight:700}
+.tools button.primary:hover{filter:brightness(1.05);background:var(--orange)}
+.hidden{display:none !important}
+.result{background:var(--card);border:2px solid var(--orange);border-radius:12px;padding:16px;margin-bottom:18px}
+.result h2{margin:0 0 10px;font-size:1.2rem;color:var(--orange)}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.rgrid div{background:var(--opt);border-radius:8px;padding:8px 10px}
+.rgrid b{display:block;font-size:1.3rem}
+.result p{margin:10px 0 0;color:var(--muted);font-size:.9rem}
+.start{position:fixed;inset:0;z-index:20;background:rgba(8,18,40,.78);display:flex;align-items:center;justify-content:center;padding:16px}
+.start .card{background:var(--card);color:var(--text);border-top:6px solid var(--orange);border-radius:14px;max-width:440px;width:100%;padding:22px 20px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.start h2{margin:0 0 6px;font-size:1.3rem;color:var(--navy)}
+@media (prefers-color-scheme: dark){.start h2{color:#8fb0f5}}
+.start p{margin:0 0 16px;color:var(--muted);font-size:.92rem}
+.start .big{display:block;width:100%;margin:10px 0;padding:14px;border-radius:10px;font:inherit;font-size:1.05rem;font-weight:800;cursor:pointer;border:2px solid var(--navy);background:var(--opt);color:var(--text)}
+.start .big.primary{background:var(--orange);border-color:var(--orange);color:#fff}
+.start .big small{display:block;font-weight:500;font-size:.82rem;opacity:.9;margin-top:2px}
+.start .seg{margin-top:10px}
+.ex{margin-top:12px;background:var(--ex-bg);border:1px solid var(--ex-line);border-radius:8px;padding:12px 14px;font-size:.95rem}
+.ex .ans{font-weight:800;color:var(--ok);margin-bottom:4px}
+.ex .verdict-bad{color:var(--bad)}
+.sec{margin:24px 0 12px;font-weight:800;color:var(--orange);font-size:1.05rem;border-bottom:2px solid var(--line);padding-bottom:4px}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:10px 16px 30px}
+footer a{color:var(--orange)}
+@media (prefers-reduced-motion: no-preference){.ex{animation:show .25s ease-out}
+  @keyframes show{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<div class="start" id="start" role="dialog" aria-modal="true" aria-labelledby="stTitle">
+  <div class="card">
+    <h2 id="stTitle"></h2>
+    <p id="stSub"></p>
+    <button class="big primary" id="stTest"></button>
+    <button class="big" id="stPrac"></button>
+    <div class="seg" role="group" aria-label="Language">
+      <button id="stEn" aria-pressed="true">English</button>
+      <button id="stHi" aria-pressed="false">हिंदी</button>
+    </div>
+  </div>
+</div>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <span class="channel">THE EXAM ENGINEER</span>
+      <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a>
+    </div>
+    <h1 id="title"></h1>
+    <p class="sub" id="subtitle"></p>
+    <p class="rules" id="rules"></p>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="seg" role="group" aria-label="Language">
+      <button id="bEn" aria-pressed="true">English</button>
+      <button id="bHi" aria-pressed="false">हिंदी</button>
+    </div>
+    <div class="seg" role="group" aria-label="Mode">
+      <button id="mTest" aria-pressed="true"></button>
+      <button id="mPrac" aria-pressed="false"></button>
+    </div>
+    <div class="stats" aria-live="polite">
+      <span class="timer" id="timer"></span>
+      <span id="sAtt"></span><span class="c" id="sC"></span><span class="w" id="sW"></span><span class="s" id="sS"></span>
+    </div>
+    <div class="tools">
+      <button id="bSubmit" class="primary"></button>
+      <button id="bShow"></button>
+      <button id="bReset"></button>
+    </div>
+  </div>
+</div>
+
+<main><div class="wrap"><div id="result"></div><div id="list"></div></div></main>
+
+<footer>
+  <div id="foot"></div>
+  <div>© 2026 THE EXAM ENGINEER · <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a> · theexamengineer1@gmail.com</div>
+  <div>SSC JE AIR 14 · RRB JE 2025 (DMS)</div>
+</footer>
+
+<script>
+const UI = {
+  en:{title:"Industrial Management Smart MCQ – Set 2",
+      sub:"Production Systems, Plant Layout, Line Balancing & Group Technology · RRB JE CBT-2 (Mechanical & Allied) · RRB JE PYQ based",
+      rules:"25 questions · 20 minutes (RRB CBT-2 pace: 150 Qs in 120 min) · +1 correct, −1/3 wrong",
+      stT:"Start Test",stTs:"20 minutes · timer · submit · full result",stP:"Practice Mode",stPs:"no timer · answer and explanation instantly",stSub:"Choose how you want to attempt this set",
+      rulesP:"Practice mode · no timer · tap an option to see the answer with full explanation instantly",
+      test:"Test",prac:"Practice",submit:"Submit test",time:"Time left",
+      cSub:"Submit the test now? You cannot change answers after submitting.",
+      cMode:"Switching mode will reset your current attempt. Continue?",
+      res:"Your result",un:"Not attempted",taken:"Time taken",acc:"Accuracy",auto:"Time over – test submitted automatically.",
+      resNote:"Answers and full explanations are now shown below each question. Read the explanation of every wrong and unattempted question.",
+      att:"Attempted",c:"Correct",w:"Wrong",s:"Score",show:"Show all answers",hide:"Hide unattempted answers",reset:"Reset",
+      ans:"Correct answer",yours:"Your answer is wrong.",right:"Your answer is correct.",num:"Simple numericals",
+      lv:{e:"Easy",p:"PYQ level",h:"Higher",t:"Tough"},
+      foot:"Original work, free for personal study. Share as it is with the channel link – no re-branding."},
+  hi:{title:"इंडस्ट्रियल मैनेजमेंट स्मार्ट MCQ – सेट 2",
+      sub:"उत्पादन प्रणालियाँ, संयंत्र लेआउट, लाइन बैलेंसिंग एवं ग्रुप टेक्नोलॉजी · RRB JE CBT-2 (मैकेनिकल एवं संबद्ध) · RRB JE PYQ आधारित",
+      rules:"25 प्रश्न · 20 मिनट (RRB CBT-2 गति: 120 मिनट में 150 प्रश्न) · सही +1, गलत −1/3",
+      stT:"टेस्ट शुरू करें",stTs:"20 मिनट · टाइमर · सबमिट · पूरा परिणाम",stP:"प्रैक्टिस मोड",stPs:"कोई टाइमर नहीं · उत्तर व व्याख्या तुरंत",stSub:"यह सेट कैसे हल करना है, चुनें",
+      rulesP:"प्रैक्टिस मोड · कोई टाइमर नहीं · विकल्प पर टैप करें, उत्तर और पूरी व्याख्या तुरंत दिखेगी",
+      test:"टेस्ट",prac:"प्रैक्टिस",submit:"टेस्ट सबमिट करें",time:"शेष समय",
+      cSub:"क्या अभी टेस्ट सबमिट करें? सबमिट के बाद उत्तर नहीं बदल सकेंगे।",
+      cMode:"मोड बदलने पर आपका वर्तमान प्रयास रीसेट हो जाएगा। जारी रखें?",
+      res:"आपका परिणाम",un:"बिना प्रयास",taken:"लिया गया समय",acc:"सटीकता",auto:"समय समाप्त – टेस्ट स्वतः सबमिट हो गया।",
+      resNote:"अब हर प्रश्न के नीचे उत्तर और पूरी व्याख्या दिख रही है। हर गलत और बिना प्रयास वाले प्रश्न की व्याख्या ज़रूर पढ़ें।",
+      att:"प्रयास",c:"सही",w:"गलत",s:"स्कोर",show:"सभी उत्तर दिखाएँ",hide:"बिना प्रयास वाले उत्तर छिपाएँ",reset:"रीसेट",
+      ans:"सही उत्तर",yours:"आपका उत्तर गलत है।",right:"आपका उत्तर सही है।",num:"सरल न्यूमेरिकल",
+      lv:{e:"आसान",p:"PYQ स्तर",h:"उच्च",t:"कठिन"},
+      foot:"मौलिक कार्य, व्यक्तिगत अध्ययन हेतु निःशुल्क। चैनल लिंक सहित जैसा है वैसा ही शेयर करें – री-ब्रांडिंग नहीं।"}
+};
+
+const Q = [
+/* 1 */ {ans:1, lv:"e", tag:{en:"Job production",hi:"जॉब उत्पादन"},
+en:{q:"A tool room that makes special jigs, fixtures and dies, each to a different customer order in very small numbers, follows:",
+o:["mass production","jobbing production","continuous production","batch production"],
+e:"Production systems by volume and variety (notes Sec 4 table):<br>• <b>job (jobbing) shop</b> – <b>very low volume, high variety</b>, each order different – tool rooms, repair shops, ships (Old Rly);<br>• batch – medium volume and variety – machine tools, garments;<br>• mass – high volume, low variety – cars, appliances;<br>• continuous (flow) – very high volume, one product – oil, gas, cement, sugar, chemicals.<br><b>Why not the others:</b> (a) and (c) need large volumes of standard items; (d) makes repeated batches of the same item.<br><b>Layout used:</b> process layout with general-purpose machines and skilled workers."},
+hi:{q:"एक टूल रूम जो विशेष जिग, फ़िक्स्चर व डाई बनाता है, हर एक अलग ग्राहक ऑर्डर पर बहुत कम संख्या में, अपनाता है:",
+o:["मास उत्पादन","जॉबिंग उत्पादन","सतत उत्पादन","बैच उत्पादन"],
+e:"मात्रा व विविधता के अनुसार उत्पादन प्रणालियाँ (नोट्स Sec 4 तालिका):<br>• <b>जॉब (जॉबिंग) शॉप</b> – <b>बहुत कम मात्रा, अधिक विविधता</b>, हर ऑर्डर अलग – टूल रूम, मरम्मत शॉप, जहाज़ (पुराना रेलवे);<br>• बैच – मध्यम मात्रा व विविधता – मशीन टूल, वस्त्र;<br>• मास – अधिक मात्रा, कम विविधता – कार, उपकरण;<br>• सतत (फ़्लो) – बहुत अधिक मात्रा, एक उत्पाद – तेल, गैस, सीमेंट, चीनी, रसायन।<br><b>अन्य क्यों नहीं:</b> (a) व (c) हेतु मानक वस्तुओं की बड़ी मात्रा; (d) एक ही वस्तु के बार-बार बैच।<br><b>प्रयुक्त लेआउट:</b> सामान्य-उद्देश्य मशीनों व कुशल कर्मचारियों सहित प्रोसेस लेआउट।"}},
+
+/* 2 */ {ans:0, lv:"h", tag:{en:"Group technology",hi:"ग्रुप टेक्नोलॉजी"},
+en:{q:"The basic idea of group technology in batch manufacturing is to:",
+o:["group similar parts into families made in cells","group all workers of the same trade into one union","group orders by customer for faster dispatch","group all similar machines into one department"],
+e:"<b>Group technology (GT)</b> identifies parts that are <b>similar in shape, size or processing</b> and groups them into <b>part families</b>, often with a <b>classification and coding</b> system. Each family is then made in a <b>machine cell</b> – the basis of cellular layout (notes Sec 4; Other exams).<br><b>Benefits:</b> shorter set-ups, less handling and work-in-process, simpler scheduling, standard tooling.<br><b>Why not the others:</b> (b) and (c) are not manufacturing concepts; (d) is the process layout – grouping similar machines, not similar parts."},
+hi:{q:"बैच विनिर्माण में ग्रुप टेक्नोलॉजी का मूल विचार है:",
+o:["समान पुर्ज़ों के परिवार बनाकर सेलों में बनाना","एक ही ट्रेड के सभी कर्मचारियों को एक यूनियन में करना","तेज़ प्रेषण हेतु ऑर्डर ग्राहक अनुसार समूहित करना","सभी समान मशीनों को एक विभाग में करना"],
+e:"<b>ग्रुप टेक्नोलॉजी (GT)</b> <b>आकार, माप या प्रसंस्करण में समान</b> पुर्ज़ों को पहचानकर <b>पुर्ज़ा परिवारों</b> में बाँटती है, प्रायः <b>वर्गीकरण व कोडिंग</b> प्रणाली से। हर परिवार फिर एक <b>मशीन सेल</b> में बनता है – सेल्युलर लेआउट का आधार (नोट्स Sec 4; अन्य परीक्षाएँ)।<br><b>लाभ:</b> कम सेट-अप, कम हैंडलिंग व वर्क-इन-प्रोसेस, सरल शेड्यूलिंग, मानक टूलिंग।<br><b>अन्य क्यों नहीं:</b> (b) व (c) विनिर्माण अवधारणाएँ नहीं; (d) प्रोसेस लेआउट – समान मशीनें, समान पुर्ज़े नहीं।"}},
+
+/* 3 */ {ans:3, lv:"p", tag:{en:"Fixed-position layout · scenario",hi:"फ़िक्स्ड-पोज़िशन लेआउट · परिस्थिति"},
+en:{q:"In a shipyard, the hull of a ship stays in one place while men, materials and equipment are brought to it. This is an example of:",
+o:["product layout","process layout","cellular layout","fixed-position layout"],
+e:"<b>Fixed-position layout</b> – the <b>product stays in one place</b> because it is too large or heavy to move; <b>men, machines and materials come to it</b> (notes Sec 4 table). Examples: <b>ships</b> (Other exams), aircraft, locomotives assembly, dams, bridges, large boilers.<br><b>Why not the others:</b> (a) product moves along a line; (b) jobs move between departments; (c) parts move within a cell.<br><b>Production type:</b> usually job or project production."},
+hi:{q:"शिपयार्ड में जहाज़ का ढाँचा एक स्थान पर रहता है जबकि कर्मचारी, पदार्थ व उपकरण उस तक लाए जाते हैं। यह किसका उदाहरण है?",
+o:["प्रोडक्ट लेआउट","प्रोसेस लेआउट","सेल्युलर लेआउट","फ़िक्स्ड-पोज़िशन लेआउट"],
+e:"<b>फ़िक्स्ड-पोज़िशन लेआउट</b> – <b>उत्पाद एक स्थान पर रहता</b> है क्योंकि वह हिलाने हेतु बहुत बड़ा या भारी है; <b>कर्मचारी, मशीनें व पदार्थ उस तक आते</b> हैं (नोट्स Sec 4 तालिका)। उदाहरण: <b>जहाज़</b> (अन्य परीक्षाएँ), विमान, लोकोमोटिव असेंबली, बाँध, पुल, बड़े बॉयलर।<br><b>अन्य क्यों नहीं:</b> (a) उत्पाद लाइन पर चलता; (b) जॉब विभागों के बीच चलते; (c) पुर्ज़े सेल के भीतर चलते।<br><b>उत्पादन प्रकार:</b> प्रायः जॉब या प्रोजेक्ट उत्पादन।"}},
+
+/* 4 */ {ans:3, lv:"h", num:1, tag:{en:"Numerical – line efficiency",hi:"न्यूमेरिकल – लाइन दक्षता"},
+en:{q:"The total work content of an assembly is 45 minutes. It is balanced on 5 work stations with a cycle time of 10 minutes. The line efficiency is:",
+o:["50 %","80 %","100 %","90 %"],
+e:"<b>Line efficiency = total work content ÷ (number of stations × cycle time) × 100</b> (notes Sec 4).<br>= 45 ÷ (5 × 10) × 100 = 45 ÷ 50 × 100 = <b>90 %</b>.<br>Balance delay = 100 − 90 = 10 % idle time.<br><b>Distractor check:</b> (a) 50 % – 5 ÷ 10 used; (b) 80 % – a guess; (c) 100 % – assumes no idle time.<br><b>Minimum stations</b> = work content ÷ cycle time = 45 ÷ 10 = 4.5 → 5."},
+hi:{q:"एक असेंबली की कुल कार्य सामग्री 45 मिनट है। इसे 10 मिनट साइकिल टाइम वाले 5 कार्य स्टेशनों पर संतुलित किया गया। लाइन दक्षता है:",
+o:["50 %","80 %","100 %","90 %"],
+e:"<b>लाइन दक्षता = कुल कार्य सामग्री ÷ (स्टेशन संख्या × साइकिल टाइम) × 100</b> (नोट्स Sec 4)।<br>= 45 ÷ (5 × 10) × 100 = 45 ÷ 50 × 100 = <b>90 %</b>।<br>बैलेंस डिले = 100 − 90 = 10 % निष्क्रिय समय।<br><b>गलत विकल्प कैसे बने:</b> (a) 50 % – 5 ÷ 10 लिया; (b) 80 % – अनुमान; (c) 100 % – निष्क्रिय समय शून्य माना।<br><b>न्यूनतम स्टेशन</b> = कार्य सामग्री ÷ साइकिल टाइम = 45 ÷ 10 = 4.5 → 5।"}},
+
+/* 5 */ {ans:1, lv:"p", tag:{en:"Line balancing",hi:"लाइन बैलेंसिंग"},
+en:{q:"In a product layout, the work content is divided among stations so that each station has nearly the same total time. This is called:",
+o:["job evaluation","line balancing","route sheeting","merit rating"],
+e:"<b>Line balancing</b> – dividing the total work content of an assembly line among work stations so that <b>each station's time is nearly equal</b> and does not exceed the <b>cycle time</b>. This minimises idle time and the number of stations (notes Sec 4; Other exams: product layout needs line balancing).<br><b>Line efficiency</b> = total work content ÷ (number of stations × cycle time) × 100.<br><b>Why not the others:</b> (a) and (d) are personnel functions; (c) a route sheet records the sequence of operations – routing in PPC.<br><b>Bottleneck:</b> the slowest station sets the output rate of the whole line."},
+hi:{q:"प्रोडक्ट लेआउट में कार्य सामग्री स्टेशनों में इस तरह बाँटी जाती है कि हर स्टेशन का कुल समय लगभग समान हो। यह कहलाता है:",
+o:["जॉब मूल्यांकन","लाइन बैलेंसिंग","रूट शीटिंग","मेरिट रेटिंग"],
+e:"<b>लाइन बैलेंसिंग</b> – असेंबली लाइन की कुल कार्य सामग्री स्टेशनों में ऐसे बाँटना कि <b>हर स्टेशन का समय लगभग बराबर</b> हो और <b>साइकिल टाइम</b> से अधिक न हो। इससे निष्क्रिय समय व स्टेशनों की संख्या न्यूनतम (नोट्स Sec 4; अन्य परीक्षाएँ: प्रोडक्ट लेआउट हेतु लाइन बैलेंसिंग)।<br><b>लाइन दक्षता</b> = कुल कार्य सामग्री ÷ (स्टेशन संख्या × साइकिल टाइम) × 100।<br><b>अन्य क्यों नहीं:</b> (a) व (d) कार्मिक कार्य; (c) रूट शीट संक्रियाओं का क्रम – PPC में रूटिंग।<br><b>बॉटलनेक:</b> सबसे धीमा स्टेशन पूरी लाइन की उत्पादन दर तय करता है।"}},
+
+/* 6 */ {ans:3, lv:"p", tag:{en:"Continuous production",hi:"सतत उत्पादन"},
+en:{q:"An oil refinery and a cement plant are typical examples of:",
+o:["job production","batch production","intermittent production","continuous production"],
+e:"<b>Continuous (flow) production</b> – <b>very high volume of one or few products</b>, material flows non-stop through a fixed sequence of special-purpose equipment, often round the clock – <b>oil and gas refining</b> (Old Rly), <b>cement, sugar, chemicals</b>, fertilisers, paper (notes Sec 4).<br><b>Why not the others:</b> (a) job and (b) batch production are <b>intermittent</b> – (c) – the flow stops and machines are set up again for different jobs.<br><b>Layout used:</b> product (line) layout."},
+hi:{q:"तेल रिफ़ाइनरी व सीमेंट संयंत्र किसके विशिष्ट उदाहरण हैं?",
+o:["जॉब उत्पादन","बैच उत्पादन","आंतरायिक उत्पादन","सतत उत्पादन"],
+e:"<b>सतत (फ़्लो) उत्पादन</b> – <b>एक या कुछ उत्पादों की बहुत अधिक मात्रा</b>, पदार्थ विशेष-उद्देश्य उपकरणों के निश्चित क्रम से बिना रुके बहता है, प्रायः चौबीसों घंटे – <b>तेल व गैस शोधन</b> (पुराना रेलवे), <b>सीमेंट, चीनी, रसायन</b>, उर्वरक, कागज़ (नोट्स Sec 4)।<br><b>अन्य क्यों नहीं:</b> (a) जॉब व (b) बैच उत्पादन <b>आंतरायिक</b> हैं – (c) – प्रवाह रुकता है और अलग जॉबों हेतु मशीनें पुनः सेट होती हैं।<br><b>प्रयुक्त लेआउट:</b> प्रोडक्ट (लाइन) लेआउट।"}},
+
+/* 7 */ {ans:3, lv:"p", tag:{en:"Layout objective",hi:"लेआउट उद्देश्य"},
+en:{q:"The most important objective of a good plant layout is to:",
+o:["increase the number of material movements","keep similar products far apart","use the largest possible floor area","minimise material handling with smooth flow"],
+e:"Plant-layout objectives (notes Sec 4): <b>minimum material handling</b> and back-tracking, <b>smooth, continuous flow</b>, effective use of space, flexibility for future change, safety and good working conditions, easy supervision.<br>Material handling adds cost but no value, so a good layout keeps it as low as possible.<br><b>Why not the others:</b> (a) more movements raise cost; (b) has no logic; (c) space should be used <b>effectively</b>, not maximised.<br><b>Tools:</b> travel chart, flow and string diagrams, CRAFT."},
+hi:{q:"अच्छे संयंत्र लेआउट का सबसे महत्वपूर्ण उद्देश्य है:",
+o:["पदार्थ गतियों की संख्या बढ़ाना","समान उत्पादों को दूर-दूर रखना","सबसे बड़ा संभव फ़र्श क्षेत्र प्रयोग करना","सुचारु प्रवाह व न्यूनतम हैंडलिंग"],
+e:"संयंत्र-लेआउट उद्देश्य (नोट्स Sec 4): <b>न्यूनतम पदार्थ हैंडलिंग</b> व पीछे की गति, <b>सुचारु, सतत प्रवाह</b>, स्थान का प्रभावी उपयोग, भविष्य हेतु लचीलापन, सुरक्षा व अच्छी कार्य दशाएँ, आसान पर्यवेक्षण।<br>पदार्थ हैंडलिंग लागत जोड़ती है पर मूल्य नहीं, अतः अच्छा लेआउट इसे यथासंभव कम रखता है।<br><b>अन्य क्यों नहीं:</b> (a) अधिक गतियाँ लागत बढ़ातीं; (b) कोई तर्क नहीं; (c) स्थान का <b>प्रभावी</b> उपयोग, अधिकतम नहीं।<br><b>उपकरण:</b> ट्रैवल चार्ट, फ़्लो व स्ट्रिंग डायग्राम, CRAFT।"}},
+
+/* 8 */ {ans:2, lv:"p", tag:{en:"Process layout",hi:"प्रोसेस लेआउट"},
+en:{q:"In a process or functional layout:",
+o:["machines are arranged in the sequence of operations of one product","the product stays fixed and workers move to it","similar machines are grouped together in departments","machines are grouped into cells for part families"],
+e:"<b>Process (functional) layout</b> – <b>similar machines grouped together</b>: all lathes in one section, all drills in another, and so on. Each job moves to the departments it needs (notes Sec 4 table; Old Rly).<br><b>Used for:</b> job and batch production – <b>flexible</b>, general-purpose machines, a breakdown does not stop all work.<br><b>Demerits:</b> more material handling and back-tracking (Other exams), higher work-in-process, complex scheduling.<br><b>Why not the others:</b> (a) product layout; (b) fixed-position layout; (d) cellular layout."},
+hi:{q:"प्रोसेस या फ़ंक्शनल लेआउट में:",
+o:["मशीनें एक उत्पाद की संक्रियाओं के क्रम में लगी होती हैं","उत्पाद स्थिर रहता है और कर्मचारी उस तक आते हैं","समान मशीनें विभागों में एक साथ समूहित होती हैं","मशीनें पुर्ज़ा परिवारों हेतु सेलों में समूहित होती हैं"],
+e:"<b>प्रोसेस (फ़ंक्शनल) लेआउट</b> – <b>समान मशीनें एक साथ</b>: सभी लेथ एक भाग में, सभी ड्रिल दूसरे में आदि। हर जॉब आवश्यक विभागों में जाता है (नोट्स Sec 4 तालिका; पुराना रेलवे)।<br><b>उपयोग:</b> जॉब व बैच उत्पादन – <b>लचीला</b>, सामान्य-उद्देश्य मशीनें, एक खराबी से सारा कार्य नहीं रुकता।<br><b>दोष:</b> अधिक पदार्थ हैंडलिंग व पीछे की ओर गति (अन्य परीक्षाएँ), अधिक वर्क-इन-प्रोसेस, जटिल शेड्यूलिंग।<br><b>अन्य क्यों नहीं:</b> (a) प्रोडक्ट लेआउट; (b) फ़िक्स्ड-पोज़िशन लेआउट; (d) सेल्युलर लेआउट।"}},
+
+/* 9 */ {ans:2, lv:"p", tag:{en:"Work-in-process · scenario",hi:"वर्क-इन-प्रोसेस · परिस्थिति"},
+en:{q:"In a general engineering workshop, jobs wait in queues before each department and often travel back and forth. This high work-in-process and handling is typical of:",
+o:["product layout","continuous production","process layout","fixed-position layout"],
+e:"In a <b>process (functional) layout</b>, each job visits departments in its own order, so it often <b>waits in queues</b> and travels long, criss-cross paths – giving <b>high work-in-process inventory and more material handling</b> (notes Sec 4; Other exams). This is the price paid for flexibility.<br><b>Why not the others:</b> (a) and (b) have smooth one-way flow and low work-in-process; (d) the product does not move at all.<br><b>Remedy within batch shops:</b> group parts into families – cellular layout."},
+hi:{q:"एक सामान्य इंजीनियरिंग वर्कशॉप में जॉब हर विभाग के आगे कतार में प्रतीक्षा करते और प्रायः आगे-पीछे जाते हैं। यह अधिक वर्क-इन-प्रोसेस व हैंडलिंग किसकी विशेषता है?",
+o:["प्रोडक्ट लेआउट","सतत उत्पादन","प्रोसेस लेआउट","फ़िक्स्ड-पोज़िशन लेआउट"],
+e:"<b>प्रोसेस (फ़ंक्शनल) लेआउट</b> में हर जॉब अपने क्रम में विभागों में जाता है, अतः प्रायः <b>कतार में प्रतीक्षा</b> करता और लंबे, आड़े-तिरछे पथ पर चलता है – <b>अधिक वर्क-इन-प्रोसेस इन्वेंटरी व पदार्थ हैंडलिंग</b> (नोट्स Sec 4; अन्य परीक्षाएँ)। यह लचीलेपन की कीमत है।<br><b>अन्य क्यों नहीं:</b> (a) व (b) में सुचारु एकदिशीय प्रवाह व कम वर्क-इन-प्रोसेस; (d) उत्पाद हिलता ही नहीं।<br><b>बैच शॉप में उपाय:</b> पुर्ज़ों को परिवारों में बाँटना – सेल्युलर लेआउट।"}},
+
+/* 10 */ {ans:0, lv:"e", tag:{en:"Batch production",hi:"बैच उत्पादन"},
+en:{q:"Manufacture of a limited quantity of identical items at a time, repeated at intervals, such as machine-tool components, is called:",
+o:["batch production","continuous production","job production","project production"],
+e:"<b>Batch production</b> – a <b>limited quantity (batch)</b> of identical items is made at one time; the machines are then reset for another batch, and the same item may be repeated later. Medium volume and variety – <b>machine tools, garments, medicines, components</b> (notes Sec 4 table).<br><b>Layout:</b> process or cellular.<br><b>Why not the others:</b> (b) non-stop flow of one product; (c) one-off orders; (d) a single large unique project – dam, bridge.<br><b>Production systems are intermittent</b> – job and batch – or continuous – mass and flow."},
+hi:{q:"एक समय में समान वस्तुओं की सीमित मात्रा बनाना, जो अंतराल पर दोहराया जाए, जैसे मशीन-टूल घटक, कहलाता है:",
+o:["बैच उत्पादन","सतत उत्पादन","जॉब उत्पादन","प्रोजेक्ट उत्पादन"],
+e:"<b>बैच उत्पादन</b> – एक समय में समान वस्तुओं की <b>सीमित मात्रा (बैच)</b> बनती; फिर मशीनें दूसरे बैच हेतु सेट होतीं, और वही वस्तु बाद में दोहराई जा सकती। मध्यम मात्रा व विविधता – <b>मशीन टूल, वस्त्र, दवाइयाँ, घटक</b> (नोट्स Sec 4 तालिका)।<br><b>लेआउट:</b> प्रोसेस या सेल्युलर।<br><b>अन्य क्यों नहीं:</b> (b) एक उत्पाद का निरंतर प्रवाह; (c) एकल ऑर्डर; (d) एक बड़ा अनोखा प्रोजेक्ट – बाँध, पुल।<br><b>उत्पादन प्रणालियाँ आंतरायिक</b> – जॉब व बैच – या सतत – मास व फ़्लो।"}},
+
+/* 11 */ {ans:3, lv:"e", tag:{en:"Intermittent production",hi:"आंतरायिक उत्पादन"},
+en:{q:"Job production and batch production are together grouped under:",
+o:["continuous production","flow production","mass production","intermittent production"],
+e:"<b>Intermittent production</b> – the flow of work <b>stops and starts</b>; machines are set up again for each new job or batch. Job and batch production belong here (notes Sec 4).<br><b>Continuous production</b> – mass and flow production – runs one product without stopping on special-purpose equipment.<br><b>Why not the others:</b> (a), (b) and (c) are the continuous family.<br><b>Layout link:</b> intermittent → process layout · continuous → product layout."},
+hi:{q:"जॉब उत्पादन व बैच उत्पादन को एक साथ किसके अंतर्गत रखा जाता है?",
+o:["सतत उत्पादन","फ़्लो उत्पादन","मास उत्पादन","आंतरायिक उत्पादन"],
+e:"<b>आंतरायिक उत्पादन</b> – कार्य प्रवाह <b>रुकता व शुरू होता</b> है; हर नए जॉब या बैच हेतु मशीनें पुनः सेट होती हैं। जॉब व बैच उत्पादन इसी में (नोट्स Sec 4)।<br><b>सतत उत्पादन</b> – मास व फ़्लो उत्पादन – विशेष-उद्देश्य उपकरणों पर एक उत्पाद बिना रुके चलता है।<br><b>अन्य क्यों नहीं:</b> (a), (b) व (c) सतत परिवार के हैं।<br><b>लेआउट संबंध:</b> आंतरायिक → प्रोसेस लेआउट · सतत → प्रोडक्ट लेआउट।"}},
+
+/* 12 */ {ans:2, lv:"h", num:1, tag:{en:"Numerical – cycle time",hi:"न्यूमेरिकल – साइकिल टाइम"},
+en:{q:"An assembly line works one 8-hour shift a day and must produce 240 units per day. The required cycle time per unit is:",
+o:["0.5 min","30 min","2 min","3.3 min"],
+e:"<b>Cycle time = available production time ÷ required output</b> (notes Sec 4 line balancing).<br>Available time = 8 × 60 = 480 min.<br>Cycle time = 480 ÷ 240 = <b>2 min per unit</b> – one finished unit must leave the line every 2 minutes.<br><b>Distractor check:</b> (a) 0.5 min = 240 ÷ 480 – ratio inverted; (b) 30 min = 240 ÷ 8 – hours and units mixed; (d) 3.3 min = 8 ÷ 2.4 – units slip.<br><b>Use:</b> no station's work may exceed the cycle time."},
+hi:{q:"एक असेंबली लाइन दिन में एक 8-घंटे की पाली चलती है और प्रतिदिन 240 इकाइयाँ बनानी हैं। प्रति इकाई आवश्यक साइकिल टाइम है:",
+o:["0.5 मिनट","30 मिनट","2 मिनट","3.3 मिनट"],
+e:"<b>साइकिल टाइम = उपलब्ध उत्पादन समय ÷ आवश्यक उत्पादन</b> (नोट्स Sec 4 लाइन बैलेंसिंग)।<br>उपलब्ध समय = 8 × 60 = 480 मिनट।<br>साइकिल टाइम = 480 ÷ 240 = <b>2 मिनट प्रति इकाई</b> – हर 2 मिनट में एक तैयार इकाई लाइन से निकलनी चाहिए।<br><b>गलत विकल्प कैसे बने:</b> (a) 0.5 = 240 ÷ 480 – अनुपात उल्टा; (b) 30 = 240 ÷ 8 – घंटे व इकाइयाँ मिलाईं; (d) 3.3 = 8 ÷ 2.4 – इकाई की गलती।<br><b>उपयोग:</b> किसी स्टेशन का कार्य साइकिल टाइम से अधिक नहीं हो सकता।"}},
+
+/* 13 */ {ans:0, lv:"h", num:1, tag:{en:"Numerical – minimum stations",hi:"न्यूमेरिकल – न्यूनतम स्टेशन"},
+en:{q:"The tasks for assembling a pump add up to 38 minutes. If the required cycle time is 6 minutes, the theoretical minimum number of work stations is:",
+o:["7","6","8","5"],
+e:"<b>Minimum number of stations = total work content ÷ cycle time</b>, rounded <b>up</b> to the next whole number (notes Sec 4).<br>38 ÷ 6 = 6.33 → <b>7 stations</b> – six stations would give only 36 minutes of capacity per cycle.<br><b>Distractor check:</b> (b) 6 – rounded down; (c) 8 – one extra; (d) 5 – a guess.<br><b>Efficiency</b> with 7 stations = 38 ÷ (7 × 6) × 100 ≈ 90.5 %."},
+hi:{q:"एक पंप असेंबल करने के कार्यों का कुल योग 38 मिनट है। आवश्यक साइकिल टाइम 6 मिनट हो, तो कार्य स्टेशनों की सैद्धांतिक न्यूनतम संख्या है:",
+o:["7","6","8","5"],
+e:"<b>न्यूनतम स्टेशन = कुल कार्य सामग्री ÷ साइकिल टाइम</b>, अगली पूर्ण संख्या तक <b>ऊपर</b> पूर्णांकित (नोट्स Sec 4)।<br>38 ÷ 6 = 6.33 → <b>7 स्टेशन</b> – छह स्टेशन प्रति चक्र केवल 36 मिनट क्षमता देंगे।<br><b>गलत विकल्प कैसे बने:</b> (b) 6 – नीचे पूर्णांकित; (c) 8 – एक अधिक; (d) 5 – अनुमान।<br>7 स्टेशनों पर <b>दक्षता</b> = 38 ÷ (7 × 6) × 100 ≈ 90.5 %।"}},
+
+/* 14 */ {ans:1, lv:"p", tag:{en:"Mass production",hi:"मास उत्पादन"},
+en:{q:"Which feature is typical of mass production?",
+o:["very high variety of products made in small lots","standard products in large volume on special machines","highly skilled workers using general-purpose machines","the product kept stationary while workers move"],
+e:"<b>Mass production</b> – <b>large volumes of standardised products</b> (cars, appliances), made on <b>special-purpose machines</b> arranged in a product layout, with semi-skilled workers doing short repetitive tasks; unit cost is low (notes Sec 4).<br><b>Why not the others:</b> (a) and (c) describe job or batch production with a process layout; (d) describes a fixed-position layout.<br><b>Key requirement:</b> steady demand large enough to justify the high investment in special machines and line balancing."},
+hi:{q:"मास उत्पादन की विशिष्ट विशेषता कौन-सी है?",
+o:["छोटे लॉट में उत्पादों की बहुत अधिक विविधता","विशेष मशीनों पर मानक उत्पादों की बड़ी मात्रा","सामान्य-उद्देश्य मशीनों पर अत्यधिक कुशल कर्मचारी","कर्मचारी चलते और उत्पाद स्थिर रहता"],
+e:"<b>मास उत्पादन</b> – <b>मानकीकृत उत्पादों की बड़ी मात्रा</b> (कार, उपकरण), प्रोडक्ट लेआउट में लगी <b>विशेष-उद्देश्य मशीनों</b> पर, अर्ध-कुशल कर्मचारी छोटे दोहराव वाले कार्य करते; इकाई लागत कम (नोट्स Sec 4)।<br><b>अन्य क्यों नहीं:</b> (a) व (c) प्रोसेस लेआउट सहित जॉब या बैच उत्पादन; (d) फ़िक्स्ड-पोज़िशन लेआउट।<br><b>मुख्य आवश्यकता:</b> विशेष मशीनों व लाइन बैलेंसिंग में अधिक निवेश को उचित ठहराने लायक स्थिर व बड़ी माँग।"}},
+
+/* 15 */ {ans:2, lv:"p", tag:{en:"P–Q chart",hi:"P–Q चार्ट"},
+en:{q:"On a P–Q chart of a factory, products that fall in the region of very large quantity and very few varieties should be made in a:",
+o:["process layout","fixed-position layout","product layout","job-shop layout"],
+e:"A <b>P–Q chart</b> plots <b>production quantity (Q) against product variety (P)</b> – it is used to classify facilities and choose layouts (notes Sec 4; RRB-CBT2 Jul'26).<br>• few products, <b>very large quantity</b> → <b>product (line) layout</b>;<br>• medium variety and quantity → cellular or group-technology layout;<br>• many products, small quantities → <b>process</b> layout.<br><b>Why not the others:</b> (a) and (d) suit high variety and low volume; (b) suits very large single products.<br><b>Linked:</b> layout follows the production system – mass → product layout."},
+hi:{q:"किसी कारख़ाने के P–Q चार्ट पर बहुत अधिक मात्रा व बहुत कम किस्मों के क्षेत्र में आने वाले उत्पाद किसमें बनने चाहिए?",
+o:["प्रोसेस लेआउट","फ़िक्स्ड-पोज़िशन लेआउट","प्रोडक्ट लेआउट","जॉब-शॉप लेआउट"],
+e:"<b>P–Q चार्ट</b> <b>उत्पादन मात्रा (Q) बनाम उत्पाद विविधता (P)</b> दर्शाता है – सुविधाओं का वर्गीकरण व लेआउट चयन हेतु (नोट्स Sec 4; RRB-CBT2 Jul'26)।<br>• कम उत्पाद, <b>बहुत अधिक मात्रा</b> → <b>प्रोडक्ट (लाइन) लेआउट</b>;<br>• मध्यम विविधता व मात्रा → सेल्युलर या ग्रुप-टेक्नोलॉजी लेआउट;<br>• अधिक उत्पाद, कम मात्रा → <b>प्रोसेस</b> लेआउट।<br><b>अन्य क्यों नहीं:</b> (a) व (d) अधिक विविधता व कम मात्रा हेतु; (b) बहुत बड़े एकल उत्पादों हेतु।<br><b>संबंधित:</b> लेआउट उत्पादन प्रणाली अनुसार – मास → प्रोडक्ट लेआउट।"}},
+
+/* 16 */ {ans:3, lv:"h", tag:{en:"Process layout · assertion–reason",hi:"प्रोसेस लेआउट · कथन–कारण"},
+en:{q:"Assertion (A): Process layout is the best choice for the mass production of a single standard product.<br>Reason (R): In a process layout similar machines are grouped together in one department.",
+o:["Both A and R are true and R explains A","Both are true but R does not explain A","A is true but R is false","A is false but R is true"],
+e:"<b>A is false:</b> mass production of one standard product needs a <b>product (line) layout</b> – machines in the sequence of operations, minimum handling and work-in-process. Process layout suits <b>job and batch</b> production because it is flexible (notes Sec 4; Old Rly).<br><b>R is true:</b> in a process (functional) layout <b>similar machines are grouped together</b> – all lathes together, all drills together.<br><b>So the answer is (d)</b>."},
+hi:{q:"कथन (A): एक मानक उत्पाद के मास उत्पादन हेतु प्रोसेस लेआउट सर्वोत्तम विकल्प है।<br>कारण (R): प्रोसेस लेआउट में समान मशीनें एक विभाग में साथ समूहित होती हैं।",
+o:["A व R दोनों सत्य और R से A की व्याख्या होती है","दोनों सत्य पर R से A की व्याख्या नहीं होती","A सत्य है पर R असत्य है","A असत्य है पर R सत्य है"],
+e:"<b>A असत्य:</b> एक मानक उत्पाद के मास उत्पादन हेतु <b>प्रोडक्ट (लाइन) लेआउट</b> चाहिए – संक्रियाओं के क्रम में मशीनें, न्यूनतम हैंडलिंग व वर्क-इन-प्रोसेस। प्रोसेस लेआउट लचीला होने से <b>जॉब व बैच</b> उत्पादन हेतु है (नोट्स Sec 4; पुराना रेलवे)।<br><b>R सत्य:</b> प्रोसेस (फ़ंक्शनल) लेआउट में <b>समान मशीनें एक साथ</b> – सभी लेथ एक साथ, सभी ड्रिल एक साथ।<br><b>अतः उत्तर (d)</b>।"}},
+
+/* 17 */ {ans:2, lv:"h", tag:{en:"Layouts · statements",hi:"लेआउट · कथन"},
+en:{q:"Consider these statements:<br>I. In a fixed-position layout the product moves from one work station to the next.<br>II. A product layout needs careful line balancing.<br>III. A cellular layout groups different machines to make a family of similar parts.<br>Which of these are correct?",
+o:["I and II only","I and III only","II and III only","all three statements"],
+e:"<b>I – wrong:</b> in a <b>fixed-position</b> layout the <b>product stays in one place</b> and men, materials and machines come to it – ships, aircraft (notes Sec 4).<br><b>II – correct:</b> a product layout needs <b>line balancing</b> so that station times are nearly equal (Other exams).<br><b>III – correct:</b> a cellular (group technology) layout puts the different machines needed for a <b>part family</b> into one cell.<br><b>So the answer is 'II and III only'</b>."},
+hi:{q:"निम्न कथनों पर विचार करें:<br>I. फ़िक्स्ड-पोज़िशन लेआउट में उत्पाद एक कार्य स्टेशन से अगले पर जाता है।<br>II. प्रोडक्ट लेआउट को सावधानीपूर्वक लाइन बैलेंसिंग चाहिए।<br>III. सेल्युलर लेआउट समान पुर्ज़ों के परिवार हेतु अलग-अलग मशीनें समूहित करता है।<br>इनमें से कौन-से सही हैं?",
+o:["केवल I और II","केवल I और III","केवल II और III","तीनों कथन"],
+e:"<b>I – गलत:</b> <b>फ़िक्स्ड-पोज़िशन</b> लेआउट में <b>उत्पाद एक स्थान पर रहता</b> है और कर्मचारी, पदार्थ व मशीनें उस तक आते हैं – जहाज़, विमान (नोट्स Sec 4)।<br><b>II – सही:</b> प्रोडक्ट लेआउट में स्टेशन समय लगभग बराबर रखने हेतु <b>लाइन बैलेंसिंग</b> चाहिए (अन्य परीक्षाएँ)।<br><b>III – सही:</b> सेल्युलर (ग्रुप टेक्नोलॉजी) लेआउट <b>पुर्ज़ा परिवार</b> हेतु आवश्यक अलग मशीनें एक सेल में रखता है।<br><b>अतः उत्तर 'केवल II और III'</b>।"}},
+
+/* 18 */ {ans:1, lv:"p", tag:{en:"CRAFT",hi:"CRAFT"},
+en:{q:"CRAFT is a well-known computer program used for:",
+o:["material requirements planning","improving plant layouts","inventory ABC analysis","project scheduling by PERT"],
+e:"<b>CRAFT – Computerised Relative Allocation of Facilities Technique</b> – is an <b>improvement-type computer program for plant layout</b>. Starting from an initial layout and the from-to flow data, it swaps pairs of departments to reduce total material-handling cost (notes Sec 4; Other exams).<br><b>Why not the others:</b> (a) MRP uses the MPS, BOM and inventory file; (c) ABC is a classification of inventory items by annual value; (d) PERT uses network analysis with three time estimates.<br><b>Other layout aids:</b> travel chart, string diagram, templates and models."},
+hi:{q:"CRAFT एक प्रसिद्ध कंप्यूटर प्रोग्राम है जो प्रयुक्त होता है:",
+o:["मटीरियल रिक्वायरमेंट प्लानिंग हेतु","संयंत्र लेआउट सुधारने हेतु","इन्वेंटरी ABC विश्लेषण हेतु","PERT से प्रोजेक्ट शेड्यूलिंग हेतु"],
+e:"<b>CRAFT – Computerised Relative Allocation of Facilities Technique</b> – <b>संयंत्र लेआउट हेतु सुधार-प्रकार का कंप्यूटर प्रोग्राम</b> है। प्रारंभिक लेआउट व फ़्रॉम-टू प्रवाह आँकड़ों से शुरू कर यह विभाग-युग्मों की अदला-बदली कर कुल पदार्थ-हैंडलिंग लागत घटाता है (नोट्स Sec 4; अन्य परीक्षाएँ)।<br><b>अन्य क्यों नहीं:</b> (a) MRP, MPS, BOM व इन्वेंटरी फ़ाइल लेता है; (c) ABC वार्षिक मूल्य अनुसार इन्वेंटरी वस्तुओं का वर्गीकरण; (d) PERT तीन समय अनुमानों सहित नेटवर्क विश्लेषण।<br><b>अन्य लेआउट सहायक:</b> ट्रैवल चार्ट, स्ट्रिंग डायग्राम, टेम्पलेट व मॉडल।"}},
+
+/* 19 */ {ans:0, lv:"p", tag:{en:"Product layout · scenario",hi:"प्रोडक्ट लेआउट · परिस्थिति"},
+en:{q:"A two-wheeler factory assembles one standard model in very large numbers, with machines and work stations arranged in the order of operations. The layout is:",
+o:["product or line layout","process or functional layout","fixed-position layout","cellular layout"],
+e:"<b>Product (line) layout</b> – machines and stations placed <b>in the sequence of operations</b> for one product; used for <b>mass and continuous production</b> of standard items (notes Sec 4; Old Rly: product layout = line layout).<br><b>Merits:</b> smooth flow, minimum material handling and work-in-process, simple control, low unit cost.<br><b>Demerits:</b> inflexible; a breakdown of one machine can stop the line; needs <b>line balancing</b> and special-purpose machines.<br><b>Why not the others:</b> (b) suits job and batch work; (c) suits very large products like ships; (d) suits families of similar parts in batches."},
+hi:{q:"एक दोपहिया कारख़ाना एक मानक मॉडल बहुत बड़ी संख्या में असेंबल करता है, मशीनें व कार्य स्टेशन संक्रियाओं के क्रम में लगे हैं। लेआउट है:",
+o:["प्रोडक्ट या लाइन लेआउट","प्रोसेस या फ़ंक्शनल लेआउट","फ़िक्स्ड-पोज़िशन लेआउट","सेल्युलर लेआउट"],
+e:"<b>प्रोडक्ट (लाइन) लेआउट</b> – एक उत्पाद हेतु मशीनें व स्टेशन <b>संक्रियाओं के क्रम में</b>; मानक वस्तुओं के <b>मास व सतत उत्पादन</b> हेतु (नोट्स Sec 4; पुराना रेलवे: प्रोडक्ट लेआउट = लाइन लेआउट)।<br><b>गुण:</b> सुचारु प्रवाह, न्यूनतम पदार्थ हैंडलिंग व वर्क-इन-प्रोसेस, सरल नियंत्रण, कम इकाई लागत।<br><b>दोष:</b> अलचीला; एक मशीन खराब होने से लाइन रुक सकती; <b>लाइन बैलेंसिंग</b> व विशेष-उद्देश्य मशीनें चाहिए।<br><b>अन्य क्यों नहीं:</b> (b) जॉब व बैच हेतु; (c) जहाज़ जैसे बहुत बड़े उत्पादों हेतु; (d) बैच में समान पुर्ज़ों के परिवारों हेतु।"}},
+
+/* 20 */ {ans:0, lv:"p", tag:{en:"String diagram",hi:"स्ट्रिंग डायग्राम"},
+en:{q:"A scale plan on which a thread is stretched around pins to trace the path of a worker or material, so that the distance travelled can be measured, is called a:",
+o:["string diagram","Gantt chart","bill of materials","travel chart"],
+e:"A <b>string diagram</b> is a scale model or plan of the shop on which a <b>thread</b> is wound around pins at each point visited, tracing the actual <b>path of a worker or material</b>. The length of thread × scale gives the <b>distance travelled</b> – used in method study to shorten movements and improve layout (notes Sec 4 layout tools).<br><b>Why not the others:</b> (b) Gantt chart is a bar chart of work against time; (c) a bill of materials lists components of a product; (d) a travel chart is a matrix of trips between departments – it does not trace paths.<br><b>Other tools:</b> flow diagram, flow process chart, templates, CRAFT."},
+hi:{q:"वह स्केल प्लान जिस पर पिनों के चारों ओर धागा खींचकर कर्मचारी या पदार्थ का पथ बनाया जाता है ताकि तय दूरी मापी जा सके, कहलाता है:",
+o:["स्ट्रिंग डायग्राम","गैंट चार्ट","बिल ऑफ़ मटीरियल्स","ट्रैवल चार्ट"],
+e:"<b>स्ट्रिंग डायग्राम</b> शॉप का स्केल मॉडल या प्लान है जिस पर हर देखे गए बिंदु की पिनों के चारों ओर <b>धागा</b> लपेटकर <b>कर्मचारी या पदार्थ का</b> वास्तविक <b>पथ</b> बनाया जाता है। धागे की लंबाई × स्केल = <b>तय दूरी</b> – गतियाँ घटाने व लेआउट सुधारने हेतु मेथड स्टडी में (नोट्स Sec 4 लेआउट उपकरण)।<br><b>अन्य क्यों नहीं:</b> (b) गैंट चार्ट समय के विरुद्ध कार्य का बार चार्ट; (c) बिल ऑफ़ मटीरियल्स उत्पाद के घटकों की सूची; (d) ट्रैवल चार्ट विभागों के बीच चक्करों का मैट्रिक्स – पथ नहीं बनाता।<br><b>अन्य उपकरण:</b> फ़्लो डायग्राम, फ़्लो प्रोसेस चार्ट, टेम्पलेट, CRAFT।"}},
+
+/* 21 */ {ans:3, lv:"h", tag:{en:"Layout choice · scenario",hi:"लेआउट चयन · परिस्थिति"},
+en:{q:"A railway coach-repair workshop receives coaches with very different faults; each coach needs a different sequence of jobs on welding, machining, painting and testing sections. The most suitable layout for its machines is:",
+o:["product layout","continuous flow line","cellular layout for one part","process layout"],
+e:"Repair work is <b>low volume and high variety</b> – each coach needs a different set and order of operations. A <b>process (functional) layout</b>, with welding, machining, painting and testing each grouped in its own section, gives the needed <b>flexibility</b>, and general-purpose machines and skilled workers handle any job (notes Sec 4; Old Rly: process layout for job and batch work).<br><b>Why not the others:</b> (a) and (b) need one fixed sequence for a standard product; (c) cellular layout needs families of similar parts in batches.<br><b>Note:</b> very large items that cannot be moved – a whole locomotive under heavy repair – may use a fixed-position bay."},
+hi:{q:"एक रेलवे कोच-मरम्मत कार्यशाला में बहुत अलग-अलग खराबी वाले कोच आते हैं; हर कोच को वेल्डिंग, मशीनिंग, पेंटिंग व परीक्षण भागों में अलग क्रम में कार्य चाहिए। इसकी मशीनों हेतु सबसे उपयुक्त लेआउट है:",
+o:["प्रोडक्ट लेआउट","सतत फ़्लो लाइन","एक पुर्ज़े हेतु सेल्युलर लेआउट","प्रोसेस लेआउट"],
+e:"मरम्मत कार्य <b>कम मात्रा व अधिक विविधता</b> वाला है – हर कोच को अलग संक्रियाएँ व क्रम चाहिए। <b>प्रोसेस (फ़ंक्शनल) लेआउट</b>, जिसमें वेल्डिंग, मशीनिंग, पेंटिंग व परीक्षण अपने-अपने भाग में, आवश्यक <b>लचीलापन</b> देता है, और सामान्य-उद्देश्य मशीनें व कुशल कर्मचारी कोई भी जॉब संभालते हैं (नोट्स Sec 4; पुराना रेलवे: जॉब व बैच हेतु प्रोसेस लेआउट)।<br><b>अन्य क्यों नहीं:</b> (a) व (b) हेतु मानक उत्पाद का एक निश्चित क्रम चाहिए; (c) सेल्युलर हेतु बैच में समान पुर्ज़ों के परिवार चाहिए।<br><b>नोट:</b> न हिलाए जा सकने वाले बहुत बड़े आइटम – भारी मरम्मत में पूरा लोकोमोटिव – फ़िक्स्ड-पोज़िशन बे ले सकते हैं।"}},
+
+/* 22 */ {ans:1, lv:"h", tag:{en:"Cellular layout · scenario",hi:"सेल्युलर लेआउट · परिस्थिति"},
+en:{q:"A firm makes many shafts and bushes of similar shape and processing in medium batches. To cut material handling and set-up time it forms groups of different machines, each group handling one family of similar parts. This is:",
+o:["fixed-position layout","group technology layout","product layout for one model","process layout"],
+e:"<b>Cellular (group technology) layout</b> – parts with similar shape and processing are grouped into <b>part families</b>; each family is made in a <b>machine cell</b> containing the different machines it needs (notes Sec 4 table; Other exams).<br><b>Benefits:</b> less material handling, shorter set-up and throughput time, lower work-in-process – it combines the flexibility of process layout with the flow of product layout; ideal for <b>batch</b> production.<br><b>Why not the others:</b> (a) for huge products; (c) for one standard product in very large volume; (d) groups similar machines, not part families.<br><b>Basis:</b> group technology – classification and coding of parts."},
+hi:{q:"एक फ़र्म समान आकार व प्रसंस्करण वाले कई शाफ़्ट व बुश मध्यम बैचों में बनाती है। पदार्थ हैंडलिंग व सेट-अप समय घटाने हेतु वह अलग-अलग मशीनों के समूह बनाती है, हर समूह समान पुर्ज़ों के एक परिवार को संभालता है। यह है:",
+o:["फ़िक्स्ड-पोज़िशन लेआउट","ग्रुप टेक्नोलॉजी लेआउट","एक मॉडल हेतु प्रोडक्ट लेआउट","प्रोसेस लेआउट"],
+e:"<b>सेल्युलर (ग्रुप टेक्नोलॉजी) लेआउट</b> – समान आकार व प्रसंस्करण वाले पुर्ज़े <b>पुर्ज़ा परिवारों</b> में समूहित; हर परिवार अपनी आवश्यक अलग-अलग मशीनों वाले <b>मशीन सेल</b> में बनता है (नोट्स Sec 4 तालिका; अन्य परीक्षाएँ)।<br><b>लाभ:</b> कम पदार्थ हैंडलिंग, कम सेट-अप व थ्रूपुट समय, कम वर्क-इन-प्रोसेस – प्रोसेस लेआउट का लचीलापन व प्रोडक्ट लेआउट का प्रवाह दोनों; <b>बैच</b> उत्पादन हेतु आदर्श।<br><b>अन्य क्यों नहीं:</b> (a) विशाल उत्पादों हेतु; (c) एक मानक उत्पाद की बहुत बड़ी मात्रा हेतु; (d) समान मशीनें समूहित, पुर्ज़ा परिवार नहीं।<br><b>आधार:</b> ग्रुप टेक्नोलॉजी – पुर्ज़ों का वर्गीकरण व कोडिंग।"}},
+
+/* 23 */ {ans:1, lv:"p", tag:{en:"Production systems · match",hi:"उत्पादन प्रणालियाँ · मिलान"},
+en:{q:"Match each product (List-I) with the most suitable type of production (List-II):<br>P. Special fixture made to one customer order<br>Q. Readymade garments in lots of different sizes<br>R. Washing machines of one standard model<br>S. Fertiliser from a chemical plant<br>1. continuous production<br>2. mass production<br>3. batch production<br>4. job production",
+o:["P-3 Q-4 R-2 S-1","P-4 Q-3 R-2 S-1","P-4 Q-3 R-1 S-2","P-4 Q-2 R-3 S-1"],
+e:"Matching product to production system (notes Sec 4 table):<br><b>P – 4: one-off special fixture</b> → <b>job</b> production – very low volume, high variety.<br><b>Q – 3: garments in lots of different sizes</b> → <b>batch</b> production – medium volume and variety.<br><b>R – 2: one standard washing-machine model in large numbers</b> → <b>mass</b> production.<br><b>S – 1: fertiliser</b> → <b>continuous</b> (flow) production – very high volume, one product, round-the-clock flow.<br><b>Traps:</b> (a) swaps job and batch; (c) swaps mass and continuous; (d) swaps batch and mass."},
+hi:{q:"प्रत्येक उत्पाद (सूची-I) का सबसे उपयुक्त उत्पादन प्रकार (सूची-II) से मिलान करें:<br>P. एक ग्राहक ऑर्डर पर बना विशेष फ़िक्स्चर<br>Q. अलग-अलग माप के लॉट में रेडीमेड वस्त्र<br>R. एक मानक मॉडल की वॉशिंग मशीनें<br>S. रासायनिक संयंत्र से उर्वरक<br>1. सतत उत्पादन<br>2. मास उत्पादन<br>3. बैच उत्पादन<br>4. जॉब उत्पादन",
+o:["P-3 Q-4 R-2 S-1","P-4 Q-3 R-2 S-1","P-4 Q-3 R-1 S-2","P-4 Q-2 R-3 S-1"],
+e:"उत्पाद व उत्पादन प्रणाली का मिलान (नोट्स Sec 4 तालिका):<br><b>P – 4: एकल विशेष फ़िक्स्चर</b> → <b>जॉब</b> उत्पादन – बहुत कम मात्रा, अधिक विविधता।<br><b>Q – 3: अलग माप के लॉट में वस्त्र</b> → <b>बैच</b> उत्पादन – मध्यम मात्रा व विविधता।<br><b>R – 2: एक मानक वॉशिंग-मशीन मॉडल बड़ी संख्या में</b> → <b>मास</b> उत्पादन।<br><b>S – 1: उर्वरक</b> → <b>सतत</b> (फ़्लो) उत्पादन – बहुत अधिक मात्रा, एक उत्पाद, चौबीसों घंटे प्रवाह।<br><b>चालें:</b> (a) जॉब व बैच उलटे; (c) मास व सतत उलटे; (d) बैच व मास उलटे।"}},
+
+/* 24 */ {ans:2, lv:"p", tag:{en:"Product layout · demerit",hi:"प्रोडक्ट लेआउट · दोष"},
+en:{q:"A major disadvantage of a product (line) layout is that:",
+o:["material handling is very high","work-in-process inventory is very high","one machine breakdown can stop the whole line","it needs highly skilled general-purpose operators"],
+e:"In a <b>product layout</b> machines are linked in sequence, so <b>a breakdown of one machine can stop the whole line</b>. It is also <b>inflexible</b> – a change in product design needs a new line – and needs high investment in special-purpose machines (notes Sec 4).<br><b>Why not the others:</b> (a) and (b) material handling and work-in-process are <b>lowest</b> in product layout – they are high in process layout; (d) line workers do short, repetitive tasks – semi-skilled operators suffice.<br><b>Linked:</b> product layout needs special-purpose handling equipment (Old Rly)."},
+hi:{q:"प्रोडक्ट (लाइन) लेआउट का एक बड़ा दोष है कि:",
+o:["पदार्थ हैंडलिंग बहुत अधिक होती है","वर्क-इन-प्रोसेस इन्वेंटरी बहुत अधिक होती है","एक मशीन खराब होने से पूरी लाइन रुक सकती है","अत्यधिक कुशल सामान्य-उद्देश्य ऑपरेटर चाहिए"],
+e:"<b>प्रोडक्ट लेआउट</b> में मशीनें क्रम में जुड़ी होती हैं, अतः <b>एक मशीन की खराबी से पूरी लाइन रुक सकती</b> है। यह <b>अलचीला</b> भी है – उत्पाद डिज़ाइन बदलने पर नई लाइन चाहिए – और विशेष-उद्देश्य मशीनों में अधिक निवेश (नोट्स Sec 4)।<br><b>अन्य क्यों नहीं:</b> (a) व (b) पदार्थ हैंडलिंग व वर्क-इन-प्रोसेस प्रोडक्ट लेआउट में <b>सबसे कम</b> – प्रोसेस लेआउट में अधिक; (d) लाइन कर्मचारी छोटे दोहराव वाले कार्य करते – अर्ध-कुशल पर्याप्त।<br><b>संबंधित:</b> प्रोडक्ट लेआउट हेतु विशेष-उद्देश्य हैंडलिंग उपकरण (पुराना रेलवे)।"}},
+
+/* 25 */ {ans:0, lv:"p", tag:{en:"Travel chart",hi:"ट्रैवल चार्ट"},
+en:{q:"A layout tool that shows, in matrix form, the number of material movements or trips between every pair of departments is the:",
+o:["from-to travel chart","Gantt bar chart","S–N fatigue curve","P–Q product chart"],
+e:"A <b>travel (from-to) chart</b> is a matrix whose rows are 'from' departments and columns 'to' departments; each cell shows the <b>number of trips or the quantity of material moved</b> between them (notes Sec 4; Old Rly). Departments with heavy traffic are then placed next to each other to <b>minimise material handling</b>.<br><b>Other layout tools:</b> flow diagram, <b>string diagram</b> (a thread traces the path to measure distance), templates and models, and computer programs such as <b>CRAFT</b>.<br><b>Why not the others:</b> (b) Gantt chart compares planned and actual work against time; (c) S–N curve is a fatigue test plot; (d) P–Q chart is quantity against variety."},
+hi:{q:"वह लेआउट उपकरण जो मैट्रिक्स रूप में हर विभाग-युग्म के बीच पदार्थ गतियों या चक्करों की संख्या दिखाता है:",
+o:["फ़्रॉम-टू ट्रैवल चार्ट","गैंट बार चार्ट","S–N थकान वक्र","P–Q उत्पाद चार्ट"],
+e:"<b>ट्रैवल (फ़्रॉम-टू) चार्ट</b> एक मैट्रिक्स है जिसकी पंक्तियाँ 'से' विभाग व स्तंभ 'तक' विभाग; हर खाने में उनके बीच <b>चक्करों की संख्या या ढोया पदार्थ</b> (नोट्स Sec 4; पुराना रेलवे)। अधिक यातायात वाले विभाग पास-पास रखकर <b>पदार्थ हैंडलिंग न्यूनतम</b> की जाती है।<br><b>अन्य लेआउट उपकरण:</b> फ़्लो डायग्राम, <b>स्ट्रिंग डायग्राम</b> (धागे से पथ व दूरी), टेम्पलेट व मॉडल, और <b>CRAFT</b> जैसे कंप्यूटर प्रोग्राम।<br><b>अन्य क्यों नहीं:</b> (b) गैंट चार्ट समय के विरुद्ध नियोजित व वास्तविक कार्य; (c) S–N वक्र थकान परीक्षण; (d) P–Q चार्ट मात्रा बनाम विविधता।"}}
+];
+
+const LIMIT = 20*60;
+let lang = "en";
+let mode = "test";
+let picked = new Array(Q.length).fill(null);
+let showAll = false;
+let submitted = false;
+let autoSub = false;
+let left = LIMIT;
+let tick = null;
+const L = ["a","b","c","d"];
+const $ = id => document.getElementById(id);
+
+function fmt(t){ const m=Math.floor(t/60), s=t%60; return String(m).padStart(2,"0")+":"+String(s).padStart(2,"0"); }
+
+function startTimer(){
+  stopTimer();
+  if(mode!=="test" || submitted) return;
+  tick = setInterval(()=>{
+    left--;
+    if(left<=0){ left=0; autoSub=true; doSubmit(); return; }
+    paintTimer();
+  },1000);
+}
+function stopTimer(){ if(tick){clearInterval(tick); tick=null;} }
+function paintTimer(){
+  const t=$("timer"), u=UI[lang];
+  if(mode!=="test"){ t.classList.add("hidden"); return; }
+  t.classList.remove("hidden");
+  t.textContent = submitted ? u.taken+": "+fmt(LIMIT-left) : u.time+": "+fmt(left);
+  t.classList.toggle("low", !submitted && left<=120);
+}
+
+function isRevealed(i){ return mode==="practice" ? (picked[i]!==null || showAll) : submitted; }
+
+function render(){
+  const u = UI[lang];
+  document.documentElement.lang = lang;
+  $("title").textContent = u.title;
+  $("subtitle").textContent = u.sub;
+  $("rules").textContent = mode==="test" ? u.rules : u.rulesP;
+  $("foot").textContent = u.foot;
+  $("mTest").textContent = u.test; $("mPrac").textContent = u.prac;
+  $("mTest").setAttribute("aria-pressed", mode==="test");
+  $("mPrac").setAttribute("aria-pressed", mode==="practice");
+  $("bSubmit").textContent = u.submit;
+  $("bSubmit").classList.toggle("hidden", !(mode==="test" && !submitted));
+  $("bShow").textContent = showAll ? u.hide : u.show;
+  $("bShow").classList.toggle("hidden", mode!=="practice");
+  $("bReset").textContent = u.reset;
+  $("bEn").setAttribute("aria-pressed", lang==="en");
+  $("bHi").setAttribute("aria-pressed", lang==="hi");
+
+  let html = "";
+  Q.forEach((q,i)=>{
+    if(q.num && i>0 && !Q[i-1].num) html += `<div class="sec">${u.num}</div>`;
+    const d = q[lang], p = picked[i], rev = isRevealed(i);
+    const lvClass = q.lv==="t" ? "lv-t" : q.lv==="h" ? "lv-h" : "";
+    html += `<article class="q" id="q${i}">
+      <div class="qhead"><span class="qno">Q${i+1}.</span><span class="chip">${q.tag[lang]}</span><span class="chip ${lvClass}">${u.lv[q.lv]}</span></div>
+      <div class="qtext">${d.q}</div><div class="opts">`;
+    d.o.forEach((o,j)=>{
+      let cls = "opt";
+      if(rev && j===q.ans) cls += " right";
+      if(rev && p===j && p!==q.ans) cls += " wrong";
+      if(!rev && p===j) cls += " sel";
+      html += `<button class="${cls}" data-q="${i}" data-o="${j}" ${rev?"disabled":""} aria-pressed="${p===j}"><span class="l">(${L[j]})</span><span>${o}</span></button>`;
+    });
+    html += `</div>`;
+    if(rev){
+      let v = "";
+      if(p!==null) v = p===q.ans ? `<div>${u.right}</div>` : `<div class="verdict-bad">${u.yours}</div>`;
+      else if(mode==="test") v = `<div class="verdict-bad">${u.un}</div>`;
+      html += `<div class="ex">${v}<div class="ans">${u.ans}: (${L[q.ans]})</div>${d.e}</div>`;
+    }
+    html += `</article>`;
+  });
+  $("list").innerHTML = html;
+  stats(); paintTimer(); result();
+}
+
+function counts(){
+  let c=0,w=0,a=0;
+  picked.forEach((p,i)=>{ if(p!==null){a++; if(p===Q[i].ans)c++; else w++;} });
+  return {c,w,a,s:(c-w/3).toFixed(2)};
+}
+
+function stats(){
+  const u = UI[lang], k = counts();
+  const hide = mode==="test" && !submitted;
+  $("sAtt").textContent = `${u.att}: ${k.a}/${Q.length}`;
+  $("sC").textContent = `${u.c}: ${k.c}`;
+  $("sW").textContent = `${u.w}: ${k.w}`;
+  $("sS").textContent = `${u.s}: ${k.s}`;
+  ["sC","sW","sS"].forEach(id=>$(id).classList.toggle("hidden", hide));
+}
+
+function result(){
+  const box = $("result");
+  if(!(mode==="test" && submitted)){ box.innerHTML=""; return; }
+  const u = UI[lang], k = counts();
+  const acc = k.a ? Math.round(k.c*100/k.a) : 0;
+  box.innerHTML = `<section class="result" aria-live="polite">
+    <h2>${u.res}: ${k.s} / ${Q.length}</h2>
+    <div class="rgrid">
+      <div>${u.c}<b>${k.c}</b></div><div>${u.w}<b>${k.w}</b></div>
+      <div>${u.un}<b>${Q.length-k.a}</b></div><div>${u.acc}<b>${acc}%</b></div>
+      <div>${u.taken}<b>${fmt(LIMIT-left)}</b></div>
+    </div>
+    <p>${autoSub ? u.auto+" " : ""}${u.resNote}</p></section>`;
+}
+
+function doSubmit(){
+  submitted = true; stopTimer(); render();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function resetAll(){
+  picked = new Array(Q.length).fill(null);
+  showAll=false; submitted=false; autoSub=false; left=LIMIT;
+  render(); startTimer(); window.scrollTo({top:0});
+}
+
+$("list").addEventListener("click", e=>{
+  const b = e.target.closest(".opt");
+  if(!b || b.disabled) return;
+  const i = +b.dataset.q, j = +b.dataset.o;
+  if(mode==="test"){ picked[i] = picked[i]===j ? null : j; }
+  else { if(picked[i]!==null) return; picked[i] = j; }
+  render();
+  const btn = document.querySelector(`#q${i} .opt[data-o="${j}"]`) || document.querySelector(`#q${i} .opt`);
+  if(btn) btn.focus({preventScroll:true});
+});
+$("bEn").onclick = ()=>{ lang="en"; render(); };
+$("bHi").onclick = ()=>{ lang="hi"; render(); };
+function setMode(m){
+  if(m===mode) return;
+  const dirty = picked.some(p=>p!==null) || submitted;
+  if(dirty && !confirm(UI[lang].cMode)) return;
+  mode = m; resetAll();
+}
+$("mTest").onclick = ()=>setMode("test");
+$("mPrac").onclick = ()=>setMode("practice");
+$("bSubmit").onclick = ()=>{ if(confirm(UI[lang].cSub)) doSubmit(); };
+$("bShow").onclick = ()=>{ showAll=!showAll; render(); };
+$("bReset").onclick = resetAll;
+
+function paintStart(){
+  const u=UI[lang];
+  $("stTitle").textContent=u.title;
+  $("stSub").textContent=u.stSub;
+  $("stTest").innerHTML=u.stT+"<small>"+u.stTs+"</small>";
+  $("stPrac").innerHTML=u.stP+"<small>"+u.stPs+"</small>";
+  $("stEn").setAttribute("aria-pressed",lang==="en");
+  $("stHi").setAttribute("aria-pressed",lang==="hi");
+}
+function begin(m){ mode=m; $("start").classList.add("hidden"); resetAll(); }
+$("stTest").onclick=()=>begin("test");
+$("stPrac").onclick=()=>begin("practice");
+$("stEn").onclick=()=>{ lang="en"; render(); paintStart(); };
+$("stHi").onclick=()=>{ lang="hi"; render(); paintStart(); };
+$("bEn").addEventListener("click",paintStart);
+$("bHi").addEventListener("click",paintStart);
+render(); paintStart(); $("stTest").focus();
+</script>
+</body>
+</html>
