@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Industrial Management Smart MCQ Set 4 – PERT &amp; CPM | THE EXAM ENGINEER</title>
+<style>
+:root{
+  --navy:#12306b; --navy-deep:#0c2350; --orange:#f07f1a;
+  --bg:#f3f6fb; --card:#ffffff; --text:#16213a; --muted:#5b6782;
+  --line:#d9e0ec; --opt:#f7f9fd; --opt-hover:#eaf0fa;
+  --ok:#17803d; --ok-bg:#e6f6ec; --bad:#c0272d; --bad-bg:#fdecec;
+  --ex-bg:#fff7ee; --ex-line:#f3c58f; --chip:#e9eef8;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --navy:#2b4f9a; --navy-deep:#16264a; --orange:#ff9a3d;
+    --bg:#0f1524; --card:#18213a; --text:#e8edf8; --muted:#a3aec6;
+    --line:#2c3857; --opt:#1e2944; --opt-hover:#26345a;
+    --ok:#4cd17e; --ok-bg:#163a26; --bad:#ff6b70; --bad-bg:#3d1a1e;
+    --ex-bg:#2a2216; --ex-line:#6b4b22; --chip:#25304d;
+    color-scheme: dark;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:"Segoe UI","Noto Sans","Nirmala UI","Mangal",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  line-height:1.6;font-size:16px}
+header{background:var(--navy-deep);color:#fff;padding:22px 16px 18px}
+.wrap{max-width:860px;margin:0 auto}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand a{color:var(--orange);font-weight:700;text-decoration:none}
+.brand a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.channel{font-weight:800;letter-spacing:.5px}
+h1{margin:14px 0 4px;font-size:clamp(1.4rem,4.5vw,2rem);line-height:1.2}
+.sub{margin:0;color:#c9d5ee;font-size:.95rem}
+.rules{margin-top:10px;font-size:.88rem;color:#c9d5ee}
+.bar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:3px solid var(--orange);
+  box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 16px}
+.seg{display:inline-flex;border:2px solid var(--navy);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:transparent;color:var(--text);padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.stats{display:flex;gap:12px;flex-wrap:wrap;font-size:.9rem;font-weight:600}
+.stats .c{color:var(--ok)} .stats .w{color:var(--bad)} .stats .s{color:var(--orange)}
+.tools button{border:1px solid var(--line);background:var(--opt);color:var(--text);border-radius:8px;
+  padding:6px 10px;font:inherit;font-size:.85rem;cursor:pointer}
+.tools button:hover{background:var(--opt-hover)}
+button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+main{padding:18px 16px 40px}
+.q{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--navy);
+  border-radius:10px;padding:16px 16px 14px;margin:0 0 16px}
+.qhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.qno{font-weight:800;color:var(--navy)}
+@media (prefers-color-scheme: dark){.qno{color:#8fb0f5}}
+.chip{background:var(--chip);color:var(--muted);font-size:.75rem;font-weight:700;padding:2px 9px;border-radius:999px}
+.chip.lv-t{background:var(--bad-bg);color:var(--bad)}
+.chip.lv-h{background:var(--ex-bg);color:var(--orange)}
+.qtext{font-weight:600;margin:4px 0 12px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;border:1.5px solid var(--line);
+  background:var(--opt);color:var(--text);border-radius:8px;padding:9px 12px;font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){background:var(--opt-hover)}
+.opt:disabled{cursor:default}
+.opt .l{font-weight:800;min-width:1.8em;color:var(--muted)}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.opt.right .l{color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt.wrong .l{color:var(--bad)}
+.opt.sel{border-color:var(--navy);background:var(--opt-hover);box-shadow:inset 0 0 0 1px var(--navy)}
+.opt.sel .l{color:var(--navy)}
+@media (prefers-color-scheme: dark){.opt.sel .l{color:#8fb0f5}.opt.sel{border-color:#8fb0f5;box-shadow:inset 0 0 0 1px #8fb0f5}}
+.timer{font-variant-numeric:tabular-nums;font-weight:800}
+.timer.low{color:var(--bad)}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+.tools button.primary{background:var(--orange);border-color:var(--orange);color:#fff;font-weight:700}
+.tools button.primary:hover{filter:brightness(1.05);background:var(--orange)}
+.hidden{display:none !important}
+.result{background:var(--card);border:2px solid var(--orange);border-radius:12px;padding:16px;margin-bottom:18px}
+.result h2{margin:0 0 10px;font-size:1.2rem;color:var(--orange)}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.rgrid div{background:var(--opt);border-radius:8px;padding:8px 10px}
+.rgrid b{display:block;font-size:1.3rem}
+.result p{margin:10px 0 0;color:var(--muted);font-size:.9rem}
+.start{position:fixed;inset:0;z-index:20;background:rgba(8,18,40,.78);display:flex;align-items:center;justify-content:center;padding:16px}
+.start .card{background:var(--card);color:var(--text);border-top:6px solid var(--orange);border-radius:14px;max-width:440px;width:100%;padding:22px 20px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.start h2{margin:0 0 6px;font-size:1.3rem;color:var(--navy)}
+@media (prefers-color-scheme: dark){.start h2{color:#8fb0f5}}
+.start p{margin:0 0 16px;color:var(--muted);font-size:.92rem}
+.start .big{display:block;width:100%;margin:10px 0;padding:14px;border-radius:10px;font:inherit;font-size:1.05rem;font-weight:800;cursor:pointer;border:2px solid var(--navy);background:var(--opt);color:var(--text)}
+.start .big.primary{background:var(--orange);border-color:var(--orange);color:#fff}
+.start .big small{display:block;font-weight:500;font-size:.82rem;opacity:.9;margin-top:2px}
+.start .seg{margin-top:10px}
+.ex{margin-top:12px;background:var(--ex-bg);border:1px solid var(--ex-line);border-radius:8px;padding:12px 14px;font-size:.95rem}
+.ex .ans{font-weight:800;color:var(--ok);margin-bottom:4px}
+.ex .verdict-bad{color:var(--bad)}
+.sec{margin:24px 0 12px;font-weight:800;color:var(--orange);font-size:1.05rem;border-bottom:2px solid var(--line);padding-bottom:4px}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:10px 16px 30px}
+footer a{color:var(--orange)}
+@media (prefers-reduced-motion: no-preference){.ex{animation:show .25s ease-out}
+  @keyframes show{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<div class="start" id="start" role="dialog" aria-modal="true" aria-labelledby="stTitle">
+  <div class="card">
+    <h2 id="stTitle"></h2>
+    <p id="stSub"></p>
+    <button class="big primary" id="stTest"></button>
+    <button class="big" id="stPrac"></button>
+    <div class="seg" role="group" aria-label="Language">
+      <button id="stEn" aria-pressed="true">English</button>
+      <button id="stHi" aria-pressed="false">हिंदी</button>
+    </div>
+  </div>
+</div>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <span class="channel">THE EXAM ENGINEER</span>
+      <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a>
+    </div>
+    <h1 id="title"></h1>
+    <p class="sub" id="subtitle"></p>
+    <p class="rules" id="rules"></p>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="seg" role="group" aria-label="Language">
+      <button id="bEn" aria-pressed="true">English</button>
+      <button id="bHi" aria-pressed="false">हिंदी</button>
+    </div>
+    <div class="seg" role="group" aria-label="Mode">
+      <button id="mTest" aria-pressed="true"></button>
+      <button id="mPrac" aria-pressed="false"></button>
+    </div>
+    <div class="stats" aria-live="polite">
+      <span class="timer" id="timer"></span>
+      <span id="sAtt"></span><span class="c" id="sC"></span><span class="w" id="sW"></span><span class="s" id="sS"></span>
+    </div>
+    <div class="tools">
+      <button id="bSubmit" class="primary"></button>
+      <button id="bShow"></button>
+      <button id="bReset"></button>
+    </div>
+  </div>
+</div>
+
+<main><div class="wrap"><div id="result"></div><div id="list"></div></div></main>
+
+<footer>
+  <div id="foot"></div>
+  <div>© 2026 THE EXAM ENGINEER · <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a> · theexamengineer1@gmail.com</div>
+  <div>SSC JE AIR 14 · RRB JE 2025 (DMS)</div>
+</footer>
+
+<script>
+const UI = {
+  en:{title:"Industrial Management Smart MCQ – Set 4",
+      sub:"PERT & CPM – Network Analysis, Floats, Probability & Crashing · RRB JE CBT-2 (Mechanical & Allied) · RRB JE PYQ based",
+      rules:"25 questions · 20 minutes (RRB CBT-2 pace: 150 Qs in 120 min) · +1 correct, −1/3 wrong",
+      stT:"Start Test",stTs:"20 minutes · timer · submit · full result",stP:"Practice Mode",stPs:"no timer · answer and explanation instantly",stSub:"Choose how you want to attempt this set",
+      rulesP:"Practice mode · no timer · tap an option to see the answer with full explanation instantly",
+      test:"Test",prac:"Practice",submit:"Submit test",time:"Time left",
+      cSub:"Submit the test now? You cannot change answers after submitting.",
+      cMode:"Switching mode will reset your current attempt. Continue?",
+      res:"Your result",un:"Not attempted",taken:"Time taken",acc:"Accuracy",auto:"Time over – test submitted automatically.",
+      resNote:"Answers and full explanations are now shown below each question. Read the explanation of every wrong and unattempted question.",
+      att:"Attempted",c:"Correct",w:"Wrong",s:"Score",show:"Show all answers",hide:"Hide unattempted answers",reset:"Reset",
+      ans:"Correct answer",yours:"Your answer is wrong.",right:"Your answer is correct.",num:"Simple numericals",
+      lv:{e:"Easy",p:"PYQ level",h:"Higher",t:"Tough"},
+      foot:"Original work, free for personal study. Share as it is with the channel link – no re-branding."},
+  hi:{title:"इंडस्ट्रियल मैनेजमेंट स्मार्ट MCQ – सेट 4",
+      sub:"PERT एवं CPM – नेटवर्क विश्लेषण, फ़्लोट, प्रायिकता एवं क्रैशिंग · RRB JE CBT-2 (मैकेनिकल एवं संबद्ध) · RRB JE PYQ आधारित",
+      rules:"25 प्रश्न · 20 मिनट (RRB CBT-2 गति: 120 मिनट में 150 प्रश्न) · सही +1, गलत −1/3",
+      stT:"टेस्ट शुरू करें",stTs:"20 मिनट · टाइमर · सबमिट · पूरा परिणाम",stP:"प्रैक्टिस मोड",stPs:"कोई टाइमर नहीं · उत्तर व व्याख्या तुरंत",stSub:"यह सेट कैसे हल करना है, चुनें",
+      rulesP:"प्रैक्टिस मोड · कोई टाइमर नहीं · विकल्प पर टैप करें, उत्तर और पूरी व्याख्या तुरंत दिखेगी",
+      test:"टेस्ट",prac:"प्रैक्टिस",submit:"टेस्ट सबमिट करें",time:"शेष समय",
+      cSub:"क्या अभी टेस्ट सबमिट करें? सबमिट के बाद उत्तर नहीं बदल सकेंगे।",
+      cMode:"मोड बदलने पर आपका वर्तमान प्रयास रीसेट हो जाएगा। जारी रखें?",
+      res:"आपका परिणाम",un:"बिना प्रयास",taken:"लिया गया समय",acc:"सटीकता",auto:"समय समाप्त – टेस्ट स्वतः सबमिट हो गया।",
+      resNote:"अब हर प्रश्न के नीचे उत्तर और पूरी व्याख्या दिख रही है। हर गलत और बिना प्रयास वाले प्रश्न की व्याख्या ज़रूर पढ़ें।",
+      att:"प्रयास",c:"सही",w:"गलत",s:"स्कोर",show:"सभी उत्तर दिखाएँ",hide:"बिना प्रयास वाले उत्तर छिपाएँ",reset:"रीसेट",
+      ans:"सही उत्तर",yours:"आपका उत्तर गलत है।",right:"आपका उत्तर सही है।",num:"सरल न्यूमेरिकल",
+      lv:{e:"आसान",p:"PYQ स्तर",h:"उच्च",t:"कठिन"},
+      foot:"मौलिक कार्य, व्यक्तिगत अध्ययन हेतु निःशुल्क। चैनल लिंक सहित जैसा है वैसा ही शेयर करें – री-ब्रांडिंग नहीं।"}
+};
+
+const Q = [
+/* 1 */ {ans:2, lv:"e", tag:{en:"PERT – full form",hi:"PERT – पूर्ण रूप"},
+en:{q:"PERT stands for:",
+o:["Production Evaluation and Rating Technique","Planned Event and Resource Tracking","Programme Evaluation and Review Technique","Project Estimation and Routing Table"],
+e:"<b>PERT = Programme Evaluation and Review Technique</b> – a network technique developed for the US Polaris missile programme (1958) to plan and control large, uncertain projects (notes Sec 6 table; Old Rly).<br><b>CPM = Critical Path Method</b> – developed by Du Pont for construction and maintenance projects.<br><b>Why not the others:</b> (a), (b) and (d) are made-up expansions.<br><b>Key difference:</b> PERT – three time estimates, probabilistic · CPM – one time estimate, deterministic."},
+hi:{q:"PERT का पूर्ण रूप है:",
+o:["Production Evaluation and Rating Technique","Planned Event and Resource Tracking","Programme Evaluation and Review Technique","Project Estimation and Routing Table"],
+e:"<b>PERT = Programme Evaluation and Review Technique</b> – बड़े, अनिश्चित प्रोजेक्टों के नियोजन व नियंत्रण हेतु अमेरिकी पोलारिस मिसाइल कार्यक्रम (1958) के लिए विकसित नेटवर्क तकनीक (नोट्स Sec 6 तालिका; पुराना रेलवे)।<br><b>CPM = Critical Path Method</b> – निर्माण व रखरखाव प्रोजेक्टों हेतु ड्यूपॉन्ट द्वारा विकसित।<br><b>अन्य क्यों नहीं:</b> (a), (b) व (d) बनावटी विस्तार हैं।<br><b>मुख्य अंतर:</b> PERT – तीन समय अनुमान, प्रायिकतात्मक · CPM – एक समय अनुमान, निश्चयात्मक।"}},
+
+/* 2 */ {ans:2, lv:"e", tag:{en:"Critical path",hi:"क्रांतिक पथ"},
+en:{q:"In a project network, the critical path is the:",
+o:["shortest path from start to finish","path with the most dummy activities","longest path giving the minimum project time","path with the cheapest activities"],
+e:"The <b>critical path</b> is the <b>longest path</b> (in time) from the start to the end of the network; its length is the <b>minimum time in which the whole project can be completed</b> (notes Sec 6; Old Rly).<br>All activities on it have <b>zero total float</b> (slack) – RRB-CBT2 Apr'25-II.<br><b>Why not the others:</b> (a) the shortest path finishes early and has float; (b) dummies have zero time and do not define the critical path; (d) cost is not used to find it.<br><b>Note:</b> a network can have more than one critical path."},
+hi:{q:"प्रोजेक्ट नेटवर्क में क्रांतिक पथ है:",
+o:["प्रारंभ से अंत तक सबसे छोटा पथ","सबसे अधिक डमी गतिविधियों वाला पथ","न्यूनतम प्रोजेक्ट समय वाला सबसे लंबा पथ","सबसे सस्ती गतिविधियों वाला पथ"],
+e:"<b>क्रांतिक पथ</b> नेटवर्क के प्रारंभ से अंत तक (समय में) <b>सबसे लंबा पथ</b> है; इसकी लंबाई <b>वह न्यूनतम समय है जिसमें पूरा प्रोजेक्ट पूरा हो सकता</b> (नोट्स Sec 6; पुराना रेलवे)।<br>इस पर सभी गतिविधियों का <b>कुल फ़्लोट</b> (स्लैक) <b>शून्य</b> – RRB-CBT2 Apr'25-II।<br><b>अन्य क्यों नहीं:</b> (a) सबसे छोटा पथ जल्दी समाप्त होता और फ़्लोट रखता; (b) डमी का समय शून्य, क्रांतिक पथ तय नहीं करती; (d) इसे ढूँढने में लागत नहीं लेते।<br><b>नोट:</b> एक नेटवर्क में एक से अधिक क्रांतिक पथ हो सकते।"}},
+
+/* 3 */ {ans:0, lv:"h", num:1, tag:{en:"Numerical – free float",hi:"न्यूमेरिकल – फ़्री फ़्लोट"},
+en:{q:"For an activity i–j of 5 days, the earliest time of the tail event i is 4 and the earliest time of the head event j is 12. Its free float is:",
+o:["3 days","8 days","7 days","12 days"],
+e:"<b>Free float = E_j − E_i − t</b> – the delay possible without delaying the <b>next</b> activity's earliest start (notes Sec 6 notebook).<br>= 12 − 4 − 5 = <b>3 days</b>.<br><b>Distractor check:</b> (b) 8 = 12 − 4 – duration not subtracted; (c) 7 = 12 − 5 – E_i not subtracted; (d) 12 – head event time alone.<br><b>Rule:</b> total float ≥ free float ≥ independent float."},
+hi:{q:"5 दिन की गतिविधि i–j हेतु पुच्छ घटना i का सबसे पहला समय 4 व शीर्ष घटना j का सबसे पहला समय 12 है। इसका फ़्री फ़्लोट है:",
+o:["3 दिन","8 दिन","7 दिन","12 दिन"],
+e:"<b>फ़्री फ़्लोट = E_j − E_i − t</b> – <b>अगली</b> गतिविधि के सबसे पहले प्रारंभ को विलंबित किए बिना संभव विलंब (नोट्स Sec 6 नोटबुक)।<br>= 12 − 4 − 5 = <b>3 दिन</b>।<br><b>गलत विकल्प कैसे बने:</b> (b) 8 = 12 − 4 – अवधि नहीं घटाई; (c) 7 = 12 − 5 – E_i नहीं घटाया; (d) 12 – केवल शीर्ष घटना समय।<br><b>नियम:</b> कुल फ़्लोट ≥ फ़्री फ़्लोट ≥ स्वतंत्र फ़्लोट।"}},
+
+/* 4 */ {ans:1, lv:"p", tag:{en:"Event slack",hi:"घटना स्लैक"},
+en:{q:"In PERT, the slack of an event is defined as:",
+o:["earliest time minus latest time","latest time minus earliest time","duration of the longest activity","sum of all activity durations"],
+e:"<b>Event slack S = L − E</b> = latest allowable occurrence time − earliest expected occurrence time (notes Sec 6 float table; Old Rly).<br>• <b>zero slack</b> → the event lies on the critical path;<br>• <b>positive slack</b> → the event is ahead of schedule – spare time exists (Old Rly);<br>• negative slack → behind schedule; extra resources are needed.<br><b>Why not the others:</b> (a) is the reverse sign; (c) and (d) are not slack.<br><b>Terms:</b> slack for events (PERT) · float for activities (CPM)."},
+hi:{q:"PERT में किसी घटना का स्लैक परिभाषित है:",
+o:["सबसे पहला समय घटा सबसे देर का समय","सबसे देर का घटा सबसे पहला समय","सबसे लंबी गतिविधि की अवधि","सभी गतिविधि अवधियों का योग"],
+e:"<b>घटना स्लैक S = L − E</b> = सबसे देर का अनुमत घटित समय − सबसे पहला अपेक्षित घटित समय (नोट्स Sec 6 फ़्लोट तालिका; पुराना रेलवे)।<br>• <b>शून्य स्लैक</b> → घटना क्रांतिक पथ पर;<br>• <b>धनात्मक स्लैक</b> → घटना शेड्यूल से आगे – अतिरिक्त समय उपलब्ध (पुराना रेलवे);<br>• ऋणात्मक स्लैक → शेड्यूल से पीछे; अतिरिक्त संसाधन चाहिए।<br><b>अन्य क्यों नहीं:</b> (a) उल्टा चिह्न; (c) व (d) स्लैक नहीं।<br><b>पद:</b> घटनाओं हेतु स्लैक (PERT) · गतिविधियों हेतु फ़्लोट (CPM)।"}},
+
+/* 5 */ {ans:1, lv:"h", tag:{en:"PERT–CPM · statements",hi:"PERT–CPM · कथन"},
+en:{q:"Consider these statements:<br>I. In PERT, the total project duration is assumed to follow a beta distribution.<br>II. A dummy activity consumes neither time nor resources.<br>III. The free float of an activity can be greater than its total float.<br>Which of these are correct?",
+o:["I only","II only","I and III only","all three statements"],
+e:"<b>I – wrong:</b> in PERT the <b>activity time</b> follows a <b>beta</b> distribution, but the <b>project duration</b> is taken as <b>normal</b> (Other exams).<br><b>II – correct:</b> a dummy activity uses <b>zero time and zero resources</b>; it only shows precedence (Old Rly; Other exams).<br><b>III – wrong:</b> free float can never exceed total float – <b>TF ≥ FF ≥ IF</b> (notes Sec 6 notebook).<br><b>So the answer is 'II only'</b>.<br><b>Exam tip:</b> here two statements are false – do not assume exactly one is wrong."},
+hi:{q:"निम्न कथनों पर विचार करें:<br>I. PERT में कुल प्रोजेक्ट अवधि बीटा वितरण का अनुसरण मानी जाती है।<br>II. डमी गतिविधि न समय लेती है न संसाधन।<br>III. किसी गतिविधि का फ़्री फ़्लोट उसके कुल फ़्लोट से अधिक हो सकता है।<br>इनमें से कौन-से सही हैं?",
+o:["केवल I","केवल II","केवल I और III","तीनों कथन"],
+e:"<b>I – गलत:</b> PERT में <b>गतिविधि समय</b> <b>बीटा</b> वितरण का अनुसरण करता, पर <b>प्रोजेक्ट अवधि</b> <b>सामान्य</b> मानी जाती (अन्य परीक्षाएँ)।<br><b>II – सही:</b> डमी गतिविधि <b>शून्य समय व शून्य संसाधन</b> लेती; केवल पूर्वता दिखाती (पुराना रेलवे; अन्य परीक्षाएँ)।<br><b>III – गलत:</b> फ़्री फ़्लोट कभी कुल फ़्लोट से अधिक नहीं – <b>TF ≥ FF ≥ IF</b> (नोट्स Sec 6 नोटबुक)।<br><b>अतः उत्तर 'केवल II'</b>।<br><b>परीक्षा सुझाव:</b> यहाँ दो कथन गलत हैं – यह न मानें कि ठीक एक ही गलत है।"}},
+
+/* 6 */ {ans:0, lv:"p", tag:{en:"PERT vs CPM orientation",hi:"PERT बनाम CPM अभिविन्यास"},
+en:{q:"With respect to the network, PERT and CPM are respectively:",
+o:["event oriented and activity oriented","activity oriented and event oriented","both activity oriented","both event oriented"],
+e:"<b>PERT is event oriented</b> – it focuses on reaching events (milestones) and the probability of meeting their dates. <b>CPM is activity oriented</b> – it focuses on activities, their durations and the <b>time–cost trade-off</b> (crashing) (notes Sec 6 table; Old Rly).<br>Accordingly, PERT speaks of <b>slack of events</b> and CPM of <b>float of activities</b>.<br><b>Why not the others:</b> (b) is the reverse; (c) and (d) ignore the difference.<br><b>HOOK:</b> PERT – Events · CPM – aCtivities."},
+hi:{q:"नेटवर्क के संदर्भ में PERT व CPM क्रमशः हैं:",
+o:["घटना-उन्मुख व गतिविधि-उन्मुख","गतिविधि-उन्मुख व घटना-उन्मुख","दोनों गतिविधि-उन्मुख","दोनों घटना-उन्मुख"],
+e:"<b>PERT घटना-उन्मुख</b> है – घटनाओं (मील-पत्थरों) तक पहुँचने व उनकी तिथियाँ पूरी होने की प्रायिकता पर केंद्रित। <b>CPM गतिविधि-उन्मुख</b> है – गतिविधियों, उनकी अवधि व <b>समय–लागत संतुलन</b> (क्रैशिंग) पर केंद्रित (नोट्स Sec 6 तालिका; पुराना रेलवे)।<br>इसीलिए PERT में <b>घटनाओं का स्लैक</b> और CPM में <b>गतिविधियों का फ़्लोट</b>।<br><b>अन्य क्यों नहीं:</b> (b) उल्टा; (c) व (d) अंतर अनदेखा करते।<br><b>याद रखें:</b> PERT – घटनाएँ · CPM – गतिविधियाँ।"}},
+
+/* 7 */ {ans:2, lv:"h", tag:{en:"Which activity to crash · scenario",hi:"कौन-सी गतिविधि क्रैश करें · परिस्थिति"},
+en:{q:"A project must be shortened by one day. Activity P is non-critical with a cost slope of ₹200/day, while critical activities Q and R have cost slopes of ₹900/day and ₹600/day. The planner should first crash:",
+o:["activity P","activity Q","activity R","all three equally"],
+e:"Crashing a <b>non-critical</b> activity does not shorten the project – the critical path remains as long as before. Among the <b>critical activities</b>, choose the one with the <b>lowest cost slope</b> to save time at the least extra cost (notes Sec 6 notebook: crashing).<br>Q costs ₹900/day, R costs ₹600/day → crash <b>R</b> first.<br><b>Why not the others:</b> (a) P is cheap but non-critical – no time saved; (b) Q saves the same day at a higher cost; (d) crashing all wastes money.<br><b>Watch:</b> after each step check whether a new critical path has appeared."},
+hi:{q:"एक प्रोजेक्ट को एक दिन घटाना है। गतिविधि P अक्रांतिक है जिसकी लागत ढलान ₹200/दिन, जबकि क्रांतिक गतिविधियों Q व R की लागत ढलान ₹900/दिन व ₹600/दिन है। नियोजक को पहले क्रैश करनी चाहिए:",
+o:["गतिविधि P","गतिविधि Q","गतिविधि R","तीनों बराबर"],
+e:"<b>अक्रांतिक</b> गतिविधि क्रैश करने से प्रोजेक्ट नहीं घटता – क्रांतिक पथ पहले जितना ही लंबा रहता। <b>क्रांतिक गतिविधियों</b> में <b>सबसे कम लागत ढलान</b> वाली चुनें ताकि न्यूनतम अतिरिक्त लागत पर समय बचे (नोट्स Sec 6 नोटबुक: क्रैशिंग)।<br>Q की ₹900/दिन, R की ₹600/दिन → पहले <b>R</b> क्रैश करें।<br><b>अन्य क्यों नहीं:</b> (a) P सस्ती पर अक्रांतिक – समय नहीं बचता; (b) Q वही दिन अधिक लागत पर बचाती; (d) सभी क्रैश करना धन की बर्बादी।<br><b>ध्यान:</b> हर चरण के बाद जाँचें कि नया क्रांतिक पथ तो नहीं बना।"}},
+
+/* 8 */ {ans:1, lv:"h", tag:{en:"PERT distributions",hi:"PERT वितरण"},
+en:{q:"In PERT, the time of an individual activity and the total project duration are assumed to follow respectively:",
+o:["normal and beta distributions","beta and normal distributions","Poisson and normal distributions","uniform and beta distributions"],
+e:"• <b>Activity time</b> in PERT is assumed to follow a <b>beta (β) distribution</b> – it can be skewed between the optimistic and pessimistic times (notes Sec 6; Old Rly).<br>• The <b>project duration</b> is the sum of many activity times on the critical path, so by the central limit theorem it is taken as <b>normally distributed</b> (Other exams) – this is why a Z value and normal tables give the probability of completion.<br><b>Why not the others:</b> (a) is the reverse; (c) and (d) are not the PERT assumptions."},
+hi:{q:"PERT में एकल गतिविधि का समय व कुल प्रोजेक्ट अवधि क्रमशः किस वितरण का अनुसरण मानी जाती हैं?",
+o:["सामान्य व बीटा वितरण","बीटा व सामान्य वितरण","प्वासों व सामान्य वितरण","समान व बीटा वितरण"],
+e:"• PERT में <b>गतिविधि समय</b> <b>बीटा (β) वितरण</b> का अनुसरण माना जाता – आशावादी व निराशावादी समय के बीच तिरछा हो सकता (नोट्स Sec 6; पुराना रेलवे)।<br>• <b>प्रोजेक्ट अवधि</b> क्रांतिक पथ पर कई गतिविधि समयों का योग है, अतः केंद्रीय सीमा प्रमेय से <b>सामान्य वितरित</b> मानी जाती (अन्य परीक्षाएँ) – इसीलिए Z मान व सामान्य तालिका से पूरा होने की प्रायिकता मिलती।<br><b>अन्य क्यों नहीं:</b> (a) उल्टा; (c) व (d) PERT की मान्यताएँ नहीं।"}},
+
+/* 9 */ {ans:2, lv:"p", num:1, tag:{en:"Numerical – expected time",hi:"न्यूमेरिकल – अपेक्षित समय"},
+en:{q:"For an activity, the optimistic time is 2 days, the most likely time 5 days and the pessimistic time 14 days. Its expected time in PERT is:",
+o:["5 days","7 days","6 days","8 days"],
+e:"<b>t_e = (t_o + 4t_m + t_p) ÷ 6</b> (notes Sec 6).<br>= (2 + 4 × 5 + 14) ÷ 6 = (2 + 20 + 14) ÷ 6 = 36 ÷ 6 = <b>6 days</b>.<br><b>Distractor check:</b> (a) 5 days – the most likely time alone; (b) 7 days = (2 + 5 + 14) ÷ 3 – a simple average; (d) 8 days = (2 + 14) ÷ 2 – mid-range.<br><b>Note:</b> t_e is pulled towards the pessimistic side because t_p is far from t_m – the beta distribution is skewed."},
+hi:{q:"एक गतिविधि का आशावादी समय 2 दिन, सर्वाधिक संभावित समय 5 दिन व निराशावादी समय 14 दिन है। PERT में इसका अपेक्षित समय है:",
+o:["5 दिन","7 दिन","6 दिन","8 दिन"],
+e:"<b>t_e = (t_o + 4t_m + t_p) ÷ 6</b> (नोट्स Sec 6)।<br>= (2 + 4 × 5 + 14) ÷ 6 = (2 + 20 + 14) ÷ 6 = 36 ÷ 6 = <b>6 दिन</b>।<br><b>गलत विकल्प कैसे बने:</b> (a) 5 दिन – केवल सर्वाधिक संभावित समय; (b) 7 दिन = (2 + 5 + 14) ÷ 3 – साधारण औसत; (d) 8 दिन = (2 + 14) ÷ 2 – मध्य-सीमा।<br><b>नोट:</b> t_p, t_m से दूर होने से t_e निराशावादी पक्ष की ओर खिंचता – बीटा वितरण तिरछा।"}},
+
+/* 10 */ {ans:3, lv:"p", tag:{en:"Forward and backward pass",hi:"फ़ॉरवर्ड व बैकवर्ड पास"},
+en:{q:"In network calculations, the earliest time of an event with several incoming activities is found by taking the:",
+o:["minimum of the incoming paths in the backward pass","average of all incoming path times","sum of all incoming activity times","maximum of the incoming paths in the forward pass"],
+e:"<b>Forward pass</b> – from start to end – gives the <b>earliest event times</b>: <b>E_j = max (E_i + t_ij)</b> over all incoming activities, because the event cannot happen until <b>all</b> preceding activities are complete (notes Sec 6 notebook).<br><b>Backward pass</b> – from end to start – gives the <b>latest event times</b>: <b>L_i = min (L_j − t_ij)</b> over all outgoing activities.<br><b>Why not the others:</b> (a) describes the backward pass for latest times; (b) and (c) are not used.<br><b>Then:</b> slack = L − E; zero-slack events form the critical path."},
+hi:{q:"नेटवर्क गणना में कई आने वाली गतिविधियों वाली घटना का सबसे पहला समय किससे ज्ञात होता है?",
+o:["बैकवर्ड पास में आने वाले पथों का न्यूनतम","सभी आने वाले पथ समयों का औसत","सभी आने वाली गतिविधि समयों का योग","फ़ॉरवर्ड पास में आने वाले पथों का अधिकतम"],
+e:"<b>फ़ॉरवर्ड पास</b> – प्रारंभ से अंत – <b>सबसे पहले घटना समय</b> देता: सभी आने वाली गतिविधियों पर <b>E_j = max (E_i + t_ij)</b>, क्योंकि घटना तब तक नहीं हो सकती जब तक <b>सभी</b> पूर्ववर्ती गतिविधियाँ पूरी न हों (नोट्स Sec 6 नोटबुक)।<br><b>बैकवर्ड पास</b> – अंत से प्रारंभ – <b>सबसे देर के घटना समय</b> देता: सभी जाने वाली गतिविधियों पर <b>L_i = min (L_j − t_ij)</b>।<br><b>अन्य क्यों नहीं:</b> (a) सबसे देर समय हेतु बैकवर्ड पास; (b) व (c) प्रयुक्त नहीं।<br><b>फिर:</b> स्लैक = L − E; शून्य-स्लैक घटनाएँ क्रांतिक पथ बनाती हैं।"}},
+
+/* 11 */ {ans:3, lv:"p", tag:{en:"Time estimates",hi:"समय अनुमान"},
+en:{q:"Which statement about time estimates in network analysis is correct?",
+o:["CPM uses three time estimates for each activity","PERT uses a single fixed time for each activity","both PERT and CPM use three time estimates","PERT uses three estimates while CPM uses one"],
+e:"• <b>PERT</b> – <b>three time estimates</b> per activity: optimistic (t_o), most likely (t_m) and pessimistic (t_p) – a <b>probabilistic</b> approach for new, uncertain work (notes Sec 6 table; Old Rly).<br>• <b>CPM</b> – <b>one time estimate</b> per activity – a <b>deterministic</b> approach for repetitive, well-known work like construction (Old Rly).<br><b>Why not the others:</b> (a) and (b) swap the two methods; (c) CPM uses only one estimate.<br><b>Expected time in PERT:</b> t_e = (t_o + 4t_m + t_p) ÷ 6."},
+hi:{q:"नेटवर्क विश्लेषण में समय अनुमानों के बारे में कौन-सा कथन सही है?",
+o:["CPM हर गतिविधि हेतु तीन समय अनुमान लेता है","PERT हर गतिविधि हेतु एक निश्चित समय लेता है","PERT व CPM दोनों तीन समय अनुमान लेते हैं","PERT तीन अनुमान लेता है जबकि CPM एक"],
+e:"• <b>PERT</b> – प्रति गतिविधि <b>तीन समय अनुमान</b>: आशावादी (t_o), सर्वाधिक संभावित (t_m) व निराशावादी (t_p) – नए, अनिश्चित कार्य हेतु <b>प्रायिकतात्मक</b> दृष्टिकोण (नोट्स Sec 6 तालिका; पुराना रेलवे)।<br>• <b>CPM</b> – प्रति गतिविधि <b>एक समय अनुमान</b> – निर्माण जैसे दोहराव वाले, ज्ञात कार्य हेतु <b>निश्चयात्मक</b> दृष्टिकोण (पुराना रेलवे)।<br><b>अन्य क्यों नहीं:</b> (a) व (b) दोनों विधियाँ उलटी; (c) CPM केवल एक अनुमान लेता।<br><b>PERT में अपेक्षित समय:</b> t_e = (t_o + 4t_m + t_p) ÷ 6।"}},
+
+/* 12 */ {ans:2, lv:"p", tag:{en:"Network terms · match",hi:"नेटवर्क पद · मिलान"},
+en:{q:"Match each term (List-I) with its correct description (List-II):<br>P. Dummy activity<br>Q. Critical path<br>R. Burst event<br>S. Merge event<br>1. two or more activities end at it<br>2. longest path with zero float<br>3. zero time and zero resources<br>4. two or more activities start from it",
+o:["P-2 Q-3 R-4 S-1","P-3 Q-2 R-1 S-4","P-3 Q-2 R-4 S-1","P-3 Q-4 R-2 S-1"],
+e:"Network terms (notes Sec 6):<br><b>P – 3: Dummy activity</b> – <b>zero time and zero resources</b>; shows precedence only.<br><b>Q – 2: Critical path</b> – the <b>longest path</b>, all activities with <b>zero float</b>.<br><b>R – 4: Burst event</b> – <b>two or more activities start</b> from it.<br><b>S – 1: Merge event</b> – <b>two or more activities end</b> at it.<br><b>Traps:</b> (a) swaps dummy and critical path; (b) swaps burst and merge; (d) swaps critical path and burst event."},
+hi:{q:"प्रत्येक पद (सूची-I) का उसके सही वर्णन (सूची-II) से मिलान करें:<br>P. डमी गतिविधि<br>Q. क्रांतिक पथ<br>R. बर्स्ट घटना<br>S. मर्ज घटना<br>1. दो या अधिक गतिविधियाँ इस पर समाप्त होतीं<br>2. शून्य फ़्लोट वाला सबसे लंबा पथ<br>3. शून्य समय व शून्य संसाधन<br>4. दो या अधिक गतिविधियाँ इससे शुरू होतीं",
+o:["P-2 Q-3 R-4 S-1","P-3 Q-2 R-1 S-4","P-3 Q-2 R-4 S-1","P-3 Q-4 R-2 S-1"],
+e:"नेटवर्क पद (नोट्स Sec 6):<br><b>P – 3: डमी गतिविधि</b> – <b>शून्य समय व शून्य संसाधन</b>; केवल पूर्वता दर्शाती।<br><b>Q – 2: क्रांतिक पथ</b> – <b>सबसे लंबा पथ</b>, सभी गतिविधियों का <b>फ़्लोट शून्य</b>।<br><b>R – 4: बर्स्ट घटना</b> – इससे <b>दो या अधिक गतिविधियाँ शुरू</b>।<br><b>S – 1: मर्ज घटना</b> – इस पर <b>दो या अधिक गतिविधियाँ समाप्त</b>।<br><b>चालें:</b> (a) डमी व क्रांतिक पथ उलटे; (b) बर्स्ट व मर्ज उलटे; (d) क्रांतिक पथ व बर्स्ट घटना उलटे।"}},
+
+/* 13 */ {ans:3, lv:"p", tag:{en:"Float relation",hi:"फ़्लोट संबंध"},
+en:{q:"For any activity in a network, the correct relation among total float TF, free float FF and independent float IF is:",
+o:["IF ≥ FF ≥ TF","FF ≥ TF ≥ IF","TF = FF = IF always","TF ≥ FF ≥ IF"],
+e:"(notes Sec 6 float table and notebook)<br>• <b>Total float</b> – delay possible without delaying the <b>project</b>: TF = L_j − E_i − t;<br>• <b>free float</b> – without delaying the <b>next activity</b>: FF = E_j − E_i − t;<br>• <b>independent float</b> – without affecting <b>any preceding or following</b> activity: IF = E_j − L_i − t.<br>Since each is more restrictive than the one before, <b>TF ≥ FF ≥ IF</b>.<br><b>Notes example:</b> E_i = 10, L_i = 15, E_j = 25, L_j = 30, t = 8 → TF = 12, FF = 7, IF = 2.<br><b>Why not the others:</b> (a) and (b) reverse the order; (c) holds only when all are zero – on the critical path."},
+hi:{q:"नेटवर्क में किसी गतिविधि हेतु कुल फ़्लोट TF, फ़्री फ़्लोट FF व स्वतंत्र फ़्लोट IF के बीच सही संबंध है:",
+o:["IF ≥ FF ≥ TF","FF ≥ TF ≥ IF","सदा TF = FF = IF","TF ≥ FF ≥ IF"],
+e:"(नोट्स Sec 6 फ़्लोट तालिका व नोटबुक)<br>• <b>कुल फ़्लोट</b> – <b>प्रोजेक्ट</b> को विलंबित किए बिना संभव विलंब: TF = L_j − E_i − t;<br>• <b>फ़्री फ़्लोट</b> – <b>अगली गतिविधि</b> को विलंबित किए बिना: FF = E_j − E_i − t;<br>• <b>स्वतंत्र फ़्लोट</b> – <b>किसी पूर्ववर्ती या अनुवर्ती</b> गतिविधि को प्रभावित किए बिना: IF = E_j − L_i − t।<br>हर एक पिछले से अधिक प्रतिबंधित है, अतः <b>TF ≥ FF ≥ IF</b>।<br><b>नोट्स उदाहरण:</b> E_i = 10, L_i = 15, E_j = 25, L_j = 30, t = 8 → TF = 12, FF = 7, IF = 2।<br><b>अन्य क्यों नहीं:</b> (a) व (b) क्रम उल्टा; (c) केवल तब जब सभी शून्य – क्रांतिक पथ पर।"}},
+
+/* 14 */ {ans:1, lv:"p", tag:{en:"PERT or CPM · scenario",hi:"PERT या CPM · परिस्थिति"},
+en:{q:"A research lab is planning the development of a new type of brake system, where activity times are highly uncertain and have never been done before. The more suitable technique is:",
+o:["CPM with single time estimates","PERT with three time estimates","Gantt chart only","line balancing"],
+e:"<b>PERT</b> suits <b>new, research and development projects</b> where activity times are <b>uncertain</b> – three estimates (optimistic, most likely, pessimistic) give an expected time and the <b>probability</b> of meeting a deadline (notes Sec 6 table).<br><b>CPM</b> suits <b>repetitive projects</b> with well-known times – construction, maintenance – and handles the <b>time–cost trade-off</b>.<br><b>Why not the others:</b> (a) single estimates are unrealistic for new work; (c) a Gantt chart does not show dependencies or uncertainty; (d) line balancing is for assembly lines."},
+hi:{q:"एक अनुसंधान प्रयोगशाला नई तरह की ब्रेक प्रणाली के विकास की योजना बना रही है, जहाँ गतिविधि समय अत्यधिक अनिश्चित हैं और पहले कभी नहीं किए गए। अधिक उपयुक्त तकनीक है:",
+o:["एकल समय अनुमान वाला CPM","तीन समय अनुमान वाला PERT","केवल गैंट चार्ट","लाइन बैलेंसिंग"],
+e:"<b>PERT</b> <b>नए, अनुसंधान व विकास प्रोजेक्टों</b> हेतु उपयुक्त जहाँ गतिविधि समय <b>अनिश्चित</b> – तीन अनुमान (आशावादी, संभावित, निराशावादी) अपेक्षित समय और समय-सीमा पूरी होने की <b>प्रायिकता</b> देते (नोट्स Sec 6 तालिका)।<br><b>CPM</b> ज्ञात समय वाले <b>दोहराव प्रोजेक्टों</b> – निर्माण, रखरखाव – हेतु और <b>समय–लागत संतुलन</b> संभालता।<br><b>अन्य क्यों नहीं:</b> (a) नए कार्य हेतु एकल अनुमान अवास्तविक; (c) गैंट चार्ट निर्भरता या अनिश्चितता नहीं दिखाता; (d) लाइन बैलेंसिंग असेंबली लाइन हेतु।"}},
+
+/* 15 */ {ans:3, lv:"p", tag:{en:"Critical activity delay · scenario",hi:"क्रांतिक गतिविधि विलंब · परिस्थिति"},
+en:{q:"In a bridge-repair project, an activity on the critical path gets delayed by 3 days while all other activities run on time. The effect on the project completion is:",
+o:["no effect because floats absorb it","the project finishes 3 days earlier","the delay is shared by all paths equally","the project is delayed by 3 days"],
+e:"Activities on the critical path have <b>zero total float</b> (RRB-CBT2 Apr'25-II), so <b>any delay in a critical activity delays the whole project by the same amount</b> (notes Sec 6). Here the project is delayed by <b>3 days</b>.<br><b>Why not the others:</b> (a) only non-critical activities have float to absorb delays; (b) a delay can never make the project earlier; (c) delays are not shared – they pass straight to the finish along the critical path.<br><b>Management rule:</b> watch critical activities most closely; crash them to save time."},
+hi:{q:"एक पुल-मरम्मत प्रोजेक्ट में क्रांतिक पथ की एक गतिविधि 3 दिन विलंबित हुई जबकि अन्य सभी समय पर चलीं। प्रोजेक्ट पूरा होने पर प्रभाव है:",
+o:["कोई प्रभाव नहीं क्योंकि फ़्लोट सोख लेते","प्रोजेक्ट 3 दिन पहले पूरा होगा","विलंब सभी पथों में बराबर बँटेगा","प्रोजेक्ट 3 दिन विलंबित होगा"],
+e:"क्रांतिक पथ की गतिविधियों का <b>कुल फ़्लोट शून्य</b> होता है (RRB-CBT2 Apr'25-II), अतः <b>किसी क्रांतिक गतिविधि का विलंब पूरे प्रोजेक्ट को उतना ही विलंबित</b> करता है (नोट्स Sec 6)। यहाँ प्रोजेक्ट <b>3 दिन</b> विलंबित होगा।<br><b>अन्य क्यों नहीं:</b> (a) केवल अक्रांतिक गतिविधियों में विलंब सोखने हेतु फ़्लोट होता; (b) विलंब कभी प्रोजेक्ट जल्दी नहीं करता; (c) विलंब बँटता नहीं – क्रांतिक पथ से सीधे अंत तक जाता।<br><b>प्रबंधन नियम:</b> क्रांतिक गतिविधियों पर सबसे कड़ी नज़र; समय बचाने हेतु इन्हें क्रैश करें।"}},
+
+/* 16 */ {ans:3, lv:"h", num:1, tag:{en:"Numerical – project σ",hi:"न्यूमेरिकल – प्रोजेक्ट σ"},
+en:{q:"A project has two activities on its critical path with time variances of 9 days² and 16 days². The standard deviation of the project duration is:",
+o:["25 days","7 days","12.5 days","5 days"],
+e:"<b>Variance of project = sum of variances of the critical activities</b> (notes Sec 6; Old Rly) – standard deviations are <b>not</b> added directly.<br>σ² = 9 + 16 = 25 → σ = √25 = <b>5 days</b>.<br><b>Distractor check:</b> (a) 25 – the variance, square root not taken; (b) 7 = 3 + 4 – standard deviations added directly; (c) 12.5 = 25 ÷ 2 – averaged.<br><b>Use:</b> this σ is used in Z = (T_s − T_E) ÷ σ."},
+hi:{q:"एक प्रोजेक्ट के क्रांतिक पथ पर दो गतिविधियाँ हैं जिनके समय प्रसरण 9 दिन² व 16 दिन² हैं। प्रोजेक्ट अवधि का मानक विचलन है:",
+o:["25 दिन","7 दिन","12.5 दिन","5 दिन"],
+e:"<b>प्रोजेक्ट का प्रसरण = क्रांतिक गतिविधियों के प्रसरणों का योग</b> (नोट्स Sec 6; पुराना रेलवे) – मानक विचलन सीधे <b>नहीं</b> जोड़े जाते।<br>σ² = 9 + 16 = 25 → σ = √25 = <b>5 दिन</b>।<br><b>गलत विकल्प कैसे बने:</b> (a) 25 – प्रसरण, वर्गमूल नहीं लिया; (b) 7 = 3 + 4 – मानक विचलन सीधे जोड़े; (c) 12.5 = 25 ÷ 2 – औसत लिया।<br><b>उपयोग:</b> यह σ, Z = (T_s − T_E) ÷ σ में प्रयुक्त।"}},
+
+/* 17 */ {ans:0, lv:"p", num:1, tag:{en:"Numerical – standard deviation",hi:"न्यूमेरिकल – मानक विचलन"},
+en:{q:"For the same activity – optimistic 2 days, most likely 5 days, pessimistic 14 days – the standard deviation of its time is:",
+o:["2 days","4 days","1.5 days","12 days"],
+e:"<b>σ = (t_p − t_o) ÷ 6</b> (notes Sec 6).<br>= (14 − 2) ÷ 6 = 12 ÷ 6 = <b>2 days</b>; variance = σ² = 4 days².<br><b>Distractor check:</b> (b) 4 – the variance, not σ; (c) 1.5 – (14 − 5) ÷ 6, most likely used instead of optimistic; (d) 12 – the range, not divided by 6.<br><b>Note:</b> σ does not depend on the most likely time at all."},
+hi:{q:"उसी गतिविधि हेतु – आशावादी 2 दिन, सर्वाधिक संभावित 5 दिन, निराशावादी 14 दिन – उसके समय का मानक विचलन है:",
+o:["2 दिन","4 दिन","1.5 दिन","12 दिन"],
+e:"<b>σ = (t_p − t_o) ÷ 6</b> (नोट्स Sec 6)।<br>= (14 − 2) ÷ 6 = 12 ÷ 6 = <b>2 दिन</b>; प्रसरण = σ² = 4 दिन²।<br><b>गलत विकल्प कैसे बने:</b> (b) 4 – प्रसरण, σ नहीं; (c) 1.5 – (14 − 5) ÷ 6, आशावादी की जगह संभावित लिया; (d) 12 – परास, 6 से भाग नहीं।<br><b>नोट:</b> σ सर्वाधिक संभावित समय पर बिल्कुल निर्भर नहीं।"}},
+
+/* 18 */ {ans:0, lv:"p", tag:{en:"Dummy activity · scenario",hi:"डमी गतिविधि · परिस्थिति"},
+en:{q:"While drawing a network, two parallel activities would start and end at the same pair of events. To avoid this and keep the logic correct, the planner should insert a:",
+o:["dummy activity","critical activity","crash activity","burst event"],
+e:"A <b>dummy activity</b> (dashed arrow) <b>consumes no time and no resources</b> (Other exams); it only shows a <b>dependency or precedence</b> (Old Rly). It is used:<br>• so that <b>no two activities have the same head and tail events</b> (notes Sec 6 notebook), giving each activity a unique identity;<br>• to show logical dependencies that real activities cannot show.<br><b>Why not the others:</b> (b) criticality depends on float, not drawing rules; (c) crashing shortens activity time; (d) a burst event has several activities leaving it – it does not solve the problem.<br><b>Event numbering:</b> Fulkerson's rule (Old Rly)."},
+hi:{q:"नेटवर्क बनाते समय दो समानांतर गतिविधियाँ एक ही घटना-युग्म पर शुरू व समाप्त होतीं। इससे बचने व तर्क सही रखने हेतु नियोजक को जोड़ना चाहिए:",
+o:["डमी गतिविधि","क्रांतिक गतिविधि","क्रैश गतिविधि","बर्स्ट घटना"],
+e:"<b>डमी गतिविधि</b> (डैश तीर) <b>कोई समय व संसाधन नहीं लेती</b> (अन्य परीक्षाएँ); यह केवल <b>निर्भरता या पूर्वता</b> दर्शाती (पुराना रेलवे)। प्रयोग:<br>• ताकि <b>किन्हीं दो गतिविधियों की शीर्ष व पुच्छ घटनाएँ समान न हों</b> (नोट्स Sec 6 नोटबुक), हर गतिविधि की अलग पहचान;<br>• वास्तविक गतिविधियों से न दिखने वाली तार्किक निर्भरता दिखाने हेतु।<br><b>अन्य क्यों नहीं:</b> (b) क्रांतिकता फ़्लोट पर निर्भर, ड्रॉइंग नियम पर नहीं; (c) क्रैशिंग गतिविधि समय घटाती; (d) बर्स्ट घटना से कई गतिविधियाँ निकलतीं – समस्या हल नहीं करती।<br><b>घटना क्रमांकन:</b> फ़ल्कर्सन नियम (पुराना रेलवे)।"}},
+
+/* 19 */ {ans:1, lv:"h", num:1, tag:{en:"Numerical – probability",hi:"न्यूमेरिकल – प्रायिकता"},
+en:{q:"The expected duration of a project is 30 weeks with a standard deviation of 5 weeks. The probability of completing it within 35 weeks is about:",
+o:["50 %","84 %","95 %","16 %"],
+e:"<b>Z = (T_s − T_E) ÷ σ</b> (notes Sec 6 notebook).<br>Z = (35 − 30) ÷ 5 = <b>1</b>. From the normal table, the area up to Z = 1 is about 0.8413 → <b>about 84 %</b>.<br><b>Distractor check:</b> (a) 50 % – the probability of finishing in exactly the expected time (Z = 0); (c) 95 % – for Z ≈ 1.65; (d) 16 % – the chance of <b>not</b> finishing in 35 weeks.<br><b>Same idea (ESE'93):</b> T_E = 17, σ = 3, T_s = 20 → Z = 1 → 0.84."},
+hi:{q:"एक प्रोजेक्ट की अपेक्षित अवधि 30 सप्ताह व मानक विचलन 5 सप्ताह है। इसे 35 सप्ताह में पूरा करने की प्रायिकता लगभग है:",
+o:["50 %","84 %","95 %","16 %"],
+e:"<b>Z = (T_s − T_E) ÷ σ</b> (नोट्स Sec 6 नोटबुक)।<br>Z = (35 − 30) ÷ 5 = <b>1</b>। सामान्य तालिका से Z = 1 तक क्षेत्रफल लगभग 0.8413 → <b>लगभग 84 %</b>।<br><b>गलत विकल्प कैसे बने:</b> (a) 50 % – ठीक अपेक्षित समय में पूरा होने की प्रायिकता (Z = 0); (c) 95 % – Z ≈ 1.65 हेतु; (d) 16 % – 35 सप्ताह में पूरा <b>न</b> होने की संभावना।<br><b>समान (ESE'93):</b> T_E = 17, σ = 3, T_s = 20 → Z = 1 → 0.84।"}},
+
+/* 20 */ {ans:0, lv:"p", tag:{en:"Crashing",hi:"क्रैशिंग"},
+en:{q:"When a project is crashed to finish earlier, the direct and indirect costs generally behave as follows:",
+o:["direct cost rises while indirect cost falls","both direct and indirect costs fall","direct cost falls while indirect cost rises","both remain unchanged"],
+e:"<b>Crashing</b> = shortening activity durations by adding resources – overtime, extra men or machines (notes Sec 6 notebook).<br>• <b>Direct cost ↑</b> – more labour, overtime and equipment for the crashed activities;<br>• <b>indirect cost ↓</b> – overheads, supervision and penalty costs fall as the project ends sooner.<br>The <b>optimum duration</b> is where the <b>total cost</b> (direct + indirect) is minimum.<br><b>Why not the others:</b> (b), (c) and (d) contradict the trade-off.<br><b>Crashing</b> is a CPM feature – the time–cost trade-off."},
+hi:{q:"जब प्रोजेक्ट को जल्दी पूरा करने हेतु क्रैश किया जाता है, तो प्रत्यक्ष व अप्रत्यक्ष लागत सामान्यतः इस प्रकार बदलती हैं:",
+o:["प्रत्यक्ष बढ़ती व अप्रत्यक्ष घटती","प्रत्यक्ष व अप्रत्यक्ष दोनों घटतीं","प्रत्यक्ष घटती जबकि अप्रत्यक्ष बढ़ती","दोनों लागतें अपरिवर्तित रहतीं"],
+e:"<b>क्रैशिंग</b> = संसाधन जोड़कर – ओवरटाइम, अतिरिक्त कर्मचारी या मशीनें – गतिविधि अवधि घटाना (नोट्स Sec 6 नोटबुक)।<br>• <b>प्रत्यक्ष लागत ↑</b> – क्रैश गतिविधियों हेतु अधिक श्रम, ओवरटाइम व उपकरण;<br>• <b>अप्रत्यक्ष लागत ↓</b> – प्रोजेक्ट जल्दी पूरा होने से ओवरहेड, पर्यवेक्षण व दंड लागत घटती।<br><b>इष्टतम अवधि</b> वहाँ जहाँ <b>कुल लागत</b> (प्रत्यक्ष + अप्रत्यक्ष) न्यूनतम।<br><b>अन्य क्यों नहीं:</b> (b), (c) व (d) संतुलन के विपरीत।<br><b>क्रैशिंग</b> CPM की विशेषता – समय–लागत संतुलन।"}},
+
+/* 21 */ {ans:3, lv:"h", num:1, tag:{en:"Numerical – critical path",hi:"न्यूमेरिकल – क्रांतिक पथ"},
+en:{q:"A small network has three paths from start to finish: 1–2–4 taking 3 + 6 days, 1–3–4 taking 4 + 7 days, and 1–2–3–4 taking 3 + 2 + 7 days. The project duration is:",
+o:["9 days","11 days","29 days","12 days"],
+e:"Path lengths:<br>• 1–2–4 = 3 + 6 = 9 days;<br>• 1–3–4 = 4 + 7 = 11 days;<br>• 1–2–3–4 = 3 + 2 + 7 = <b>12 days</b>.<br>The <b>critical path is the longest</b> path – 1–2–3–4 – so the project needs <b>12 days</b> (notes Sec 6: critical path = longest path = minimum project time).<br><b>Distractor check:</b> (a) 9 – the shortest path; (b) 11 – the second path; (c) 29 – all durations added together.<br><b>Floats:</b> path 1–2–4 has 3 days of spare time, path 1–3–4 has 1 day."},
+hi:{q:"एक छोटे नेटवर्क में प्रारंभ से अंत तक तीन पथ हैं: 1–2–4 में 3 + 6 दिन, 1–3–4 में 4 + 7 दिन, और 1–2–3–4 में 3 + 2 + 7 दिन। प्रोजेक्ट अवधि है:",
+o:["9 दिन","11 दिन","29 दिन","12 दिन"],
+e:"पथ लंबाइयाँ:<br>• 1–2–4 = 3 + 6 = 9 दिन;<br>• 1–3–4 = 4 + 7 = 11 दिन;<br>• 1–2–3–4 = 3 + 2 + 7 = <b>12 दिन</b>।<br><b>क्रांतिक पथ सबसे लंबा</b> पथ है – 1–2–3–4 – अतः प्रोजेक्ट को <b>12 दिन</b> चाहिए (नोट्स Sec 6: क्रांतिक पथ = सबसे लंबा पथ = न्यूनतम प्रोजेक्ट समय)।<br><b>गलत विकल्प कैसे बने:</b> (a) 9 – सबसे छोटा पथ; (b) 11 – दूसरा पथ; (c) 29 – सभी अवधियाँ जोड़ीं।<br><b>फ़्लोट:</b> पथ 1–2–4 में 3 दिन, पथ 1–3–4 में 1 दिन अतिरिक्त।"}},
+
+/* 22 */ {ans:1, lv:"h", num:1, tag:{en:"Numerical – total float",hi:"न्यूमेरिकल – कुल फ़्लोट"},
+en:{q:"An activity of 8 days has an earliest start of day 6 and a latest finish of day 20. Its total float is:",
+o:["14 days","6 days","8 days","2 days"],
+e:"<b>Total float = LF − ES − t</b> = LS − ES = LF − EF (notes Sec 6 float table; Old Rly).<br>= 20 − 6 − 8 = <b>6 days</b> – the activity can be delayed up to 6 days without delaying the project.<br><b>Distractor check:</b> (a) 14 = 20 − 6 – duration not subtracted; (c) 8 – the duration itself; (d) 2 = 8 − 6 – wrong pairing.<br><b>Same idea (Rly JE'09):</b> ES = 8, LF = 37, t = 11 → TF = 18."},
+hi:{q:"8 दिन की एक गतिविधि का सबसे पहला प्रारंभ दिन 6 व सबसे देर का समापन दिन 20 है। इसका कुल फ़्लोट है:",
+o:["14 दिन","6 दिन","8 दिन","2 दिन"],
+e:"<b>कुल फ़्लोट = LF − ES − t</b> = LS − ES = LF − EF (नोट्स Sec 6 फ़्लोट तालिका; पुराना रेलवे)।<br>= 20 − 6 − 8 = <b>6 दिन</b> – गतिविधि प्रोजेक्ट को विलंबित किए बिना 6 दिन तक देर हो सकती।<br><b>गलत विकल्प कैसे बने:</b> (a) 14 = 20 − 6 – अवधि नहीं घटाई; (c) 8 – स्वयं अवधि; (d) 2 = 8 − 6 – गलत जोड़ी।<br><b>समान (Rly JE'09):</b> ES = 8, LF = 37, t = 11 → TF = 18।"}},
+
+/* 23 */ {ans:2, lv:"p", tag:{en:"Fulkerson's rule",hi:"फ़ल्कर्सन नियम"},
+en:{q:"Fulkerson's rule in network analysis is used for:",
+o:["calculating the probability of completion","finding the crash cost slope","numbering the events of a network","balancing an assembly line"],
+e:"<b>Fulkerson's rule</b> gives a systematic way of <b>numbering the events</b> (nodes) of a network so that every activity goes from a lower number to a higher number (notes Sec 6; Old Rly):<br>① number the initial event 1;<br>② delete all arrows leaving numbered events – new initial events appear;<br>③ number them next, and repeat until the end event.<br>An event is shown as a numbered circle (Old Rly).<br><b>Why not the others:</b> (a) uses Z and normal tables; (b) is Δcost ÷ Δtime; (d) belongs to product layouts."},
+hi:{q:"नेटवर्क विश्लेषण में फ़ल्कर्सन नियम प्रयुक्त होता है:",
+o:["पूरा होने की प्रायिकता गणना हेतु","क्रैश लागत ढलान ज्ञात करने हेतु","नेटवर्क की घटनाओं के क्रमांकन हेतु","असेंबली लाइन संतुलन हेतु"],
+e:"<b>फ़ल्कर्सन नियम</b> नेटवर्क की <b>घटनाओं</b> (नोड) के <b>क्रमांकन</b> का व्यवस्थित तरीका देता है ताकि हर गतिविधि छोटी संख्या से बड़ी संख्या की ओर जाए (नोट्स Sec 6; पुराना रेलवे):<br>① प्रारंभिक घटना को 1 दें;<br>② क्रमांकित घटनाओं से निकलने वाले सभी तीर हटाएँ – नई प्रारंभिक घटनाएँ दिखेंगी;<br>③ उन्हें अगली संख्याएँ दें, अंतिम घटना तक दोहराएँ।<br>घटना क्रमांकित वृत्त से दिखाई जाती (पुराना रेलवे)।<br><b>अन्य क्यों नहीं:</b> (a) Z व सामान्य तालिका; (b) Δलागत ÷ Δसमय; (d) प्रोडक्ट लेआउट का।"}},
+
+/* 24 */ {ans:0, lv:"h", tag:{en:"Critical path · assertion–reason",hi:"क्रांतिक पथ · कथन–कारण"},
+en:{q:"Assertion (A): Any delay in an activity on the critical path delays the completion of the whole project.<br>Reason (R): Activities on the critical path have zero total float.",
+o:["Both A and R are true and R explains A","Both are true but R does not explain A","A is true but R is false","A is false but R is true"],
+e:"<b>A is true:</b> a delay in a critical activity passes straight to the project finish date (notes Sec 6).<br><b>R is true and is the reason:</b> critical activities have <b>zero total float</b> (RRB-CBT2 Apr'25-II) – there is no spare time to absorb any delay, so the delay must push the project completion.<br><b>So the answer is (a)</b>.<br><b>Contrast:</b> a non-critical activity can be delayed up to its total float without affecting the project."},
+hi:{q:"कथन (A): क्रांतिक पथ की किसी गतिविधि का कोई भी विलंब पूरे प्रोजेक्ट के पूरा होने को विलंबित करता है।<br>कारण (R): क्रांतिक पथ की गतिविधियों का कुल फ़्लोट शून्य होता है।",
+o:["A व R दोनों सत्य और R से A की व्याख्या होती है","दोनों सत्य पर R से A की व्याख्या नहीं होती","A सत्य है पर R असत्य है","A असत्य है पर R सत्य है"],
+e:"<b>A सत्य:</b> क्रांतिक गतिविधि का विलंब सीधे प्रोजेक्ट समाप्ति तिथि तक जाता (नोट्स Sec 6)।<br><b>R सत्य और यही कारण:</b> क्रांतिक गतिविधियों का <b>कुल फ़्लोट शून्य</b> (RRB-CBT2 Apr'25-II) – विलंब सोखने हेतु कोई अतिरिक्त समय नहीं, अतः विलंब प्रोजेक्ट समापन को आगे धकेलता।<br><b>अतः उत्तर (a)</b>।<br><b>तुलना:</b> अक्रांतिक गतिविधि अपने कुल फ़्लोट तक प्रोजेक्ट को प्रभावित किए बिना विलंबित हो सकती।"}},
+
+/* 25 */ {ans:3, lv:"h", num:1, tag:{en:"Numerical – cost slope",hi:"न्यूमेरिकल – लागत ढलान"},
+en:{q:"An activity takes 10 days at a normal cost of ₹5,000. It can be crashed to 7 days at a cost of ₹6,500. Its crash cost slope is:",
+o:["₹650 per day","₹150 per day","₹1500 per day","₹500 per day"],
+e:"<b>Cost slope = (crash cost − normal cost) ÷ (normal time − crash time)</b> = Δcost ÷ Δtime (notes Sec 6; Other exams).<br>= (6,500 − 5,000) ÷ (10 − 7) = 1,500 ÷ 3 = <b>₹500 per day</b>.<br><b>Distractor check:</b> (a) ₹650 = 6,500 ÷ 10 – crash cost divided by normal time; (b) ₹150 = 1,500 ÷ 10 – divided by normal time; (c) ₹1,500 – the extra cost, not per day.<br><b>Rule:</b> crash first the <b>critical activity with the lowest cost slope</b>."},
+hi:{q:"एक गतिविधि सामान्य लागत ₹5,000 पर 10 दिन लेती है। इसे ₹6,500 लागत पर 7 दिन तक क्रैश किया जा सकता है। इसकी क्रैश लागत ढलान है:",
+o:["₹650 प्रति दिन","₹150 प्रति दिन","₹1500 प्रति दिन","₹500 प्रति दिन"],
+e:"<b>लागत ढलान = (क्रैश लागत − सामान्य लागत) ÷ (सामान्य समय − क्रैश समय)</b> = Δलागत ÷ Δसमय (नोट्स Sec 6; अन्य परीक्षाएँ)।<br>= (6,500 − 5,000) ÷ (10 − 7) = 1,500 ÷ 3 = <b>₹500 प्रति दिन</b>।<br><b>गलत विकल्प कैसे बने:</b> (a) ₹650 = 6,500 ÷ 10 – क्रैश लागत को सामान्य समय से भाग; (b) ₹150 = 1,500 ÷ 10 – सामान्य समय से भाग; (c) ₹1,500 – अतिरिक्त लागत, प्रति दिन नहीं।<br><b>नियम:</b> पहले <b>सबसे कम लागत ढलान वाली क्रांतिक गतिविधि</b> क्रैश करें।"}}
+];
+const LIMIT = 20*60;
+let lang = "en";
+let mode = "test";
+let picked = new Array(Q.length).fill(null);
+let showAll = false;
+let submitted = false;
+let autoSub = false;
+let left = LIMIT;
+let tick = null;
+const L = ["a","b","c","d"];
+const $ = id => document.getElementById(id);
+
+function fmt(t){ const m=Math.floor(t/60), s=t%60; return String(m).padStart(2,"0")+":"+String(s).padStart(2,"0"); }
+
+function startTimer(){
+  stopTimer();
+  if(mode!=="test" || submitted) return;
+  tick = setInterval(()=>{
+    left--;
+    if(left<=0){ left=0; autoSub=true; doSubmit(); return; }
+    paintTimer();
+  },1000);
+}
+function stopTimer(){ if(tick){clearInterval(tick); tick=null;} }
+function paintTimer(){
+  const t=$("timer"), u=UI[lang];
+  if(mode!=="test"){ t.classList.add("hidden"); return; }
+  t.classList.remove("hidden");
+  t.textContent = submitted ? u.taken+": "+fmt(LIMIT-left) : u.time+": "+fmt(left);
+  t.classList.toggle("low", !submitted && left<=120);
+}
+
+function isRevealed(i){ return mode==="practice" ? (picked[i]!==null || showAll) : submitted; }
+
+function render(){
+  const u = UI[lang];
+  document.documentElement.lang = lang;
+  $("title").textContent = u.title;
+  $("subtitle").textContent = u.sub;
+  $("rules").textContent = mode==="test" ? u.rules : u.rulesP;
+  $("foot").textContent = u.foot;
+  $("mTest").textContent = u.test; $("mPrac").textContent = u.prac;
+  $("mTest").setAttribute("aria-pressed", mode==="test");
+  $("mPrac").setAttribute("aria-pressed", mode==="practice");
+  $("bSubmit").textContent = u.submit;
+  $("bSubmit").classList.toggle("hidden", !(mode==="test" && !submitted));
+  $("bShow").textContent = showAll ? u.hide : u.show;
+  $("bShow").classList.toggle("hidden", mode!=="practice");
+  $("bReset").textContent = u.reset;
+  $("bEn").setAttribute("aria-pressed", lang==="en");
+  $("bHi").setAttribute("aria-pressed", lang==="hi");
+
+  let html = "";
+  Q.forEach((q,i)=>{
+    if(q.num && i>0 && !Q[i-1].num) html += `<div class="sec">${u.num}</div>`;
+    const d = q[lang], p = picked[i], rev = isRevealed(i);
+    const lvClass = q.lv==="t" ? "lv-t" : q.lv==="h" ? "lv-h" : "";
+    html += `<article class="q" id="q${i}">
+      <div class="qhead"><span class="qno">Q${i+1}.</span><span class="chip">${q.tag[lang]}</span><span class="chip ${lvClass}">${u.lv[q.lv]}</span></div>
+      <div class="qtext">${d.q}</div><div class="opts">`;
+    d.o.forEach((o,j)=>{
+      let cls = "opt";
+      if(rev && j===q.ans) cls += " right";
+      if(rev && p===j && p!==q.ans) cls += " wrong";
+      if(!rev && p===j) cls += " sel";
+      html += `<button class="${cls}" data-q="${i}" data-o="${j}" ${rev?"disabled":""} aria-pressed="${p===j}"><span class="l">(${L[j]})</span><span>${o}</span></button>`;
+    });
+    html += `</div>`;
+    if(rev){
+      let v = "";
+      if(p!==null) v = p===q.ans ? `<div>${u.right}</div>` : `<div class="verdict-bad">${u.yours}</div>`;
+      else if(mode==="test") v = `<div class="verdict-bad">${u.un}</div>`;
+      html += `<div class="ex">${v}<div class="ans">${u.ans}: (${L[q.ans]})</div>${d.e}</div>`;
+    }
+    html += `</article>`;
+  });
+  $("list").innerHTML = html;
+  stats(); paintTimer(); result();
+}
+
+function counts(){
+  let c=0,w=0,a=0;
+  picked.forEach((p,i)=>{ if(p!==null){a++; if(p===Q[i].ans)c++; else w++;} });
+  return {c,w,a,s:(c-w/3).toFixed(2)};
+}
+
+function stats(){
+  const u = UI[lang], k = counts();
+  const hide = mode==="test" && !submitted;
+  $("sAtt").textContent = `${u.att}: ${k.a}/${Q.length}`;
+  $("sC").textContent = `${u.c}: ${k.c}`;
+  $("sW").textContent = `${u.w}: ${k.w}`;
+  $("sS").textContent = `${u.s}: ${k.s}`;
+  ["sC","sW","sS"].forEach(id=>$(id).classList.toggle("hidden", hide));
+}
+
+function result(){
+  const box = $("result");
+  if(!(mode==="test" && submitted)){ box.innerHTML=""; return; }
+  const u = UI[lang], k = counts();
+  const acc = k.a ? Math.round(k.c*100/k.a) : 0;
+  box.innerHTML = `<section class="result" aria-live="polite">
+    <h2>${u.res}: ${k.s} / ${Q.length}</h2>
+    <div class="rgrid">
+      <div>${u.c}<b>${k.c}</b></div><div>${u.w}<b>${k.w}</b></div>
+      <div>${u.un}<b>${Q.length-k.a}</b></div><div>${u.acc}<b>${acc}%</b></div>
+      <div>${u.taken}<b>${fmt(LIMIT-left)}</b></div>
+    </div>
+    <p>${autoSub ? u.auto+" " : ""}${u.resNote}</p></section>`;
+}
+
+function doSubmit(){
+  submitted = true; stopTimer(); render();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function resetAll(){
+  picked = new Array(Q.length).fill(null);
+  showAll=false; submitted=false; autoSub=false; left=LIMIT;
+  render(); startTimer(); window.scrollTo({top:0});
+}
+
+$("list").addEventListener("click", e=>{
+  const b = e.target.closest(".opt");
+  if(!b || b.disabled) return;
+  const i = +b.dataset.q, j = +b.dataset.o;
+  if(mode==="test"){ picked[i] = picked[i]===j ? null : j; }
+  else { if(picked[i]!==null) return; picked[i] = j; }
+  render();
+  const btn = document.querySelector(`#q${i} .opt[data-o="${j}"]`) || document.querySelector(`#q${i} .opt`);
+  if(btn) btn.focus({preventScroll:true});
+});
+$("bEn").onclick = ()=>{ lang="en"; render(); };
+$("bHi").onclick = ()=>{ lang="hi"; render(); };
+function setMode(m){
+  if(m===mode) return;
+  const dirty = picked.some(p=>p!==null) || submitted;
+  if(dirty && !confirm(UI[lang].cMode)) return;
+  mode = m; resetAll();
+}
+$("mTest").onclick = ()=>setMode("test");
+$("mPrac").onclick = ()=>setMode("practice");
+$("bSubmit").onclick = ()=>{ if(confirm(UI[lang].cSub)) doSubmit(); };
+$("bShow").onclick = ()=>{ showAll=!showAll; render(); };
+$("bReset").onclick = resetAll;
+
+function paintStart(){
+  const u=UI[lang];
+  $("stTitle").textContent=u.title;
+  $("stSub").textContent=u.stSub;
+  $("stTest").innerHTML=u.stT+"<small>"+u.stTs+"</small>";
+  $("stPrac").innerHTML=u.stP+"<small>"+u.stPs+"</small>";
+  $("stEn").setAttribute("aria-pressed",lang==="en");
+  $("stHi").setAttribute("aria-pressed",lang==="hi");
+}
+function begin(m){ mode=m; $("start").classList.add("hidden"); resetAll(); }
+$("stTest").onclick=()=>begin("test");
+$("stPrac").onclick=()=>begin("practice");
+$("stEn").onclick=()=>{ lang="en"; render(); paintStart(); };
+$("stHi").onclick=()=>{ lang="hi"; render(); paintStart(); };
+$("bEn").addEventListener("click",paintStart);
+$("bHi").addEventListener("click",paintStart);
+render(); paintStart(); $("stTest").focus();
+</script>
+</body>
+</html>
