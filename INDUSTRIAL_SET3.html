@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Industrial Management Smart MCQ Set 3 – PPC, MRP, Stores &amp; Purchasing | THE EXAM ENGINEER</title>
+<style>
+:root{
+  --navy:#12306b; --navy-deep:#0c2350; --orange:#f07f1a;
+  --bg:#f3f6fb; --card:#ffffff; --text:#16213a; --muted:#5b6782;
+  --line:#d9e0ec; --opt:#f7f9fd; --opt-hover:#eaf0fa;
+  --ok:#17803d; --ok-bg:#e6f6ec; --bad:#c0272d; --bad-bg:#fdecec;
+  --ex-bg:#fff7ee; --ex-line:#f3c58f; --chip:#e9eef8;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --navy:#2b4f9a; --navy-deep:#16264a; --orange:#ff9a3d;
+    --bg:#0f1524; --card:#18213a; --text:#e8edf8; --muted:#a3aec6;
+    --line:#2c3857; --opt:#1e2944; --opt-hover:#26345a;
+    --ok:#4cd17e; --ok-bg:#163a26; --bad:#ff6b70; --bad-bg:#3d1a1e;
+    --ex-bg:#2a2216; --ex-line:#6b4b22; --chip:#25304d;
+    color-scheme: dark;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:"Segoe UI","Noto Sans","Nirmala UI","Mangal",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  line-height:1.6;font-size:16px}
+header{background:var(--navy-deep);color:#fff;padding:22px 16px 18px}
+.wrap{max-width:860px;margin:0 auto}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand a{color:var(--orange);font-weight:700;text-decoration:none}
+.brand a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.channel{font-weight:800;letter-spacing:.5px}
+h1{margin:14px 0 4px;font-size:clamp(1.4rem,4.5vw,2rem);line-height:1.2}
+.sub{margin:0;color:#c9d5ee;font-size:.95rem}
+.rules{margin-top:10px;font-size:.88rem;color:#c9d5ee}
+.bar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:3px solid var(--orange);
+  box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 16px}
+.seg{display:inline-flex;border:2px solid var(--navy);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:transparent;color:var(--text);padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.stats{display:flex;gap:12px;flex-wrap:wrap;font-size:.9rem;font-weight:600}
+.stats .c{color:var(--ok)} .stats .w{color:var(--bad)} .stats .s{color:var(--orange)}
+.tools button{border:1px solid var(--line);background:var(--opt);color:var(--text);border-radius:8px;
+  padding:6px 10px;font:inherit;font-size:.85rem;cursor:pointer}
+.tools button:hover{background:var(--opt-hover)}
+button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+main{padding:18px 16px 40px}
+.q{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--navy);
+  border-radius:10px;padding:16px 16px 14px;margin:0 0 16px}
+.qhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.qno{font-weight:800;color:var(--navy)}
+@media (prefers-color-scheme: dark){.qno{color:#8fb0f5}}
+.chip{background:var(--chip);color:var(--muted);font-size:.75rem;font-weight:700;padding:2px 9px;border-radius:999px}
+.chip.lv-t{background:var(--bad-bg);color:var(--bad)}
+.chip.lv-h{background:var(--ex-bg);color:var(--orange)}
+.qtext{font-weight:600;margin:4px 0 12px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;border:1.5px solid var(--line);
+  background:var(--opt);color:var(--text);border-radius:8px;padding:9px 12px;font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){background:var(--opt-hover)}
+.opt:disabled{cursor:default}
+.opt .l{font-weight:800;min-width:1.8em;color:var(--muted)}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.opt.right .l{color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt.wrong .l{color:var(--bad)}
+.opt.sel{border-color:var(--navy);background:var(--opt-hover);box-shadow:inset 0 0 0 1px var(--navy)}
+.opt.sel .l{color:var(--navy)}
+@media (prefers-color-scheme: dark){.opt.sel .l{color:#8fb0f5}.opt.sel{border-color:#8fb0f5;box-shadow:inset 0 0 0 1px #8fb0f5}}
+.timer{font-variant-numeric:tabular-nums;font-weight:800}
+.timer.low{color:var(--bad)}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+.tools button.primary{background:var(--orange);border-color:var(--orange);color:#fff;font-weight:700}
+.tools button.primary:hover{filter:brightness(1.05);background:var(--orange)}
+.hidden{display:none !important}
+.result{background:var(--card);border:2px solid var(--orange);border-radius:12px;padding:16px;margin-bottom:18px}
+.result h2{margin:0 0 10px;font-size:1.2rem;color:var(--orange)}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.rgrid div{background:var(--opt);border-radius:8px;padding:8px 10px}
+.rgrid b{display:block;font-size:1.3rem}
+.result p{margin:10px 0 0;color:var(--muted);font-size:.9rem}
+.start{position:fixed;inset:0;z-index:20;background:rgba(8,18,40,.78);display:flex;align-items:center;justify-content:center;padding:16px}
+.start .card{background:var(--card);color:var(--text);border-top:6px solid var(--orange);border-radius:14px;max-width:440px;width:100%;padding:22px 20px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.start h2{margin:0 0 6px;font-size:1.3rem;color:var(--navy)}
+@media (prefers-color-scheme: dark){.start h2{color:#8fb0f5}}
+.start p{margin:0 0 16px;color:var(--muted);font-size:.92rem}
+.start .big{display:block;width:100%;margin:10px 0;padding:14px;border-radius:10px;font:inherit;font-size:1.05rem;font-weight:800;cursor:pointer;border:2px solid var(--navy);background:var(--opt);color:var(--text)}
+.start .big.primary{background:var(--orange);border-color:var(--orange);color:#fff}
+.start .big small{display:block;font-weight:500;font-size:.82rem;opacity:.9;margin-top:2px}
+.start .seg{margin-top:10px}
+.ex{margin-top:12px;background:var(--ex-bg);border:1px solid var(--ex-line);border-radius:8px;padding:12px 14px;font-size:.95rem}
+.ex .ans{font-weight:800;color:var(--ok);margin-bottom:4px}
+.ex .verdict-bad{color:var(--bad)}
+.sec{margin:24px 0 12px;font-weight:800;color:var(--orange);font-size:1.05rem;border-bottom:2px solid var(--line);padding-bottom:4px}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:10px 16px 30px}
+footer a{color:var(--orange)}
+@media (prefers-reduced-motion: no-preference){.ex{animation:show .25s ease-out}
+  @keyframes show{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<div class="start" id="start" role="dialog" aria-modal="true" aria-labelledby="stTitle">
+  <div class="card">
+    <h2 id="stTitle"></h2>
+    <p id="stSub"></p>
+    <button class="big primary" id="stTest"></button>
+    <button class="big" id="stPrac"></button>
+    <div class="seg" role="group" aria-label="Language">
+      <button id="stEn" aria-pressed="true">English</button>
+      <button id="stHi" aria-pressed="false">हिंदी</button>
+    </div>
+  </div>
+</div>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <span class="channel">THE EXAM ENGINEER</span>
+      <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a>
+    </div>
+    <h1 id="title"></h1>
+    <p class="sub" id="subtitle"></p>
+    <p class="rules" id="rules"></p>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="seg" role="group" aria-label="Language">
+      <button id="bEn" aria-pressed="true">English</button>
+      <button id="bHi" aria-pressed="false">हिंदी</button>
+    </div>
+    <div class="seg" role="group" aria-label="Mode">
+      <button id="mTest" aria-pressed="true"></button>
+      <button id="mPrac" aria-pressed="false"></button>
+    </div>
+    <div class="stats" aria-live="polite">
+      <span class="timer" id="timer"></span>
+      <span id="sAtt"></span><span class="c" id="sC"></span><span class="w" id="sW"></span><span class="s" id="sS"></span>
+    </div>
+    <div class="tools">
+      <button id="bSubmit" class="primary"></button>
+      <button id="bShow"></button>
+      <button id="bReset"></button>
+    </div>
+  </div>
+</div>
+
+<main><div class="wrap"><div id="result"></div><div id="list"></div></div></main>
+
+<footer>
+  <div id="foot"></div>
+  <div>© 2026 THE EXAM ENGINEER · <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a> · theexamengineer1@gmail.com</div>
+  <div>SSC JE AIR 14 · RRB JE 2025 (DMS)</div>
+</footer>
+
+<script>
+const UI = {
+  en:{title:"Industrial Management Smart MCQ – Set 3",
+      sub:"Production Planning & Control, MRP, Forecasting, Stores & Purchasing · RRB JE CBT-2 (Mechanical & Allied) · RRB JE PYQ based",
+      rules:"25 questions · 20 minutes (RRB CBT-2 pace: 150 Qs in 120 min) · +1 correct, −1/3 wrong",
+      stT:"Start Test",stTs:"20 minutes · timer · submit · full result",stP:"Practice Mode",stPs:"no timer · answer and explanation instantly",stSub:"Choose how you want to attempt this set",
+      rulesP:"Practice mode · no timer · tap an option to see the answer with full explanation instantly",
+      test:"Test",prac:"Practice",submit:"Submit test",time:"Time left",
+      cSub:"Submit the test now? You cannot change answers after submitting.",
+      cMode:"Switching mode will reset your current attempt. Continue?",
+      res:"Your result",un:"Not attempted",taken:"Time taken",acc:"Accuracy",auto:"Time over – test submitted automatically.",
+      resNote:"Answers and full explanations are now shown below each question. Read the explanation of every wrong and unattempted question.",
+      att:"Attempted",c:"Correct",w:"Wrong",s:"Score",show:"Show all answers",hide:"Hide unattempted answers",reset:"Reset",
+      ans:"Correct answer",yours:"Your answer is wrong.",right:"Your answer is correct.",num:"Simple numericals",
+      lv:{e:"Easy",p:"PYQ level",h:"Higher",t:"Tough"},
+      foot:"Original work, free for personal study. Share as it is with the channel link – no re-branding."},
+  hi:{title:"इंडस्ट्रियल मैनेजमेंट स्मार्ट MCQ – सेट 3",
+      sub:"उत्पादन नियोजन व नियंत्रण, MRP, पूर्वानुमान, भंडार एवं क्रय · RRB JE CBT-2 (मैकेनिकल एवं संबद्ध) · RRB JE PYQ आधारित",
+      rules:"25 प्रश्न · 20 मिनट (RRB CBT-2 गति: 120 मिनट में 150 प्रश्न) · सही +1, गलत −1/3",
+      stT:"टेस्ट शुरू करें",stTs:"20 मिनट · टाइमर · सबमिट · पूरा परिणाम",stP:"प्रैक्टिस मोड",stPs:"कोई टाइमर नहीं · उत्तर व व्याख्या तुरंत",stSub:"यह सेट कैसे हल करना है, चुनें",
+      rulesP:"प्रैक्टिस मोड · कोई टाइमर नहीं · विकल्प पर टैप करें, उत्तर और पूरी व्याख्या तुरंत दिखेगी",
+      test:"टेस्ट",prac:"प्रैक्टिस",submit:"टेस्ट सबमिट करें",time:"शेष समय",
+      cSub:"क्या अभी टेस्ट सबमिट करें? सबमिट के बाद उत्तर नहीं बदल सकेंगे।",
+      cMode:"मोड बदलने पर आपका वर्तमान प्रयास रीसेट हो जाएगा। जारी रखें?",
+      res:"आपका परिणाम",un:"बिना प्रयास",taken:"लिया गया समय",acc:"सटीकता",auto:"समय समाप्त – टेस्ट स्वतः सबमिट हो गया।",
+      resNote:"अब हर प्रश्न के नीचे उत्तर और पूरी व्याख्या दिख रही है। हर गलत और बिना प्रयास वाले प्रश्न की व्याख्या ज़रूर पढ़ें।",
+      att:"प्रयास",c:"सही",w:"गलत",s:"स्कोर",show:"सभी उत्तर दिखाएँ",hide:"बिना प्रयास वाले उत्तर छिपाएँ",reset:"रीसेट",
+      ans:"सही उत्तर",yours:"आपका उत्तर गलत है।",right:"आपका उत्तर सही है।",num:"सरल न्यूमेरिकल",
+      lv:{e:"आसान",p:"PYQ स्तर",h:"उच्च",t:"कठिन"},
+      foot:"मौलिक कार्य, व्यक्तिगत अध्ययन हेतु निःशुल्क। चैनल लिंक सहित जैसा है वैसा ही शेयर करें – री-ब्रांडिंग नहीं।"}
+};
+
+const Q = [
+/* 1 */ {ans:2, lv:"p", tag:{en:"Routing",hi:"रूटिंग"},
+en:{q:"The function of production planning and control that decides the path and sequence of operations a job must follow through the shop is:",
+o:["dispatching","scheduling","routing","expediting"],
+e:"<b>Routing</b> decides <b>WHAT operations, in WHAT sequence and on WHICH machines</b> – the path and flow of material through the plant. It is recorded on a <b>route sheet</b> and is essential in assembly industries (notes Sec 5; Old Rly).<br><b>Why not the others:</b> (a) dispatching releases work orders to the shop; (b) scheduling fixes WHEN each operation starts and finishes; (d) expediting (follow-up) chases progress and removes delays.<br><b>PPC order:</b> routing → scheduling → loading → dispatching → follow-up → inspection."},
+hi:{q:"उत्पादन नियोजन व नियंत्रण का वह कार्य जो तय करता है कि जॉब शॉप में किस पथ व क्रम से संक्रियाएँ करेगा:",
+o:["डिस्पैचिंग","शेड्यूलिंग","रूटिंग","एक्सपीडाइटिंग"],
+e:"<b>रूटिंग</b> तय करती है <b>कौन-सी संक्रियाएँ, किस क्रम में व किन मशीनों पर</b> – संयंत्र में पदार्थ का पथ व प्रवाह। यह <b>रूट शीट</b> पर दर्ज होती है और असेंबली उद्योगों में आवश्यक (नोट्स Sec 5; पुराना रेलवे)।<br><b>अन्य क्यों नहीं:</b> (a) डिस्पैचिंग शॉप को कार्य आदेश जारी करती; (b) शेड्यूलिंग तय करती हर संक्रिया <b>कब</b> शुरू व समाप्त हो; (d) एक्सपीडाइटिंग (फ़ॉलो-अप) प्रगति देखती व विलंब हटाती।<br><b>PPC क्रम:</b> रूटिंग → शेड्यूलिंग → लोडिंग → डिस्पैचिंग → फ़ॉलो-अप → निरीक्षण।"}},
+
+/* 2 */ {ans:3, lv:"p", tag:{en:"Bin card · scenario",hi:"बिन कार्ड · परिस्थिति"},
+en:{q:"A storekeeper keeps a card attached to each rack, on which he enters every receipt and issue of that item along with the balance quantity. This record is the:",
+o:["purchase order","goods received note","comparative statement","bin card"],
+e:"A <b>bin card</b> is kept <b>on the bin or rack</b> by the storekeeper (stores department – Old Rly) and records <b>receipts, issues and balance – quantity only</b> for that item, so the stock can be checked at a glance (notes Sec 9 table).<br>The <b>Kardex or stores ledger</b>, kept in the stores office or accounts, records <b>quantity and value</b>, rates and ordering levels on visible-edge cards.<br><b>Why not the others:</b> (a) a purchase order is the contract with the supplier; (b) a GRN records what has arrived; (c) a comparative statement compares quotations."},
+hi:{q:"एक भंडारपाल हर रैक से जुड़ा एक कार्ड रखता है जिस पर वह उस वस्तु की हर प्राप्ति व निर्गम शेष मात्रा सहित दर्ज करता है। यह रिकॉर्ड है:",
+o:["क्रय आदेश","गुड्स रिसीव्ड नोट","तुलनात्मक विवरण","बिन कार्ड"],
+e:"<b>बिन कार्ड</b> भंडारपाल द्वारा <b>बिन या रैक पर</b> रखा जाता है (भंडार विभाग – पुराना रेलवे) और उस वस्तु की <b>प्राप्ति, निर्गम व शेष – केवल मात्रा</b> दर्ज करता है, ताकि स्टॉक एक नज़र में जाँचा जा सके (नोट्स Sec 9 तालिका)।<br><b>कार्डेक्स या भंडार खाता</b>, भंडार कार्यालय या लेखा में, दृश्य-किनारे कार्डों पर <b>मात्रा व मूल्य</b>, दरें व ऑर्डर स्तर दर्ज करता है।<br><b>अन्य क्यों नहीं:</b> (a) क्रय आदेश आपूर्तिकर्ता से अनुबंध; (b) GRN बताता क्या पहुँचा; (c) तुलनात्मक विवरण कोटेशनों की तुलना करता।"}},
+
+/* 3 */ {ans:2, lv:"e", tag:{en:"Gantt chart",hi:"गैंट चार्ट"},
+en:{q:"A bar chart that compares planned work with actual work done against a time scale, widely used for production schedules, is the:",
+o:["P–Q chart","S–N curve","Gantt chart","travel chart"],
+e:"The <b>Gantt (bar) chart</b>, developed by Henry Gantt, shows activities as horizontal bars against a <b>time scale</b>, with <b>planned versus actual</b> progress – used for production and project scheduling (notes Sec 5; Old Rly). It is the earliest project-planning method (Old Rly).<br><b>Limit:</b> it does not show the dependency between activities clearly – PERT and CPM networks overcome this.<br><b>Why not the others:</b> (a) quantity versus variety for layouts; (b) fatigue test plot; (d) trips between departments."},
+hi:{q:"वह बार चार्ट जो समय पैमाने के विरुद्ध नियोजित व वास्तविक कार्य की तुलना करता है, उत्पादन शेड्यूल हेतु व्यापक रूप से प्रयुक्त:",
+o:["P–Q चार्ट","S–N वक्र","गैंट चार्ट","ट्रैवल चार्ट"],
+e:"हेनरी गैंट द्वारा विकसित <b>गैंट (बार) चार्ट</b> गतिविधियों को <b>समय पैमाने</b> के विरुद्ध क्षैतिज बार के रूप में <b>नियोजित बनाम वास्तविक</b> प्रगति सहित दिखाता है – उत्पादन व प्रोजेक्ट शेड्यूलिंग हेतु (नोट्स Sec 5; पुराना रेलवे)। यह सबसे पुरानी प्रोजेक्ट-नियोजन विधि है (पुराना रेलवे)।<br><b>सीमा:</b> गतिविधियों की निर्भरता स्पष्ट नहीं दिखाता – PERT व CPM नेटवर्क इसे दूर करते।<br><b>अन्य क्यों नहीं:</b> (a) लेआउट हेतु मात्रा बनाम विविधता; (b) थकान परीक्षण; (d) विभागों के बीच चक्कर।"}},
+
+/* 4 */ {ans:0, lv:"p", tag:{en:"Sequencing – Johnson's rule",hi:"सीक्वेंसिंग – जॉनसन नियम"},
+en:{q:"Johnson's rule is used in production control to sequence:",
+o:["n jobs on two machines for least total time","one job on n machines to minimise cost","workers on jobs to maximise wages","orders to suppliers to minimise lead time"],
+e:"<b>Johnson's rule</b> gives the optimal order of <b>n jobs through two machines</b> in the same order (machine 1 then machine 2) so that the <b>total elapsed time (makespan) and idle time are minimum</b> (notes Sec 5 table; Other exams).<br><b>Steps:</b> pick the smallest time in the table; if it is on machine 1, put the job as early as possible; if on machine 2, as late as possible; strike it out and repeat.<br><b>Why not the others:</b> (b), (c) and (d) are not what the rule solves.<br><b>Other rules:</b> EDD (earliest due date) minimises maximum tardiness (Old Rly); SPT minimises average flow time."},
+hi:{q:"उत्पादन नियंत्रण में जॉनसन नियम किसके अनुक्रमण हेतु प्रयुक्त होता है?",
+o:["कुल व्यतीत समय न्यूनतम करने हेतु दो मशीनों पर n जॉब","लागत न्यूनतम करने हेतु n मशीनों पर एक जॉब","वेतन अधिकतम करने हेतु जॉबों पर कर्मचारी","लीड टाइम न्यूनतम करने हेतु आपूर्तिकर्ताओं को ऑर्डर"],
+e:"<b>जॉनसन नियम</b> <b>दो मशीनों से होकर n जॉब</b> (पहले मशीन 1 फिर मशीन 2) का इष्टतम क्रम देता है ताकि <b>कुल व्यतीत समय (मेकस्पैन) व निष्क्रिय समय न्यूनतम</b> हो (नोट्स Sec 5 तालिका; अन्य परीक्षाएँ)।<br><b>चरण:</b> तालिका में सबसे छोटा समय चुनें; मशीन 1 पर हो तो जॉब यथासंभव पहले, मशीन 2 पर हो तो यथासंभव बाद में रखें; उसे काटकर दोहराएँ।<br><b>अन्य क्यों नहीं:</b> (b), (c) व (d) यह नियम हल नहीं करता।<br><b>अन्य नियम:</b> EDD (सबसे पहले नियत तिथि) अधिकतम विलंब घटाता (पुराना रेलवे); SPT औसत प्रवाह समय घटाता।"}},
+
+/* 5 */ {ans:3, lv:"h", num:1, tag:{en:"Numerical – exponential smoothing",hi:"न्यूमेरिकल – एक्सपोनेंशियल स्मूदिंग"},
+en:{q:"The forecast for January was 100 units and the actual demand was 120 units. Using exponential smoothing with a smoothing constant of 0.2, the forecast for February is:",
+o:["120 units","110 units","96 units","104 units"],
+e:"<b>Exponential smoothing</b>: <b>F(t+1) = F(t) + α [D(t) − F(t)]</b> (notes Sec 11 formula block).<br>F(Feb) = 100 + 0.2 × (120 − 100) = 100 + 4 = <b>104 units</b>.<br><b>Distractor check:</b> (a) 120 – actual demand taken as the forecast (α = 1); (b) 110 – simple average of 100 and 120 (α = 0.5); (c) 96 – error subtracted instead of added.<br><b>Rule:</b> a small α gives a smooth, slow-responding forecast; a large α reacts quickly to recent changes."},
+hi:{q:"जनवरी का पूर्वानुमान 100 इकाइयाँ था और वास्तविक माँग 120 इकाइयाँ रही। 0.2 स्मूदिंग स्थिरांक वाली एक्सपोनेंशियल स्मूदिंग से फ़रवरी का पूर्वानुमान है:",
+o:["120 इकाइयाँ","110 इकाइयाँ","96 इकाइयाँ","104 इकाइयाँ"],
+e:"<b>एक्सपोनेंशियल स्मूदिंग</b>: <b>F(t+1) = F(t) + α [D(t) − F(t)]</b> (नोट्स Sec 11 सूत्र खंड)।<br>F(फ़रवरी) = 100 + 0.2 × (120 − 100) = 100 + 4 = <b>104 इकाइयाँ</b>।<br><b>गलत विकल्प कैसे बने:</b> (a) 120 – वास्तविक माँग को ही पूर्वानुमान (α = 1); (b) 110 – 100 व 120 का साधारण औसत (α = 0.5); (c) 96 – त्रुटि जोड़ने की जगह घटाई।<br><b>नियम:</b> छोटा α सुचारु, धीमी प्रतिक्रिया वाला पूर्वानुमान; बड़ा α हाल के बदलाव पर तेज़ प्रतिक्रिया।"}},
+
+/* 6 */ {ans:1, lv:"h", num:1, tag:{en:"Numerical – moving average",hi:"न्यूमेरिकल – मूविंग एवरेज"},
+en:{q:"The demand for a pump over the last three months was 120, 130 and 140 units. Using a three-month simple moving average, the forecast for the next month is:",
+o:["140 units","130 units","135 units","390 units"],
+e:"<b>Simple moving average</b> forecast = average of the last n periods' demand (notes Sec 11 formula block).<br>F = (120 + 130 + 140) ÷ 3 = 390 ÷ 3 = <b>130 units</b>.<br><b>Distractor check:</b> (a) 140 – last month only, a naive forecast; (c) 135 – average of only the last two months; (d) 390 – the sum, not divided by 3.<br><b>Note:</b> a moving average always lags behind a rising trend – here demand is rising but the forecast is lower than the last value."},
+hi:{q:"पिछले तीन महीनों में एक पंप की माँग 120, 130 व 140 इकाइयाँ थी। तीन-माह सरल मूविंग एवरेज से अगले माह का पूर्वानुमान है:",
+o:["140 इकाइयाँ","130 इकाइयाँ","135 इकाइयाँ","390 इकाइयाँ"],
+e:"<b>सरल मूविंग एवरेज</b> पूर्वानुमान = पिछली n अवधियों की माँग का औसत (नोट्स Sec 11 सूत्र खंड)।<br>F = (120 + 130 + 140) ÷ 3 = 390 ÷ 3 = <b>130 इकाइयाँ</b>।<br><b>गलत विकल्प कैसे बने:</b> (a) 140 – केवल पिछला माह, नैव पूर्वानुमान; (c) 135 – केवल अंतिम दो माह का औसत; (d) 390 – योग, 3 से भाग नहीं।<br><b>नोट:</b> मूविंग एवरेज बढ़ती प्रवृत्ति से सदा पीछे रहता – यहाँ माँग बढ़ रही पर पूर्वानुमान अंतिम मान से कम।"}},
+
+/* 7 */ {ans:3, lv:"e", tag:{en:"MRP-II and ERP",hi:"MRP-II व ERP"},
+en:{q:"MRP-II, which extends material planning to include capacity, finance and other resources, stands for:",
+o:["material requirements planning II","machine repair planning","material reorder planning","manufacturing resources planning"],
+e:"<b>MRP-II = Manufacturing Resources Planning</b> – it extends MRP-I (material requirements planning) to plan <b>all manufacturing resources</b>: machine capacity, manpower, finance and shop-floor control (notes Sec 5 table; Old Rly).<br><b>ERP – Enterprise Resource Planning</b> goes further and integrates every function of the firm – sales, purchase, finance, HR – in one system.<br><b>Why not the others:</b> (a) is MRP-I; (b) and (c) are not standard terms.<br><b>MRP</b> was developed by Joseph Orlicky (IBM)."},
+hi:{q:"MRP-II, जो पदार्थ नियोजन को क्षमता, वित्त व अन्य संसाधनों तक बढ़ाता है, का पूर्ण रूप है:",
+o:["मटीरियल रिक्वायरमेंट प्लानिंग II","मशीन मेंटेनेंस रिपेयर प्लानिंग","मटीरियल रीऑर्डर लेवल प्लानिंग","मैन्युफ़ैक्चरिंग रिसोर्सेज़ प्लानिंग"],
+e:"<b>MRP-II = Manufacturing Resources Planning</b> – MRP-I (मटीरियल रिक्वायरमेंट प्लानिंग) को बढ़ाकर <b>सभी विनिर्माण संसाधनों</b> – मशीन क्षमता, मानवशक्ति, वित्त व शॉप-फ़्लोर नियंत्रण – का नियोजन (नोट्स Sec 5 तालिका; पुराना रेलवे)।<br><b>ERP – Enterprise Resource Planning</b> और आगे जाकर फ़र्म के हर कार्य – बिक्री, क्रय, वित्त, HR – को एक प्रणाली में जोड़ता है।<br><b>अन्य क्यों नहीं:</b> (a) MRP-I है; (b) व (c) मानक पद नहीं।<br><b>MRP</b> जोसेफ़ ऑर्लिकी (IBM) ने विकसित किया।"}},
+
+/* 8 */ {ans:1, lv:"p", tag:{en:"Dependent demand",hi:"आश्रित माँग"},
+en:{q:"MRP is most suitable for items with dependent demand. An example of dependent demand is:",
+o:["demand for finished cars from customers","demand for tyres in a car assembly plant","demand for spare tyres from retail shops","demand for cars from export markets"],
+e:"<b>Dependent demand</b> – the demand of an item <b>depends on the production of another item</b>; it can be <b>calculated</b> from the master schedule and BOM – e.g. tyres needed for the cars being assembled (5 per car with a spare). <b>Independent demand</b> comes from the market and must be <b>forecast</b> – finished cars, spare parts sold to customers (notes Sec 5: MRP calculates dependent demand – Other exams).<br><b>Why not the others:</b> (a), (c) and (d) are market (independent) demands.<br><b>Rule:</b> MRP for dependent items · EOQ / ROL models for independent items."},
+hi:{q:"MRP आश्रित माँग वाली वस्तुओं हेतु सबसे उपयुक्त है। आश्रित माँग का उदाहरण है:",
+o:["ग्राहकों से तैयार कारों की माँग","कार असेंबली संयंत्र में टायरों की माँग","खुदरा दुकानों से अतिरिक्त टायरों की माँग","निर्यात बाज़ारों से कारों की माँग"],
+e:"<b>आश्रित माँग</b> – किसी वस्तु की माँग <b>दूसरी वस्तु के उत्पादन पर निर्भर</b>; मास्टर शेड्यूल व BOM से <b>गणना</b> हो सकती – जैसे असेंबल हो रही कारों हेतु टायर (स्पेयर सहित 5 प्रति कार)। <b>स्वतंत्र माँग</b> बाज़ार से आती और उसका <b>पूर्वानुमान</b> करना होता – तैयार कारें, ग्राहकों को बिकने वाले स्पेयर (नोट्स Sec 5: MRP आश्रित माँग गणना करता – अन्य परीक्षाएँ)।<br><b>अन्य क्यों नहीं:</b> (a), (c) व (d) बाज़ार (स्वतंत्र) माँगें हैं।<br><b>नियम:</b> आश्रित वस्तुओं हेतु MRP · स्वतंत्र वस्तुओं हेतु EOQ / ROL मॉडल।"}},
+
+/* 9 */ {ans:1, lv:"p", tag:{en:"MRP inputs",hi:"MRP इनपुट"},
+en:{q:"Which of the following is NOT one of the three main inputs to an MRP system?",
+o:["master production schedule","customer payment record","bill of materials","inventory status file"],
+e:"<b>MRP (material requirements planning)</b> has three main inputs (notes Sec 5 flowchart):<br>① <b>master production schedule (MPS)</b> – what end products are needed and when (RRB-CBT2 Apr'25-II: MPS shows starting and finishing time of products);<br>② <b>bill of materials (BOM)</b> – structured list of components (RRB-CBT2 Apr'25-I);<br>③ <b>inventory status file</b> – on hand, on order, lead times.<br>Outputs: <b>planned order schedule</b> (RRB-CBT2 Apr'25-II), order releases, reschedule notices.<br><b>Why not the others:</b> (b) customer payments belong to accounts – they play no part in calculating material needs."},
+hi:{q:"निम्न में से कौन MRP प्रणाली के तीन मुख्य इनपुट में से नहीं है?",
+o:["मास्टर उत्पादन शेड्यूल","ग्राहक भुगतान रिकॉर्ड","बिल ऑफ़ मटीरियल्स","इन्वेंटरी स्थिति फ़ाइल"],
+e:"<b>MRP (मटीरियल रिक्वायरमेंट प्लानिंग)</b> के तीन मुख्य इनपुट (नोट्स Sec 5 फ़्लोचार्ट):<br>① <b>मास्टर उत्पादन शेड्यूल (MPS)</b> – कौन-से अंतिम उत्पाद कब चाहिए (RRB-CBT2 Apr'25-II: MPS उत्पादों का प्रारंभ व समाप्ति समय);<br>② <b>बिल ऑफ़ मटीरियल्स (BOM)</b> – घटकों की संरचित सूची (RRB-CBT2 Apr'25-I);<br>③ <b>इन्वेंटरी स्थिति फ़ाइल</b> – हाथ में, ऑर्डर पर, लीड टाइम।<br>आउटपुट: <b>नियोजित ऑर्डर शेड्यूल</b> (RRB-CBT2 Apr'25-II), ऑर्डर रिलीज़, पुनर्निर्धारण सूचना।<br><b>अन्य क्यों नहीं:</b> (b) ग्राहक भुगतान लेखा विभाग का – पदार्थ आवश्यकता की गणना में कोई भूमिका नहीं।"}},
+
+/* 10 */ {ans:3, lv:"p", tag:{en:"Bill of materials · scenario",hi:"बिल ऑफ़ मटीरियल्स · परिस्थिति"},
+en:{q:"A document shows that one bicycle needs one frame and two wheels, and each wheel needs one rim, one hub and 36 spokes. This document is the:",
+o:["route sheet","master production schedule","Kardex card","bill of materials"],
+e:"The <b>bill of materials (BOM)</b> is the <b>structured list of all components, sub-assemblies and raw materials</b> – with quantities and levels – needed to make one unit of the final product (notes Sec 5; RRB-CBT2 Apr'25-I). MRP 'explodes' the BOM level by level to find the requirement of each part.<br><b>Why not the others:</b> (a) a route sheet lists operations and machines; (b) the MPS gives how many end products are needed and when; (c) a Kardex card is a stores record of quantity and value.<br><b>Example from the BOM:</b> 100 bicycles → 200 wheels → 7,200 spokes."},
+hi:{q:"एक दस्तावेज़ दिखाता है कि एक साइकिल को एक फ़्रेम व दो पहिए चाहिए, और हर पहिए को एक रिम, एक हब व 36 तीलियाँ। यह दस्तावेज़ है:",
+o:["रूट शीट","मास्टर उत्पादन शेड्यूल","कार्डेक्स कार्ड","बिल ऑफ़ मटीरियल्स"],
+e:"<b>बिल ऑफ़ मटीरियल्स (BOM)</b> अंतिम उत्पाद की एक इकाई बनाने हेतु आवश्यक <b>सभी घटकों, उप-असेंबलियों व कच्चे पदार्थों की संरचित सूची</b> है – मात्रा व स्तरों सहित (नोट्स Sec 5; RRB-CBT2 Apr'25-I)। MRP हर भाग की आवश्यकता हेतु BOM को स्तर-दर-स्तर 'विस्फोटित' करता है।<br><b>अन्य क्यों नहीं:</b> (a) रूट शीट संक्रियाएँ व मशीनें बताती; (b) MPS बताता कितने अंतिम उत्पाद कब चाहिए; (c) कार्डेक्स कार्ड मात्रा व मूल्य का भंडार रिकॉर्ड।<br><b>BOM से उदाहरण:</b> 100 साइकिल → 200 पहिए → 7,200 तीलियाँ।"}},
+
+/* 11 */ {ans:0, lv:"p", tag:{en:"Stores layout",hi:"भंडार लेआउट"},
+en:{q:"In a well-planned stores layout, the items that are issued most frequently should be placed:",
+o:["nearest to the issue counter","in the farthest corner of the store","on the top-most racks","in a separate open yard"],
+e:"Stores-layout principles (notes Sec 9 table):<br>• <b>fast-moving items near the issue counter</b> – fewer steps, quicker issue;<br>• heavy items low and near the ground floor or loading point;<br>• clear item codes, bin locations and marked aisles;<br>• open-yard stores only for bulky, weather-proof items like steel sections and pipes;<br>• safety – fire protection, ventilation, security.<br><b>Why not the others:</b> (b) and (c) increase handling time for the most used items; (d) is for bulky items, not frequently issued small items.<br><b>Linked:</b> FSN analysis – fast, slow, non-moving – helps decide these locations."},
+hi:{q:"सुनियोजित भंडार लेआउट में सबसे अधिक बार निर्गमित होने वाली वस्तुएँ कहाँ रखनी चाहिए?",
+o:["निर्गम काउंटर के सबसे पास","भंडार के सबसे दूर कोने में","सबसे ऊपरी रैकों पर","अलग खुले यार्ड में"],
+e:"भंडार-लेआउट सिद्धांत (नोट्स Sec 9 तालिका):<br>• <b>तेज़ी से चलने वाली वस्तुएँ निर्गम काउंटर के पास</b> – कम कदम, तेज़ निर्गम;<br>• भारी वस्तुएँ नीचे व भूतल या लोडिंग बिंदु के पास;<br>• स्पष्ट वस्तु कोड, बिन स्थान व चिह्नित गलियारे;<br>• खुले यार्ड केवल स्टील सेक्शन व पाइप जैसी भारी, मौसम-रोधी वस्तुओं हेतु;<br>• सुरक्षा – अग्नि सुरक्षा, वायु-संचार, चौकसी।<br><b>अन्य क्यों नहीं:</b> (b) व (c) सबसे प्रयुक्त वस्तुओं का हैंडलिंग समय बढ़ाते; (d) भारी वस्तुओं हेतु, बार-बार निर्गमित छोटी वस्तुओं हेतु नहीं।<br><b>संबंधित:</b> FSN विश्लेषण – तेज़, धीमी, अचल – ये स्थान तय करने में सहायक।"}},
+
+/* 12 */ {ans:2, lv:"h", num:1, tag:{en:"Numerical – lead-time offsetting",hi:"न्यूमेरिकल – लीड-टाइम ऑफ़सेटिंग"},
+en:{q:"In an MRP plan, 400 gear blanks are required in week 9. The purchase lead time of the blanks is 3 weeks. The planned order for them should be released in:",
+o:["week 12","week 9","week 6","week 3"],
+e:"<b>Lead-time offsetting</b>: the planned order is released <b>earlier than the need date by the item's lead time</b> so that the material arrives just when it is needed (notes Sec 5 note).<br>Release week = 9 − 3 = <b>week 6</b>.<br><b>Distractor check:</b> (a) week 12 = 9 + 3 – added instead of subtracted; (b) week 9 – no offset, material would arrive 3 weeks late; (d) week 3 – lead time subtracted twice.<br><b>Notes example:</b> 200 wheels needed in week 6, 40 in stock, lead time 2 weeks → order 160 wheels in week 4."},
+hi:{q:"एक MRP योजना में सप्ताह 9 में 400 गियर ब्लैंक चाहिए। ब्लैंक का क्रय लीड टाइम 3 सप्ताह है। इनका नियोजित ऑर्डर किस सप्ताह जारी होना चाहिए?",
+o:["सप्ताह 12","सप्ताह 9","सप्ताह 6","सप्ताह 3"],
+e:"<b>लीड-टाइम ऑफ़सेटिंग</b>: नियोजित ऑर्डर आवश्यकता तिथि से <b>वस्तु के लीड टाइम जितना पहले</b> जारी होता है ताकि पदार्थ ठीक आवश्यकता पर पहुँचे (नोट्स Sec 5 नोट)।<br>जारी सप्ताह = 9 − 3 = <b>सप्ताह 6</b>।<br><b>गलत विकल्प कैसे बने:</b> (a) सप्ताह 12 = 9 + 3 – घटाने की जगह जोड़ा; (b) सप्ताह 9 – कोई ऑफ़सेट नहीं, पदार्थ 3 सप्ताह देर से; (d) सप्ताह 3 – लीड टाइम दो बार घटाया।<br><b>नोट्स उदाहरण:</b> सप्ताह 6 में 200 पहिए, 40 स्टॉक में, लीड टाइम 2 सप्ताह → सप्ताह 4 में 160 पहिए का ऑर्डर।"}},
+
+/* 13 */ {ans:2, lv:"p", tag:{en:"PPC functions · match",hi:"PPC कार्य · मिलान"},
+en:{q:"Match each PPC function (List-I) with its meaning (List-II):<br>P. Routing<br>Q. Scheduling<br>R. Dispatching<br>S. Follow-up<br>1. releasing work orders to the shop<br>2. checking progress and removing delays<br>3. deciding the path and sequence of operations<br>4. fixing start and finish times of operations",
+o:["P-4 Q-3 R-1 S-2","P-3 Q-4 R-2 S-1","P-3 Q-4 R-1 S-2","P-3 Q-1 R-4 S-2"],
+e:"PPC functions (notes Sec 5 table):<br><b>P – 3: Routing</b> – <b>path and sequence</b> of operations; route sheet.<br><b>Q – 4: Scheduling</b> – <b>when</b> each operation starts and finishes.<br><b>R – 1: Dispatching</b> – <b>releasing</b> work orders, drawings and material requisitions.<br><b>S – 2: Follow-up (expediting)</b> – <b>checking progress</b> and removing delays.<br><b>Traps:</b> (a) swaps routing and scheduling; (b) swaps dispatching and follow-up; (d) swaps scheduling and dispatching."},
+hi:{q:"प्रत्येक PPC कार्य (सूची-I) का उसके अर्थ (सूची-II) से मिलान करें:<br>P. रूटिंग<br>Q. शेड्यूलिंग<br>R. डिस्पैचिंग<br>S. फ़ॉलो-अप<br>1. शॉप को कार्य आदेश जारी करना<br>2. प्रगति जाँचना व विलंब हटाना<br>3. संक्रियाओं का पथ व क्रम तय करना<br>4. संक्रियाओं के प्रारंभ व समाप्ति समय तय करना",
+o:["P-4 Q-3 R-1 S-2","P-3 Q-4 R-2 S-1","P-3 Q-4 R-1 S-2","P-3 Q-1 R-4 S-2"],
+e:"PPC कार्य (नोट्स Sec 5 तालिका):<br><b>P – 3: रूटिंग</b> – संक्रियाओं का <b>पथ व क्रम</b>; रूट शीट।<br><b>Q – 4: शेड्यूलिंग</b> – हर संक्रिया <b>कब</b> शुरू व समाप्त हो।<br><b>R – 1: डिस्पैचिंग</b> – कार्य आदेश, ड्रॉइंग व पदार्थ माँग-पत्र <b>जारी</b> करना।<br><b>S – 2: फ़ॉलो-अप (एक्सपीडाइटिंग)</b> – <b>प्रगति जाँचना</b> व विलंब हटाना।<br><b>चालें:</b> (a) रूटिंग व शेड्यूलिंग उलटे; (b) डिस्पैचिंग व फ़ॉलो-अप उलटे; (d) शेड्यूलिंग व डिस्पैचिंग उलटे।"}},
+
+/* 14 */ {ans:1, lv:"p", tag:{en:"Goods received note",hi:"गुड्स रिसीव्ड नोट"},
+en:{q:"When material from a supplier arrives and is checked at the receiving section, the document prepared to record what has been received and to update the stock is the:",
+o:["purchase requisition","goods received note","material return note","enquiry letter"],
+e:"The <b>goods received note (GRN)</b> is prepared by the <b>receiving section</b> after counting and inspecting incoming material; it records <b>what has arrived</b>, updates the stock records and is matched with the purchase order and invoice before payment (notes Sec 9 tables).<br><b>Why not the others:</b> (a) a purchase requisition (indent) is a request to buy – it starts the purchase cycle; (c) a material return note returns unused material from a user department to stores; (d) an enquiry asks suppliers for quotations.<br><b>Purchase cycle:</b> requisition → enquiry → quotations → comparative statement → purchase order → follow-up → receipt and GRN → payment."},
+hi:{q:"आपूर्तिकर्ता से पदार्थ आने पर प्राप्ति अनुभाग में जाँच के बाद क्या प्राप्त हुआ यह दर्ज करने व स्टॉक अद्यतन करने हेतु बनने वाला दस्तावेज़ है:",
+o:["क्रय माँग-पत्र","गुड्स रिसीव्ड नोट","पदार्थ वापसी नोट","पूछताछ पत्र"],
+e:"<b>गुड्स रिसीव्ड नोट (GRN)</b> आने वाले पदार्थ की गिनती व निरीक्षण के बाद <b>प्राप्ति अनुभाग</b> बनाता है; यह <b>क्या पहुँचा</b> दर्ज करता, स्टॉक रिकॉर्ड अद्यतन करता और भुगतान से पहले क्रय आदेश व बिल से मिलाया जाता है (नोट्स Sec 9 तालिकाएँ)।<br><b>अन्य क्यों नहीं:</b> (a) क्रय माँग-पत्र (इंडेंट) खरीदने का अनुरोध – क्रय चक्र शुरू करता; (c) पदार्थ वापसी नोट उपयोगकर्ता विभाग से अप्रयुक्त पदार्थ भंडार को लौटाता; (d) पूछताछ आपूर्तिकर्ताओं से कोटेशन माँगती।<br><b>क्रय चक्र:</b> माँग-पत्र → पूछताछ → कोटेशन → तुलनात्मक विवरण → क्रय आदेश → फ़ॉलो-अप → प्राप्ति व GRN → भुगतान।"}},
+
+/* 15 */ {ans:2, lv:"p", tag:{en:"Delphi forecasting",hi:"डेल्फ़ी पूर्वानुमान"},
+en:{q:"For a completely new product with no past sales data, a forecast is made by collecting opinions of a panel of experts in several anonymous rounds until they agree. This method is:",
+o:["moving average","exponential smoothing","Delphi method","least squares trend"],
+e:"The <b>Delphi method</b> – a <b>qualitative, expert-opinion</b> technique: experts answer questionnaires anonymously in several rounds, see the summary of others' views and revise until a consensus forms. It suits <b>new products and long-range forecasts</b> where no data exist (notes Sec 5 table; Old Rly; Other exams). Market surveys are also used for new products.<br><b>Why not the others:</b> (a), (b) and (d) are <b>quantitative time-series</b> methods that need past demand data.<br><b>Error measures:</b> MAD and MSE (Other exams)."},
+hi:{q:"बिना पिछले बिक्री आँकड़ों वाले पूर्णतः नए उत्पाद हेतु विशेषज्ञों के पैनल की राय कई गुमनाम चरणों में तब तक ली जाती है जब तक वे सहमत न हों। यह विधि है:",
+o:["मूविंग एवरेज","एक्सपोनेंशियल स्मूदिंग","डेल्फ़ी विधि","लीस्ट स्क्वेयर ट्रेंड"],
+e:"<b>डेल्फ़ी विधि</b> – <b>गुणात्मक, विशेषज्ञ-राय</b> तकनीक: विशेषज्ञ कई चरणों में गुमनाम प्रश्नावली भरते, दूसरों की राय का सार देखते और सहमति बनने तक संशोधन करते। यह <b>नए उत्पादों व दीर्घकालीन पूर्वानुमान</b> हेतु उपयुक्त जहाँ आँकड़े नहीं (नोट्स Sec 5 तालिका; पुराना रेलवे; अन्य परीक्षाएँ)। नए उत्पादों हेतु बाज़ार सर्वेक्षण भी।<br><b>अन्य क्यों नहीं:</b> (a), (b) व (d) <b>मात्रात्मक काल-श्रेणी</b> विधियाँ जिन्हें पिछली माँग के आँकड़े चाहिए।<br><b>त्रुटि माप:</b> MAD व MSE (अन्य परीक्षाएँ)।"}},
+
+/* 16 */ {ans:0, lv:"p", tag:{en:"Scheduling · scenario",hi:"शेड्यूलिंग · परिस्थिति"},
+en:{q:"A planning engineer fixes the date and time at which each operation of an order must start and finish so that the order is delivered on the promised date. This activity is:",
+o:["scheduling","routing","loading","inspection"],
+e:"<b>Scheduling</b> fixes <b>WHEN</b> each operation will start and finish – its purpose is to <b>ensure products are completed on time</b> (RRB-CBT2 Jun'25). It sets starting and finishing times of different jobs, and its most influencing input is the <b>sales forecast</b> and customer orders (RRB-CBT2 Apr'25-II) (notes Sec 5).<br><b>Why not the others:</b> (b) routing decides the path, not the timing; (c) loading assigns work to machines; (d) inspection checks quality.<br><b>Tool:</b> the Gantt chart shows the schedule against time."},
+hi:{q:"एक नियोजन इंजीनियर ऑर्डर की हर संक्रिया के शुरू व समाप्त होने की तिथि व समय तय करता है ताकि ऑर्डर वादे की तिथि पर पहुँचे। यह गतिविधि है:",
+o:["शेड्यूलिंग","रूटिंग","लोडिंग","निरीक्षण"],
+e:"<b>शेड्यूलिंग</b> तय करती है हर संक्रिया <b>कब</b> शुरू व समाप्त होगी – उद्देश्य <b>उत्पादों का समय पर पूरा होना सुनिश्चित करना</b> (RRB-CBT2 Jun'25)। यह अलग जॉबों के प्रारंभ व समाप्ति समय तय करती, और इसका सबसे प्रभावी इनपुट <b>बिक्री पूर्वानुमान</b> व ग्राहक ऑर्डर हैं (RRB-CBT2 Apr'25-II) (नोट्स Sec 5)।<br><b>अन्य क्यों नहीं:</b> (b) रूटिंग पथ तय करती, समय नहीं; (c) लोडिंग मशीनों को कार्य सौंपती; (d) निरीक्षण गुणवत्ता जाँचता।<br><b>उपकरण:</b> गैंट चार्ट समय के विरुद्ध शेड्यूल दिखाता है।"}},
+
+/* 17 */ {ans:1, lv:"h", tag:{en:"PPC and stores · statements",hi:"PPC व भंडार · कथन"},
+en:{q:"Consider these statements:<br>I. Routing decides the path and sequence of operations of a job.<br>II. Dispatching authorises the start of work as per the plan.<br>III. A Kardex card records only the quantity of an item and never its value.<br>Which of these are correct?",
+o:["II and III only","I and II only","I and III only","all three statements"],
+e:"<b>I – correct:</b> routing fixes the <b>path and sequence</b> of operations – the route sheet (Old Rly).<br><b>II – correct:</b> dispatching <b>releases and authorises</b> work orders so production starts as planned.<br><b>III – wrong:</b> the <b>Kardex / stores ledger</b> records <b>both quantity and value</b>, rates and ordering levels; it is the <b>bin card</b> that shows quantity only (notes Sec 9).<br><b>So the answer is 'I and II only'</b>.<br><b>Exam tip:</b> this time the last statement is the false one – always check every line."},
+hi:{q:"निम्न कथनों पर विचार करें:<br>I. रूटिंग किसी जॉब की संक्रियाओं का पथ व क्रम तय करती है।<br>II. डिस्पैचिंग योजना अनुसार कार्य शुरू करने को अधिकृत करती है।<br>III. कार्डेक्स कार्ड किसी वस्तु की केवल मात्रा दर्ज करता है, कभी मूल्य नहीं।<br>इनमें से कौन-से सही हैं?",
+o:["केवल II और III","केवल I और II","केवल I और III","तीनों कथन"],
+e:"<b>I – सही:</b> रूटिंग संक्रियाओं का <b>पथ व क्रम</b> तय करती – रूट शीट (पुराना रेलवे)।<br><b>II – सही:</b> डिस्पैचिंग कार्य आदेश <b>जारी व अधिकृत</b> करती ताकि उत्पादन योजना अनुसार शुरू हो।<br><b>III – गलत:</b> <b>कार्डेक्स / भंडार खाता</b> <b>मात्रा व मूल्य दोनों</b>, दरें व ऑर्डर स्तर दर्ज करता; केवल मात्रा <b>बिन कार्ड</b> दिखाता है (नोट्स Sec 9)।<br><b>अतः उत्तर 'केवल I और II'</b>।<br><b>परीक्षा सुझाव:</b> इस बार अंतिम कथन गलत है – हर पंक्ति सदा जाँचें।"}},
+
+/* 18 */ {ans:3, lv:"h", tag:{en:"Purchase procedure",hi:"क्रय प्रक्रिया"},
+en:{q:"The correct sequence of steps in a standard purchase procedure is:",
+o:["purchase order → requisition → quotations → receipt","quotations → purchase order → requisition → receipt","receipt → requisition → purchase order → quotations","requisition → quotations → purchase order → receipt"],
+e:"Standard purchase procedure (notes Sec 9 purchase table):<br>① <b>purchase requisition (indent)</b> from stores or the user department →<br>② enquiry or tender → <b>quotations</b> received and compared on a comparative statement →<br>③ <b>purchase order</b> – the legal contract with the chosen supplier →<br>④ follow-up → <b>receipt</b>, inspection and GRN → invoice checking and payment.<br><b>Why not the others:</b> (a), (b) and (c) place the order or the receipt before the need is stated or before quotations are compared.<br><b>Objectives:</b> right quality, quantity, time, source, price and place."},
+hi:{q:"मानक क्रय प्रक्रिया के चरणों का सही क्रम है:",
+o:["क्रय आदेश → माँग-पत्र → कोटेशन → प्राप्ति","कोटेशन → क्रय आदेश → माँग-पत्र → प्राप्ति","प्राप्ति → माँग-पत्र → क्रय आदेश → कोटेशन","माँग-पत्र → कोटेशन → क्रय आदेश → प्राप्ति"],
+e:"मानक क्रय प्रक्रिया (नोट्स Sec 9 क्रय तालिका):<br>① भंडार या उपयोगकर्ता विभाग से <b>क्रय माँग-पत्र (इंडेंट)</b> →<br>② पूछताछ या निविदा → <b>कोटेशन</b> प्राप्त कर तुलनात्मक विवरण पर तुलना →<br>③ <b>क्रय आदेश</b> – चुने आपूर्तिकर्ता से वैधानिक अनुबंध →<br>④ फ़ॉलो-अप → <b>प्राप्ति</b>, निरीक्षण व GRN → बिल जाँच व भुगतान।<br><b>अन्य क्यों नहीं:</b> (a), (b) व (c) आवश्यकता बताने या कोटेशन तुलना से पहले ही ऑर्डर या प्राप्ति रख देते।<br><b>उद्देश्य:</b> सही गुणवत्ता, मात्रा, समय, स्रोत, मूल्य व स्थान।"}},
+
+/* 19 */ {ans:2, lv:"h", tag:{en:"Stores records · assertion–reason",hi:"भंडार रिकॉर्ड · कथन–कारण"},
+en:{q:"Assertion (A): A bin card shows only the quantity of an item received, issued and in balance.<br>Reason (R): The bin card is maintained by the accounts department in the main office.",
+o:["Both A and R are true and R explains A","Both are true but R does not explain A","A is true but R is false","A is false but R is true"],
+e:"<b>A is true:</b> the bin card records <b>quantity only</b> – receipts, issues and balance of that item (notes Sec 9 table).<br><b>R is false:</b> the bin card is kept <b>on the bin or rack by the storekeeper</b> of the <b>stores department</b> (Old Rly). It is the <b>Kardex / stores ledger</b> that is kept in the stores office or accounts and shows both quantity and value.<br><b>So the answer is (c)</b>.<br><b>Confusion killer:</b> bin card – storekeeper, quantity · Kardex – office, quantity + value."},
+hi:{q:"कथन (A): बिन कार्ड किसी वस्तु की केवल प्राप्त, निर्गमित व शेष मात्रा दिखाता है।<br>कारण (R): बिन कार्ड मुख्य कार्यालय में लेखा विभाग द्वारा रखा जाता है।",
+o:["A व R दोनों सत्य और R से A की व्याख्या होती है","दोनों सत्य पर R से A की व्याख्या नहीं होती","A सत्य है पर R असत्य है","A असत्य है पर R सत्य है"],
+e:"<b>A सत्य:</b> बिन कार्ड <b>केवल मात्रा</b> दर्ज करता है – उस वस्तु की प्राप्ति, निर्गम व शेष (नोट्स Sec 9 तालिका)।<br><b>R असत्य:</b> बिन कार्ड <b>भंडार विभाग</b> के <b>भंडारपाल द्वारा बिन या रैक पर</b> रखा जाता है (पुराना रेलवे)। <b>कार्डेक्स / भंडार खाता</b> भंडार कार्यालय या लेखा में रखा जाता और मात्रा व मूल्य दोनों दिखाता है।<br><b>अतः उत्तर (c)</b>।<br><b>भ्रम दूर करें:</b> बिन कार्ड – भंडारपाल, मात्रा · कार्डेक्स – कार्यालय, मात्रा + मूल्य।"}},
+
+/* 20 */ {ans:3, lv:"p", tag:{en:"Dispatching",hi:"डिस्पैचिंग"},
+en:{q:"Issuing work orders, drawings and material requisitions to the shop so that actual production can begin as per the plan is called:",
+o:["routing","follow-up","forecasting","dispatching"],
+e:"<b>Dispatching</b> = <b>authorising and releasing</b> work to the shop floor – issuing the <b>dispatch order</b>, job cards, drawings, tool and material requisitions so that work starts as planned (notes Sec 5; Old Rly).<br>It is the point where planning turns into action.<br><b>Why not the others:</b> (a) routing decides the sequence of operations; (b) follow-up checks progress after work starts; (c) forecasting estimates future demand before planning.<br><b>HOOK:</b> plan (routing, scheduling) → release (dispatching) → watch (follow-up)."},
+hi:{q:"कार्य आदेश, ड्रॉइंग व पदार्थ माँग-पत्र शॉप को जारी करना ताकि योजना अनुसार वास्तविक उत्पादन शुरू हो सके, कहलाता है:",
+o:["रूटिंग","फ़ॉलो-अप","पूर्वानुमान","डिस्पैचिंग"],
+e:"<b>डिस्पैचिंग</b> = शॉप फ़्लोर को कार्य <b>अधिकृत व जारी</b> करना – <b>डिस्पैच ऑर्डर</b>, जॉब कार्ड, ड्रॉइंग, टूल व पदार्थ माँग-पत्र जारी करना ताकि कार्य योजना अनुसार शुरू हो (नोट्स Sec 5; पुराना रेलवे)।<br>यहीं योजना क्रिया में बदलती है।<br><b>अन्य क्यों नहीं:</b> (a) रूटिंग संक्रियाओं का क्रम तय करती; (b) फ़ॉलो-अप कार्य शुरू होने के बाद प्रगति जाँचता; (c) पूर्वानुमान नियोजन से पहले भावी माँग आँकता।<br><b>याद रखें:</b> योजना (रूटिंग, शेड्यूलिंग) → जारी (डिस्पैचिंग) → निगरानी (फ़ॉलो-अप)।"}},
+
+/* 21 */ {ans:0, lv:"h", tag:{en:"Pre-planning · scenario",hi:"प्री-प्लानिंग · परिस्थिति"},
+en:{q:"A company that skipped market research produced 20,000 units of a new cooler model, but only 6,000 could be sold. The PPC stage that would most likely have prevented this is:",
+o:["pre-planning with forecasting","dispatching of work orders","follow-up of shop progress","inspection of finished goods"],
+e:"<b>Pre-planning</b> – <b>forecasting</b>, market research and product design – decides <b>what and how much to produce</b> before production starts (notes Sec 5; RRB-CBT2 Apr'25-II: forecasting is a pre-planning step). Effective pre-planning <b>prevents the production of large unwanted stock</b> (RRB-CBT2 Apr'25-I).<br><b>Why not the others:</b> (b), (c) and (d) act during or after production – they cannot correct a wrong decision on quantity.<br><b>Lesson:</b> wrong forecast → wrong schedule → dead stock and blocked capital."},
+hi:{q:"बाज़ार अनुसंधान छोड़ने वाली एक कंपनी ने नए कूलर मॉडल की 20,000 इकाइयाँ बनाईं, पर केवल 6,000 बिक सकीं। PPC का वह चरण जो इसे सबसे संभावित रूप से रोकता:",
+o:["पूर्वानुमान सहित प्री-प्लानिंग","कार्य आदेशों की डिस्पैचिंग","शॉप प्रगति का फ़ॉलो-अप","तैयार माल का निरीक्षण"],
+e:"<b>प्री-प्लानिंग</b> – <b>पूर्वानुमान</b>, बाज़ार अनुसंधान व उत्पाद डिज़ाइन – उत्पादन से पहले तय करती है <b>क्या व कितना बनाना</b> है (नोट्स Sec 5; RRB-CBT2 Apr'25-II: पूर्वानुमान प्री-प्लानिंग चरण)। प्रभावी प्री-प्लानिंग <b>बड़े अनचाहे स्टॉक का उत्पादन रोकती</b> है (RRB-CBT2 Apr'25-I)।<br><b>अन्य क्यों नहीं:</b> (b), (c) व (d) उत्पादन के दौरान या बाद काम करते – मात्रा का गलत निर्णय नहीं सुधार सकते।<br><b>सीख:</b> गलत पूर्वानुमान → गलत शेड्यूल → मृत स्टॉक व फँसी पूँजी।"}},
+
+/* 22 */ {ans:1, lv:"p", tag:{en:"Loading",hi:"लोडिंग"},
+en:{q:"In PPC, assigning specific jobs to particular machines or work centres according to their capacity is known as:",
+o:["routing","loading","dispatching","sequencing of stores"],
+e:"<b>Loading</b> = assigning the work to <b>machines or work centres</b> while keeping within their available capacity – it tells how much work each machine has (notes Sec 5 table).<br>Scheduling then fixes the time, and <b>sequencing</b> decides the order in which jobs waiting at a machine are taken up.<br><b>Why not the others:</b> (a) routing gives the path; (c) dispatching releases work orders; (d) stores have no 'sequencing' function in PPC.<br><b>Linked:</b> the aim of sequencing is to minimise machine idle time (RRB-CBT2 Apr'25-I)."},
+hi:{q:"PPC में विशिष्ट जॉबों को उनकी क्षमता अनुसार विशेष मशीनों या कार्य केंद्रों को सौंपना कहलाता है:",
+o:["रूटिंग","लोडिंग","डिस्पैचिंग","भंडार का अनुक्रमण"],
+e:"<b>लोडिंग</b> = उपलब्ध क्षमता के भीतर कार्य को <b>मशीनों या कार्य केंद्रों</b> को सौंपना – बताता है हर मशीन पर कितना कार्य है (नोट्स Sec 5 तालिका)।<br>फिर शेड्यूलिंग समय तय करती, और <b>सीक्वेंसिंग</b> तय करती कि मशीन पर प्रतीक्षारत जॉब किस क्रम में लिए जाएँ।<br><b>अन्य क्यों नहीं:</b> (a) रूटिंग पथ देती; (c) डिस्पैचिंग कार्य आदेश जारी करती; (d) PPC में भंडार का कोई 'अनुक्रमण' कार्य नहीं।<br><b>संबंधित:</b> सीक्वेंसिंग का उद्देश्य मशीन का निष्क्रिय समय न्यूनतम करना (RRB-CBT2 Apr'25-I)।"}},
+
+/* 23 */ {ans:0, lv:"h", num:1, tag:{en:"Numerical – MRP net requirement",hi:"न्यूमेरिकल – MRP शुद्ध आवश्यकता"},
+en:{q:"For a component, the gross requirement in a week is 300 units. There are 70 units on hand and a scheduled receipt of 50 units due that week. With no safety stock, the net requirement is:",
+o:["180 units","230 units","250 units","420 units"],
+e:"MRP logic: <b>net requirement = gross requirement − on hand − scheduled receipts (+ safety stock)</b> (notes Sec 5 note).<br>= 300 − 70 − 50 = <b>180 units</b>.<br><b>Distractor check:</b> (b) 230 = 300 − 70 – scheduled receipt ignored; (c) 250 = 300 − 50 – stock on hand ignored; (d) 420 = 300 + 70 + 50 – added instead of subtracted.<br><b>Lot-for-lot</b> ordering would order exactly these 180 units."},
+hi:{q:"किसी घटक की एक सप्ताह में सकल आवश्यकता 300 इकाइयाँ है। हाथ में 70 इकाइयाँ हैं और उसी सप्ताह 50 इकाइयों की निर्धारित प्राप्ति है। बिना सुरक्षा स्टॉक के शुद्ध आवश्यकता है:",
+o:["180 इकाइयाँ","230 इकाइयाँ","250 इकाइयाँ","420 इकाइयाँ"],
+e:"MRP तर्क: <b>शुद्ध आवश्यकता = सकल आवश्यकता − हाथ में स्टॉक − निर्धारित प्राप्ति (+ सुरक्षा स्टॉक)</b> (नोट्स Sec 5 नोट)।<br>= 300 − 70 − 50 = <b>180 इकाइयाँ</b>।<br><b>गलत विकल्प कैसे बने:</b> (b) 230 = 300 − 70 – निर्धारित प्राप्ति अनदेखी; (c) 250 = 300 − 50 – हाथ का स्टॉक अनदेखा; (d) 420 = 300 + 70 + 50 – घटाने की जगह जोड़ा।<br><b>लॉट-फ़ॉर-लॉट</b> ऑर्डरिंग ठीक ये 180 इकाइयाँ मँगाएगी।"}},
+
+/* 24 */ {ans:0, lv:"p", tag:{en:"JIT and Kanban",hi:"JIT व कानबान"},
+en:{q:"In a just-in-time system, a card that signals the previous work station to produce or supply more parts only when they are used is called a:",
+o:["Kanban","bin card","route card","job ticket"],
+e:"<b>Just-in-time (JIT)</b> is a <b>pull system</b> aiming at near-<b>zero inventory</b> – parts are made or delivered only when the next stage needs them. The signal used is the <b>Kanban</b> – Japanese for 'card' or 'visual signal' (notes Sec 5 table; Other exams).<br><b>Why not the others:</b> (b) a bin card records receipts, issues and balance of a stores item; (c) a route card lists operations; (d) a job ticket records time spent on a job.<br><b>Push vs pull:</b> MRP pushes production as per schedule · JIT pulls it as per actual use."},
+hi:{q:"जस्ट-इन-टाइम प्रणाली में वह कार्ड जो पिछले कार्य स्टेशन को केवल पुर्ज़े प्रयुक्त होने पर ही और बनाने या देने का संकेत देता है, कहलाता है:",
+o:["कानबान","बिन कार्ड","रूट कार्ड","जॉब टिकट"],
+e:"<b>जस्ट-इन-टाइम (JIT)</b> एक <b>पुल प्रणाली</b> है जिसका लक्ष्य लगभग <b>शून्य इन्वेंटरी</b> – पुर्ज़े तभी बनते या पहुँचते जब अगले चरण को चाहिए। प्रयुक्त संकेत <b>कानबान</b> है – जापानी में 'कार्ड' या 'दृश्य संकेत' (नोट्स Sec 5 तालिका; अन्य परीक्षाएँ)।<br><b>अन्य क्यों नहीं:</b> (b) बिन कार्ड भंडार वस्तु की प्राप्ति, निर्गम व शेष दर्ज करता; (c) रूट कार्ड संक्रियाएँ बताता; (d) जॉब टिकट जॉब पर लगा समय दर्ज करता।<br><b>पुश बनाम पुल:</b> MRP शेड्यूल अनुसार उत्पादन धकेलता · JIT वास्तविक उपयोग अनुसार खींचता।"}},
+
+/* 25 */ {ans:3, lv:"p", tag:{en:"PPC and other departments",hi:"PPC व अन्य विभाग"},
+en:{q:"Which department mainly supplies the production planning and control department with demand forecasts and customer orders?",
+o:["maintenance department","personnel department","finance department","sales and marketing department"],
+e:"PPC works with all departments (notes Sec 5 relation table):<br>• <b>sales / marketing</b> – gives <b>forecasts and customer orders</b> – the starting point of every plan;<br>• design / engineering – drawings, bill of materials, specifications;<br>• purchase and stores – materials on time;<br>• maintenance – machine availability;<br>• finance – budgets and cost control;<br>• personnel – manpower.<br><b>Why not the others:</b> (a), (b) and (c) supply machines, people and money – not demand data.<br><b>Linked:</b> forecasting decides whether production is for stock or for order and its volume (RRB-CBT2 Apr'25-II)."},
+hi:{q:"कौन-सा विभाग मुख्यतः उत्पादन नियोजन व नियंत्रण विभाग को माँग पूर्वानुमान व ग्राहक ऑर्डर देता है?",
+o:["रखरखाव विभाग","कार्मिक विभाग","वित्त विभाग","बिक्री व विपणन विभाग"],
+e:"PPC सभी विभागों के साथ काम करता है (नोट्स Sec 5 संबंध तालिका):<br>• <b>बिक्री / विपणन</b> – <b>पूर्वानुमान व ग्राहक ऑर्डर</b> देता – हर योजना का आरंभ बिंदु;<br>• डिज़ाइन / इंजीनियरिंग – ड्रॉइंग, बिल ऑफ़ मटीरियल्स, विनिर्देश;<br>• क्रय व भंडार – समय पर पदार्थ;<br>• रखरखाव – मशीन उपलब्धता;<br>• वित्त – बजट व लागत नियंत्रण;<br>• कार्मिक – मानवशक्ति।<br><b>अन्य क्यों नहीं:</b> (a), (b) व (c) मशीन, लोग व धन देते – माँग आँकड़े नहीं।<br><b>संबंधित:</b> पूर्वानुमान तय करता है उत्पादन स्टॉक हेतु हो या ऑर्डर हेतु और उसकी मात्रा (RRB-CBT2 Apr'25-II)।"}}
+];
+const LIMIT = 20*60;
+let lang = "en";
+let mode = "test";
+let picked = new Array(Q.length).fill(null);
+let showAll = false;
+let submitted = false;
+let autoSub = false;
+let left = LIMIT;
+let tick = null;
+const L = ["a","b","c","d"];
+const $ = id => document.getElementById(id);
+
+function fmt(t){ const m=Math.floor(t/60), s=t%60; return String(m).padStart(2,"0")+":"+String(s).padStart(2,"0"); }
+
+function startTimer(){
+  stopTimer();
+  if(mode!=="test" || submitted) return;
+  tick = setInterval(()=>{
+    left--;
+    if(left<=0){ left=0; autoSub=true; doSubmit(); return; }
+    paintTimer();
+  },1000);
+}
+function stopTimer(){ if(tick){clearInterval(tick); tick=null;} }
+function paintTimer(){
+  const t=$("timer"), u=UI[lang];
+  if(mode!=="test"){ t.classList.add("hidden"); return; }
+  t.classList.remove("hidden");
+  t.textContent = submitted ? u.taken+": "+fmt(LIMIT-left) : u.time+": "+fmt(left);
+  t.classList.toggle("low", !submitted && left<=120);
+}
+
+function isRevealed(i){ return mode==="practice" ? (picked[i]!==null || showAll) : submitted; }
+
+function render(){
+  const u = UI[lang];
+  document.documentElement.lang = lang;
+  $("title").textContent = u.title;
+  $("subtitle").textContent = u.sub;
+  $("rules").textContent = mode==="test" ? u.rules : u.rulesP;
+  $("foot").textContent = u.foot;
+  $("mTest").textContent = u.test; $("mPrac").textContent = u.prac;
+  $("mTest").setAttribute("aria-pressed", mode==="test");
+  $("mPrac").setAttribute("aria-pressed", mode==="practice");
+  $("bSubmit").textContent = u.submit;
+  $("bSubmit").classList.toggle("hidden", !(mode==="test" && !submitted));
+  $("bShow").textContent = showAll ? u.hide : u.show;
+  $("bShow").classList.toggle("hidden", mode!=="practice");
+  $("bReset").textContent = u.reset;
+  $("bEn").setAttribute("aria-pressed", lang==="en");
+  $("bHi").setAttribute("aria-pressed", lang==="hi");
+
+  let html = "";
+  Q.forEach((q,i)=>{
+    if(q.num && i>0 && !Q[i-1].num) html += `<div class="sec">${u.num}</div>`;
+    const d = q[lang], p = picked[i], rev = isRevealed(i);
+    const lvClass = q.lv==="t" ? "lv-t" : q.lv==="h" ? "lv-h" : "";
+    html += `<article class="q" id="q${i}">
+      <div class="qhead"><span class="qno">Q${i+1}.</span><span class="chip">${q.tag[lang]}</span><span class="chip ${lvClass}">${u.lv[q.lv]}</span></div>
+      <div class="qtext">${d.q}</div><div class="opts">`;
+    d.o.forEach((o,j)=>{
+      let cls = "opt";
+      if(rev && j===q.ans) cls += " right";
+      if(rev && p===j && p!==q.ans) cls += " wrong";
+      if(!rev && p===j) cls += " sel";
+      html += `<button class="${cls}" data-q="${i}" data-o="${j}" ${rev?"disabled":""} aria-pressed="${p===j}"><span class="l">(${L[j]})</span><span>${o}</span></button>`;
+    });
+    html += `</div>`;
+    if(rev){
+      let v = "";
+      if(p!==null) v = p===q.ans ? `<div>${u.right}</div>` : `<div class="verdict-bad">${u.yours}</div>`;
+      else if(mode==="test") v = `<div class="verdict-bad">${u.un}</div>`;
+      html += `<div class="ex">${v}<div class="ans">${u.ans}: (${L[q.ans]})</div>${d.e}</div>`;
+    }
+    html += `</article>`;
+  });
+  $("list").innerHTML = html;
+  stats(); paintTimer(); result();
+}
+
+function counts(){
+  let c=0,w=0,a=0;
+  picked.forEach((p,i)=>{ if(p!==null){a++; if(p===Q[i].ans)c++; else w++;} });
+  return {c,w,a,s:(c-w/3).toFixed(2)};
+}
+
+function stats(){
+  const u = UI[lang], k = counts();
+  const hide = mode==="test" && !submitted;
+  $("sAtt").textContent = `${u.att}: ${k.a}/${Q.length}`;
+  $("sC").textContent = `${u.c}: ${k.c}`;
+  $("sW").textContent = `${u.w}: ${k.w}`;
+  $("sS").textContent = `${u.s}: ${k.s}`;
+  ["sC","sW","sS"].forEach(id=>$(id).classList.toggle("hidden", hide));
+}
+
+function result(){
+  const box = $("result");
+  if(!(mode==="test" && submitted)){ box.innerHTML=""; return; }
+  const u = UI[lang], k = counts();
+  const acc = k.a ? Math.round(k.c*100/k.a) : 0;
+  box.innerHTML = `<section class="result" aria-live="polite">
+    <h2>${u.res}: ${k.s} / ${Q.length}</h2>
+    <div class="rgrid">
+      <div>${u.c}<b>${k.c}</b></div><div>${u.w}<b>${k.w}</b></div>
+      <div>${u.un}<b>${Q.length-k.a}</b></div><div>${u.acc}<b>${acc}%</b></div>
+      <div>${u.taken}<b>${fmt(LIMIT-left)}</b></div>
+    </div>
+    <p>${autoSub ? u.auto+" " : ""}${u.resNote}</p></section>`;
+}
+
+function doSubmit(){
+  submitted = true; stopTimer(); render();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function resetAll(){
+  picked = new Array(Q.length).fill(null);
+  showAll=false; submitted=false; autoSub=false; left=LIMIT;
+  render(); startTimer(); window.scrollTo({top:0});
+}
+
+$("list").addEventListener("click", e=>{
+  const b = e.target.closest(".opt");
+  if(!b || b.disabled) return;
+  const i = +b.dataset.q, j = +b.dataset.o;
+  if(mode==="test"){ picked[i] = picked[i]===j ? null : j; }
+  else { if(picked[i]!==null) return; picked[i] = j; }
+  render();
+  const btn = document.querySelector(`#q${i} .opt[data-o="${j}"]`) || document.querySelector(`#q${i} .opt`);
+  if(btn) btn.focus({preventScroll:true});
+});
+$("bEn").onclick = ()=>{ lang="en"; render(); };
+$("bHi").onclick = ()=>{ lang="hi"; render(); };
+function setMode(m){
+  if(m===mode) return;
+  const dirty = picked.some(p=>p!==null) || submitted;
+  if(dirty && !confirm(UI[lang].cMode)) return;
+  mode = m; resetAll();
+}
+$("mTest").onclick = ()=>setMode("test");
+$("mPrac").onclick = ()=>setMode("practice");
+$("bSubmit").onclick = ()=>{ if(confirm(UI[lang].cSub)) doSubmit(); };
+$("bShow").onclick = ()=>{ showAll=!showAll; render(); };
+$("bReset").onclick = resetAll;
+
+function paintStart(){
+  const u=UI[lang];
+  $("stTitle").textContent=u.title;
+  $("stSub").textContent=u.stSub;
+  $("stTest").innerHTML=u.stT+"<small>"+u.stTs+"</small>";
+  $("stPrac").innerHTML=u.stP+"<small>"+u.stPs+"</small>";
+  $("stEn").setAttribute("aria-pressed",lang==="en");
+  $("stHi").setAttribute("aria-pressed",lang==="hi");
+}
+function begin(m){ mode=m; $("start").classList.add("hidden"); resetAll(); }
+$("stTest").onclick=()=>begin("test");
+$("stPrac").onclick=()=>begin("practice");
+$("stEn").onclick=()=>{ lang="en"; render(); paintStart(); };
+$("stHi").onclick=()=>{ lang="hi"; render(); paintStart(); };
+$("bEn").addEventListener("click",paintStart);
+$("bHi").addEventListener("click",paintStart);
+render(); paintStart(); $("stTest").focus();
+</script>
+</body>
+</html>
