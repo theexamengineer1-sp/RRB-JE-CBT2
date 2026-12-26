@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Industrial Management Smart MCQ Set 6 – Material Handling + Revision | THE EXAM ENGINEER</title>
+<style>
+:root{
+  --navy:#12306b; --navy-deep:#0c2350; --orange:#f07f1a;
+  --bg:#f3f6fb; --card:#ffffff; --text:#16213a; --muted:#5b6782;
+  --line:#d9e0ec; --opt:#f7f9fd; --opt-hover:#eaf0fa;
+  --ok:#17803d; --ok-bg:#e6f6ec; --bad:#c0272d; --bad-bg:#fdecec;
+  --ex-bg:#fff7ee; --ex-line:#f3c58f; --chip:#e9eef8;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --navy:#2b4f9a; --navy-deep:#16264a; --orange:#ff9a3d;
+    --bg:#0f1524; --card:#18213a; --text:#e8edf8; --muted:#a3aec6;
+    --line:#2c3857; --opt:#1e2944; --opt-hover:#26345a;
+    --ok:#4cd17e; --ok-bg:#163a26; --bad:#ff6b70; --bad-bg:#3d1a1e;
+    --ex-bg:#2a2216; --ex-line:#6b4b22; --chip:#25304d;
+    color-scheme: dark;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:"Segoe UI","Noto Sans","Nirmala UI","Mangal",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  line-height:1.6;font-size:16px}
+header{background:var(--navy-deep);color:#fff;padding:22px 16px 18px}
+.wrap{max-width:860px;margin:0 auto}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand a{color:var(--orange);font-weight:700;text-decoration:none}
+.brand a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.channel{font-weight:800;letter-spacing:.5px}
+h1{margin:14px 0 4px;font-size:clamp(1.4rem,4.5vw,2rem);line-height:1.2}
+.sub{margin:0;color:#c9d5ee;font-size:.95rem}
+.rules{margin-top:10px;font-size:.88rem;color:#c9d5ee}
+.bar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:3px solid var(--orange);
+  box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 16px}
+.seg{display:inline-flex;border:2px solid var(--navy);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:transparent;color:var(--text);padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.stats{display:flex;gap:12px;flex-wrap:wrap;font-size:.9rem;font-weight:600}
+.stats .c{color:var(--ok)} .stats .w{color:var(--bad)} .stats .s{color:var(--orange)}
+.tools button{border:1px solid var(--line);background:var(--opt);color:var(--text);border-radius:8px;
+  padding:6px 10px;font:inherit;font-size:.85rem;cursor:pointer}
+.tools button:hover{background:var(--opt-hover)}
+button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+main{padding:18px 16px 40px}
+.q{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--navy);
+  border-radius:10px;padding:16px 16px 14px;margin:0 0 16px}
+.qhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.qno{font-weight:800;color:var(--navy)}
+@media (prefers-color-scheme: dark){.qno{color:#8fb0f5}}
+.chip{background:var(--chip);color:var(--muted);font-size:.75rem;font-weight:700;padding:2px 9px;border-radius:999px}
+.chip.lv-t{background:var(--bad-bg);color:var(--bad)}
+.chip.lv-h{background:var(--ex-bg);color:var(--orange)}
+.qtext{font-weight:600;margin:4px 0 12px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;border:1.5px solid var(--line);
+  background:var(--opt);color:var(--text);border-radius:8px;padding:9px 12px;font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){background:var(--opt-hover)}
+.opt:disabled{cursor:default}
+.opt .l{font-weight:800;min-width:1.8em;color:var(--muted)}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.opt.right .l{color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt.wrong .l{color:var(--bad)}
+.opt.sel{border-color:var(--navy);background:var(--opt-hover);box-shadow:inset 0 0 0 1px var(--navy)}
+.opt.sel .l{color:var(--navy)}
+@media (prefers-color-scheme: dark){.opt.sel .l{color:#8fb0f5}.opt.sel{border-color:#8fb0f5;box-shadow:inset 0 0 0 1px #8fb0f5}}
+.timer{font-variant-numeric:tabular-nums;font-weight:800}
+.timer.low{color:var(--bad)}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+.tools button.primary{background:var(--orange);border-color:var(--orange);color:#fff;font-weight:700}
+.tools button.primary:hover{filter:brightness(1.05);background:var(--orange)}
+.hidden{display:none !important}
+.result{background:var(--card);border:2px solid var(--orange);border-radius:12px;padding:16px;margin-bottom:18px}
+.result h2{margin:0 0 10px;font-size:1.2rem;color:var(--orange)}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.rgrid div{background:var(--opt);border-radius:8px;padding:8px 10px}
+.rgrid b{display:block;font-size:1.3rem}
+.result p{margin:10px 0 0;color:var(--muted);font-size:.9rem}
+.start{position:fixed;inset:0;z-index:20;background:rgba(8,18,40,.78);display:flex;align-items:center;justify-content:center;padding:16px}
+.start .card{background:var(--card);color:var(--text);border-top:6px solid var(--orange);border-radius:14px;max-width:440px;width:100%;padding:22px 20px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.start h2{margin:0 0 6px;font-size:1.3rem;color:var(--navy)}
+@media (prefers-color-scheme: dark){.start h2{color:#8fb0f5}}
+.start p{margin:0 0 16px;color:var(--muted);font-size:.92rem}
+.start .big{display:block;width:100%;margin:10px 0;padding:14px;border-radius:10px;font:inherit;font-size:1.05rem;font-weight:800;cursor:pointer;border:2px solid var(--navy);background:var(--opt);color:var(--text)}
+.start .big.primary{background:var(--orange);border-color:var(--orange);color:#fff}
+.start .big small{display:block;font-weight:500;font-size:.82rem;opacity:.9;margin-top:2px}
+.start .seg{margin-top:10px}
+.ex{margin-top:12px;background:var(--ex-bg);border:1px solid var(--ex-line);border-radius:8px;padding:12px 14px;font-size:.95rem}
+.ex .ans{font-weight:800;color:var(--ok);margin-bottom:4px}
+.ex .verdict-bad{color:var(--bad)}
+.sec{margin:24px 0 12px;font-weight:800;color:var(--orange);font-size:1.05rem;border-bottom:2px solid var(--line);padding-bottom:4px}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:10px 16px 30px}
+footer a{color:var(--orange)}
+@media (prefers-reduced-motion: no-preference){.ex{animation:show .25s ease-out}
+  @keyframes show{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<div class="start" id="start" role="dialog" aria-modal="true" aria-labelledby="stTitle">
+  <div class="card">
+    <h2 id="stTitle"></h2>
+    <p id="stSub"></p>
+    <button class="big primary" id="stTest"></button>
+    <button class="big" id="stPrac"></button>
+    <div class="seg" role="group" aria-label="Language">
+      <button id="stEn" aria-pressed="true">English</button>
+      <button id="stHi" aria-pressed="false">हिंदी</button>
+    </div>
+  </div>
+</div>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <span class="channel">THE EXAM ENGINEER</span>
+      <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a>
+    </div>
+    <h1 id="title"></h1>
+    <p class="sub" id="subtitle"></p>
+    <p class="rules" id="rules"></p>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="seg" role="group" aria-label="Language">
+      <button id="bEn" aria-pressed="true">English</button>
+      <button id="bHi" aria-pressed="false">हिंदी</button>
+    </div>
+    <div class="seg" role="group" aria-label="Mode">
+      <button id="mTest" aria-pressed="true"></button>
+      <button id="mPrac" aria-pressed="false"></button>
+    </div>
+    <div class="stats" aria-live="polite">
+      <span class="timer" id="timer"></span>
+      <span id="sAtt"></span><span class="c" id="sC"></span><span class="w" id="sW"></span><span class="s" id="sS"></span>
+    </div>
+    <div class="tools">
+      <button id="bSubmit" class="primary"></button>
+      <button id="bShow"></button>
+      <button id="bReset"></button>
+    </div>
+  </div>
+</div>
+
+<main><div class="wrap"><div id="result"></div><div id="list"></div></div></main>
+
+<footer>
+  <div id="foot"></div>
+  <div>© 2026 THE EXAM ENGINEER · <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a> · theexamengineer1@gmail.com</div>
+  <div>SSC JE AIR 14 · RRB JE 2025 (DMS)</div>
+</footer>
+
+<script>
+const UI = {
+  en:{title:"Industrial Management Smart MCQ – Set 6",
+      sub:"Material Handling – Hoists, Cranes, Conveyors, Trucks & Mixed Revision · RRB JE CBT-2 (Mechanical & Allied) · RRB JE PYQ based",
+      rules:"25 questions · 20 minutes (RRB CBT-2 pace: 150 Qs in 120 min) · +1 correct, −1/3 wrong",
+      stT:"Start Test",stTs:"20 minutes · timer · submit · full result",stP:"Practice Mode",stPs:"no timer · answer and explanation instantly",stSub:"Choose how you want to attempt this set",
+      rulesP:"Practice mode · no timer · tap an option to see the answer with full explanation instantly",
+      test:"Test",prac:"Practice",submit:"Submit test",time:"Time left",
+      cSub:"Submit the test now? You cannot change answers after submitting.",
+      cMode:"Switching mode will reset your current attempt. Continue?",
+      res:"Your result",un:"Not attempted",taken:"Time taken",acc:"Accuracy",auto:"Time over – test submitted automatically.",
+      resNote:"Answers and full explanations are now shown below each question. Read the explanation of every wrong and unattempted question.",
+      att:"Attempted",c:"Correct",w:"Wrong",s:"Score",show:"Show all answers",hide:"Hide unattempted answers",reset:"Reset",
+      ans:"Correct answer",yours:"Your answer is wrong.",right:"Your answer is correct.",num:"Simple numericals",
+      lv:{e:"Easy",p:"PYQ level",h:"Higher",t:"Tough"},
+      foot:"Original work, free for personal study. Share as it is with the channel link – no re-branding."},
+  hi:{title:"इंडस्ट्रियल मैनेजमेंट स्मार्ट MCQ – सेट 6",
+      sub:"पदार्थ हैंडलिंग – होइस्ट, क्रेन, कन्वेयर, ट्रक एवं मिश्रित पुनरावृत्ति · RRB JE CBT-2 (मैकेनिकल एवं संबद्ध) · RRB JE PYQ आधारित",
+      rules:"25 प्रश्न · 20 मिनट (RRB CBT-2 गति: 120 मिनट में 150 प्रश्न) · सही +1, गलत −1/3",
+      stT:"टेस्ट शुरू करें",stTs:"20 मिनट · टाइमर · सबमिट · पूरा परिणाम",stP:"प्रैक्टिस मोड",stPs:"कोई टाइमर नहीं · उत्तर व व्याख्या तुरंत",stSub:"यह सेट कैसे हल करना है, चुनें",
+      rulesP:"प्रैक्टिस मोड · कोई टाइमर नहीं · विकल्प पर टैप करें, उत्तर और पूरी व्याख्या तुरंत दिखेगी",
+      test:"टेस्ट",prac:"प्रैक्टिस",submit:"टेस्ट सबमिट करें",time:"शेष समय",
+      cSub:"क्या अभी टेस्ट सबमिट करें? सबमिट के बाद उत्तर नहीं बदल सकेंगे।",
+      cMode:"मोड बदलने पर आपका वर्तमान प्रयास रीसेट हो जाएगा। जारी रखें?",
+      res:"आपका परिणाम",un:"बिना प्रयास",taken:"लिया गया समय",acc:"सटीकता",auto:"समय समाप्त – टेस्ट स्वतः सबमिट हो गया।",
+      resNote:"अब हर प्रश्न के नीचे उत्तर और पूरी व्याख्या दिख रही है। हर गलत और बिना प्रयास वाले प्रश्न की व्याख्या ज़रूर पढ़ें।",
+      att:"प्रयास",c:"सही",w:"गलत",s:"स्कोर",show:"सभी उत्तर दिखाएँ",hide:"बिना प्रयास वाले उत्तर छिपाएँ",reset:"रीसेट",
+      ans:"सही उत्तर",yours:"आपका उत्तर गलत है।",right:"आपका उत्तर सही है।",num:"सरल न्यूमेरिकल",
+      lv:{e:"आसान",p:"PYQ स्तर",h:"उच्च",t:"कठिन"},
+      foot:"मौलिक कार्य, व्यक्तिगत अध्ययन हेतु निःशुल्क। चैनल लिंक सहित जैसा है वैसा ही शेयर करें – री-ब्रांडिंग नहीं।"}
+};
+
+const Q = [
+/* 1 */ {ans:2, lv:"e", tag:{en:"Material handling – principle",hi:"पदार्थ हैंडलिंग – सिद्धांत"},
+en:{q:"Material handling in a factory is kept to a minimum mainly because it:",
+o:["improves the shape of the product","changes the composition of material","adds cost but adds no value to the product","is required by every machine tool"],
+e:"<b>Material handling</b> = movement, storage, protection and control of material from stores → machines → assembly → dispatch. It <b>adds cost but no value</b> – it can be about 20–50 % of production cost – so a good layout and system keep it <b>minimum</b> (notes Sec 10).<br><b>Principles:</b> minimise handling and distance, use <b>gravity</b>, use <b>unit loads</b> (pallets, containers), mechanise repetitive moves, avoid back-tracking, keep safety first.<br><b>Why not the others:</b> (a) and (b) are done by processing, not handling; (d) is not a reason for minimising it."},
+hi:{q:"कारख़ाने में पदार्थ हैंडलिंग को न्यूनतम मुख्यतः इसलिए रखा जाता है क्योंकि यह:",
+o:["उत्पाद का आकार सुधारती है","पदार्थ का संघटन बदलती है","लागत जोड़ती पर मूल्य नहीं","हर मशीन टूल हेतु ज़रूरी है"],
+e:"<b>पदार्थ हैंडलिंग</b> = भंडार → मशीनें → असेंबली → प्रेषण तक पदार्थ की गति, भंडारण, सुरक्षा व नियंत्रण। यह <b>लागत जोड़ती है पर मूल्य नहीं</b> – उत्पादन लागत का लगभग 20–50 % हो सकती – अतः अच्छा लेआउट व प्रणाली इसे <b>न्यूनतम</b> रखते (नोट्स Sec 10)।<br><b>सिद्धांत:</b> हैंडलिंग व दूरी न्यूनतम, <b>गुरुत्व</b> का उपयोग, <b>यूनिट लोड</b> (पैलेट, कंटेनर), दोहराव वाली गतियों का यंत्रीकरण, पीछे की गति से बचाव, सुरक्षा प्रथम।<br><b>अन्य क्यों नहीं:</b> (a) व (b) प्रसंस्करण करता, हैंडलिंग नहीं; (d) न्यूनतम रखने का कारण नहीं।"}},
+
+/* 2 */ {ans:0, lv:"p", tag:{en:"Belt conveyor · scenario",hi:"बेल्ट कन्वेयर · परिस्थिति"},
+en:{q:"Crushed coal has to be carried continuously from the wagon tippler to the bunkers of a thermal power plant, about 400 m away on nearly level ground. The most suitable equipment is a:",
+o:["belt conveyor","jib crane","fork-lift truck","chain hoist"],
+e:"A <b>belt conveyor</b> is best for <b>continuous, high-volume movement of bulk granular material over long, nearly horizontal distances</b> and gentle inclines – coal, ore, sand, grain (notes Sec 10 conveyor table; RRB-CBT2 Jul'26: bulk granular material over a long horizontal distance → belt conveyor).<br><b>Why not the others:</b> (b) a jib crane serves one work station around a pillar; (c) a fork-lift moves palletised loads intermittently; (d) a hoist only lifts vertically.<br><b>Selection rule:</b> continuous + fixed path + high volume → conveyor."},
+hi:{q:"कुचला कोयला वैगन टिपलर से तापीय विद्युत संयंत्र के बंकरों तक, लगभग 400 m दूर लगभग समतल भूमि पर, लगातार ले जाना है। सबसे उपयुक्त उपकरण है:",
+o:["बेल्ट कन्वेयर","जिब क्रेन","फ़ोर्क-लिफ़्ट ट्रक","चेन होइस्ट"],
+e:"<b>बेल्ट कन्वेयर</b> <b>लंबी, लगभग क्षैतिज दूरी पर थोक दानेदार पदार्थ की सतत, अधिक मात्रा</b> वाली गति हेतु सर्वोत्तम – कोयला, अयस्क, रेत, अनाज (नोट्स Sec 10 कन्वेयर तालिका; RRB-CBT2 Jul'26: लंबी क्षैतिज दूरी पर थोक दानेदार पदार्थ → बेल्ट कन्वेयर)।<br><b>अन्य क्यों नहीं:</b> (b) जिब क्रेन एक स्तंभ के चारों ओर एक कार्य स्टेशन; (c) फ़ोर्क-लिफ़्ट पैलेट भार रुक-रुक कर; (d) होइस्ट केवल ऊर्ध्वाधर उठाता।<br><b>चयन नियम:</b> सतत + निश्चित पथ + अधिक मात्रा → कन्वेयर।"}},
+
+/* 3 */ {ans:2, lv:"p", tag:{en:"Hoist – gears and brake",hi:"होइस्ट – गियर व ब्रेक"},
+en:{q:"In a chain hoist used in a maintenance shop, the reduction gears and the brake respectively:",
+o:["increase speed and release the load","rotate the hook and cool the chain","reduce speed with more force and hold the load","measure the load and stop the motor"],
+e:"A <b>hoist</b> lifts and lowers loads <b>vertically with controlled movement</b> (RRB-CBT2 Jul'26). Its <b>reduction gears reduce speed and multiply the force</b>, so a small effort lifts a heavy load, and the <b>brake holds the load steady</b> at any height and controls lowering (notes Sec 10 hoist table; RRB-CBT2 Jul'26).<br>Parts: hook, load chain or wire rope, drum or sprocket, gears, brake, hand chain or motor, limit switch.<br><b>Why not the others:</b> (a) gears reduce speed; (b) and (d) are not their jobs.<br><b>Lever (ratchet) hoist</b> is preferred for portability and short manual lifts at any angle (RRB-CBT2 Jul'26)."},
+hi:{q:"रखरखाव शॉप में प्रयुक्त चेन होइस्ट में रिडक्शन गियर व ब्रेक क्रमशः:",
+o:["गति बढ़ाते हैं व भार छोड़ते हैं","हुक घुमाते हैं व चेन ठंडी करते हैं","अधिक बल सहित गति घटाते हैं व भार थामते हैं","भार मापते हैं व मोटर रोकते हैं"],
+e:"<b>होइस्ट</b> भार को <b>नियंत्रित गति से ऊर्ध्वाधर</b> उठाता व उतारता (RRB-CBT2 Jul'26)। इसके <b>रिडक्शन गियर गति घटाकर बल बढ़ाते</b> हैं, जिससे कम प्रयास से भारी भार उठता, और <b>ब्रेक भार को किसी भी ऊँचाई पर स्थिर थामता</b> व उतरना नियंत्रित करता (नोट्स Sec 10 होइस्ट तालिका; RRB-CBT2 Jul'26)।<br>भाग: हुक, भार चेन या तार रस्सी, ड्रम या स्प्रॉकेट, गियर, ब्रेक, हैंड चेन या मोटर, सीमा स्विच।<br><b>अन्य क्यों नहीं:</b> (a) गियर गति घटाते; (b) व (d) इनके कार्य नहीं।<br><b>लीवर (रैचेट) होइस्ट</b> सुवाह्यता व किसी भी कोण पर छोटे मैनुअल उठान हेतु पसंद (RRB-CBT2 Jul'26)।"}},
+
+/* 4 */ {ans:3, lv:"p", tag:{en:"Fixed vs variable path",hi:"निश्चित बनाम परिवर्ती पथ"},
+en:{q:"Which of the following is a variable-path material-handling equipment?",
+o:["fixed belt conveyor","overhead monorail line","vertical bucket elevator","industrial tractor-trailer"],
+e:"Classification by path (notes Sec 10 selection table):<br>• <b>fixed-path</b> – conveyors of all kinds, monorails, elevators – move material along one set route, usually continuously, for high volumes;<br>• <b>variable-path</b> – <b>industrial trucks</b> – hand trucks, fork-lifts, platform trucks, <b>tractor-trailers</b>, AGVs – can go anywhere on the floor, intermittently;<br>• <b>fixed-area</b> – cranes, serving a bay or circle.<br><b>Why not the others:</b> (a), (b) and (c) are all fixed-path equipment.<br><b>Tractor-trailer:</b> a tractor pulls a train of trailers over long plant distances."},
+hi:{q:"निम्न में से कौन परिवर्ती-पथ पदार्थ-हैंडलिंग उपकरण है?",
+o:["बेल्ट कन्वेयर","ओवरहेड मोनोरेल","बकेट एलिवेटर","औद्योगिक ट्रैक्टर-ट्रेलर"],
+e:"पथ अनुसार वर्गीकरण (नोट्स Sec 10 चयन तालिका):<br>• <b>निश्चित-पथ</b> – सभी प्रकार के कन्वेयर, मोनोरेल, एलिवेटर – एक तय मार्ग पर, प्रायः सतत, अधिक मात्रा हेतु;<br>• <b>परिवर्ती-पथ</b> – <b>औद्योगिक ट्रक</b> – हैंड ट्रक, फ़ोर्क-लिफ़्ट, प्लेटफ़ॉर्म ट्रक, <b>ट्रैक्टर-ट्रेलर</b>, AGV – फ़र्श पर कहीं भी, रुक-रुक कर;<br>• <b>निश्चित-क्षेत्र</b> – क्रेन, बे या वृत्त की सेवा।<br><b>अन्य क्यों नहीं:</b> (a), (b) व (c) सभी निश्चित-पथ उपकरण।<br><b>ट्रैक्टर-ट्रेलर:</b> ट्रैक्टर लंबी संयंत्र दूरी पर ट्रेलरों की श्रृंखला खींचता।"}},
+
+/* 5 */ {ans:0, lv:"p", tag:{en:"Jib crane",hi:"जिब क्रेन"},
+en:{q:"A crane whose arm is fixed to a wall or pillar and swings around it, used to load heavy jobs onto a single machine, is a:",
+o:["jib crane","gantry crane","tower crane","derrick crane"],
+e:"A <b>jib crane</b> has an arm (jib) fixed to a <b>wall or pillar</b> that swings – up to 360 ° – while a hoist runs along the arm. It serves a <b>single work station</b>, e.g. loading heavy jobs on a machine (notes Sec 10 crane table).<br><b>Why not the others:</b> (b) gantry – bridge on legs on floor rails, outdoor yards; (c) tower – tall fixed mast for high-rise construction; (d) derrick – mast and boom held by guy ropes, construction and ship loading.<br><b>Cranes</b> lift and move loads within a restricted area."},
+hi:{q:"वह क्रेन जिसकी भुजा दीवार या स्तंभ पर लगी होकर उसके चारों ओर घूमती है, एकल मशीन पर भारी जॉब चढ़ाने हेतु प्रयुक्त:",
+o:["जिब क्रेन","गैंट्री क्रेन","टावर क्रेन","डेरिक क्रेन"],
+e:"<b>जिब क्रेन</b> में <b>दीवार या स्तंभ</b> पर लगी भुजा (जिब) – 360 ° तक – घूमती है और होइस्ट भुजा पर चलता है। यह <b>एकल कार्य स्टेशन</b> सेवा देती, जैसे मशीन पर भारी जॉब चढ़ाना (नोट्स Sec 10 क्रेन तालिका)।<br><b>अन्य क्यों नहीं:</b> (b) गैंट्री – पैरों पर ब्रिज, फ़र्श की पटरियाँ, बाहरी यार्ड; (c) टावर – ऊँचे निर्माण हेतु स्थिर ऊँचा मस्तूल; (d) डेरिक – गाई रस्सियों से थमा मस्तूल व बूम, निर्माण व जहाज़ लदान।<br><b>क्रेन</b> सीमित क्षेत्र में भार उठाती व ले जाती।"}},
+
+/* 6 */ {ans:1, lv:"p", tag:{en:"AGV",hi:"AGV"},
+en:{q:"A driverless vehicle that follows a guide path of wires, tape or markers to carry parts between work stations in an automated factory is called an:",
+o:["electric overhead travelling crane","automated guided vehicle","apron conveyor","order picker"],
+e:"An <b>automated guided vehicle (AGV)</b> is a <b>driverless industrial truck</b> that follows a guide path – buried wires, magnetic tape, optical markers or laser navigation – to move material between stations, stores and machines. It is common in flexible manufacturing systems and modern warehouses (notes Sec 10 truck table).<br><b>Why not the others:</b> (a) a crane running on rails above the floor; (c) a steel-plate conveyor for heavy items; (d) an order picker carries an operator up to pick items from racks.<br><b>Benefit:</b> flexible routes like a truck with the reliability of automation."},
+hi:{q:"स्वचालित कारख़ाने में कार्य स्टेशनों के बीच पुर्ज़े ले जाने हेतु तार, टेप या चिह्नों के मार्गदर्शक पथ पर चलने वाला चालक रहित वाहन कहलाता है:",
+o:["इलेक्ट्रिक ओवरहेड ट्रैवलिंग क्रेन","ऑटोमेटेड गाइडेड व्हीकल","एप्रन कन्वेयर","ऑर्डर पिकर"],
+e:"<b>ऑटोमेटेड गाइडेड व्हीकल (AGV)</b> एक <b>चालक रहित औद्योगिक ट्रक</b> है जो मार्गदर्शक पथ – दबे तार, चुंबकीय टेप, प्रकाशिक चिह्न या लेज़र नेविगेशन – पर चलकर स्टेशनों, भंडार व मशीनों के बीच पदार्थ ले जाता। यह लचीली विनिर्माण प्रणालियों व आधुनिक गोदामों में सामान्य (नोट्स Sec 10 ट्रक तालिका)।<br><b>अन्य क्यों नहीं:</b> (a) फ़र्श के ऊपर पटरियों पर चलती क्रेन; (c) भारी वस्तुओं हेतु स्टील-प्लेट कन्वेयर; (d) ऑर्डर पिकर ऑपरेटर को रैक से वस्तु उठाने हेतु ऊपर ले जाता।<br><b>लाभ:</b> ट्रक जैसे लचीले मार्ग व स्वचालन की विश्वसनीयता।"}},
+
+/* 7 */ {ans:3, lv:"p", tag:{en:"Handling equipment · match",hi:"हैंडलिंग उपकरण · मिलान"},
+en:{q:"Match each equipment (List-I) with its typical use (List-II):<br>P. Gantry crane<br>Q. Overhead trolley conveyor<br>R. Pallet jack<br>S. Stacker crane<br>1. high-bay racks of an automated warehouse<br>2. outdoor railway or shipyard loads<br>3. parts hung from hooks through a paint shop<br>4. lifting a pallet slightly and moving it on a flat floor",
+o:["P-3 Q-2 R-4 S-1","P-2 Q-3 R-1 S-4","P-2 Q-4 R-3 S-1","P-2 Q-3 R-4 S-1"],
+e:"Material-handling equipment (notes Sec 10 tables):<br><b>P – 2: Gantry crane</b> – bridge on legs on floor rails – <b>outdoor yards, shipyards, railway yards</b>.<br><b>Q – 3: Overhead trolley (monorail)</b> – parts <b>hung from trolleys</b> – paint shops, assembly lines.<br><b>R – 4: Pallet jack</b> – lifts a pallet a few cm and moves it on a <b>flat floor</b>.<br><b>S – 1: Stacker crane</b> – mast with forks on rails between <b>high-bay racks</b> – AS/RS warehouses.<br><b>Traps:</b> (a) swaps gantry and trolley; (b) swaps pallet jack and stacker; (c) swaps trolley and pallet jack."},
+hi:{q:"प्रत्येक उपकरण (सूची-I) का उसके सामान्य उपयोग (सूची-II) से मिलान करें:<br>P. गैंट्री क्रेन<br>Q. ओवरहेड ट्रॉली कन्वेयर<br>R. पैलेट जैक<br>S. स्टैकर क्रेन<br>1. स्वचालित गोदाम के ऊँचे रैक<br>2. बाहरी रेलवे या शिपयार्ड भार<br>3. पेंट शॉप से होकर हुकों पर टँगे पुर्ज़े<br>4. पैलेट थोड़ा उठाकर समतल फ़र्श पर ले जाना",
+o:["P-3 Q-2 R-4 S-1","P-2 Q-3 R-1 S-4","P-2 Q-4 R-3 S-1","P-2 Q-3 R-4 S-1"],
+e:"पदार्थ-हैंडलिंग उपकरण (नोट्स Sec 10 तालिकाएँ):<br><b>P – 2: गैंट्री क्रेन</b> – फ़र्श की पटरियों पर पैरों वाला ब्रिज – <b>बाहरी यार्ड, शिपयार्ड, रेलवे यार्ड</b>।<br><b>Q – 3: ओवरहेड ट्रॉली (मोनोरेल)</b> – ट्रॉलियों से <b>टँगे पुर्ज़े</b> – पेंट शॉप, असेंबली लाइन।<br><b>R – 4: पैलेट जैक</b> – पैलेट को कुछ cm उठाकर <b>समतल फ़र्श</b> पर ले जाता।<br><b>S – 1: स्टैकर क्रेन</b> – <b>ऊँचे रैकों</b> के बीच पटरियों पर काँटे वाला मस्तूल – AS/RS गोदाम।<br><b>चालें:</b> (a) गैंट्री व ट्रॉली उलटे; (b) पैलेट जैक व स्टैकर उलटे; (c) ट्रॉली व पैलेट जैक उलटे।"}},
+
+/* 8 */ {ans:2, lv:"p", tag:{en:"EOT crane",hi:"EOT क्रेन"},
+en:{q:"In a heavy machine shop, castings of several tonnes must be lifted and moved anywhere over the floor of a long bay. The most suitable equipment is a:",
+o:["jib crane fixed on a pillar","screw conveyor for powder","electric overhead travelling crane","hand truck with trolley"],
+e:"An <b>EOT (electric overhead travelling) or bridge crane</b> has a bridge girder running on rails fixed on the building columns; it gives <b>three motions</b> – long travel, cross travel and hoisting – so it can serve <b>any point of a rectangular bay</b> with heavy loads (notes Sec 10 crane table; Old Rly: heavy machine shops, automobile, steel plants).<br><b>Why not the others:</b> (a) a jib crane covers only a circle around one pillar; (b) a screw conveyor moves powders; (d) a hand truck is for light, short manual moves.<br><b>Outdoor version:</b> gantry crane – the bridge stands on legs running on floor rails."},
+hi:{q:"एक भारी मशीन शॉप में कई टन की ढलाई को लंबे बे के फ़र्श पर कहीं भी उठाकर ले जाना है। सबसे उपयुक्त उपकरण है:",
+o:["एक स्तंभ पर लगी छोटी जिब क्रेन","चूर्ण हेतु बंद स्क्रू कन्वेयर","इलेक्ट्रिक ओवरहेड ट्रैवलिंग क्रेन","हल्के भार हेतु हैंड ट्रक"],
+e:"<b>EOT (इलेक्ट्रिक ओवरहेड ट्रैवलिंग) या ब्रिज क्रेन</b> में भवन के स्तंभों पर लगी पटरियों पर चलता ब्रिज गर्डर होता; यह <b>तीन गतियाँ</b> – लंबी यात्रा, अनुप्रस्थ यात्रा व उठान – देता, अतः भारी भार के साथ <b>आयताकार बे के किसी भी बिंदु</b> तक पहुँचता (नोट्स Sec 10 क्रेन तालिका; पुराना रेलवे: भारी मशीन शॉप, ऑटोमोबाइल, स्टील संयंत्र)।<br><b>अन्य क्यों नहीं:</b> (a) जिब क्रेन केवल एक स्तंभ के चारों ओर वृत्त; (b) स्क्रू कन्वेयर चूर्ण ले जाता; (d) हैंड ट्रक हल्के, छोटे मैनुअल कार्य हेतु।<br><b>बाहरी रूप:</b> गैंट्री क्रेन – ब्रिज पैरों पर खड़ा, फ़र्श की पटरियों पर चलता।"}},
+
+/* 9 */ {ans:0, lv:"h", tag:{en:"Material handling · statements",hi:"पदार्थ हैंडलिंग · कथन"},
+en:{q:"Consider these statements:<br>I. Fork-lift trucks are variable-path handling equipment.<br>II. Conveyors are best suited for intermittent movement along changing routes.<br>III. Using unit loads reduces the number of handlings.<br>Which of these are correct?",
+o:["I and III only","I and II only","II and III only","all three statements"],
+e:"<b>I – correct:</b> fork-lifts, like all industrial trucks, follow a <b>variable path</b> (notes Sec 10).<br><b>II – wrong:</b> conveyors are <b>fixed-path</b> and suit <b>continuous, high-volume</b> flow; intermittent movement along changing routes needs <b>industrial trucks</b>.<br><b>III – correct:</b> pallets and containers let many items move in one handling – the <b>unit load principle</b>.<br><b>So the answer is 'I and III only'</b>."},
+hi:{q:"निम्न कथनों पर विचार करें:<br>I. फ़ोर्क-लिफ़्ट ट्रक परिवर्ती-पथ हैंडलिंग उपकरण हैं।<br>II. कन्वेयर बदलते मार्गों पर रुक-रुक कर गति हेतु सबसे उपयुक्त हैं।<br>III. यूनिट लोड के उपयोग से हैंडलिंग की संख्या घटती है।<br>इनमें से कौन-से सही हैं?",
+o:["केवल I और III","केवल I और II","केवल II और III","तीनों कथन"],
+e:"<b>I – सही:</b> फ़ोर्क-लिफ़्ट, सभी औद्योगिक ट्रकों की तरह, <b>परिवर्ती पथ</b> पर चलते (नोट्स Sec 10)।<br><b>II – गलत:</b> कन्वेयर <b>निश्चित-पथ</b> हैं और <b>सतत, अधिक मात्रा</b> प्रवाह हेतु उपयुक्त; बदलते मार्गों पर रुक-रुक कर गति हेतु <b>औद्योगिक ट्रक</b> चाहिए।<br><b>III – सही:</b> पैलेट व कंटेनर से एक हैंडलिंग में कई वस्तुएँ – <b>यूनिट लोड सिद्धांत</b>।<br><b>अतः उत्तर 'केवल I और III'</b>।"}},
+
+/* 10 */ {ans:1, lv:"p", tag:{en:"Fork-lift truck",hi:"फ़ोर्क-लिफ़्ट ट्रक"},
+en:{q:"Palletised loads have to be picked up, carried along changing routes and stacked on racks in a warehouse. The most suitable equipment is a:",
+o:["belt conveyor","fork-lift truck","bucket elevator","jib crane"],
+e:"A <b>fork-lift truck</b> – usually counterbalanced – <b>lifts and transports palletised loads</b> and stacks them on racks; as an <b>industrial truck</b> it follows a <b>variable path</b>, intermittently, over any area (notes Sec 10 truck table; Old Rly).<br><b>Why not the others:</b> (a) and (c) are <b>fixed-path</b> conveyors; (d) a jib crane covers only a small circle.<br><b>Related trucks:</b> pallet jack – lifts a pallet a few cm; reach truck – narrow aisles; AGV – driverless."},
+hi:{q:"एक गोदाम में पैलेट भार उठाकर बदलते मार्गों पर ले जाने और रैकों पर रखने हैं। सबसे उपयुक्त उपकरण है:",
+o:["बेल्ट कन्वेयर","फ़ोर्क-लिफ़्ट ट्रक","बकेट एलिवेटर","जिब क्रेन"],
+e:"<b>फ़ोर्क-लिफ़्ट ट्रक</b> – प्रायः काउंटरबैलेंस्ड – <b>पैलेट भार उठाकर ले जाता</b> और रैकों पर रखता; <b>औद्योगिक ट्रक</b> होने से यह किसी भी क्षेत्र में, रुक-रुक कर, <b>परिवर्ती पथ</b> पर चलता (नोट्स Sec 10 ट्रक तालिका; पुराना रेलवे)।<br><b>अन्य क्यों नहीं:</b> (a) व (c) <b>निश्चित-पथ</b> कन्वेयर; (d) जिब क्रेन केवल छोटा वृत्त।<br><b>संबंधित ट्रक:</b> पैलेट जैक – पैलेट कुछ cm उठाता; रीच ट्रक – संकरे गलियारे; AGV – चालक रहित।"}},
+
+/* 11 */ {ans:0, lv:"p", tag:{en:"Revision – critical path",hi:"पुनरावृत्ति – क्रांतिक पथ"},
+en:{q:"In CPM, the total float of every activity lying on the critical path is:",
+o:["zero","always positive","always negative","equal to its duration"],
+e:"Activities on the <b>critical path</b> have <b>zero total float</b> (RRB-CBT2 Apr'25-II: in the CPM technique, the critical path slack is zero) – any delay in them delays the project (notes Sec 6).<br><b>Why not the others:</b> (b) positive float is found on <b>non-critical</b> paths; (c) negative float means the project is already behind a target date – it is not a property of the critical path in a normal plan; (d) float is never simply equal to duration.<br><b>Revision:</b> critical path = longest path = minimum project time."},
+hi:{q:"CPM में क्रांतिक पथ पर स्थित हर गतिविधि का कुल फ़्लोट होता है:",
+o:["शून्य","सदा धनात्मक","सदा ऋणात्मक","उसकी अवधि के बराबर"],
+e:"<b>क्रांतिक पथ</b> की गतिविधियों का <b>कुल फ़्लोट शून्य</b> (RRB-CBT2 Apr'25-II: CPM तकनीक में क्रांतिक पथ का स्लैक शून्य) – इनका कोई भी विलंब प्रोजेक्ट को विलंबित करता (नोट्स Sec 6)।<br><b>अन्य क्यों नहीं:</b> (b) धनात्मक फ़्लोट <b>अक्रांतिक</b> पथों पर; (c) ऋणात्मक फ़्लोट = प्रोजेक्ट लक्ष्य तिथि से पहले ही पीछे – सामान्य योजना में क्रांतिक पथ का गुण नहीं; (d) फ़्लोट कभी सीधे अवधि के बराबर नहीं।<br><b>पुनरावृत्ति:</b> क्रांतिक पथ = सबसे लंबा पथ = न्यूनतम प्रोजेक्ट समय।"}},
+
+/* 12 */ {ans:0, lv:"p", tag:{en:"Unit load",hi:"यूनिट लोड"},
+en:{q:"Packing many small cartons together on a pallet so that they can be moved as one load by a fork-lift is an application of the:",
+o:["unit load principle","gravity principle","line balancing principle","Pareto principle"],
+e:"The <b>unit load principle</b> – handle material in the <b>largest practical unit</b> – pallets, skids, containers, tote boxes – so that one move carries many items. It cuts the <b>number of handlings</b>, damage and time (notes Sec 10 principles; Old Rly).<br><b>Why not the others:</b> (b) the gravity principle uses slopes and chutes to move material without power; (c) line balancing equalises station times; (d) Pareto is the basis of ABC analysis.<br><b>Other principles:</b> minimum distance, mechanisation, standardisation of equipment, safety."},
+hi:{q:"कई छोटे कार्टनों को एक पैलेट पर इकट्ठा पैक करना ताकि फ़ोर्क-लिफ़्ट उन्हें एक भार के रूप में ले जाए, किसका अनुप्रयोग है?",
+o:["यूनिट लोड सिद्धांत","गुरुत्व सिद्धांत","लाइन बैलेंसिंग सिद्धांत","पेरेटो सिद्धांत"],
+e:"<b>यूनिट लोड सिद्धांत</b> – पदार्थ को <b>सबसे बड़ी व्यावहारिक इकाई</b> – पैलेट, स्किड, कंटेनर, टोट बॉक्स – में संभालें ताकि एक बार में कई वस्तुएँ जाएँ। इससे <b>हैंडलिंग की संख्या</b>, क्षति व समय घटते (नोट्स Sec 10 सिद्धांत; पुराना रेलवे)।<br><b>अन्य क्यों नहीं:</b> (b) गुरुत्व सिद्धांत बिना शक्ति के ढलान व च्यूट से पदार्थ चलाता; (c) लाइन बैलेंसिंग स्टेशन समय बराबर करती; (d) पेरेटो ABC विश्लेषण का आधार।<br><b>अन्य सिद्धांत:</b> न्यूनतम दूरी, यंत्रीकरण, उपकरण मानकीकरण, सुरक्षा।"}},
+
+/* 13 */ {ans:2, lv:"h", num:1, tag:{en:"Numerical – hoist power",hi:"न्यूमेरिकल – होइस्ट शक्ति"},
+en:{q:"An electric hoist lifts a load of 1000 kg at a steady speed of 0.4 m/s. If the overall efficiency of the hoist is 80 %, the input power needed is about: (take g = 9.81 m/s²)",
+o:["3.9 kW","3.1 kW","4.9 kW","9.8 kW"],
+e:"Output power = force × speed = m g v = 1000 × 9.81 × 0.4 = 3924 W ≈ 3.92 kW.<br>Input power = output ÷ efficiency = 3.92 ÷ 0.8 ≈ <b>4.9 kW</b>.<br><b>Distractor check:</b> (a) 3.9 kW – the output power, efficiency ignored; (b) 3.1 kW = 3.92 × 0.8 – multiplied by efficiency instead of dividing; (d) 9.8 kW – speed taken as 1 m/s.<br><b>Rule:</b> the motor must always supply more than the useful lifting power."},
+hi:{q:"एक इलेक्ट्रिक होइस्ट 1000 kg भार को 0.4 m/s की स्थिर गति से उठाता है। होइस्ट की समग्र दक्षता 80 % हो, तो आवश्यक इनपुट शक्ति लगभग है: (g = 9.81 m/s² लें)",
+o:["3.9 kW","3.1 kW","4.9 kW","9.8 kW"],
+e:"आउटपुट शक्ति = बल × गति = m g v = 1000 × 9.81 × 0.4 = 3924 W ≈ 3.92 kW।<br>इनपुट शक्ति = आउटपुट ÷ दक्षता = 3.92 ÷ 0.8 ≈ <b>4.9 kW</b>।<br><b>गलत विकल्प कैसे बने:</b> (a) 3.9 kW – आउटपुट शक्ति, दक्षता अनदेखी; (b) 3.1 kW = 3.92 × 0.8 – दक्षता से भाग की जगह गुणा; (d) 9.8 kW – गति 1 m/s ली।<br><b>नियम:</b> मोटर को सदा उपयोगी उठान शक्ति से अधिक देनी होती।"}},
+
+/* 14 */ {ans:1, lv:"p", tag:{en:"Pneumatic conveyor",hi:"न्यूमैटिक कन्वेयर"},
+en:{q:"Fly ash from a power station has to be carried through enclosed pipes with several bends without spreading dust. The best choice is a:",
+o:["belt conveyor","pneumatic conveyor","apron conveyor","overhead trolley"],
+e:"A <b>pneumatic conveyor</b> moves <b>powders and granular material</b> through <b>enclosed pipes</b> by air pressure or vacuum; pipes can be routed with <b>easy bends</b>, and the system is <b>dust-free</b> (notes Sec 10 conveyor table) – fly ash, cement, flour, grain.<br><b>Why not the others:</b> (a) an open belt spreads fine dust and cannot take sharp bends; (c) apron conveyors carry heavy, hot or sharp items; (d) overhead trolleys carry hung parts.<br><b>Drawback:</b> high power consumption per tonne."},
+hi:{q:"विद्युत केंद्र की फ़्लाई ऐश को कई मोड़ों वाले बंद पाइपों से बिना धूल फैलाए ले जाना है। सर्वोत्तम विकल्प है:",
+o:["बेल्ट कन्वेयर","न्यूमैटिक कन्वेयर","एप्रन कन्वेयर","ओवरहेड ट्रॉली"],
+e:"<b>न्यूमैटिक कन्वेयर</b> वायु दाब या निर्वात से <b>चूर्ण व दानेदार पदार्थ</b> को <b>बंद पाइपों</b> में ले जाता; पाइप <b>आसान मोड़ों</b> से बिछाए जा सकते, और प्रणाली <b>धूल-मुक्त</b> (नोट्स Sec 10 कन्वेयर तालिका) – फ़्लाई ऐश, सीमेंट, आटा, अनाज।<br><b>अन्य क्यों नहीं:</b> (a) खुली बेल्ट महीन धूल फैलाती और तीखे मोड़ नहीं ले सकती; (c) एप्रन कन्वेयर भारी, गर्म या तीखी वस्तुएँ; (d) ओवरहेड ट्रॉली टँगे पुर्ज़े।<br><b>कमी:</b> प्रति टन अधिक शक्ति खपत।"}},
+
+/* 15 */ {ans:3, lv:"p", tag:{en:"Screw conveyor",hi:"स्क्रू कन्वेयर"},
+en:{q:"Cement powder has to be moved over a short horizontal distance inside an enclosed trough. The conveyor generally used is the:",
+o:["roller conveyor","apron conveyor","overhead trolley conveyor","screw conveyor"],
+e:"A <b>screw conveyor</b> – a helical screw rotating in a trough or tube – moves <b>powders, grains and cement</b> over <b>short horizontal or inclined</b> distances; it is enclosed, so dust is controlled, and it can also mix (notes Sec 10 conveyor table).<br><b>Why not the others:</b> (a) roller conveyors carry flat-bottomed cartons and boxes; (b) apron (chain–slat) conveyors carry heavy, hot or sharp items like castings; (c) overhead trolleys carry parts hung from hooks – paint shops.<br><b>Vertical lifting of bulk cement:</b> bucket elevator."},
+hi:{q:"सीमेंट चूर्ण को बंद नाली के भीतर छोटी क्षैतिज दूरी तक ले जाना है। सामान्यतः प्रयुक्त कन्वेयर है:",
+o:["रोलर कन्वेयर","एप्रन कन्वेयर","ओवरहेड ट्रॉली कन्वेयर","स्क्रू कन्वेयर"],
+e:"<b>स्क्रू कन्वेयर</b> – नाली या नली में घूमता सर्पिल पेंच – <b>चूर्ण, अनाज व सीमेंट</b> को <b>छोटी क्षैतिज या झुकी</b> दूरी तक ले जाता; बंद होने से धूल नियंत्रित, और मिश्रण भी कर सकता (नोट्स Sec 10 कन्वेयर तालिका)।<br><b>अन्य क्यों नहीं:</b> (a) रोलर कन्वेयर समतल तली वाले कार्टन व डिब्बे; (b) एप्रन (चेन–स्लैट) कन्वेयर ढलाई जैसी भारी, गर्म या तीखी वस्तुएँ; (c) ओवरहेड ट्रॉली हुक पर टँगे पुर्ज़े – पेंट शॉप।<br><b>थोक सीमेंट का ऊर्ध्वाधर उठान:</b> बकेट एलिवेटर।"}},
+
+/* 16 */ {ans:1, lv:"p", tag:{en:"Bucket elevator",hi:"बकेट एलिवेटर"},
+en:{q:"For lifting bulk material such as cement or grain vertically to the top of a storage silo, the equipment normally used is a:",
+o:["belt conveyor on level ground","bucket elevator","roller conveyor","pallet jack"],
+e:"A <b>bucket elevator</b> – buckets fixed on an endless belt or chain – lifts <b>bulk material vertically or on steep paths</b> – cement, grain, coal, sand (notes Sec 10 conveyor table; Old Rly).<br><b>Why not the others:</b> (a) belt conveyors handle long horizontal or gentle inclines – bulk slides back on steep slopes; (c) roller conveyors move cartons on level or slightly sloped paths; (d) a pallet jack lifts a pallet only a few centimetres and moves it on a flat floor.<br><b>Vertical-lift family:</b> hoists, elevators, bucket elevators."},
+hi:{q:"सीमेंट या अनाज जैसे थोक पदार्थ को भंडारण साइलो के शीर्ष तक ऊर्ध्वाधर उठाने हेतु सामान्यतः प्रयुक्त उपकरण है:",
+o:["समतल भूमि पर बेल्ट कन्वेयर","बकेट एलिवेटर","रोलर कन्वेयर","पैलेट जैक"],
+e:"<b>बकेट एलिवेटर</b> – अंतहीन बेल्ट या चेन पर लगी बाल्टियाँ – <b>थोक पदार्थ को ऊर्ध्वाधर या तीव्र ढलान</b> पर उठाता – सीमेंट, अनाज, कोयला, रेत (नोट्स Sec 10 कन्वेयर तालिका; पुराना रेलवे)।<br><b>अन्य क्यों नहीं:</b> (a) बेल्ट कन्वेयर लंबी क्षैतिज या हल्की ढलान हेतु – तीव्र ढलान पर थोक पदार्थ फिसलता; (c) रोलर कन्वेयर समतल या थोड़ी ढलान पर कार्टन; (d) पैलेट जैक पैलेट को कुछ सेंटीमीटर उठाकर समतल फ़र्श पर चलाता।<br><b>ऊर्ध्वाधर-उठान परिवार:</b> होइस्ट, एलिवेटर, बकेट एलिवेटर।"}},
+
+/* 17 */ {ans:3, lv:"p", tag:{en:"Gravity roller conveyor",hi:"गुरुत्व रोलर कन्वेयर"},
+en:{q:"Flat-bottomed cartons are to be moved down a gentle slope from a packing table to a loading dock without using any motor. The suitable equipment is a:",
+o:["pneumatic conveyor","screw conveyor","bucket elevator","gravity roller conveyor"],
+e:"A <b>gravity roller conveyor</b> – free-turning rollers on a slight slope – moves <b>rigid, flat-bottomed cartons and boxes</b> by their own weight, with no power (notes Sec 10 conveyor table). Skate-wheel conveyors and chutes do the same for light packages.<br>It applies the <b>gravity principle</b> of material handling.<br><b>Why not the others:</b> (a) pneumatic conveyors blow powders and grains through pipes; (b) screw conveyors move powders; (c) bucket elevators lift bulk vertically.<br><b>Powered roller conveyors</b> are used on level ground or uphill."},
+hi:{q:"समतल तली वाले कार्टनों को पैकिंग टेबल से लोडिंग डॉक तक हल्की ढलान पर बिना किसी मोटर के ले जाना है। उपयुक्त उपकरण है:",
+o:["न्यूमैटिक कन्वेयर","स्क्रू कन्वेयर","बकेट एलिवेटर","गुरुत्व रोलर कन्वेयर"],
+e:"<b>गुरुत्व रोलर कन्वेयर</b> – हल्की ढलान पर स्वतंत्र घूमते रोलर – <b>दृढ़, समतल तली वाले कार्टन व डिब्बे</b> उनके अपने भार से, बिना शक्ति के चलाता (नोट्स Sec 10 कन्वेयर तालिका)। स्केट-व्हील कन्वेयर व च्यूट हल्के पैकेट हेतु यही करते।<br>यह पदार्थ हैंडलिंग का <b>गुरुत्व सिद्धांत</b> लागू करता।<br><b>अन्य क्यों नहीं:</b> (a) न्यूमैटिक कन्वेयर चूर्ण व अनाज को पाइपों में धकेलता; (b) स्क्रू कन्वेयर चूर्ण; (c) बकेट एलिवेटर थोक ऊर्ध्वाधर उठाता।<br><b>पावर्ड रोलर कन्वेयर</b> समतल या चढ़ाई पर।"}},
+
+/* 18 */ {ans:3, lv:"h", tag:{en:"Mobile crane · scenario",hi:"मोबाइल क्रेन · परिस्थिति"},
+en:{q:"After a derailment, heavy loads must be lifted at a site with no rails for a crane and very uneven ground. The type of crane best suited is a:",
+o:["electric overhead travelling crane","stacker crane between racks","wall-mounted jib crane","trackless mobile crane"],
+e:"A <b>trackless (mobile) crane</b> is mounted on tyres or crawler tracks and needs <b>no rails</b>; it can travel to the site and work in <b>confined or uneven areas</b> (notes Sec 10 crane table; RRB-CBT2 Jul'26: trackless cranes → lifting loads in confined or uneven areas). Railway breakdown cranes are a well-known use.<br><b>Why not the others:</b> (a) needs a building with rails on columns; (b) runs on rails between high-bay racks of a warehouse; (c) is fixed to one wall.<br><b>Key idea:</b> flexibility of location."},
+hi:{q:"पटरी से उतरने की घटना के बाद ऐसे स्थल पर भारी भार उठाने हैं जहाँ क्रेन हेतु पटरी नहीं और भूमि बहुत असमान है। सबसे उपयुक्त क्रेन है:",
+o:["इलेक्ट्रिक ओवरहेड ट्रैवलिंग क्रेन","रैकों के बीच स्टैकर क्रेन","दीवार पर लगी जिब क्रेन","ट्रैकलेस मोबाइल क्रेन"],
+e:"<b>ट्रैकलेस (मोबाइल) क्रेन</b> टायर या क्रॉलर पर लगी होती और <b>पटरी नहीं चाहिए</b>; यह स्थल तक जाकर <b>सीमित या असमान क्षेत्रों</b> में काम कर सकती (नोट्स Sec 10 क्रेन तालिका; RRB-CBT2 Jul'26: ट्रैकलेस क्रेन → सीमित या असमान क्षेत्रों में भार उठाना)। रेलवे ब्रेकडाउन क्रेन प्रसिद्ध उपयोग है।<br><b>अन्य क्यों नहीं:</b> (a) स्तंभों पर पटरियों वाला भवन चाहिए; (b) गोदाम के ऊँचे रैकों के बीच पटरियों पर चलती; (c) एक दीवार पर स्थिर।<br><b>मुख्य विचार:</b> स्थान का लचीलापन।"}},
+
+/* 19 */ {ans:2, lv:"p", tag:{en:"Revision – layout & flow",hi:"पुनरावृत्ति – लेआउट व प्रवाह"},
+en:{q:"Material handling and work-in-process inventory are generally the lowest in which layout?",
+o:["process layout","fixed-position layout","product layout","job-shop layout"],
+e:"In a <b>product (line) layout</b> machines are arranged in the order of operations, so material flows <b>straight and continuously</b> from one station to the next – giving the <b>least material handling and the lowest work-in-process</b> (notes Sec 4 table).<br><b>Why not the others:</b> (a) and (d) – jobs wait in queues and travel criss-cross between departments; (b) men, materials and machines all move to the product – handling is high.<br><b>Revision link:</b> product layout needs line balancing and special-purpose handling equipment such as conveyors."},
+hi:{q:"पदार्थ हैंडलिंग व वर्क-इन-प्रोसेस इन्वेंटरी सामान्यतः किस लेआउट में सबसे कम होती है?",
+o:["प्रोसेस लेआउट","फ़िक्स्ड-पोज़िशन लेआउट","प्रोडक्ट लेआउट","जॉब-शॉप लेआउट"],
+e:"<b>प्रोडक्ट (लाइन) लेआउट</b> में मशीनें संक्रियाओं के क्रम में होतीं, अतः पदार्थ एक स्टेशन से अगले तक <b>सीधा व सतत</b> बहता – <b>न्यूनतम पदार्थ हैंडलिंग व सबसे कम वर्क-इन-प्रोसेस</b> (नोट्स Sec 4 तालिका)।<br><b>अन्य क्यों नहीं:</b> (a) व (d) – जॉब कतार में प्रतीक्षा करते व विभागों के बीच आड़े-तिरछे चलते; (b) कर्मचारी, पदार्थ व मशीनें सब उत्पाद तक जाते – हैंडलिंग अधिक।<br><b>पुनरावृत्ति संबंध:</b> प्रोडक्ट लेआउट हेतु लाइन बैलेंसिंग व कन्वेयर जैसे विशेष-उद्देश्य हैंडलिंग उपकरण।"}},
+
+/* 20 */ {ans:1, lv:"p", tag:{en:"Apron conveyor",hi:"एप्रन कन्वेयर"},
+en:{q:"Hot, heavy and sharp-edged castings coming out of a shake-out grid in a foundry are best carried by a:",
+o:["rubber belt conveyor","chain or apron conveyor","pneumatic conveyor","screw conveyor"],
+e:"A <b>chain, slat or apron conveyor</b> – overlapping steel plates on chains – carries <b>heavy, hot, sharp or abrasive items</b> such as castings and forgings, which would cut or burn a rubber belt (notes Sec 10 conveyor table).<br><b>Why not the others:</b> (a) a rubber belt would be damaged by heat and sharp edges; (c) and (d) are for powders and granules.<br><b>Selection tip:</b> match the conveyor to the material – bulk → belt · powders → screw or pneumatic · cartons → roller · hot heavy items → apron."},
+hi:{q:"फ़ाउंड्री की शेक-आउट ग्रिड से निकलने वाली गर्म, भारी व तीखे किनारों वाली ढलाइयाँ सबसे अच्छी तरह किससे ले जाई जाती हैं?",
+o:["रबर बेल्ट कन्वेयर","चेन या एप्रन कन्वेयर","न्यूमैटिक कन्वेयर","स्क्रू कन्वेयर"],
+e:"<b>चेन, स्लैट या एप्रन कन्वेयर</b> – चेनों पर एक-दूसरे पर चढ़ी स्टील प्लेटें – <b>भारी, गर्म, तीखी या अपघर्षक वस्तुएँ</b> जैसे ढलाई व फ़ोर्जिंग ले जाता, जो रबर बेल्ट को काट या जला देतीं (नोट्स Sec 10 कन्वेयर तालिका)।<br><b>अन्य क्यों नहीं:</b> (a) रबर बेल्ट ऊष्मा व तीखे किनारों से खराब होगी; (c) व (d) चूर्ण व दानों हेतु।<br><b>चयन सुझाव:</b> पदार्थ अनुसार कन्वेयर – थोक → बेल्ट · चूर्ण → स्क्रू या न्यूमैटिक · कार्टन → रोलर · गर्म भारी वस्तुएँ → एप्रन।"}},
+
+/* 21 */ {ans:0, lv:"h", num:1, tag:{en:"Numerical – conveyor capacity",hi:"न्यूमेरिकल – कन्वेयर क्षमता"},
+en:{q:"A belt conveyor moves at 2 m/s and carries coal at an average of 30 kg per metre of belt length. Its handling capacity is about:",
+o:["216 tonnes per hour","60 tonnes per hour","108 tonnes per hour","15 tonnes per hour"],
+e:"Mass flow rate = load per metre × belt speed = 30 kg/m × 2 m/s = <b>60 kg/s</b>.<br>Per hour: 60 × 3600 = 216000 kg/h = <b>216 tonnes per hour</b>.<br><b>Distractor check:</b> (b) 60 – kg/s read as t/h; (c) 108 – belt speed taken as 1 m/s; (d) 15 = 30 ÷ 2 – divided instead of multiplied.<br><b>Rule:</b> capacity rises directly with belt speed and with the load carried per metre."},
+hi:{q:"एक बेल्ट कन्वेयर 2 m/s से चलता है और बेल्ट की प्रति मीटर लंबाई पर औसतन 30 kg कोयला ले जाता है। इसकी हैंडलिंग क्षमता लगभग है:",
+o:["216 टन प्रति घंटा","60 टन प्रति घंटा","108 टन प्रति घंटा","15 टन प्रति घंटा"],
+e:"द्रव्यमान प्रवाह दर = प्रति मीटर भार × बेल्ट गति = 30 kg/m × 2 m/s = <b>60 kg/s</b>।<br>प्रति घंटा: 60 × 3600 = 216000 kg/h = <b>216 टन प्रति घंटा</b>।<br><b>गलत विकल्प कैसे बने:</b> (b) 60 – kg/s को t/h पढ़ा; (c) 108 – बेल्ट गति 1 m/s ली; (d) 15 = 30 ÷ 2 – गुणा की जगह भाग।<br><b>नियम:</b> क्षमता बेल्ट गति व प्रति मीटर भार के सीधे अनुपात में।"}},
+
+/* 22 */ {ans:3, lv:"p", tag:{en:"Revision – Herzberg",hi:"पुनरावृत्ति – हर्ज़बर्ग"},
+en:{q:"A worker gets a good salary increase but still finds his job boring and unrewarding. According to Herzberg, what would actually motivate him is:",
+o:["a further rise in salary","better canteen facilities","stricter company policy","more responsibility and recognition"],
+e:"In <b>Herzberg's two-factor theory</b>, salary, working conditions and company policy are <b>hygiene factors</b> – they only prevent dissatisfaction (RRB-CBT2 Jun'25: salary). Real motivation comes from <b>motivators</b> linked to the job content – <b>achievement, recognition, responsibility</b>, the work itself and growth (notes Sec 2).<br>So the remedy is <b>job enrichment</b> – give more responsibility and recognition.<br><b>Why not the others:</b> (a), (b) and (c) are hygiene factors – they cannot make the job satisfying.<br><b>Revision:</b> Herzberg is a content theory."},
+hi:{q:"एक कर्मचारी को अच्छी वेतन वृद्धि मिली पर उसे अपना जॉब अब भी उबाऊ व अपुरस्कृत लगता है। हर्ज़बर्ग के अनुसार वास्तव में उसे प्रेरित करेगा:",
+o:["वेतन में और वृद्धि","बेहतर कैंटीन सुविधाएँ","कड़ी कंपनी नीति","अधिक उत्तरदायित्व व मान्यता"],
+e:"<b>हर्ज़बर्ग के द्वि-कारक सिद्धांत</b> में वेतन, कार्य दशाएँ व कंपनी नीति <b>हाइजीन कारक</b> हैं – केवल असंतोष रोकते (RRB-CBT2 Jun'25: वेतन)। वास्तविक प्रेरणा जॉब सामग्री से जुड़े <b>मोटिवेटर</b> से – <b>उपलब्धि, मान्यता, उत्तरदायित्व</b>, कार्य स्वयं व विकास (नोट्स Sec 2)।<br>अतः उपाय <b>जॉब एनरिचमेंट</b> – अधिक उत्तरदायित्व व मान्यता।<br><b>अन्य क्यों नहीं:</b> (a), (b) व (c) हाइजीन कारक – जॉब को संतोषजनक नहीं बना सकते।<br><b>पुनरावृत्ति:</b> हर्ज़बर्ग सामग्री सिद्धांत है।"}},
+
+/* 23 */ {ans:3, lv:"p", tag:{en:"Revision – mismatched pair",hi:"पुनरावृत्ति – बेमेल जोड़ी"},
+en:{q:"Which of the following pairs is NOT correctly matched?",
+o:["Johnson's rule – n jobs on two machines","Kanban – just-in-time production","Halsey plan – time wage guaranteed","Vroom – content theory of motivation"],
+e:"Check each pair (notes Sec 2, 3, 5):<br>• <b>Johnson's rule – n jobs through two machines</b> to minimise elapsed time ✓;<br>• <b>Kanban – card signal of the JIT pull system</b> ✓;<br>• <b>Halsey plan – time wage guaranteed</b>, bonus ≈ 50 % of time saved ✓;<br>• <b>Vroom – content theory</b> ✗ – Vroom's expectancy theory is a <b>process</b> theory; content theories are Maslow, Herzberg, Alderfer, McClelland.<br><b>So the mismatched pair is (d)</b>."},
+hi:{q:"निम्न में से कौन-सी जोड़ी सही सुमेलित नहीं है?",
+o:["जॉनसन नियम – दो मशीनों पर n जॉब","कानबान – जस्ट-इन-टाइम उत्पादन","हैल्से योजना – समय वेतन गारंटीड","व्रूम – प्रेरणा का सामग्री सिद्धांत"],
+e:"हर जोड़ी जाँचें (नोट्स Sec 2, 3, 5):<br>• <b>जॉनसन नियम – दो मशीनों से n जॉब</b>, व्यतीत समय न्यूनतम ✓;<br>• <b>कानबान – JIT पुल प्रणाली का कार्ड संकेत</b> ✓;<br>• <b>हैल्से योजना – समय वेतन गारंटीड</b>, बोनस ≈ बचाए समय का 50 % ✓;<br>• <b>व्रूम – सामग्री सिद्धांत</b> ✗ – व्रूम का अपेक्षा सिद्धांत <b>प्रक्रिया</b> सिद्धांत है; सामग्री सिद्धांत मास्लो, हर्ज़बर्ग, एल्डरफ़र, मैक्लेलैंड।<br><b>अतः बेमेल जोड़ी (d)</b>।"}},
+
+/* 24 */ {ans:1, lv:"e", tag:{en:"Revision – EOQ full form",hi:"पुनरावृत्ति – EOQ पूर्ण रूप"},
+en:{q:"In inventory management, EOQ stands for:",
+o:["Estimated Output Quantity","Economic Order Quantity","Effective Operating Quality","Exact Ordering Queue"],
+e:"<b>EOQ = Economic Order Quantity</b> (RRB-CBT2 Apr'25-II) – the order size that <b>minimises total ordering plus carrying cost</b>; at EOQ the two annual costs are equal. <b>EOQ = √(2DC_o ÷ C_h)</b> (notes Sec 7).<br><b>Why not the others:</b> (a), (c) and (d) are made-up expansions.<br><b>Related:</b> ROL – reorder level; MRP – material requirements planning; JIT – just-in-time."},
+hi:{q:"इन्वेंटरी प्रबंधन में EOQ का पूर्ण रूप है:",
+o:["Estimated Output Quantity","Economic Order Quantity","Effective Operating Quality","Exact Ordering Queue"],
+e:"<b>EOQ = Economic Order Quantity</b> (RRB-CBT2 Apr'25-II) – वह ऑर्डर आकार जो <b>कुल ऑर्डरिंग व वहन लागत न्यूनतम</b> करता; EOQ पर दोनों वार्षिक लागतें बराबर। <b>EOQ = √(2DC_o ÷ C_h)</b> (नोट्स Sec 7)।<br><b>अन्य क्यों नहीं:</b> (a), (c) व (d) बनावटी विस्तार।<br><b>संबंधित:</b> ROL – पुनःऑर्डर स्तर; MRP – मटीरियल रिक्वायरमेंट प्लानिंग; JIT – जस्ट-इन-टाइम।"}},
+
+/* 25 */ {ans:2, lv:"h", tag:{en:"Conveyors · assertion–reason",hi:"कन्वेयर · कथन–कारण"},
+en:{q:"Assertion (A): Belt conveyors are widely used to carry bulk materials over long distances.<br>Reason (R): Belt conveyors can move material only in the vertical direction.",
+o:["Both A and R are true and R explains A","Both are true but R does not explain A","A is true but R is false","A is false but R is true"],
+e:"<b>A is true:</b> belt conveyors carry <b>bulk granular material over long, nearly horizontal distances</b> – coal, ore, grain (RRB-CBT2 Jul'26).<br><b>R is false:</b> belt conveyors work on <b>horizontal and gently inclined</b> paths; bulk material slides back on steep slopes. <b>Vertical</b> lifting of bulk is done by <b>bucket elevators</b>; vertical lifting of loads by <b>hoists</b> (notes Sec 10).<br><b>So the answer is (c)</b>."},
+hi:{q:"कथन (A): बेल्ट कन्वेयर लंबी दूरी पर थोक पदार्थ ले जाने हेतु व्यापक रूप से प्रयुक्त होते हैं।<br>कारण (R): बेल्ट कन्वेयर पदार्थ को केवल ऊर्ध्वाधर दिशा में चला सकते हैं।",
+o:["A व R दोनों सत्य और R से A की व्याख्या होती है","दोनों सत्य पर R से A की व्याख्या नहीं होती","A सत्य है पर R असत्य है","A असत्य है पर R सत्य है"],
+e:"<b>A सत्य:</b> बेल्ट कन्वेयर <b>लंबी, लगभग क्षैतिज दूरी पर थोक दानेदार पदार्थ</b> ले जाते – कोयला, अयस्क, अनाज (RRB-CBT2 Jul'26)।<br><b>R असत्य:</b> बेल्ट कन्वेयर <b>क्षैतिज व हल्की ढलान</b> वाले पथों पर काम करते; तीव्र ढलान पर थोक पदार्थ फिसलता। थोक का <b>ऊर्ध्वाधर</b> उठान <b>बकेट एलिवेटर</b> से; भार का ऊर्ध्वाधर उठान <b>होइस्ट</b> से (नोट्स Sec 10)।<br><b>अतः उत्तर (c)</b>।"}}
+];
+const LIMIT = 20*60;
+let lang = "en";
+let mode = "test";
+let picked = new Array(Q.length).fill(null);
+let showAll = false;
+let submitted = false;
+let autoSub = false;
+let left = LIMIT;
+let tick = null;
+const L = ["a","b","c","d"];
+const $ = id => document.getElementById(id);
+
+function fmt(t){ const m=Math.floor(t/60), s=t%60; return String(m).padStart(2,"0")+":"+String(s).padStart(2,"0"); }
+
+function startTimer(){
+  stopTimer();
+  if(mode!=="test" || submitted) return;
+  tick = setInterval(()=>{
+    left--;
+    if(left<=0){ left=0; autoSub=true; doSubmit(); return; }
+    paintTimer();
+  },1000);
+}
+function stopTimer(){ if(tick){clearInterval(tick); tick=null;} }
+function paintTimer(){
+  const t=$("timer"), u=UI[lang];
+  if(mode!=="test"){ t.classList.add("hidden"); return; }
+  t.classList.remove("hidden");
+  t.textContent = submitted ? u.taken+": "+fmt(LIMIT-left) : u.time+": "+fmt(left);
+  t.classList.toggle("low", !submitted && left<=120);
+}
+
+function isRevealed(i){ return mode==="practice" ? (picked[i]!==null || showAll) : submitted; }
+
+function render(){
+  const u = UI[lang];
+  document.documentElement.lang = lang;
+  $("title").textContent = u.title;
+  $("subtitle").textContent = u.sub;
+  $("rules").textContent = mode==="test" ? u.rules : u.rulesP;
+  $("foot").textContent = u.foot;
+  $("mTest").textContent = u.test; $("mPrac").textContent = u.prac;
+  $("mTest").setAttribute("aria-pressed", mode==="test");
+  $("mPrac").setAttribute("aria-pressed", mode==="practice");
+  $("bSubmit").textContent = u.submit;
+  $("bSubmit").classList.toggle("hidden", !(mode==="test" && !submitted));
+  $("bShow").textContent = showAll ? u.hide : u.show;
+  $("bShow").classList.toggle("hidden", mode!=="practice");
+  $("bReset").textContent = u.reset;
+  $("bEn").setAttribute("aria-pressed", lang==="en");
+  $("bHi").setAttribute("aria-pressed", lang==="hi");
+
+  let html = "";
+  Q.forEach((q,i)=>{
+    if(q.num && i>0 && !Q[i-1].num) html += `<div class="sec">${u.num}</div>`;
+    const d = q[lang], p = picked[i], rev = isRevealed(i);
+    const lvClass = q.lv==="t" ? "lv-t" : q.lv==="h" ? "lv-h" : "";
+    html += `<article class="q" id="q${i}">
+      <div class="qhead"><span class="qno">Q${i+1}.</span><span class="chip">${q.tag[lang]}</span><span class="chip ${lvClass}">${u.lv[q.lv]}</span></div>
+      <div class="qtext">${d.q}</div><div class="opts">`;
+    d.o.forEach((o,j)=>{
+      let cls = "opt";
+      if(rev && j===q.ans) cls += " right";
+      if(rev && p===j && p!==q.ans) cls += " wrong";
+      if(!rev && p===j) cls += " sel";
+      html += `<button class="${cls}" data-q="${i}" data-o="${j}" ${rev?"disabled":""} aria-pressed="${p===j}"><span class="l">(${L[j]})</span><span>${o}</span></button>`;
+    });
+    html += `</div>`;
+    if(rev){
+      let v = "";
+      if(p!==null) v = p===q.ans ? `<div>${u.right}</div>` : `<div class="verdict-bad">${u.yours}</div>`;
+      else if(mode==="test") v = `<div class="verdict-bad">${u.un}</div>`;
+      html += `<div class="ex">${v}<div class="ans">${u.ans}: (${L[q.ans]})</div>${d.e}</div>`;
+    }
+    html += `</article>`;
+  });
+  $("list").innerHTML = html;
+  stats(); paintTimer(); result();
+}
+
+function counts(){
+  let c=0,w=0,a=0;
+  picked.forEach((p,i)=>{ if(p!==null){a++; if(p===Q[i].ans)c++; else w++;} });
+  return {c,w,a,s:(c-w/3).toFixed(2)};
+}
+
+function stats(){
+  const u = UI[lang], k = counts();
+  const hide = mode==="test" && !submitted;
+  $("sAtt").textContent = `${u.att}: ${k.a}/${Q.length}`;
+  $("sC").textContent = `${u.c}: ${k.c}`;
+  $("sW").textContent = `${u.w}: ${k.w}`;
+  $("sS").textContent = `${u.s}: ${k.s}`;
+  ["sC","sW","sS"].forEach(id=>$(id).classList.toggle("hidden", hide));
+}
+
+function result(){
+  const box = $("result");
+  if(!(mode==="test" && submitted)){ box.innerHTML=""; return; }
+  const u = UI[lang], k = counts();
+  const acc = k.a ? Math.round(k.c*100/k.a) : 0;
+  box.innerHTML = `<section class="result" aria-live="polite">
+    <h2>${u.res}: ${k.s} / ${Q.length}</h2>
+    <div class="rgrid">
+      <div>${u.c}<b>${k.c}</b></div><div>${u.w}<b>${k.w}</b></div>
+      <div>${u.un}<b>${Q.length-k.a}</b></div><div>${u.acc}<b>${acc}%</b></div>
+      <div>${u.taken}<b>${fmt(LIMIT-left)}</b></div>
+    </div>
+    <p>${autoSub ? u.auto+" " : ""}${u.resNote}</p></section>`;
+}
+
+function doSubmit(){
+  submitted = true; stopTimer(); render();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function resetAll(){
+  picked = new Array(Q.length).fill(null);
+  showAll=false; submitted=false; autoSub=false; left=LIMIT;
+  render(); startTimer(); window.scrollTo({top:0});
+}
+
+$("list").addEventListener("click", e=>{
+  const b = e.target.closest(".opt");
+  if(!b || b.disabled) return;
+  const i = +b.dataset.q, j = +b.dataset.o;
+  if(mode==="test"){ picked[i] = picked[i]===j ? null : j; }
+  else { if(picked[i]!==null) return; picked[i] = j; }
+  render();
+  const btn = document.querySelector(`#q${i} .opt[data-o="${j}"]`) || document.querySelector(`#q${i} .opt`);
+  if(btn) btn.focus({preventScroll:true});
+});
+$("bEn").onclick = ()=>{ lang="en"; render(); };
+$("bHi").onclick = ()=>{ lang="hi"; render(); };
+function setMode(m){
+  if(m===mode) return;
+  const dirty = picked.some(p=>p!==null) || submitted;
+  if(dirty && !confirm(UI[lang].cMode)) return;
+  mode = m; resetAll();
+}
+$("mTest").onclick = ()=>setMode("test");
+$("mPrac").onclick = ()=>setMode("practice");
+$("bSubmit").onclick = ()=>{ if(confirm(UI[lang].cSub)) doSubmit(); };
+$("bShow").onclick = ()=>{ showAll=!showAll; render(); };
+$("bReset").onclick = resetAll;
+
+function paintStart(){
+  const u=UI[lang];
+  $("stTitle").textContent=u.title;
+  $("stSub").textContent=u.stSub;
+  $("stTest").innerHTML=u.stT+"<small>"+u.stTs+"</small>";
+  $("stPrac").innerHTML=u.stP+"<small>"+u.stPs+"</small>";
+  $("stEn").setAttribute("aria-pressed",lang==="en");
+  $("stHi").setAttribute("aria-pressed",lang==="hi");
+}
+function begin(m){ mode=m; $("start").classList.add("hidden"); resetAll(); }
+$("stTest").onclick=()=>begin("test");
+$("stPrac").onclick=()=>begin("practice");
+$("stEn").onclick=()=>{ lang="en"; render(); paintStart(); };
+$("stHi").onclick=()=>{ lang="hi"; render(); paintStart(); };
+$("bEn").addEventListener("click",paintStart);
+$("bHi").addEventListener("click",paintStart);
+render(); paintStart(); $("stTest").focus();
+</script>
+</body>
+</html>
