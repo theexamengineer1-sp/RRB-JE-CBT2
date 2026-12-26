@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Industrial Management Smart MCQ Set 5 – Inventory Control, Break-even &amp; Make-or-Buy | THE EXAM ENGINEER</title>
+<style>
+:root{
+  --navy:#12306b; --navy-deep:#0c2350; --orange:#f07f1a;
+  --bg:#f3f6fb; --card:#ffffff; --text:#16213a; --muted:#5b6782;
+  --line:#d9e0ec; --opt:#f7f9fd; --opt-hover:#eaf0fa;
+  --ok:#17803d; --ok-bg:#e6f6ec; --bad:#c0272d; --bad-bg:#fdecec;
+  --ex-bg:#fff7ee; --ex-line:#f3c58f; --chip:#e9eef8;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --navy:#2b4f9a; --navy-deep:#16264a; --orange:#ff9a3d;
+    --bg:#0f1524; --card:#18213a; --text:#e8edf8; --muted:#a3aec6;
+    --line:#2c3857; --opt:#1e2944; --opt-hover:#26345a;
+    --ok:#4cd17e; --ok-bg:#163a26; --bad:#ff6b70; --bad-bg:#3d1a1e;
+    --ex-bg:#2a2216; --ex-line:#6b4b22; --chip:#25304d;
+    color-scheme: dark;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:"Segoe UI","Noto Sans","Nirmala UI","Mangal",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  line-height:1.6;font-size:16px}
+header{background:var(--navy-deep);color:#fff;padding:22px 16px 18px}
+.wrap{max-width:860px;margin:0 auto}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand a{color:var(--orange);font-weight:700;text-decoration:none}
+.brand a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.channel{font-weight:800;letter-spacing:.5px}
+h1{margin:14px 0 4px;font-size:clamp(1.4rem,4.5vw,2rem);line-height:1.2}
+.sub{margin:0;color:#c9d5ee;font-size:.95rem}
+.rules{margin-top:10px;font-size:.88rem;color:#c9d5ee}
+.bar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:3px solid var(--orange);
+  box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 16px}
+.seg{display:inline-flex;border:2px solid var(--navy);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:transparent;color:var(--text);padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.stats{display:flex;gap:12px;flex-wrap:wrap;font-size:.9rem;font-weight:600}
+.stats .c{color:var(--ok)} .stats .w{color:var(--bad)} .stats .s{color:var(--orange)}
+.tools button{border:1px solid var(--line);background:var(--opt);color:var(--text);border-radius:8px;
+  padding:6px 10px;font:inherit;font-size:.85rem;cursor:pointer}
+.tools button:hover{background:var(--opt-hover)}
+button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+main{padding:18px 16px 40px}
+.q{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--navy);
+  border-radius:10px;padding:16px 16px 14px;margin:0 0 16px}
+.qhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.qno{font-weight:800;color:var(--navy)}
+@media (prefers-color-scheme: dark){.qno{color:#8fb0f5}}
+.chip{background:var(--chip);color:var(--muted);font-size:.75rem;font-weight:700;padding:2px 9px;border-radius:999px}
+.chip.lv-t{background:var(--bad-bg);color:var(--bad)}
+.chip.lv-h{background:var(--ex-bg);color:var(--orange)}
+.qtext{font-weight:600;margin:4px 0 12px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;border:1.5px solid var(--line);
+  background:var(--opt);color:var(--text);border-radius:8px;padding:9px 12px;font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){background:var(--opt-hover)}
+.opt:disabled{cursor:default}
+.opt .l{font-weight:800;min-width:1.8em;color:var(--muted)}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.opt.right .l{color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt.wrong .l{color:var(--bad)}
+.opt.sel{border-color:var(--navy);background:var(--opt-hover);box-shadow:inset 0 0 0 1px var(--navy)}
+.opt.sel .l{color:var(--navy)}
+@media (prefers-color-scheme: dark){.opt.sel .l{color:#8fb0f5}.opt.sel{border-color:#8fb0f5;box-shadow:inset 0 0 0 1px #8fb0f5}}
+.timer{font-variant-numeric:tabular-nums;font-weight:800}
+.timer.low{color:var(--bad)}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+.tools button.primary{background:var(--orange);border-color:var(--orange);color:#fff;font-weight:700}
+.tools button.primary:hover{filter:brightness(1.05);background:var(--orange)}
+.hidden{display:none !important}
+.result{background:var(--card);border:2px solid var(--orange);border-radius:12px;padding:16px;margin-bottom:18px}
+.result h2{margin:0 0 10px;font-size:1.2rem;color:var(--orange)}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.rgrid div{background:var(--opt);border-radius:8px;padding:8px 10px}
+.rgrid b{display:block;font-size:1.3rem}
+.result p{margin:10px 0 0;color:var(--muted);font-size:.9rem}
+.start{position:fixed;inset:0;z-index:20;background:rgba(8,18,40,.78);display:flex;align-items:center;justify-content:center;padding:16px}
+.start .card{background:var(--card);color:var(--text);border-top:6px solid var(--orange);border-radius:14px;max-width:440px;width:100%;padding:22px 20px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.start h2{margin:0 0 6px;font-size:1.3rem;color:var(--navy)}
+@media (prefers-color-scheme: dark){.start h2{color:#8fb0f5}}
+.start p{margin:0 0 16px;color:var(--muted);font-size:.92rem}
+.start .big{display:block;width:100%;margin:10px 0;padding:14px;border-radius:10px;font:inherit;font-size:1.05rem;font-weight:800;cursor:pointer;border:2px solid var(--navy);background:var(--opt);color:var(--text)}
+.start .big.primary{background:var(--orange);border-color:var(--orange);color:#fff}
+.start .big small{display:block;font-weight:500;font-size:.82rem;opacity:.9;margin-top:2px}
+.start .seg{margin-top:10px}
+.ex{margin-top:12px;background:var(--ex-bg);border:1px solid var(--ex-line);border-radius:8px;padding:12px 14px;font-size:.95rem}
+.ex .ans{font-weight:800;color:var(--ok);margin-bottom:4px}
+.ex .verdict-bad{color:var(--bad)}
+.sec{margin:24px 0 12px;font-weight:800;color:var(--orange);font-size:1.05rem;border-bottom:2px solid var(--line);padding-bottom:4px}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:10px 16px 30px}
+footer a{color:var(--orange)}
+@media (prefers-reduced-motion: no-preference){.ex{animation:show .25s ease-out}
+  @keyframes show{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<div class="start" id="start" role="dialog" aria-modal="true" aria-labelledby="stTitle">
+  <div class="card">
+    <h2 id="stTitle"></h2>
+    <p id="stSub"></p>
+    <button class="big primary" id="stTest"></button>
+    <button class="big" id="stPrac"></button>
+    <div class="seg" role="group" aria-label="Language">
+      <button id="stEn" aria-pressed="true">English</button>
+      <button id="stHi" aria-pressed="false">हिंदी</button>
+    </div>
+  </div>
+</div>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <span class="channel">THE EXAM ENGINEER</span>
+      <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a>
+    </div>
+    <h1 id="title"></h1>
+    <p class="sub" id="subtitle"></p>
+    <p class="rules" id="rules"></p>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="seg" role="group" aria-label="Language">
+      <button id="bEn" aria-pressed="true">English</button>
+      <button id="bHi" aria-pressed="false">हिंदी</button>
+    </div>
+    <div class="seg" role="group" aria-label="Mode">
+      <button id="mTest" aria-pressed="true"></button>
+      <button id="mPrac" aria-pressed="false"></button>
+    </div>
+    <div class="stats" aria-live="polite">
+      <span class="timer" id="timer"></span>
+      <span id="sAtt"></span><span class="c" id="sC"></span><span class="w" id="sW"></span><span class="s" id="sS"></span>
+    </div>
+    <div class="tools">
+      <button id="bSubmit" class="primary"></button>
+      <button id="bShow"></button>
+      <button id="bReset"></button>
+    </div>
+  </div>
+</div>
+
+<main><div class="wrap"><div id="result"></div><div id="list"></div></div></main>
+
+<footer>
+  <div id="foot"></div>
+  <div>© 2026 THE EXAM ENGINEER · <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a> · theexamengineer1@gmail.com</div>
+  <div>SSC JE AIR 14 · RRB JE 2025 (DMS)</div>
+</footer>
+
+<script>
+const UI = {
+  en:{title:"Industrial Management Smart MCQ – Set 5",
+      sub:"Inventory Control – EOQ, ROL, ABC, VED · Break-even Analysis & Make-or-Buy · RRB JE CBT-2 (Mechanical & Allied) · RRB JE PYQ based",
+      rules:"25 questions · 20 minutes (RRB CBT-2 pace: 150 Qs in 120 min) · +1 correct, −1/3 wrong",
+      stT:"Start Test",stTs:"20 minutes · timer · submit · full result",stP:"Practice Mode",stPs:"no timer · answer and explanation instantly",stSub:"Choose how you want to attempt this set",
+      rulesP:"Practice mode · no timer · tap an option to see the answer with full explanation instantly",
+      test:"Test",prac:"Practice",submit:"Submit test",time:"Time left",
+      cSub:"Submit the test now? You cannot change answers after submitting.",
+      cMode:"Switching mode will reset your current attempt. Continue?",
+      res:"Your result",un:"Not attempted",taken:"Time taken",acc:"Accuracy",auto:"Time over – test submitted automatically.",
+      resNote:"Answers and full explanations are now shown below each question. Read the explanation of every wrong and unattempted question.",
+      att:"Attempted",c:"Correct",w:"Wrong",s:"Score",show:"Show all answers",hide:"Hide unattempted answers",reset:"Reset",
+      ans:"Correct answer",yours:"Your answer is wrong.",right:"Your answer is correct.",num:"Simple numericals",
+      lv:{e:"Easy",p:"PYQ level",h:"Higher",t:"Tough"},
+      foot:"Original work, free for personal study. Share as it is with the channel link – no re-branding."},
+  hi:{title:"इंडस्ट्रियल मैनेजमेंट स्मार्ट MCQ – सेट 5",
+      sub:"इन्वेंटरी नियंत्रण – EOQ, ROL, ABC, VED · ब्रेक-ईवन विश्लेषण एवं बनाएँ-या-खरीदें · RRB JE CBT-2 (मैकेनिकल एवं संबद्ध) · RRB JE PYQ आधारित",
+      rules:"25 प्रश्न · 20 मिनट (RRB CBT-2 गति: 120 मिनट में 150 प्रश्न) · सही +1, गलत −1/3",
+      stT:"टेस्ट शुरू करें",stTs:"20 मिनट · टाइमर · सबमिट · पूरा परिणाम",stP:"प्रैक्टिस मोड",stPs:"कोई टाइमर नहीं · उत्तर व व्याख्या तुरंत",stSub:"यह सेट कैसे हल करना है, चुनें",
+      rulesP:"प्रैक्टिस मोड · कोई टाइमर नहीं · विकल्प पर टैप करें, उत्तर और पूरी व्याख्या तुरंत दिखेगी",
+      test:"टेस्ट",prac:"प्रैक्टिस",submit:"टेस्ट सबमिट करें",time:"शेष समय",
+      cSub:"क्या अभी टेस्ट सबमिट करें? सबमिट के बाद उत्तर नहीं बदल सकेंगे।",
+      cMode:"मोड बदलने पर आपका वर्तमान प्रयास रीसेट हो जाएगा। जारी रखें?",
+      res:"आपका परिणाम",un:"बिना प्रयास",taken:"लिया गया समय",acc:"सटीकता",auto:"समय समाप्त – टेस्ट स्वतः सबमिट हो गया।",
+      resNote:"अब हर प्रश्न के नीचे उत्तर और पूरी व्याख्या दिख रही है। हर गलत और बिना प्रयास वाले प्रश्न की व्याख्या ज़रूर पढ़ें।",
+      att:"प्रयास",c:"सही",w:"गलत",s:"स्कोर",show:"सभी उत्तर दिखाएँ",hide:"बिना प्रयास वाले उत्तर छिपाएँ",reset:"रीसेट",
+      ans:"सही उत्तर",yours:"आपका उत्तर गलत है।",right:"आपका उत्तर सही है।",num:"सरल न्यूमेरिकल",
+      lv:{e:"आसान",p:"PYQ स्तर",h:"उच्च",t:"कठिन"},
+      foot:"मौलिक कार्य, व्यक्तिगत अध्ययन हेतु निःशुल्क। चैनल लिंक सहित जैसा है वैसा ही शेयर करें – री-ब्रांडिंग नहीं।"}
+};
+
+const Q = [
+/* 1 */ {ans:1, lv:"e", tag:{en:"Types of inventory",hi:"इन्वेंटरी के प्रकार"},
+en:{q:"Partly finished components lying between machines on the shop floor are classed as:",
+o:["raw material inventory","work-in-process inventory","finished goods inventory","MRO maintenance supplies"],
+e:"Types of inventory (notes Sec 7):<br>• <b>raw materials</b> – bought items not yet processed;<br>• <b>work-in-process (WIP)</b> – <b>partly finished</b> items between operations;<br>• <b>finished goods</b> – ready for sale;<br>• <b>MRO</b> – maintenance, repair and operating supplies: lubricants, tools, spares.<br><b>Why not the others:</b> (a) has not entered processing yet; (c) is complete; (d) is not part of the product.<br><b>Linked:</b> WIP is highest in a process layout and lowest in a product layout."},
+hi:{q:"शॉप फ़्लोर पर मशीनों के बीच पड़े अर्ध-तैयार घटक किस वर्ग में आते हैं?",
+o:["कच्चा पदार्थ इन्वेंटरी","वर्क-इन-प्रोसेस इन्वेंटरी","तैयार माल इन्वेंटरी","MRO रखरखाव आपूर्ति"],
+e:"इन्वेंटरी के प्रकार (नोट्स Sec 7):<br>• <b>कच्चा पदार्थ</b> – खरीदी गई वस्तुएँ जिन पर अभी प्रक्रिया नहीं हुई;<br>• <b>वर्क-इन-प्रोसेस (WIP)</b> – संक्रियाओं के बीच <b>अर्ध-तैयार</b> वस्तुएँ;<br>• <b>तैयार माल</b> – बिक्री हेतु तैयार;<br>• <b>MRO</b> – रखरखाव, मरम्मत व संचालन आपूर्ति: स्नेहक, टूल, स्पेयर।<br><b>अन्य क्यों नहीं:</b> (a) अभी प्रक्रिया में नहीं आया; (c) पूर्ण है; (d) उत्पाद का भाग नहीं।<br><b>संबंधित:</b> WIP प्रोसेस लेआउट में सर्वाधिक व प्रोडक्ट लेआउट में न्यूनतम।"}},
+
+/* 2 */ {ans:0, lv:"h", num:1, tag:{en:"Numerical – break-even units",hi:"न्यूमेरिकल – ब्रेक-ईवन इकाइयाँ"},
+en:{q:"A small unit making valves has fixed costs of ₹60000 a year. Each valve sells for ₹50 and its variable cost is ₹30. The break-even output is:",
+o:["3000 valves","1200 valves","2000 valves","750 valves"],
+e:"<b>BEP (units) = fixed cost ÷ (selling price − variable cost per unit)</b> = F ÷ contribution per unit (notes Sec 8 and 11).<br>Contribution = 50 − 30 = ₹20 per valve.<br>BEP = 60000 ÷ 20 = <b>3000 valves</b> – at this output there is no profit and no loss.<br><b>Distractor check:</b> (b) 1200 = 60000 ÷ 50 – selling price used instead of contribution; (c) 2000 = 60000 ÷ 30 – variable cost used; (d) 750 = 60000 ÷ 80 – price and variable cost added.<br><b>Notes example:</b> F = ₹20000, price ₹10, VC ₹6 → BEP = 5000 units."},
+hi:{q:"वाल्व बनाने वाली एक छोटी इकाई की स्थिर लागत ₹60000 प्रति वर्ष है। हर वाल्व ₹50 में बिकता है और उसकी परिवर्ती लागत ₹30 है। ब्रेक-ईवन उत्पादन है:",
+o:["3000 वाल्व","1200 वाल्व","2000 वाल्व","750 वाल्व"],
+e:"<b>BEP (इकाइयाँ) = स्थिर लागत ÷ (विक्रय मूल्य − प्रति इकाई परिवर्ती लागत)</b> = F ÷ प्रति इकाई अंशदान (नोट्स Sec 8 व 11)।<br>अंशदान = 50 − 30 = ₹20 प्रति वाल्व।<br>BEP = 60000 ÷ 20 = <b>3000 वाल्व</b> – इस उत्पादन पर न लाभ न हानि।<br><b>गलत विकल्प कैसे बने:</b> (b) 1200 = 60000 ÷ 50 – अंशदान की जगह विक्रय मूल्य; (c) 2000 = 60000 ÷ 30 – परिवर्ती लागत ली; (d) 750 = 60000 ÷ 80 – मूल्य व परिवर्ती लागत जोड़ी।<br><b>नोट्स उदाहरण:</b> F = ₹20000, मूल्य ₹10, VC ₹6 → BEP = 5000 इकाइयाँ।"}},
+
+/* 3 */ {ans:3, lv:"p", tag:{en:"Carrying cost",hi:"वहन लागत"},
+en:{q:"Which of the following is NOT a part of inventory carrying (holding) cost?",
+o:["interest on capital locked in stock","storage space and handling","insurance and obsolescence","cost of preparing a purchase order"],
+e:"<b>Carrying (holding) cost</b> – the cost of <b>keeping</b> stock: interest on blocked capital, storage space, handling, insurance, taxes, deterioration and obsolescence – usually 15–30 % of item value per year (notes Sec 7 cost table).<br><b>Ordering cost</b> – the cost of <b>placing</b> each order: preparing the purchase order, follow-up, receiving, inspection and processing the bill.<br><b>Why not the others:</b> (a), (b) and (c) are all carrying costs.<br><b>Trade-off:</b> bigger orders → lower ordering cost but higher carrying cost – EOQ balances the two."},
+hi:{q:"निम्न में से कौन इन्वेंटरी वहन (होल्डिंग) लागत का भाग नहीं है?",
+o:["स्टॉक में फँसी पूँजी पर ब्याज","भंडारण स्थान व हैंडलिंग","बीमा व अप्रचलन","क्रय आदेश तैयार करने की लागत"],
+e:"<b>वहन (होल्डिंग) लागत</b> – स्टॉक <b>रखने</b> की लागत: फँसी पूँजी पर ब्याज, भंडारण स्थान, हैंडलिंग, बीमा, कर, क्षय व अप्रचलन – प्रायः वस्तु मूल्य का 15–30 % प्रति वर्ष (नोट्स Sec 7 लागत तालिका)।<br><b>ऑर्डरिंग लागत</b> – हर ऑर्डर <b>देने</b> की लागत: क्रय आदेश तैयार करना, फ़ॉलो-अप, प्राप्ति, निरीक्षण व बिल प्रक्रिया।<br><b>अन्य क्यों नहीं:</b> (a), (b) व (c) सभी वहन लागत।<br><b>संतुलन:</b> बड़े ऑर्डर → कम ऑर्डरिंग पर अधिक वहन लागत – EOQ दोनों को संतुलित करता।"}},
+
+/* 4 */ {ans:0, lv:"h", tag:{en:"Inventory and BEP · statements",hi:"इन्वेंटरी व BEP · कथन"},
+en:{q:"Consider these statements:<br>I. The EOQ increases when the carrying cost per unit increases.<br>II. At the break-even point a firm earns its maximum profit.<br>III. Safety stock protects against stock-outs during the lead time.<br>Which of these are correct?",
+o:["III only","I and III only","II and III only","all three statements"],
+e:"<b>I – wrong:</b> EOQ = √(2DC_o ÷ C_h) – a <b>higher carrying cost gives a smaller EOQ</b> (notes Sec 7).<br><b>II – wrong:</b> at the BEP there is <b>no profit and no loss</b>; profit begins only beyond it (notes Sec 8).<br><b>III – correct:</b> safety stock covers extra demand or late delivery <b>during the lead time</b>.<br><b>So the answer is 'III only'</b>.<br><b>Exam tip:</b> two false statements – watch for options with a single statement."},
+hi:{q:"निम्न कथनों पर विचार करें:<br>I. प्रति इकाई वहन लागत बढ़ने पर EOQ बढ़ता है।<br>II. ब्रेक-ईवन बिंदु पर फ़र्म अधिकतम लाभ कमाती है।<br>III. सुरक्षा स्टॉक लीड टाइम में स्टॉक-आउट से बचाता है।<br>इनमें से कौन-से सही हैं?",
+o:["केवल III","केवल I और III","केवल II और III","तीनों कथन"],
+e:"<b>I – गलत:</b> EOQ = √(2DC_o ÷ C_h) – <b>अधिक वहन लागत से EOQ छोटा</b> (नोट्स Sec 7)।<br><b>II – गलत:</b> BEP पर <b>न लाभ न हानि</b>; लाभ इसके बाद ही शुरू (नोट्स Sec 8)।<br><b>III – सही:</b> सुरक्षा स्टॉक <b>लीड टाइम में</b> अतिरिक्त माँग या देर से आपूर्ति को संभालता।<br><b>अतः उत्तर 'केवल III'</b>।<br><b>परीक्षा सुझाव:</b> दो गलत कथन – एकल कथन वाले विकल्प पर ध्यान दें।"}},
+
+/* 5 */ {ans:0, lv:"h", num:1, tag:{en:"Numerical – reorder level",hi:"न्यूमेरिकल – पुनःऑर्डर स्तर"},
+en:{q:"A store issues 40 brake blocks a day. The supplier's lead time is 6 days, and a safety stock of 60 blocks is kept. The reorder level should be:",
+o:["300 blocks","240 blocks","180 blocks","106 blocks"],
+e:"<b>Reorder level ROL = (daily usage × lead time) + safety stock</b> (notes Sec 7 and 11).<br>= 40 × 6 + 60 = 240 + 60 = <b>300 blocks</b> – when stock falls to 300, a new order is placed.<br><b>Distractor check:</b> (b) 240 – safety stock left out; (c) 180 = 240 − 60 – safety stock subtracted; (d) 106 = 40 + 6 + 60 – added instead of multiplied.<br><b>Lead time</b> = time between placing an order and receiving the goods."},
+hi:{q:"एक भंडार प्रतिदिन 40 ब्रेक ब्लॉक निर्गमित करता है। आपूर्तिकर्ता का लीड टाइम 6 दिन है और 60 ब्लॉक का सुरक्षा स्टॉक रखा जाता है। पुनःऑर्डर स्तर होना चाहिए:",
+o:["300 ब्लॉक","240 ब्लॉक","180 ब्लॉक","106 ब्लॉक"],
+e:"<b>पुनःऑर्डर स्तर ROL = (दैनिक उपयोग × लीड टाइम) + सुरक्षा स्टॉक</b> (नोट्स Sec 7 व 11)।<br>= 40 × 6 + 60 = 240 + 60 = <b>300 ब्लॉक</b> – स्टॉक 300 पर आते ही नया ऑर्डर।<br><b>गलत विकल्प कैसे बने:</b> (b) 240 – सुरक्षा स्टॉक छूटा; (c) 180 = 240 − 60 – सुरक्षा स्टॉक घटाया; (d) 106 = 40 + 6 + 60 – गुणा की जगह जोड़ा।<br><b>लीड टाइम</b> = ऑर्डर देने व माल प्राप्त होने के बीच का समय।"}},
+
+/* 6 */ {ans:3, lv:"p", tag:{en:"Safety stock",hi:"सुरक्षा स्टॉक"},
+en:{q:"The main purpose of keeping safety (buffer) stock is to:",
+o:["reduce the carrying cost to zero","avoid placing any further orders","increase the EOQ of every item","protection against stock-outs"],
+e:"<b>Safety (buffer) stock</b> is extra stock held to <b>protect against stock-outs</b> when demand during the lead time is higher than expected or the supplier delivers late (notes Sec 7).<br>It raises the reorder level: ROL = usage × lead time + safety stock.<br><b>Why not the others:</b> (a) safety stock actually <b>adds</b> carrying cost; (b) orders still go on as usual; (c) EOQ depends on D, C_o and C_h, not on safety stock.<br><b>Trade-off:</b> more safety stock → fewer stock-outs but more blocked capital."},
+hi:{q:"सुरक्षा (बफ़र) स्टॉक रखने का मुख्य उद्देश्य है:",
+o:["वहन लागत शून्य करना","आगे कोई ऑर्डर न देना","हर वस्तु का EOQ बढ़ाना","स्टॉक-आउट से सुरक्षा देना"],
+e:"<b>सुरक्षा (बफ़र) स्टॉक</b> अतिरिक्त स्टॉक है जो <b>स्टॉक-आउट से बचाव</b> हेतु रखा जाता – जब लीड टाइम में माँग अपेक्षा से अधिक हो या आपूर्तिकर्ता देर से दे (नोट्स Sec 7)।<br>यह पुनःऑर्डर स्तर बढ़ाता: ROL = उपयोग × लीड टाइम + सुरक्षा स्टॉक।<br><b>अन्य क्यों नहीं:</b> (a) सुरक्षा स्टॉक वास्तव में वहन लागत <b>बढ़ाता</b>; (b) ऑर्डर सामान्य रूप से चलते रहते; (c) EOQ D, C_o व C_h पर निर्भर, सुरक्षा स्टॉक पर नहीं।<br><b>संतुलन:</b> अधिक सुरक्षा स्टॉक → कम स्टॉक-आउट पर अधिक फँसी पूँजी।"}},
+
+/* 7 */ {ans:3, lv:"p", tag:{en:"VED analysis · scenario",hi:"VED विश्लेषण · परिस्थिति"},
+en:{q:"A small, cheap relay is classed as a C item in ABC analysis, but if it is not available a whole locomotive stands idle. The analysis that would rightly mark it as important is:",
+o:["FSN analysis","HML analysis","SDE analysis","VED analysis"],
+e:"<b>VED analysis</b> classifies items by <b>criticality</b> to production or operation – <b>Vital, Essential, Desirable</b> (notes Sec 7 table). A cheap part whose absence stops a locomotive is <b>Vital</b>, even though ABC puts it in class C. This is why <b>ABC and VED are used together</b> for spare parts.<br><b>Why not the others:</b> (a) FSN – fast, slow, non-moving – is about rate of issue; (b) HML – high, medium, low – is about unit price; (c) SDE – scarce, difficult, easy – is about availability in the market."},
+hi:{q:"एक छोटा, सस्ता रिले ABC विश्लेषण में C वस्तु है, पर उपलब्ध न हो तो पूरा लोकोमोटिव खड़ा रहता है। जो विश्लेषण इसे सही रूप से महत्वपूर्ण चिह्नित करेगा:",
+o:["FSN विश्लेषण","HML विश्लेषण","SDE विश्लेषण","VED विश्लेषण"],
+e:"<b>VED विश्लेषण</b> वस्तुओं को उत्पादन या संचालन हेतु <b>अनिवार्यता</b> से वर्गीकृत करता – <b>Vital, Essential, Desirable</b> (नोट्स Sec 7 तालिका)। जिस सस्ते पुर्ज़े के न होने से लोकोमोटिव रुके वह <b>Vital</b> है, भले ABC उसे C वर्ग में रखे। इसीलिए स्पेयर पुर्ज़ों हेतु <b>ABC व VED साथ</b> प्रयुक्त होते।<br><b>अन्य क्यों नहीं:</b> (a) FSN – तेज़, धीमी, अचल – निर्गम दर; (b) HML – उच्च, मध्यम, निम्न – इकाई मूल्य; (c) SDE – दुर्लभ, कठिन, आसान – बाज़ार में उपलब्धता।"}},
+
+/* 8 */ {ans:2, lv:"p", tag:{en:"EOQ condition",hi:"EOQ शर्त"},
+en:{q:"In the basic EOQ model, the economic order quantity is the order size at which:",
+o:["annual ordering cost is zero","annual carrying cost is maximum","ordering cost equals carrying cost","the number of orders per year is maximum"],
+e:"Annual ordering cost = (D ÷ Q) × C_o falls as Q rises; annual carrying cost = (Q ÷ 2) × C_h rises with Q. Their sum – the <b>total variable inventory cost</b> – is <b>minimum where the two are equal</b>, and that Q is the <b>EOQ = √(2DC_o ÷ C_h)</b> (notes Sec 7; Old Rly; Other exams).<br><b>Why not the others:</b> (a) ordering cost becomes zero only with no orders at all; (b) carrying cost has no maximum at EOQ; (d) the number of orders at EOQ is D ÷ EOQ – not a maximum.<br><b>EOQ</b> = Economic Order Quantity (RRB-CBT2 Apr'25-II)."},
+hi:{q:"मूल EOQ मॉडल में आर्थिक ऑर्डर मात्रा वह ऑर्डर आकार है जिस पर:",
+o:["वार्षिक ऑर्डरिंग लागत शून्य होती है","वार्षिक वहन लागत अधिकतम होती है","ऑर्डरिंग लागत वहन लागत के बराबर हो","प्रति वर्ष ऑर्डरों की संख्या अधिकतम होती है"],
+e:"वार्षिक ऑर्डरिंग लागत = (D ÷ Q) × C_o, Q बढ़ने पर घटती; वार्षिक वहन लागत = (Q ÷ 2) × C_h, Q के साथ बढ़ती। इनका योग – <b>कुल परिवर्ती इन्वेंटरी लागत</b> – <b>जहाँ दोनों बराबर हों वहाँ न्यूनतम</b>, और वही Q <b>EOQ = √(2DC_o ÷ C_h)</b> है (नोट्स Sec 7; पुराना रेलवे; अन्य परीक्षाएँ)।<br><b>अन्य क्यों नहीं:</b> (a) ऑर्डरिंग लागत केवल ऑर्डर न देने पर शून्य; (b) EOQ पर वहन लागत अधिकतम नहीं; (d) EOQ पर ऑर्डर संख्या D ÷ EOQ – अधिकतम नहीं।<br><b>EOQ</b> = Economic Order Quantity (RRB-CBT2 Apr'25-II)।"}},
+
+/* 9 */ {ans:2, lv:"h", tag:{en:"EOQ sensitivity",hi:"EOQ संवेदनशीलता"},
+en:{q:"If the annual demand of an item becomes four times while the ordering and carrying costs remain the same, the EOQ will become:",
+o:["four times","half","two times","unchanged"],
+e:"<b>EOQ = √(2DC_o ÷ C_h)</b>, so <b>EOQ ∝ √D</b> (notes Sec 7).<br>New EOQ = √4 × old EOQ = <b>2 times</b>.<br>Similarly, EOQ ∝ √C_o and EOQ ∝ 1 ÷ √C_h – a higher carrying cost makes the EOQ <b>smaller</b>.<br><b>Distractor check:</b> (a) four times – square root forgotten; (b) half – direction reversed; (d) unchanged – demand ignored.<br><b>Insight:</b> EOQ is not very sensitive – even a big error in data changes it only by the square root."},
+hi:{q:"यदि किसी वस्तु की वार्षिक माँग चार गुनी हो जाए जबकि ऑर्डरिंग व वहन लागत समान रहें, तो EOQ हो जाएगा:",
+o:["चार गुना","आधा","दो गुना","अपरिवर्तित"],
+e:"<b>EOQ = √(2DC_o ÷ C_h)</b>, अतः <b>EOQ ∝ √D</b> (नोट्स Sec 7)।<br>नया EOQ = √4 × पुराना EOQ = <b>दो गुना</b>।<br>इसी तरह EOQ ∝ √C_o व EOQ ∝ 1 ÷ √C_h – अधिक वहन लागत से EOQ <b>छोटा</b> होता।<br><b>गलत विकल्प कैसे बने:</b> (a) चार गुना – वर्गमूल भूले; (b) आधा – दिशा उल्टी; (d) अपरिवर्तित – माँग अनदेखी।<br><b>अंतर्दृष्टि:</b> EOQ अधिक संवेदनशील नहीं – आँकड़ों की बड़ी त्रुटि भी इसे केवल वर्गमूल अनुपात में बदलती।"}},
+
+/* 10 */ {ans:1, lv:"p", tag:{en:"Two-bin system",hi:"टू-बिन प्रणाली"},
+en:{q:"In the two-bin system of inventory control, a new order is placed when:",
+o:["both bins become full","the first bin becomes empty","the second bin becomes half full","the stores ledger is audited"],
+e:"<b>Two-bin system</b> – stock is kept in two bins. Items are issued from the <b>first bin</b>; when it becomes <b>empty</b>, a replenishment order is placed and issues continue from the <b>second bin</b>, which holds enough stock for the lead time plus safety stock – i.e. the <b>reorder level</b> (notes Sec 7).<br>It is a simple <b>fixed-order-quantity (Q) system</b> used for low-value C-class items like nuts, bolts and washers.<br><b>Why not the others:</b> (a) and (c) are not the trigger; (d) auditing is unrelated."},
+hi:{q:"इन्वेंटरी नियंत्रण की टू-बिन प्रणाली में नया ऑर्डर कब दिया जाता है?",
+o:["जब दोनों बिन भर जाएँ","जब पहला बिन खाली हो जाए","जब दूसरा बिन आधा भरा हो","जब भंडार खाते का ऑडिट हो"],
+e:"<b>टू-बिन प्रणाली</b> – स्टॉक दो बिनों में। वस्तुएँ <b>पहले बिन</b> से निर्गमित होतीं; वह <b>खाली</b> होते ही पुनःपूर्ति ऑर्डर दिया जाता और निर्गम <b>दूसरे बिन</b> से चलता, जिसमें लीड टाइम व सुरक्षा स्टॉक लायक मात्रा होती – यानी <b>पुनःऑर्डर स्तर</b> (नोट्स Sec 7)।<br>यह नट, बोल्ट व वॉशर जैसी कम मूल्य वाली C-वर्ग वस्तुओं हेतु सरल <b>निश्चित-ऑर्डर-मात्रा (Q) प्रणाली</b> है।<br><b>अन्य क्यों नहीं:</b> (a) व (c) संकेत नहीं; (d) ऑडिट असंबद्ध।"}},
+
+/* 11 */ {ans:2, lv:"e", tag:{en:"Lead time",hi:"लीड टाइम"},
+en:{q:"In inventory control, the time between placing an order and receiving the material in stores is called the:",
+o:["cycle time","set-up time","lead time","idle time"],
+e:"<b>Lead time</b> = the time from <b>placing an order to receiving the goods</b> – it includes processing the order, the supplier's production and dispatch, transit and receiving inspection (notes Sec 7).<br>Demand during the lead time decides the reorder level: ROL = daily usage × lead time + safety stock.<br><b>Why not the others:</b> (a) cycle time is the interval between units on a line; (b) set-up time prepares a machine for a job; (d) idle time is time a machine or worker waits.<br><b>Rule:</b> longer or more uncertain lead times need more safety stock."},
+hi:{q:"इन्वेंटरी नियंत्रण में ऑर्डर देने व भंडार में पदार्थ प्राप्त होने के बीच का समय कहलाता है:",
+o:["साइकिल टाइम","सेट-अप टाइम","लीड टाइम","निष्क्रिय समय"],
+e:"<b>लीड टाइम</b> = <b>ऑर्डर देने से माल प्राप्त होने</b> तक का समय – ऑर्डर प्रक्रिया, आपूर्तिकर्ता का उत्पादन व प्रेषण, परिवहन व प्राप्ति निरीक्षण सम्मिलित (नोट्स Sec 7)।<br>लीड टाइम में माँग पुनःऑर्डर स्तर तय करती: ROL = दैनिक उपयोग × लीड टाइम + सुरक्षा स्टॉक।<br><b>अन्य क्यों नहीं:</b> (a) साइकिल टाइम लाइन पर इकाइयों के बीच अंतराल; (b) सेट-अप टाइम मशीन को जॉब हेतु तैयार करना; (d) निष्क्रिय समय मशीन या कर्मचारी की प्रतीक्षा।<br><b>नियम:</b> लंबे या अनिश्चित लीड टाइम हेतु अधिक सुरक्षा स्टॉक।"}},
+
+/* 12 */ {ans:2, lv:"p", tag:{en:"Break-even chart",hi:"ब्रेक-ईवन चार्ट"},
+en:{q:"On a break-even chart, the region to the left of the break-even point, where the total cost line lies above the total revenue line, represents:",
+o:["the profit zone","the margin of safety","the loss zone","the angle of incidence"],
+e:"Break-even chart (notes Sec 8 graph):<br>• <b>below (left of) BEP</b> – total cost > total revenue → <b>loss zone</b>;<br>• <b>above (right of) BEP</b> – total revenue > total cost → <b>profit zone</b> (RRB-CBT2 Jun'25);<br>• the <b>BEP</b> itself is where TR and TC cross (RRB-CBT2 Jun'25);<br>• <b>margin of safety</b> – distance between actual output and BEP;<br>• <b>angle of incidence</b> – angle between TR and TC lines; a large angle means profit grows quickly.<br><b>Why not the others:</b> (a), (b) and (d) all lie on the right-hand side or describe the crossing."},
+hi:{q:"ब्रेक-ईवन चार्ट पर ब्रेक-ईवन बिंदु के बाईं ओर का क्षेत्र, जहाँ कुल लागत रेखा कुल आय रेखा के ऊपर है, दर्शाता है:",
+o:["लाभ क्षेत्र","सुरक्षा सीमा","हानि क्षेत्र","आपतन कोण"],
+e:"ब्रेक-ईवन चार्ट (नोट्स Sec 8 ग्राफ़):<br>• <b>BEP से नीचे (बाएँ)</b> – कुल लागत > कुल आय → <b>हानि क्षेत्र</b>;<br>• <b>BEP से ऊपर (दाएँ)</b> – कुल आय > कुल लागत → <b>लाभ क्षेत्र</b> (RRB-CBT2 Jun'25);<br>• <b>BEP</b> स्वयं वहाँ जहाँ TR व TC काटतीं (RRB-CBT2 Jun'25);<br>• <b>सुरक्षा सीमा</b> – वास्तविक उत्पादन व BEP के बीच दूरी;<br>• <b>आपतन कोण</b> – TR व TC रेखाओं के बीच कोण; बड़ा कोण = लाभ तेज़ी से बढ़ता।<br><b>अन्य क्यों नहीं:</b> (a), (b) व (d) सभी दाईं ओर हैं या कटान बताते।"}},
+
+/* 13 */ {ans:3, lv:"h", tag:{en:"ABC · assertion–reason",hi:"ABC · कथन–कारण"},
+en:{q:"Assertion (A): In ABC analysis, C-class items need the tightest and most frequent control.<br>Reason (R): C-class items are large in number but low in annual consumption value.",
+o:["Both A and R are true and R explains A","Both are true but R does not explain A","A is true but R is false","A is false but R is true"],
+e:"<b>A is false:</b> the <b>tightest control</b> is for <b>A-class</b> items – few in number but high in value. C items get <b>simple, loose control</b> – bulk orders, two-bin system, low supervision (notes Sec 7 ABC table).<br><b>R is true:</b> C items are <b>large in number with low value</b> (RRB-CBT2 Apr'25-I: 'C' → low valued items, larger in number).<br><b>So the answer is (d)</b>."},
+hi:{q:"कथन (A): ABC विश्लेषण में C-वर्ग वस्तुओं को सबसे कड़ा व बार-बार नियंत्रण चाहिए।<br>कारण (R): C-वर्ग वस्तुएँ संख्या में अधिक पर वार्षिक उपभोग मूल्य में कम होती हैं।",
+o:["A व R दोनों सत्य और R से A की व्याख्या होती है","दोनों सत्य पर R से A की व्याख्या नहीं होती","A सत्य है पर R असत्य है","A असत्य है पर R सत्य है"],
+e:"<b>A असत्य:</b> <b>सबसे कड़ा नियंत्रण</b> <b>A-वर्ग</b> वस्तुओं का – संख्या में कम पर मूल्य में अधिक। C वस्तुओं का <b>सरल, ढीला नियंत्रण</b> – थोक ऑर्डर, टू-बिन प्रणाली, कम पर्यवेक्षण (नोट्स Sec 7 ABC तालिका)।<br><b>R सत्य:</b> C वस्तुएँ <b>संख्या में अधिक व मूल्य में कम</b> (RRB-CBT2 Apr'25-I: 'C' → कम मूल्य, संख्या में अधिक)।<br><b>अतः उत्तर (d)</b>।"}},
+
+/* 14 */ {ans:1, lv:"e", tag:{en:"Fixed cost",hi:"स्थिर लागत"},
+en:{q:"Which of the following is a fixed cost for a manufacturing firm in the short run?",
+o:["raw material consumed","factory rent","power used by machines","piece-rate wages"],
+e:"<b>Fixed costs</b> stay the same whatever the output in the short run – <b>rent, depreciation, salaries of staff, insurance, interest</b> (notes Sec 8).<br><b>Variable costs</b> change in direct proportion to output – raw material, direct labour on piece rate, power for machines, packing.<br><b>Why not the others:</b> (a), (c) and (d) all rise with output.<br><b>Break-even:</b> BEP = fixed cost ÷ (price − variable cost per unit)."},
+hi:{q:"अल्पकाल में विनिर्माण फ़र्म हेतु निम्न में से कौन स्थिर लागत है?",
+o:["उपभोग किया कच्चा पदार्थ","कारख़ाने का किराया","मशीनों द्वारा प्रयुक्त बिजली","पीस-रेट वेतन"],
+e:"<b>स्थिर लागत</b> अल्पकाल में उत्पादन चाहे जितना हो समान रहती – <b>किराया, मूल्यह्रास, कर्मचारियों का वेतन, बीमा, ब्याज</b> (नोट्स Sec 8)।<br><b>परिवर्ती लागत</b> उत्पादन के सीधे अनुपात में बदलती – कच्चा पदार्थ, पीस रेट पर प्रत्यक्ष श्रम, मशीनों की बिजली, पैकिंग।<br><b>अन्य क्यों नहीं:</b> (a), (c) व (d) सभी उत्पादन के साथ बढ़ते।<br><b>ब्रेक-ईवन:</b> BEP = स्थिर लागत ÷ (मूल्य − प्रति इकाई परिवर्ती लागत)।"}},
+
+/* 15 */ {ans:2, lv:"h", tag:{en:"ABC – A items · scenario",hi:"ABC – A वस्तुएँ · परिस्थिति"},
+en:{q:"In a loco shed, about 10 % of the stock items such as traction motors and wheel sets account for about 70 % of the annual consumption value. These items should be:",
+o:["ordered once a year in bulk","left to the storekeeper's judgement","tight control with frequent review","treated exactly like nuts and bolts"],
+e:"These are <b>A-class items</b> – about <b>10–20 % of items with about 70–80 % of the annual value</b> (RRB-CBT2 Jun'25). They need <b>tight control</b>: accurate forecasting, frequent review, small and frequent orders, close follow-up and senior-level attention (notes Sec 7 ABC table).<br><b>B items</b> – about 30 % of items and 15–25 % of value (RRB-CBT2 Apr'25-II) – moderate control.<br><b>C items</b> – about 50–70 % of items but only 5–10 % of value – simple control, bulk orders (RRB-CBT2 Apr'25-I).<br><b>Why not the others:</b> (a), (b) and (d) are the treatment of C items."},
+hi:{q:"एक लोको शेड में लगभग 10 % स्टॉक वस्तुएँ जैसे ट्रैक्शन मोटर व व्हील सेट वार्षिक उपभोग मूल्य का लगभग 70 % हैं। इन वस्तुओं को:",
+o:["वर्ष में एक बार थोक में मँगाना चाहिए","भंडारपाल के विवेक पर छोड़ना चाहिए","बार-बार समीक्षा सहित कड़ा नियंत्रण","ठीक नट-बोल्ट की तरह संभालना चाहिए"],
+e:"ये <b>A-वर्ग वस्तुएँ</b> हैं – <b>लगभग 10–20 % वस्तुएँ व लगभग 70–80 % वार्षिक मूल्य</b> (RRB-CBT2 Jun'25)। इन्हें <b>कड़ा नियंत्रण</b> चाहिए: सटीक पूर्वानुमान, बार-बार समीक्षा, छोटे व बार-बार ऑर्डर, निकट फ़ॉलो-अप व वरिष्ठ स्तर का ध्यान (नोट्स Sec 7 ABC तालिका)।<br><b>B वस्तुएँ</b> – लगभग 30 % वस्तुएँ व 15–25 % मूल्य (RRB-CBT2 Apr'25-II) – मध्यम नियंत्रण।<br><b>C वस्तुएँ</b> – लगभग 50–70 % वस्तुएँ पर केवल 5–10 % मूल्य – सरल नियंत्रण, थोक ऑर्डर (RRB-CBT2 Apr'25-I)।<br><b>अन्य क्यों नहीं:</b> (a), (b) व (d) C वस्तुओं का व्यवहार है।"}},
+
+/* 16 */ {ans:0, lv:"p", tag:{en:"ABC basis",hi:"ABC का आधार"},
+en:{q:"ABC analysis classifies inventory items on the basis of their:",
+o:["annual consumption value","physical size and weight","criticality to production","rate of movement in stores"],
+e:"<b>ABC analysis</b> ranks items by <b>annual consumption value</b> = annual usage × unit cost, and is based on <b>Pareto's 80–20 principle</b> – a few items carry most of the value (notes Sec 7; RRB-CBT2 Apr'25-II: ABC concept from Pareto's law; inventory control begins with ABC analysis – RRB-CBT2 Jun'25).<br>Its purpose is to <b>categorise items by significance in value</b> so control effort goes where money is (RRB-CBT2 Apr'25-II).<br><b>Why not the others:</b> (b) size is not a basis; (c) criticality is <b>VED</b> analysis; (d) movement rate is <b>FSN</b> analysis."},
+hi:{q:"ABC विश्लेषण इन्वेंटरी वस्तुओं को किस आधार पर वर्गीकृत करता है?",
+o:["वार्षिक उपभोग मूल्य","भौतिक आकार व भार","उत्पादन हेतु अनिवार्यता","भंडार में गति की दर"],
+e:"<b>ABC विश्लेषण</b> वस्तुओं को <b>वार्षिक उपभोग मूल्य</b> = वार्षिक उपयोग × इकाई लागत से क्रमित करता, और <b>पेरेटो के 80–20 सिद्धांत</b> पर आधारित – कुछ वस्तुएँ अधिकांश मूल्य रखतीं (नोट्स Sec 7; RRB-CBT2 Apr'25-II: ABC अवधारणा पेरेटो नियम से; इन्वेंटरी नियंत्रण ABC विश्लेषण से शुरू – RRB-CBT2 Jun'25)।<br>उद्देश्य <b>वस्तुओं को मूल्य-महत्व अनुसार वर्गीकृत</b> करना ताकि नियंत्रण प्रयास वहाँ जाए जहाँ धन है (RRB-CBT2 Apr'25-II)।<br><b>अन्य क्यों नहीं:</b> (b) आकार आधार नहीं; (c) अनिवार्यता <b>VED</b> विश्लेषण; (d) गति दर <b>FSN</b> विश्लेषण।"}},
+
+/* 17 */ {ans:0, lv:"h", tag:{en:"Make or buy with idle capacity",hi:"खाली क्षमता सहित बनाएँ या खरीदें"},
+en:{q:"A factory has idle machines whose fixed cost is already being paid. A part can be bought at ₹60 or made using this idle capacity at a variable cost of ₹40. In the short run the firm should:",
+o:["make the part because ₹40 is below ₹60","buy the part because fixed cost must be added","buy the part to keep machines free","stop making the product"],
+e:"When the fixed cost is <b>already incurred and unavoidable</b> (sunk), it is <b>not relevant</b> to the decision. Compare only the <b>variable cost of making</b> with the <b>purchase price</b>: ₹40 < ₹60, so <b>making</b> saves ₹20 per part and also uses idle capacity (notes Sec 8; RRB-CBT2 Apr'25-II: VC ₹40, supplier ₹60 → continue manufacturing in-house).<br><b>Why not the others:</b> (b) sunk fixed costs are not added; (c) keeping machines idle wastes capacity; (d) has no basis.<br><b>Other factors:</b> quality control, reliability of supply, secrecy of design."},
+hi:{q:"एक कारख़ाने की मशीनें खाली हैं जिनकी स्थिर लागत पहले से चुकाई जा रही है। एक पुर्ज़ा ₹60 में खरीदा या इस खाली क्षमता से ₹40 परिवर्ती लागत पर बनाया जा सकता है। अल्पकाल में फ़र्म को:",
+o:["पुर्ज़ा बनाना चाहिए क्योंकि ₹40 ₹60 से कम है","पुर्ज़ा खरीदना चाहिए क्योंकि स्थिर लागत जोड़नी होगी","मशीनें खाली रखने हेतु पुर्ज़ा खरीदना चाहिए","उत्पाद बनाना बंद करना चाहिए"],
+e:"जब स्थिर लागत <b>पहले से लग चुकी व अपरिहार्य</b> (डूबी) हो, तो निर्णय में <b>प्रासंगिक नहीं</b>। केवल <b>बनाने की परिवर्ती लागत</b> की <b>क्रय मूल्य</b> से तुलना करें: ₹40 < ₹60, अतः <b>बनाना</b> ₹20 प्रति पुर्ज़ा बचाता और खाली क्षमता का उपयोग भी (नोट्स Sec 8; RRB-CBT2 Apr'25-II: VC ₹40, आपूर्तिकर्ता ₹60 → स्वयं बनाते रहें)।<br><b>अन्य क्यों नहीं:</b> (b) डूबी स्थिर लागत नहीं जोड़ी जाती; (c) मशीनें खाली रखना क्षमता की बर्बादी; (d) कोई आधार नहीं।<br><b>अन्य कारक:</b> गुणवत्ता नियंत्रण, आपूर्ति विश्वसनीयता, डिज़ाइन गोपनीयता।"}},
+
+/* 18 */ {ans:1, lv:"h", tag:{en:"Effect on BEP · scenario",hi:"BEP पर प्रभाव · परिस्थिति"},
+en:{q:"A firm raises its selling price while fixed cost and variable cost per unit remain unchanged. The break-even point will:",
+o:["rise","fall","remain the same","become zero"],
+e:"BEP = F ÷ (P − V). A higher price <b>P</b> raises the <b>contribution per unit</b> (P − V), so <b>fewer units</b> are needed to recover the fixed cost – the <b>BEP falls</b> (notes Sec 8).<br>Other effects: higher fixed cost → BEP rises; higher variable cost → contribution falls → BEP rises.<br><b>Why not the others:</b> (a) is the effect of higher fixed or variable cost; (c) price is in the denominator, so BEP must change; (d) BEP becomes zero only if fixed cost is zero.<br><b>P/V ratio</b> = (P − V) ÷ P – it also rises with price."},
+hi:{q:"एक फ़र्म अपना विक्रय मूल्य बढ़ाती है जबकि स्थिर लागत व प्रति इकाई परिवर्ती लागत अपरिवर्तित हैं। ब्रेक-ईवन बिंदु:",
+o:["बढ़ेगा","घटेगा","समान रहेगा","शून्य हो जाएगा"],
+e:"BEP = F ÷ (P − V)। अधिक मूल्य <b>P</b> से <b>प्रति इकाई अंशदान</b> (P − V) बढ़ता, अतः स्थिर लागत वसूलने हेतु <b>कम इकाइयाँ</b> चाहिए – <b>BEP घटता</b> है (नोट्स Sec 8)।<br>अन्य प्रभाव: अधिक स्थिर लागत → BEP बढ़ता; अधिक परिवर्ती लागत → अंशदान घटता → BEP बढ़ता।<br><b>अन्य क्यों नहीं:</b> (a) अधिक स्थिर या परिवर्ती लागत का प्रभाव; (c) मूल्य हर में है, अतः BEP बदलेगा; (d) BEP शून्य केवल तब जब स्थिर लागत शून्य।<br><b>P/V अनुपात</b> = (P − V) ÷ P – मूल्य के साथ यह भी बढ़ता।"}},
+
+/* 19 */ {ans:1, lv:"p", tag:{en:"Selective control · match",hi:"चयनात्मक नियंत्रण · मिलान"},
+en:{q:"Match each inventory analysis (List-I) with its basis (List-II):<br>P. ABC<br>Q. VED<br>R. FSN<br>S. SDE<br>1. rate of movement or issue<br>2. availability in the market<br>3. annual consumption value<br>4. criticality to production",
+o:["P-4 Q-3 R-1 S-2","P-3 Q-4 R-1 S-2","P-3 Q-4 R-2 S-1","P-3 Q-1 R-4 S-2"],
+e:"Selective inventory control (notes Sec 7 table):<br><b>P – 3: ABC</b> – <b>annual consumption value</b> (Pareto).<br><b>Q – 4: VED</b> – vital, essential, desirable – <b>criticality</b>.<br><b>R – 1: FSN</b> – fast, slow, non-moving – <b>rate of movement</b>.<br><b>S – 2: SDE</b> – scarce, difficult, easy – <b>availability</b> in the market.<br>Also <b>HML</b> – high, medium, low – <b>unit price</b>.<br><b>Traps:</b> (a) swaps ABC and VED; (c) swaps FSN and SDE; (d) swaps VED and FSN."},
+hi:{q:"प्रत्येक इन्वेंटरी विश्लेषण (सूची-I) का उसके आधार (सूची-II) से मिलान करें:<br>P. ABC<br>Q. VED<br>R. FSN<br>S. SDE<br>1. गति या निर्गम की दर<br>2. बाज़ार में उपलब्धता<br>3. वार्षिक उपभोग मूल्य<br>4. उत्पादन हेतु अनिवार्यता",
+o:["P-4 Q-3 R-1 S-2","P-3 Q-4 R-1 S-2","P-3 Q-4 R-2 S-1","P-3 Q-1 R-4 S-2"],
+e:"चयनात्मक इन्वेंटरी नियंत्रण (नोट्स Sec 7 तालिका):<br><b>P – 3: ABC</b> – <b>वार्षिक उपभोग मूल्य</b> (पेरेटो)।<br><b>Q – 4: VED</b> – vital, essential, desirable – <b>अनिवार्यता</b>।<br><b>R – 1: FSN</b> – fast, slow, non-moving – <b>गति दर</b>।<br><b>S – 2: SDE</b> – scarce, difficult, easy – बाज़ार में <b>उपलब्धता</b>।<br>साथ ही <b>HML</b> – high, medium, low – <b>इकाई मूल्य</b>।<br><b>चालें:</b> (a) ABC व VED उलटे; (c) FSN व SDE उलटे; (d) VED व FSN उलटे।"}},
+
+/* 20 */ {ans:0, lv:"h", num:1, tag:{en:"Numerical – EOQ",hi:"न्यूमेरिकल – EOQ"},
+en:{q:"A workshop uses 1600 bearings a year. The cost of placing one order is ₹50 and the carrying cost is ₹4 per bearing per year. The economic order quantity is:",
+o:["200 bearings","400 bearings","100 bearings","800 bearings"],
+e:"<b>EOQ = √(2DC_o ÷ C_h)</b> (notes Sec 7 and 11).<br>= √(2 × 1600 × 50 ÷ 4) = √(160000 ÷ 4) = √40000 = <b>200 bearings</b>.<br><b>Distractor check:</b> (b) 400 – the factor 2 counted twice; (c) 100 – the factor 2 left out and the result halved; (d) 800 = 2 × 1600 × 50 ÷ 200 – square root not taken.<br><b>Same idea (RRB-CBT2 Apr'25-II):</b> D = 10000, C_o = ₹200, C_h = ₹4 → EOQ = 1000."},
+hi:{q:"एक कार्यशाला वर्ष में 1600 बेयरिंग प्रयोग करती है। एक ऑर्डर देने की लागत ₹50 और वहन लागत ₹4 प्रति बेयरिंग प्रति वर्ष है। आर्थिक ऑर्डर मात्रा है:",
+o:["200 बेयरिंग","400 बेयरिंग","100 बेयरिंग","800 बेयरिंग"],
+e:"<b>EOQ = √(2DC_o ÷ C_h)</b> (नोट्स Sec 7 व 11)।<br>= √(2 × 1600 × 50 ÷ 4) = √(160000 ÷ 4) = √40000 = <b>200 बेयरिंग</b>।<br><b>गलत विकल्प कैसे बने:</b> (b) 400 – 2 का गुणक दो बार; (c) 100 – 2 छूटा व परिणाम आधा; (d) 800 – वर्गमूल नहीं लिया।<br><b>समान (RRB-CBT2 Apr'25-II):</b> D = 10000, C_o = ₹200, C_h = ₹4 → EOQ = 1000।"}},
+
+/* 21 */ {ans:2, lv:"p", tag:{en:"P/V ratio",hi:"P/V अनुपात"},
+en:{q:"A product sells for ₹200 and its variable cost is ₹150 per unit. Its profit–volume ratio is:",
+o:["75 %","33 %","25 %","50 %"],
+e:"<b>P/V ratio = contribution ÷ sales × 100 = (P − V) ÷ P × 100</b> (notes Sec 8).<br>= (200 − 150) ÷ 200 × 100 = 50 ÷ 200 × 100 = <b>25 %</b>.<br><b>Use:</b> BEP in sales value = fixed cost ÷ P/V ratio – e.g. fixed cost ₹50000 → BEP sales = ₹200000.<br><b>Distractor check:</b> (a) 75 % = V ÷ P – the variable-cost ratio; (b) 33 % = 50 ÷ 150 – contribution divided by variable cost; (d) 50 % – a guess."},
+hi:{q:"एक उत्पाद ₹200 में बिकता है और उसकी परिवर्ती लागत ₹150 प्रति इकाई है। इसका लाभ–मात्रा अनुपात है:",
+o:["75 %","33 %","25 %","50 %"],
+e:"<b>P/V अनुपात = अंशदान ÷ बिक्री × 100 = (P − V) ÷ P × 100</b> (नोट्स Sec 8)।<br>= (200 − 150) ÷ 200 × 100 = 50 ÷ 200 × 100 = <b>25 %</b>।<br><b>उपयोग:</b> बिक्री मूल्य में BEP = स्थिर लागत ÷ P/V अनुपात – जैसे स्थिर लागत ₹50000 → BEP बिक्री = ₹200000।<br><b>गलत विकल्प कैसे बने:</b> (a) 75 % = V ÷ P – परिवर्ती-लागत अनुपात; (b) 33 % = 50 ÷ 150 – अंशदान को परिवर्ती लागत से भाग; (d) 50 % – अनुमान।"}},
+
+/* 22 */ {ans:3, lv:"h", num:1, tag:{en:"Numerical – margin of safety",hi:"न्यूमेरिकल – सुरक्षा सीमा"},
+en:{q:"For the same valve unit with a break-even output of 3000 valves, the actual annual sale is 4000 valves. The margin of safety and the profit are:",
+o:["1000 valves and ₹50000","4000 valves and ₹80000","3000 valves and ₹60000","1000 valves and ₹20000"],
+e:"<b>Margin of safety = actual output − break-even output</b> = 4000 − 3000 = <b>1000 valves</b> (notes Sec 8).<br>Every unit beyond BEP earns the full contribution: <b>profit = margin of safety × contribution per unit</b> = 1000 × ₹20 = <b>₹20000</b>.<br>Check: revenue 4000 × 50 = 2,00,000; total cost = 60000 + 4000 × 30 = 1,80,000; profit = ₹20000.<br><b>Distractor check:</b> (a) profit taken as 1000 × selling price; (b) total sales and total contribution; (c) BEP and fixed cost."},
+hi:{q:"3000 वाल्व ब्रेक-ईवन उत्पादन वाली उसी वाल्व इकाई की वास्तविक वार्षिक बिक्री 4000 वाल्व है। सुरक्षा सीमा व लाभ हैं:",
+o:["1000 वाल्व व ₹50000","4000 वाल्व व ₹80000","3000 वाल्व व ₹60000","1000 वाल्व व ₹20000"],
+e:"<b>सुरक्षा सीमा = वास्तविक उत्पादन − ब्रेक-ईवन उत्पादन</b> = 4000 − 3000 = <b>1000 वाल्व</b> (नोट्स Sec 8)।<br>BEP के बाद हर इकाई पूरा अंशदान कमाती: <b>लाभ = सुरक्षा सीमा × प्रति इकाई अंशदान</b> = 1000 × ₹20 = <b>₹20000</b>।<br>जाँच: आय 4000 × 50 = 2,00,000; कुल लागत = 60000 + 4000 × 30 = 1,80,000; लाभ = ₹20000।<br><b>गलत विकल्प कैसे बने:</b> (a) लाभ 1000 × विक्रय मूल्य लिया; (b) कुल बिक्री व कुल अंशदान; (c) BEP व स्थिर लागत।"}},
+
+/* 23 */ {ans:3, lv:"h", num:1, tag:{en:"Numerical – make or buy",hi:"न्यूमेरिकल – बनाएँ या खरीदें"},
+en:{q:"A firm needs 5000 brackets a year. A supplier offers them at ₹50 each. To make them in-house, the firm must spend ₹100000 a year on new tooling plus a variable cost of ₹35 per bracket. The better choice and the yearly saving are:",
+o:["make in-house and save ₹75000","make in-house and save ₹25000","buy from supplier and save ₹75000","buy from supplier and save ₹25000"],
+e:"Compare the <b>relevant (avoidable) costs</b> only (notes Sec 8 make-or-buy):<br>• make: 100000 + 5000 × 35 = 100000 + 175000 = <b>₹275000</b>;<br>• buy: 5000 × 50 = <b>₹250000</b>.<br>Buying is cheaper by <b>₹25000</b> → <b>buy</b>.<br><b>Distractor check:</b> (a) and (c) – saving taken as 5000 × (50 − 35) = 75000, ignoring the new tooling cost; (b) – right saving, wrong decision.<br><b>Break-even quantity</b> = 100000 ÷ (50 − 35) ≈ 6667 brackets – above this, making becomes cheaper."},
+hi:{q:"एक फ़र्म को वर्ष में 5000 ब्रैकेट चाहिए। आपूर्तिकर्ता इन्हें ₹50 प्रति नग देता है। स्वयं बनाने हेतु फ़र्म को नई टूलिंग पर ₹100000 प्रति वर्ष और ₹35 प्रति ब्रैकेट परिवर्ती लागत लगानी होगी। बेहतर विकल्प व वार्षिक बचत हैं:",
+o:["स्वयं बनाएँ और ₹75000 बचाएँ","स्वयं बनाएँ और ₹25000 बचाएँ","आपूर्तिकर्ता से खरीदें और ₹75000 बचाएँ","आपूर्तिकर्ता से खरीदें और ₹25000 बचाएँ"],
+e:"केवल <b>प्रासंगिक (परिहार्य) लागतों</b> की तुलना करें (नोट्स Sec 8 बनाएँ-या-खरीदें):<br>• बनाना: 100000 + 5000 × 35 = 100000 + 175000 = <b>₹275000</b>;<br>• खरीदना: 5000 × 50 = <b>₹250000</b>।<br>खरीदना <b>₹25000</b> सस्ता → <b>खरीदें</b>।<br><b>गलत विकल्प कैसे बने:</b> (a) व (c) – बचत 5000 × (50 − 35) = 75000 ली, नई टूलिंग लागत अनदेखी; (b) – सही बचत, गलत निर्णय।<br><b>ब्रेक-ईवन मात्रा</b> = 100000 ÷ (50 − 35) ≈ 6667 ब्रैकेट – इससे ऊपर बनाना सस्ता।"}},
+
+/* 24 */ {ans:1, lv:"h", num:1, tag:{en:"Numerical – minimum cost",hi:"न्यूमेरिकल – न्यूनतम लागत"},
+en:{q:"For the same bearing data – annual demand 1600, ordering cost ₹50 per order, carrying cost ₹4 per unit per year – the minimum total annual ordering plus carrying cost is:",
+o:["₹400","₹800","₹1600","₹200"],
+e:"At EOQ = 200: ordering cost = (1600 ÷ 200) × 50 = ₹400; carrying cost = (200 ÷ 2) × 4 = ₹400. They are equal, and the total = <b>₹800</b> (notes Sec 7).<br>Shortcut: <b>minimum total cost = √(2DC_oC_h)</b> = √(2 × 1600 × 50 × 4) = √640000 = ₹800.<br><b>Distractor check:</b> (a) ₹400 – only one of the two costs; (c) ₹1600 – the demand figure; (d) ₹200 – the EOQ itself."},
+hi:{q:"उसी बेयरिंग आँकड़े हेतु – वार्षिक माँग 1600, ऑर्डरिंग लागत ₹50 प्रति ऑर्डर, वहन लागत ₹4 प्रति इकाई प्रति वर्ष – न्यूनतम कुल वार्षिक ऑर्डरिंग व वहन लागत है:",
+o:["₹400","₹800","₹1600","₹200"],
+e:"EOQ = 200 पर: ऑर्डरिंग लागत = (1600 ÷ 200) × 50 = ₹400; वहन लागत = (200 ÷ 2) × 4 = ₹400। दोनों बराबर, और कुल = <b>₹800</b> (नोट्स Sec 7)।<br>शॉर्टकट: <b>न्यूनतम कुल लागत = √(2DC_oC_h)</b> = √(2 × 1600 × 50 × 4) = √640000 = ₹800।<br><b>गलत विकल्प कैसे बने:</b> (a) ₹400 – दोनों में से केवल एक लागत; (c) ₹1600 – माँग का आँकड़ा; (d) ₹200 – स्वयं EOQ।"}},
+
+/* 25 */ {ans:3, lv:"p", num:1, tag:{en:"Numerical – number of orders",hi:"न्यूमेरिकल – ऑर्डर संख्या"},
+en:{q:"With an annual demand of 1600 bearings and an EOQ of 200 bearings, the number of orders placed per year and the time between orders are about:",
+o:["4 orders every 3 months","16 orders every 3 weeks","2 orders every 6 months","8 orders about every 6 weeks"],
+e:"<b>Number of orders N = D ÷ EOQ</b> = 1600 ÷ 200 = <b>8 orders a year</b> (notes Sec 7 and 11).<br>Time between orders = 52 weeks ÷ 8 ≈ <b>6.5 weeks</b> (or 12 months ÷ 8 = 1.5 months).<br><b>Distractor check:</b> (a) 4 orders – EOQ doubled; (b) 16 orders – EOQ halved; (c) 2 orders – a guess.<br><b>Check:</b> average stock = EOQ ÷ 2 = 100 bearings."},
+hi:{q:"1600 बेयरिंग वार्षिक माँग व 200 बेयरिंग EOQ के साथ प्रति वर्ष दिए जाने वाले ऑर्डरों की संख्या व ऑर्डरों के बीच समय लगभग है:",
+o:["हर 3 माह में 4 ऑर्डर","हर 3 सप्ताह में 16 ऑर्डर","हर 6 माह में 2 ऑर्डर","लगभग हर 6 सप्ताह में 8 ऑर्डर"],
+e:"<b>ऑर्डर संख्या N = D ÷ EOQ</b> = 1600 ÷ 200 = <b>वर्ष में 8 ऑर्डर</b> (नोट्स Sec 7 व 11)।<br>ऑर्डरों के बीच समय = 52 सप्ताह ÷ 8 ≈ <b>6.5 सप्ताह</b> (या 12 माह ÷ 8 = 1.5 माह)।<br><b>गलत विकल्प कैसे बने:</b> (a) 4 ऑर्डर – EOQ दोगुना; (b) 16 ऑर्डर – EOQ आधा; (c) 2 ऑर्डर – अनुमान।<br><b>जाँच:</b> औसत स्टॉक = EOQ ÷ 2 = 100 बेयरिंग।"}}
+];
+const LIMIT = 20*60;
+let lang = "en";
+let mode = "test";
+let picked = new Array(Q.length).fill(null);
+let showAll = false;
+let submitted = false;
+let autoSub = false;
+let left = LIMIT;
+let tick = null;
+const L = ["a","b","c","d"];
+const $ = id => document.getElementById(id);
+
+function fmt(t){ const m=Math.floor(t/60), s=t%60; return String(m).padStart(2,"0")+":"+String(s).padStart(2,"0"); }
+
+function startTimer(){
+  stopTimer();
+  if(mode!=="test" || submitted) return;
+  tick = setInterval(()=>{
+    left--;
+    if(left<=0){ left=0; autoSub=true; doSubmit(); return; }
+    paintTimer();
+  },1000);
+}
+function stopTimer(){ if(tick){clearInterval(tick); tick=null;} }
+function paintTimer(){
+  const t=$("timer"), u=UI[lang];
+  if(mode!=="test"){ t.classList.add("hidden"); return; }
+  t.classList.remove("hidden");
+  t.textContent = submitted ? u.taken+": "+fmt(LIMIT-left) : u.time+": "+fmt(left);
+  t.classList.toggle("low", !submitted && left<=120);
+}
+
+function isRevealed(i){ return mode==="practice" ? (picked[i]!==null || showAll) : submitted; }
+
+function render(){
+  const u = UI[lang];
+  document.documentElement.lang = lang;
+  $("title").textContent = u.title;
+  $("subtitle").textContent = u.sub;
+  $("rules").textContent = mode==="test" ? u.rules : u.rulesP;
+  $("foot").textContent = u.foot;
+  $("mTest").textContent = u.test; $("mPrac").textContent = u.prac;
+  $("mTest").setAttribute("aria-pressed", mode==="test");
+  $("mPrac").setAttribute("aria-pressed", mode==="practice");
+  $("bSubmit").textContent = u.submit;
+  $("bSubmit").classList.toggle("hidden", !(mode==="test" && !submitted));
+  $("bShow").textContent = showAll ? u.hide : u.show;
+  $("bShow").classList.toggle("hidden", mode!=="practice");
+  $("bReset").textContent = u.reset;
+  $("bEn").setAttribute("aria-pressed", lang==="en");
+  $("bHi").setAttribute("aria-pressed", lang==="hi");
+
+  let html = "";
+  Q.forEach((q,i)=>{
+    if(q.num && i>0 && !Q[i-1].num) html += `<div class="sec">${u.num}</div>`;
+    const d = q[lang], p = picked[i], rev = isRevealed(i);
+    const lvClass = q.lv==="t" ? "lv-t" : q.lv==="h" ? "lv-h" : "";
+    html += `<article class="q" id="q${i}">
+      <div class="qhead"><span class="qno">Q${i+1}.</span><span class="chip">${q.tag[lang]}</span><span class="chip ${lvClass}">${u.lv[q.lv]}</span></div>
+      <div class="qtext">${d.q}</div><div class="opts">`;
+    d.o.forEach((o,j)=>{
+      let cls = "opt";
+      if(rev && j===q.ans) cls += " right";
+      if(rev && p===j && p!==q.ans) cls += " wrong";
+      if(!rev && p===j) cls += " sel";
+      html += `<button class="${cls}" data-q="${i}" data-o="${j}" ${rev?"disabled":""} aria-pressed="${p===j}"><span class="l">(${L[j]})</span><span>${o}</span></button>`;
+    });
+    html += `</div>`;
+    if(rev){
+      let v = "";
+      if(p!==null) v = p===q.ans ? `<div>${u.right}</div>` : `<div class="verdict-bad">${u.yours}</div>`;
+      else if(mode==="test") v = `<div class="verdict-bad">${u.un}</div>`;
+      html += `<div class="ex">${v}<div class="ans">${u.ans}: (${L[q.ans]})</div>${d.e}</div>`;
+    }
+    html += `</article>`;
+  });
+  $("list").innerHTML = html;
+  stats(); paintTimer(); result();
+}
+
+function counts(){
+  let c=0,w=0,a=0;
+  picked.forEach((p,i)=>{ if(p!==null){a++; if(p===Q[i].ans)c++; else w++;} });
+  return {c,w,a,s:(c-w/3).toFixed(2)};
+}
+
+function stats(){
+  const u = UI[lang], k = counts();
+  const hide = mode==="test" && !submitted;
+  $("sAtt").textContent = `${u.att}: ${k.a}/${Q.length}`;
+  $("sC").textContent = `${u.c}: ${k.c}`;
+  $("sW").textContent = `${u.w}: ${k.w}`;
+  $("sS").textContent = `${u.s}: ${k.s}`;
+  ["sC","sW","sS"].forEach(id=>$(id).classList.toggle("hidden", hide));
+}
+
+function result(){
+  const box = $("result");
+  if(!(mode==="test" && submitted)){ box.innerHTML=""; return; }
+  const u = UI[lang], k = counts();
+  const acc = k.a ? Math.round(k.c*100/k.a) : 0;
+  box.innerHTML = `<section class="result" aria-live="polite">
+    <h2>${u.res}: ${k.s} / ${Q.length}</h2>
+    <div class="rgrid">
+      <div>${u.c}<b>${k.c}</b></div><div>${u.w}<b>${k.w}</b></div>
+      <div>${u.un}<b>${Q.length-k.a}</b></div><div>${u.acc}<b>${acc}%</b></div>
+      <div>${u.taken}<b>${fmt(LIMIT-left)}</b></div>
+    </div>
+    <p>${autoSub ? u.auto+" " : ""}${u.resNote}</p></section>`;
+}
+
+function doSubmit(){
+  submitted = true; stopTimer(); render();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function resetAll(){
+  picked = new Array(Q.length).fill(null);
+  showAll=false; submitted=false; autoSub=false; left=LIMIT;
+  render(); startTimer(); window.scrollTo({top:0});
+}
+
+$("list").addEventListener("click", e=>{
+  const b = e.target.closest(".opt");
+  if(!b || b.disabled) return;
+  const i = +b.dataset.q, j = +b.dataset.o;
+  if(mode==="test"){ picked[i] = picked[i]===j ? null : j; }
+  else { if(picked[i]!==null) return; picked[i] = j; }
+  render();
+  const btn = document.querySelector(`#q${i} .opt[data-o="${j}"]`) || document.querySelector(`#q${i} .opt`);
+  if(btn) btn.focus({preventScroll:true});
+});
+$("bEn").onclick = ()=>{ lang="en"; render(); };
+$("bHi").onclick = ()=>{ lang="hi"; render(); };
+function setMode(m){
+  if(m===mode) return;
+  const dirty = picked.some(p=>p!==null) || submitted;
+  if(dirty && !confirm(UI[lang].cMode)) return;
+  mode = m; resetAll();
+}
+$("mTest").onclick = ()=>setMode("test");
+$("mPrac").onclick = ()=>setMode("practice");
+$("bSubmit").onclick = ()=>{ if(confirm(UI[lang].cSub)) doSubmit(); };
+$("bShow").onclick = ()=>{ showAll=!showAll; render(); };
+$("bReset").onclick = resetAll;
+
+function paintStart(){
+  const u=UI[lang];
+  $("stTitle").textContent=u.title;
+  $("stSub").textContent=u.stSub;
+  $("stTest").innerHTML=u.stT+"<small>"+u.stTs+"</small>";
+  $("stPrac").innerHTML=u.stP+"<small>"+u.stPs+"</small>";
+  $("stEn").setAttribute("aria-pressed",lang==="en");
+  $("stHi").setAttribute("aria-pressed",lang==="hi");
+}
+function begin(m){ mode=m; $("start").classList.add("hidden"); resetAll(); }
+$("stTest").onclick=()=>begin("test");
+$("stPrac").onclick=()=>begin("practice");
+$("stEn").onclick=()=>{ lang="en"; render(); paintStart(); };
+$("stHi").onclick=()=>{ lang="hi"; render(); paintStart(); };
+$("bEn").addEventListener("click",paintStart);
+$("bHi").addEventListener("click",paintStart);
+render(); paintStart(); $("stTest").focus();
+</script>
+</body>
+</html>
