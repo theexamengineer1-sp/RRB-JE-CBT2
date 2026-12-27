@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Engineering Mechanics Smart MCQ Set 1 – Force Systems, Resultant, Resolution &amp; Lami&#x27;s Theorem | THE EXAM ENGINEER</title>
+<style>
+:root{
+  --navy:#12306b; --navy-deep:#0c2350; --orange:#f07f1a;
+  --bg:#f3f6fb; --card:#ffffff; --text:#16213a; --muted:#5b6782;
+  --line:#d9e0ec; --opt:#f7f9fd; --opt-hover:#eaf0fa;
+  --ok:#17803d; --ok-bg:#e6f6ec; --bad:#c0272d; --bad-bg:#fdecec;
+  --ex-bg:#fff7ee; --ex-line:#f3c58f; --chip:#e9eef8;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --navy:#2b4f9a; --navy-deep:#16264a; --orange:#ff9a3d;
+    --bg:#0f1524; --card:#18213a; --text:#e8edf8; --muted:#a3aec6;
+    --line:#2c3857; --opt:#1e2944; --opt-hover:#26345a;
+    --ok:#4cd17e; --ok-bg:#163a26; --bad:#ff6b70; --bad-bg:#3d1a1e;
+    --ex-bg:#2a2216; --ex-line:#6b4b22; --chip:#25304d;
+    color-scheme: dark;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:"Segoe UI","Noto Sans","Nirmala UI","Mangal",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  line-height:1.6;font-size:16px}
+header{background:var(--navy-deep);color:#fff;padding:22px 16px 18px}
+.wrap{max-width:860px;margin:0 auto}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand a{color:var(--orange);font-weight:700;text-decoration:none}
+.brand a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.channel{font-weight:800;letter-spacing:.5px}
+h1{margin:14px 0 4px;font-size:clamp(1.4rem,4.5vw,2rem);line-height:1.2}
+.sub{margin:0;color:#c9d5ee;font-size:.95rem}
+.rules{margin-top:10px;font-size:.88rem;color:#c9d5ee}
+.bar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:3px solid var(--orange);
+  box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 16px}
+.seg{display:inline-flex;border:2px solid var(--navy);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:transparent;color:var(--text);padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.stats{display:flex;gap:12px;flex-wrap:wrap;font-size:.9rem;font-weight:600}
+.stats .c{color:var(--ok)} .stats .w{color:var(--bad)} .stats .s{color:var(--orange)}
+.tools button{border:1px solid var(--line);background:var(--opt);color:var(--text);border-radius:8px;
+  padding:6px 10px;font:inherit;font-size:.85rem;cursor:pointer}
+.tools button:hover{background:var(--opt-hover)}
+button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+main{padding:18px 16px 40px}
+.q{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--navy);
+  border-radius:10px;padding:16px 16px 14px;margin:0 0 16px}
+.qhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.qno{font-weight:800;color:var(--navy)}
+@media (prefers-color-scheme: dark){.qno{color:#8fb0f5}}
+.chip{background:var(--chip);color:var(--muted);font-size:.75rem;font-weight:700;padding:2px 9px;border-radius:999px}
+.chip.lv-t{background:var(--bad-bg);color:var(--bad)}
+.chip.lv-h{background:var(--ex-bg);color:var(--orange)}
+.qtext{font-weight:600;margin:4px 0 12px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;border:1.5px solid var(--line);
+  background:var(--opt);color:var(--text);border-radius:8px;padding:9px 12px;font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){background:var(--opt-hover)}
+.opt:disabled{cursor:default}
+.opt .l{font-weight:800;min-width:1.8em;color:var(--muted)}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.opt.right .l{color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt.wrong .l{color:var(--bad)}
+.opt.sel{border-color:var(--navy);background:var(--opt-hover);box-shadow:inset 0 0 0 1px var(--navy)}
+.opt.sel .l{color:var(--navy)}
+@media (prefers-color-scheme: dark){.opt.sel .l{color:#8fb0f5}.opt.sel{border-color:#8fb0f5;box-shadow:inset 0 0 0 1px #8fb0f5}}
+.timer{font-variant-numeric:tabular-nums;font-weight:800}
+.timer.low{color:var(--bad)}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+.tools button.primary{background:var(--orange);border-color:var(--orange);color:#fff;font-weight:700}
+.tools button.primary:hover{filter:brightness(1.05);background:var(--orange)}
+.hidden{display:none !important}
+.result{background:var(--card);border:2px solid var(--orange);border-radius:12px;padding:16px;margin-bottom:18px}
+.result h2{margin:0 0 10px;font-size:1.2rem;color:var(--orange)}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.rgrid div{background:var(--opt);border-radius:8px;padding:8px 10px}
+.rgrid b{display:block;font-size:1.3rem}
+.result p{margin:10px 0 0;color:var(--muted);font-size:.9rem}
+.start{position:fixed;inset:0;z-index:20;background:rgba(8,18,40,.78);display:flex;align-items:center;justify-content:center;padding:16px}
+.start .card{background:var(--card);color:var(--text);border-top:6px solid var(--orange);border-radius:14px;max-width:440px;width:100%;padding:22px 20px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.start h2{margin:0 0 6px;font-size:1.3rem;color:var(--navy)}
+@media (prefers-color-scheme: dark){.start h2{color:#8fb0f5}}
+.start p{margin:0 0 16px;color:var(--muted);font-size:.92rem}
+.start .big{display:block;width:100%;margin:10px 0;padding:14px;border-radius:10px;font:inherit;font-size:1.05rem;font-weight:800;cursor:pointer;border:2px solid var(--navy);background:var(--opt);color:var(--text)}
+.start .big.primary{background:var(--orange);border-color:var(--orange);color:#fff}
+.start .big small{display:block;font-weight:500;font-size:.82rem;opacity:.9;margin-top:2px}
+.start .seg{margin-top:10px}
+.ex{margin-top:12px;background:var(--ex-bg);border:1px solid var(--ex-line);border-radius:8px;padding:12px 14px;font-size:.95rem}
+.ex .ans{font-weight:800;color:var(--ok);margin-bottom:4px}
+.ex .verdict-bad{color:var(--bad)}
+.sec{margin:24px 0 12px;font-weight:800;color:var(--orange);font-size:1.05rem;border-bottom:2px solid var(--line);padding-bottom:4px}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:10px 16px 30px}
+footer a{color:var(--orange)}
+@media (prefers-reduced-motion: no-preference){.ex{animation:show .25s ease-out}
+  @keyframes show{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<div class="start" id="start" role="dialog" aria-modal="true" aria-labelledby="stTitle">
+  <div class="card">
+    <h2 id="stTitle"></h2>
+    <p id="stSub"></p>
+    <button class="big primary" id="stTest"></button>
+    <button class="big" id="stPrac"></button>
+    <div class="seg" role="group" aria-label="Language">
+      <button id="stEn" aria-pressed="true">English</button>
+      <button id="stHi" aria-pressed="false">हिंदी</button>
+    </div>
+  </div>
+</div>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <span class="channel">THE EXAM ENGINEER</span>
+      <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a>
+    </div>
+    <h1 id="title"></h1>
+    <p class="sub" id="subtitle"></p>
+    <p class="rules" id="rules"></p>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="seg" role="group" aria-label="Language">
+      <button id="bEn" aria-pressed="true">English</button>
+      <button id="bHi" aria-pressed="false">हिंदी</button>
+    </div>
+    <div class="seg" role="group" aria-label="Mode">
+      <button id="mTest" aria-pressed="true"></button>
+      <button id="mPrac" aria-pressed="false"></button>
+    </div>
+    <div class="stats" aria-live="polite">
+      <span class="timer" id="timer"></span>
+      <span id="sAtt"></span><span class="c" id="sC"></span><span class="w" id="sW"></span><span class="s" id="sS"></span>
+    </div>
+    <div class="tools">
+      <button id="bSubmit" class="primary"></button>
+      <button id="bShow"></button>
+      <button id="bReset"></button>
+    </div>
+  </div>
+</div>
+
+<main><div class="wrap"><div id="result"></div><div id="list"></div></div></main>
+
+<footer>
+  <div id="foot"></div>
+  <div>© 2026 THE EXAM ENGINEER · <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a> · theexamengineer1@gmail.com</div>
+  <div>SSC JE AIR 14 · RRB JE 2025 (DMS)</div>
+</footer>
+
+<script>
+const UI = {
+  en:{title:"Engineering Mechanics Smart MCQ – Set 1",
+      sub:"Force Systems, Resultant, Resolution, Lami's Theorem & Equilibrium · RRB JE CBT-2 (Mechanical & Allied) · RRB JE PYQ based",
+      rules:"25 questions · 20 minutes (RRB CBT-2 pace: 150 Qs in 120 min) · +1 correct, −1/3 wrong",
+      stT:"Start Test",stTs:"20 minutes · timer · submit · full result",stP:"Practice Mode",stPs:"no timer · answer and explanation instantly",stSub:"Choose how you want to attempt this set",
+      rulesP:"Practice mode · no timer · tap an option to see the answer with full explanation instantly",
+      test:"Test",prac:"Practice",submit:"Submit test",time:"Time left",
+      cSub:"Submit the test now? You cannot change answers after submitting.",
+      cMode:"Switching mode will reset your current attempt. Continue?",
+      res:"Your result",un:"Not attempted",taken:"Time taken",acc:"Accuracy",auto:"Time over – test submitted automatically.",
+      resNote:"Answers and full explanations are now shown below each question. Read the explanation of every wrong and unattempted question.",
+      att:"Attempted",c:"Correct",w:"Wrong",s:"Score",show:"Show all answers",hide:"Hide unattempted answers",reset:"Reset",
+      ans:"Correct answer",yours:"Your answer is wrong.",right:"Your answer is correct.",num:"Simple numericals",
+      lv:{e:"Easy",p:"PYQ level",h:"Higher",t:"Tough"},
+      foot:"Original work, free for personal study. Share as it is with the channel link – no re-branding."},
+  hi:{title:"इंजीनियरिंग मैकेनिक्स स्मार्ट MCQ – सेट 1",
+      sub:"बल प्रणालियाँ, परिणामी, वियोजन, लामी प्रमेय एवं साम्य · RRB JE CBT-2 (मैकेनिकल एवं संबद्ध) · RRB JE PYQ आधारित",
+      rules:"25 प्रश्न · 20 मिनट (RRB CBT-2 गति: 120 मिनट में 150 प्रश्न) · सही +1, गलत −1/3",
+      stT:"टेस्ट शुरू करें",stTs:"20 मिनट · टाइमर · सबमिट · पूरा परिणाम",stP:"प्रैक्टिस मोड",stPs:"कोई टाइमर नहीं · उत्तर व व्याख्या तुरंत",stSub:"यह सेट कैसे हल करना है, चुनें",
+      rulesP:"प्रैक्टिस मोड · कोई टाइमर नहीं · विकल्प पर टैप करें, उत्तर और पूरी व्याख्या तुरंत दिखेगी",
+      test:"टेस्ट",prac:"प्रैक्टिस",submit:"टेस्ट सबमिट करें",time:"शेष समय",
+      cSub:"क्या अभी टेस्ट सबमिट करें? सबमिट के बाद उत्तर नहीं बदल सकेंगे।",
+      cMode:"मोड बदलने पर आपका वर्तमान प्रयास रीसेट हो जाएगा। जारी रखें?",
+      res:"आपका परिणाम",un:"बिना प्रयास",taken:"लिया गया समय",acc:"सटीकता",auto:"समय समाप्त – टेस्ट स्वतः सबमिट हो गया।",
+      resNote:"अब हर प्रश्न के नीचे उत्तर और पूरी व्याख्या दिख रही है। हर गलत और बिना प्रयास वाले प्रश्न की व्याख्या ज़रूर पढ़ें।",
+      att:"प्रयास",c:"सही",w:"गलत",s:"स्कोर",show:"सभी उत्तर दिखाएँ",hide:"बिना प्रयास वाले उत्तर छिपाएँ",reset:"रीसेट",
+      ans:"सही उत्तर",yours:"आपका उत्तर गलत है।",right:"आपका उत्तर सही है।",num:"सरल न्यूमेरिकल",
+      lv:{e:"आसान",p:"PYQ स्तर",h:"उच्च",t:"कठिन"},
+      foot:"मौलिक कार्य, व्यक्तिगत अध्ययन हेतु निःशुल्क। चैनल लिंक सहित जैसा है वैसा ही शेयर करें – री-ब्रांडिंग नहीं।"}
+};
+
+const Q = [
+/* 1 */ {ans:1, lv:"e", tag:{en:"Rigid body",hi:"दृढ़ पिंड"},
+en:{q:"In engineering mechanics, a rigid body is one in which:",
+o:["the body can never move or rotate","the gap between any two points never changes","all the mass is concentrated at one point","the body has no weight of its own"],
+e:"A <b>rigid body</b> is an idealised body in which the <b>distance between any two points remains unchanged</b> under any load – it does not deform (notes Sec 1; RRB-CBT2 Apr'25-I).<br>Real bodies deform slightly, but for statics we neglect this.<br><b>Why not the others:</b> (a) a rigid body can move and rotate; (c) is a <b>particle</b>; (d) weight has nothing to do with rigidity.<br><b>Link:</b> transmissibility of force is valid <b>only</b> for a rigid body."},
+hi:{q:"इंजीनियरिंग मैकेनिक्स में दृढ़ पिंड वह है जिसमें:",
+o:["पिंड कभी गति या घूर्णन नहीं कर सकता","किन्हीं दो बिंदुओं की दूरी स्थिर रहती है","पूरा द्रव्यमान एक बिंदु पर केंद्रित होता है","पिंड का अपना कोई भार नहीं होता"],
+e:"<b>दृढ़ पिंड</b> एक आदर्श पिंड है जिसमें किसी भी भार पर <b>किन्हीं दो बिंदुओं के बीच की दूरी नहीं बदलती</b> – यह विकृत नहीं होता (नोट्स Sec 1; RRB-CBT2 Apr'25-I)।<br>वास्तविक पिंड थोड़े विकृत होते हैं, पर स्थैतिकी में इसे नगण्य मानते हैं।<br><b>अन्य क्यों नहीं:</b> (a) दृढ़ पिंड गति व घूर्णन कर सकता है; (c) यह <b>कण</b> है; (d) भार का दृढ़ता से संबंध नहीं।<br><b>संबंध:</b> बल की संचरणीयता <b>केवल</b> दृढ़ पिंड हेतु मान्य।"}},
+
+/* 2 */ {ans:0, lv:"h", tag:{en:"Force systems · statements",hi:"बल प्रणालियाँ · कथन"},
+en:{q:"Consider these statements:<br>I. All forces of a coplanar system lie in a single plane.<br>II. Concurrent forces must always act along the same line.<br>III. The lines of action of parallel forces do not meet at any finite point.<br>Which of these are correct?",
+o:["I and III only","I and II only","II and III only","all three statements"],
+e:"<b>I – correct:</b> coplanar = all forces in the same plane (RRB-CBT2 Jun'25).<br><b>II – wrong:</b> concurrent forces only need to <b>meet at one point</b>; they may act in any directions. Forces acting along the same line are <b>collinear</b> – a special case (notes Sec 1).<br><b>III – correct:</b> parallel lines never meet, so parallel forces are always non-concurrent (RRB-CBT2 Apr'25-II: coplanar parallel – same plane and parallel).<br><b>So the answer is 'I and III only'</b>."},
+hi:{q:"निम्न कथनों पर विचार करें:<br>I. समतलीय प्रणाली के सभी बल एक ही तल में होते हैं।<br>II. संगामी बल सदा एक ही रेखा पर कार्य करने चाहिए।<br>III. समांतर बलों की क्रिया रेखाएँ किसी परिमित बिंदु पर नहीं मिलतीं।<br>इनमें से कौन-से सही हैं?",
+o:["केवल I और III","केवल I और II","केवल II और III","तीनों कथन"],
+e:"<b>I – सही:</b> समतलीय = सभी बल एक ही तल में (RRB-CBT2 Jun'25)।<br><b>II – गलत:</b> संगामी बलों को केवल <b>एक बिंदु पर मिलना</b> है; वे किसी भी दिशा में हो सकते। एक ही रेखा पर कार्यरत बल <b>संरेख</b> हैं – एक विशेष स्थिति (नोट्स Sec 1)।<br><b>III – सही:</b> समांतर रेखाएँ कभी नहीं मिलतीं, अतः समांतर बल सदा असंगामी (RRB-CBT2 Apr'25-II: समतलीय समांतर – एक तल व समांतर)।<br><b>अतः उत्तर 'केवल I और III'</b>।"}},
+
+/* 3 */ {ans:2, lv:"h", num:1, tag:{en:"Numerical – angle between forces",hi:"न्यूमेरिकल – बलों के बीच कोण"},
+en:{q:"Two forces of magnitude 3P and 4P acting at a point have a resultant of 5P. The angle between the two forces is:",
+o:["60°","0°","90°","120°"],
+e:"R² = P₁² + P₂² + 2P₁P₂ cos θ (notes Sec 2).<br>(5P)² = (3P)² + (4P)² + 2 × 3P × 4P × cos θ<br>25P² = 9P² + 16P² + 24P² cos θ → 24P² cos θ = 0 → cos θ = 0 → <b>θ = 90°</b>.<br><b>Distractor check:</b> (a) 60° would give R = √37 P ≈ 6.1P; (b) 0° would give 7P; (d) 120° would give √13 P ≈ 3.6P.<br><b>Hook:</b> 3-4-5 is a right triangle – the forces are perpendicular."},
+hi:{q:"एक बिंदु पर कार्यरत 3P व 4P परिमाण के दो बलों का परिणामी 5P है। दोनों बलों के बीच कोण है:",
+o:["60°","0°","90°","120°"],
+e:"R² = P₁² + P₂² + 2P₁P₂ cos θ (नोट्स Sec 2)।<br>(5P)² = (3P)² + (4P)² + 2 × 3P × 4P × cos θ<br>25P² = 9P² + 16P² + 24P² cos θ → 24P² cos θ = 0 → cos θ = 0 → <b>θ = 90°</b>।<br><b>गलत विकल्प कैसे बने:</b> (a) 60° पर R = √37 P ≈ 6.1P; (b) 0° पर 7P; (d) 120° पर √13 P ≈ 3.6P।<br><b>ट्रिक:</b> 3-4-5 समकोण त्रिभुज है – बल लंबवत हैं।"}},
+
+/* 4 */ {ans:1, lv:"e", num:1, tag:{en:"Units of force",hi:"बल के मात्रक"},
+en:{q:"In SI units, a force of 1 kilogram-force is equal to about:",
+o:["1 N","9.81 N","0.102 N","98.1 N"],
+e:"<b>1 kgf</b> = the weight of a 1 kg mass = m × g = 1 × 9.81 = <b>9.81 N</b> (notes Sec 1).<br>The SI unit of force is the <b>newton</b>: 1 N = 1 kg·m/s² – the force that gives 1 kg an acceleration of 1 m/s².<br><b>Distractor check:</b> (a) kgf taken equal to N; (c) 0.102 = 1 ÷ 9.81 – the reverse conversion, 1 N ≈ 0.102 kgf; (d) 98.1 – the decimal shifted.<br><b>Also:</b> 1 kN = 1000 N ≈ 102 kgf."},
+hi:{q:"SI मात्रकों में 1 किलोग्राम-बल लगभग किसके बराबर है?",
+o:["1 N","9.81 N","0.102 N","98.1 N"],
+e:"<b>1 kgf</b> = 1 kg द्रव्यमान का भार = m × g = 1 × 9.81 = <b>9.81 N</b> (नोट्स Sec 1)।<br>बल का SI मात्रक <b>न्यूटन</b>: 1 N = 1 kg·m/s² – वह बल जो 1 kg को 1 m/s² त्वरण देता।<br><b>गलत विकल्प कैसे बने:</b> (a) kgf को N के बराबर माना; (c) 0.102 = 1 ÷ 9.81 – उल्टा रूपांतरण, 1 N ≈ 0.102 kgf; (d) 98.1 – दशमलव खिसका।<br><b>साथ ही:</b> 1 kN = 1000 N ≈ 102 kgf।"}},
+
+/* 5 */ {ans:3, lv:"h", num:1, tag:{en:"Numerical – concurrent forces",hi:"न्यूमेरिकल – संगामी बल"},
+en:{q:"Four forces act at a point: 20 N towards east, 50 N towards north, 60 N towards west and 20 N towards south. The resultant is:",
+o:["70 N towards north-west","10 N towards north-east","50 N towards south-east","50 N towards north-west"],
+e:"Resolve and add algebraically (notes Sec 2; principle of resolution – RRB-CBT2 Apr'25-I):<br>• ΣH = 20 − 60 = −40 N → 40 N towards <b>west</b>;<br>• ΣV = 50 − 20 = +30 N → 30 N towards <b>north</b>.<br>R = √(40² + 30²) = √2500 = <b>50 N</b>; west and north → <b>north-west</b> quadrant, at tan⁻¹ (30 ÷ 40) ≈ 37° north of west.<br><b>Distractor check:</b> (a) 70 N = 40 + 30 – components added directly; (b) signs of both sums reversed and subtracted; (c) right magnitude, wrong quadrant.<br><b>RRB-CBT2 Jul'26:</b> 10 N E, 20 N N, 15 N W, 25 N S → ΣH = −5, ΣV = −5 → south-west."},
+hi:{q:"एक बिंदु पर चार बल कार्य करते हैं: पूर्व की ओर 20 N, उत्तर की ओर 50 N, पश्चिम की ओर 60 N और दक्षिण की ओर 20 N। परिणामी है:",
+o:["उत्तर-पश्चिम की ओर 70 N","उत्तर-पूर्व की ओर 10 N","दक्षिण-पूर्व की ओर 50 N","उत्तर-पश्चिम की ओर 50 N"],
+e:"वियोजित कर बीजगणितीय रूप से जोड़ें (नोट्स Sec 2; वियोजन का सिद्धांत – RRB-CBT2 Apr'25-I):<br>• ΣH = 20 − 60 = −40 N → 40 N <b>पश्चिम</b> की ओर;<br>• ΣV = 50 − 20 = +30 N → 30 N <b>उत्तर</b> की ओर।<br>R = √(40² + 30²) = √2500 = <b>50 N</b>; पश्चिम व उत्तर → <b>उत्तर-पश्चिम</b> चतुर्थांश, पश्चिम से tan⁻¹ (30 ÷ 40) ≈ 37° उत्तर।<br><b>गलत विकल्प कैसे बने:</b> (a) 70 N = 40 + 30 – घटक सीधे जोड़े; (b) दोनों योगों के चिह्न उलटे व घटाए; (c) सही परिमाण, गलत चतुर्थांश।<br><b>RRB-CBT2 Jul'26:</b> 10 N पूर्व, 20 N उत्तर, 15 N पश्चिम, 25 N दक्षिण → ΣH = −5, ΣV = −5 → दक्षिण-पश्चिम।"}},
+
+/* 6 */ {ans:0, lv:"p", tag:{en:"Force systems · scenario",hi:"बल प्रणालियाँ · परिस्थिति"},
+en:{q:"A signboard hangs from a hook by two inclined chains. The weight of the board and the two chain tensions all pass through the hook and lie in one vertical plane. This force system is:",
+o:["coplanar concurrent","coplanar parallel","non-coplanar concurrent","coplanar non-concurrent"],
+e:"Classification of force systems (notes Sec 1 table):<br>• <b>coplanar</b> – all forces in one plane (RRB-CBT2 Jun'25);<br>• <b>concurrent</b> – lines of action meet at one point;<br>• here all three forces lie in one plane <b>and</b> meet at the hook → <b>coplanar concurrent</b>.<br><b>Why not the others:</b> (b) parallel forces never meet; (c) non-coplanar forces do not lie in one plane – e.g. tripod legs (RRB-CBT2 Apr'25-II); (d) non-concurrent forces do not meet at one point – e.g. loads on a beam.<br><b>Exam link:</b> Lami's theorem works on exactly this kind of system."},
+hi:{q:"एक साइनबोर्ड दो झुकी चेनों से हुक पर लटका है। बोर्ड का भार व दोनों चेनों के तनाव सभी हुक से गुजरते हैं और एक ऊर्ध्वाधर तल में हैं। यह बल प्रणाली है:",
+o:["समतलीय संगामी","समतलीय समांतर","असमतलीय संगामी","समतलीय असंगामी"],
+e:"बल प्रणालियों का वर्गीकरण (नोट्स Sec 1 तालिका):<br>• <b>समतलीय</b> – सभी बल एक तल में (RRB-CBT2 Jun'25);<br>• <b>संगामी</b> – क्रिया रेखाएँ एक बिंदु पर मिलती हैं;<br>• यहाँ तीनों बल एक तल में हैं <b>और</b> हुक पर मिलते हैं → <b>समतलीय संगामी</b>।<br><b>अन्य क्यों नहीं:</b> (b) समांतर बल कभी नहीं मिलते; (c) असमतलीय बल एक तल में नहीं – जैसे तिपाई के पैर (RRB-CBT2 Apr'25-II); (d) असंगामी बल एक बिंदु पर नहीं मिलते – जैसे बीम पर भार।<br><b>परीक्षा संबंध:</b> लामी प्रमेय ठीक इसी प्रणाली पर लागू होता।"}},
+
+/* 7 */ {ans:3, lv:"p", tag:{en:"Transmissibility",hi:"संचरणीयता"},
+en:{q:"A worker pushes a loaded trolley from behind. If he instead pulls it from the front with the same force along the same line, the motion of the trolley does not change. This illustrates the principle of:",
+o:["superposition of forces","physical independence of forces","Lami's theorem","transmissibility of forces"],
+e:"<b>Principle of transmissibility:</b> a force acting on a rigid body may be shifted to <b>any point along its own line of action</b> without changing its <b>external effect</b> (notes Sec 1; RRB-CBT2 Jul'26: a 100 N force moved along its line of action – external equilibrium remains unchanged).<br>It is valid because a rigid body does not deform (RRB-CBT2 Apr'25-I). The <b>internal</b> effect – tension instead of compression – does change.<br><b>Why not the others:</b> (a) superposition adds the effects of several forces; (b) physical independence says each force acts independently of the others; (c) Lami relates three concurrent forces in equilibrium."},
+hi:{q:"एक कर्मचारी लदी ट्रॉली को पीछे से धकेलता है। यदि वह उसी रेखा पर समान बल से आगे से खींचे, तो ट्रॉली की गति नहीं बदलती। यह किस सिद्धांत को दर्शाता है?",
+o:["बलों का अध्यारोपण","बलों की भौतिक स्वतंत्रता","लामी प्रमेय","बलों की संचरणीयता"],
+e:"<b>संचरणीयता का सिद्धांत:</b> दृढ़ पिंड पर लगा बल <b>उसकी अपनी क्रिया रेखा पर किसी भी बिंदु</b> तक खिसकाया जा सकता है, उसके <b>बाह्य प्रभाव</b> में कोई परिवर्तन किए बिना (नोट्स Sec 1; RRB-CBT2 Jul'26: क्रिया रेखा पर खिसकाए 100 N बल से बाह्य साम्य अपरिवर्तित)।<br>यह मान्य है क्योंकि दृढ़ पिंड विकृत नहीं होता (RRB-CBT2 Apr'25-I)। <b>आंतरिक</b> प्रभाव – संपीडन की जगह तनाव – बदलता है।<br><b>अन्य क्यों नहीं:</b> (a) अध्यारोपण कई बलों के प्रभाव जोड़ता; (b) भौतिक स्वतंत्रता – हर बल अन्य बलों से स्वतंत्र कार्य करता; (c) लामी साम्य में तीन संगामी बलों को जोड़ता।"}},
+
+/* 8 */ {ans:1, lv:"p", tag:{en:"Lami's theorem – condition",hi:"लामी प्रमेय – शर्त"},
+en:{q:"Lami's theorem can be applied only when a body is in equilibrium under the action of:",
+o:["two equal and opposite forces","three coplanar concurrent forces","four coplanar parallel forces","any number of non-coplanar forces"],
+e:"<b>Lami's theorem:</b> if a body is in equilibrium under <b>three coplanar concurrent forces</b>, each force is proportional to the <b>sine of the angle between the other two</b>: P ÷ sin α = Q ÷ sin β = R ÷ sin γ (notes Sec 4).<br><b>Why not the others:</b> (a) two forces in equilibrium need no theorem – they are simply equal, opposite and collinear; (c) parallel forces do not meet, so there are no angles between them; (d) non-coplanar forces need 3-D analysis.<br><b>Trap:</b> the angle used for each force is the angle <b>between the other two</b>, not with its own neighbour."},
+hi:{q:"लामी प्रमेय केवल तब लागू किया जा सकता है जब पिंड किसकी क्रिया से साम्य में हो?",
+o:["दो समान व विपरीत बल","तीन समतलीय संगामी बल","चार समतलीय समांतर बल","कितने भी असमतलीय बल"],
+e:"<b>लामी प्रमेय:</b> यदि पिंड <b>तीन समतलीय संगामी बलों</b> से साम्य में हो, तो हर बल <b>अन्य दो के बीच के कोण की ज्या</b> के समानुपाती होता: P ÷ sin α = Q ÷ sin β = R ÷ sin γ (नोट्स Sec 4)।<br><b>अन्य क्यों नहीं:</b> (a) साम्य में दो बलों हेतु प्रमेय की जरूरत नहीं – वे बस समान, विपरीत व संरेख होते; (c) समांतर बल मिलते नहीं, अतः उनके बीच कोण नहीं; (d) असमतलीय बलों हेतु 3-D विश्लेषण चाहिए।<br><b>जाल:</b> हर बल हेतु कोण <b>अन्य दो के बीच</b> का लिया जाता, अपने पड़ोसी से नहीं।"}},
+
+/* 9 */ {ans:2, lv:"p", tag:{en:"Force systems · match",hi:"बल प्रणालियाँ · मिलान"},
+en:{q:"Match each force system (List-I) with its description (List-II):<br>P. Collinear forces<br>Q. Concurrent forces<br>R. Parallel forces<br>S. Non-coplanar forces<br>1. do not all lie in one plane<br>2. lines of action meet at one point<br>3. act along the same line of action<br>4. lines of action are parallel to each other",
+o:["P-2 Q-3 R-4 S-1","P-3 Q-2 R-1 S-4","P-3 Q-2 R-4 S-1","P-4 Q-2 R-3 S-1"],
+e:"Types of force systems (notes Sec 1 table):<br><b>P – 3: Collinear</b> – all forces along <b>one line</b>; resultant = algebraic sum (RRB-CBT2 Jun'25: 250 − 150 + 350 = 450 N).<br><b>Q – 2: Concurrent</b> – lines of action <b>meet at one point</b>.<br><b>R – 4: Parallel</b> – lines of action <b>parallel</b>; like if same sense, unlike if opposite.<br><b>S – 1: Non-coplanar</b> – forces <b>not in one plane</b> (RRB-CBT2 Apr'25-II: non-coplanar concurrent – meet at a point but not in the same plane).<br><b>Traps:</b> (a) swaps collinear and concurrent; (b) swaps parallel and non-coplanar; (d) swaps collinear and parallel."},
+hi:{q:"प्रत्येक बल प्रणाली (सूची-I) का उसके विवरण (सूची-II) से मिलान करें:<br>P. संरेख बल<br>Q. संगामी बल<br>R. समांतर बल<br>S. असमतलीय बल<br>1. सभी एक तल में नहीं होते<br>2. क्रिया रेखाएँ एक बिंदु पर मिलती हैं<br>3. एक ही क्रिया रेखा पर कार्य करते हैं<br>4. क्रिया रेखाएँ एक-दूसरे के समांतर हैं",
+o:["P-2 Q-3 R-4 S-1","P-3 Q-2 R-1 S-4","P-3 Q-2 R-4 S-1","P-4 Q-2 R-3 S-1"],
+e:"बल प्रणालियों के प्रकार (नोट्स Sec 1 तालिका):<br><b>P – 3: संरेख</b> – सभी बल <b>एक रेखा</b> पर; परिणामी = बीजगणितीय योग (RRB-CBT2 Jun'25: 250 − 150 + 350 = 450 N)।<br><b>Q – 2: संगामी</b> – क्रिया रेखाएँ <b>एक बिंदु पर मिलतीं</b>।<br><b>R – 4: समांतर</b> – क्रिया रेखाएँ <b>समांतर</b>; समान दिशा तो सजातीय, विपरीत तो विजातीय।<br><b>S – 1: असमतलीय</b> – बल <b>एक तल में नहीं</b> (RRB-CBT2 Apr'25-II: असमतलीय संगामी – एक बिंदु पर मिलते पर एक तल में नहीं)।<br><b>चालें:</b> (a) संरेख व संगामी उलटे; (b) समांतर व असमतलीय उलटे; (d) संरेख व समांतर उलटे।"}},
+
+/* 10 */ {ans:3, lv:"h", num:1, tag:{en:"Numerical – equal forces at 120°",hi:"न्यूमेरिकल – 120° पर समान बल"},
+en:{q:"Two equal forces of 20 N each act at a point with an angle of 120° between them. Their resultant is:",
+o:["34.6 N","40 N","10 N","20 N"],
+e:"R = √(P² + Q² + 2PQ cos θ) (notes Sec 2).<br>= √(400 + 400 + 2 × 20 × 20 × cos 120°) = √(800 − 400) = √400 = <b>20 N</b>.<br><b>Shortcut:</b> for two equal forces P, R = 2P cos (θ ÷ 2) = 2 × 20 × cos 60° = 20 N – at 120° the resultant equals each force.<br><b>Distractor check:</b> (a) 34.6 N – the answer for 60°; (b) 40 N – forces taken in the same line; (c) 10 N – cos 60° = 0.5 applied to only one force.<br><b>Link:</b> three equal forces at 120° to each other are in equilibrium."},
+hi:{q:"20 N के दो समान बल एक बिंदु पर उनके बीच 120° कोण के साथ कार्य करते हैं। उनका परिणामी है:",
+o:["34.6 N","40 N","10 N","20 N"],
+e:"R = √(P² + Q² + 2PQ cos θ) (नोट्स Sec 2)।<br>= √(400 + 400 + 2 × 20 × 20 × cos 120°) = √(800 − 400) = √400 = <b>20 N</b>।<br><b>शॉर्टकट:</b> दो समान बलों P हेतु R = 2P cos (θ ÷ 2) = 2 × 20 × cos 60° = 20 N – 120° पर परिणामी प्रत्येक बल के बराबर।<br><b>गलत विकल्प कैसे बने:</b> (a) 34.6 N – 60° का उत्तर; (b) 40 N – एक रेखा में मान लिया; (c) 10 N – cos 60° = 0.5 केवल एक बल पर लगाया।<br><b>संबंध:</b> एक-दूसरे से 120° पर तीन समान बल साम्य में होते।"}},
+
+/* 11 */ {ans:0, lv:"p", tag:{en:"Non-coplanar forces · scenario",hi:"असमतलीय बल · परिस्थिति"},
+en:{q:"A camera is mounted on a tripod. The forces in the three legs all meet at the top of the tripod but do not lie in one plane. These forces form a system of:",
+o:["non-coplanar concurrent forces","coplanar concurrent forces","coplanar parallel forces","non-coplanar parallel forces"],
+e:"The three legs spread out in space, so their forces are <b>not in one plane</b> (non-coplanar), but all their lines of action pass through the <b>top joint</b> (concurrent) → <b>non-coplanar concurrent</b> (notes Sec 1; RRB-CBT2 Apr'25-II: non-coplanar concurrent forces meet at a point but are not in the same plane).<br><b>Why not the others:</b> (b) would need all three legs in one plane; (c) and (d) – parallel forces never meet.<br><b>Other examples:</b> forces in the legs of a shear-legs crane, guy wires of a mast meeting at the top."},
+hi:{q:"एक कैमरा तिपाई पर लगा है। तीनों पैरों के बल तिपाई के शीर्ष पर मिलते हैं पर एक तल में नहीं हैं। ये बल किस प्रणाली के हैं?",
+o:["असमतलीय संगामी बल","समतलीय संगामी बल","समतलीय समांतर बल","असमतलीय समांतर बल"],
+e:"तीनों पैर अंतरिक्ष में फैले हैं, अतः उनके बल <b>एक तल में नहीं</b> (असमतलीय), पर सभी क्रिया रेखाएँ <b>शीर्ष जोड़</b> से गुजरतीं (संगामी) → <b>असमतलीय संगामी</b> (नोट्स Sec 1; RRB-CBT2 Apr'25-II: असमतलीय संगामी बल एक बिंदु पर मिलते पर एक तल में नहीं)।<br><b>अन्य क्यों नहीं:</b> (b) हेतु तीनों पैर एक तल में चाहिए; (c) व (d) – समांतर बल कभी नहीं मिलते।<br><b>अन्य उदाहरण:</b> शियर-लेग्स क्रेन के पैरों के बल, शीर्ष पर मिलते मस्तूल के गाई तार।"}},
+
+/* 12 */ {ans:0, lv:"h", num:1, tag:{en:"Numerical – Lami's theorem",hi:"न्यूमेरिकल – लामी प्रमेय"},
+en:{q:"Three forces P, Q and R acting at a point are in equilibrium. The angle between Q and R is 150°, between R and P is 120°, and between P and Q is 90°. If P = 100 N, the force Q is about:",
+o:["173.2 N","57.7 N","86.6 N","200 N"],
+e:"By <b>Lami's theorem</b> each force is divided by the sine of the angle <b>between the other two</b> (notes Sec 4):<br>P ÷ sin 150° = Q ÷ sin 120°<br>Q = 100 × sin 120° ÷ sin 150° = 100 × 0.866 ÷ 0.5 = <b>173.2 N</b>.<br>Check: angles 150° + 120° + 90° = 360° ✓.<br><b>Distractor check:</b> (b) 57.7 N – the ratio turned upside down; (c) 86.6 N = 100 × sin 120° – division by sin 150° forgotten; (d) 200 N = 100 ÷ sin 150° – sin 120° left out."},
+hi:{q:"एक बिंदु पर कार्यरत तीन बल P, Q व R साम्य में हैं। Q व R के बीच कोण 150°, R व P के बीच 120° और P व Q के बीच 90° है। यदि P = 100 N, तो बल Q लगभग है:",
+o:["173.2 N","57.7 N","86.6 N","200 N"],
+e:"<b>लामी प्रमेय</b> से हर बल को <b>अन्य दो के बीच</b> के कोण की ज्या से भाग देते (नोट्स Sec 4):<br>P ÷ sin 150° = Q ÷ sin 120°<br>Q = 100 × sin 120° ÷ sin 150° = 100 × 0.866 ÷ 0.5 = <b>173.2 N</b>।<br>जाँच: कोण 150° + 120° + 90° = 360° ✓।<br><b>गलत विकल्प कैसे बने:</b> (b) 57.7 N – अनुपात उल्टा; (c) 86.6 N = 100 × sin 120° – sin 150° से भाग भूले; (d) 200 N = 100 ÷ sin 150° – sin 120° छूटा।"}},
+
+/* 13 */ {ans:2, lv:"p", tag:{en:"Range of resultant",hi:"परिणामी की सीमा"},
+en:{q:"Two forces of 8 N and 5 N act at a point at some angle. Which of the following can NOT be their resultant?",
+o:["3 N","13 N","2 N","10 N"],
+e:"The resultant of two forces always lies between their <b>difference</b> and their <b>sum</b>: |P − Q| ≤ R ≤ P + Q (notes Sec 2).<br>Here 8 − 5 = 3 N (forces opposite – RRB-CBT2 Apr'25-II: F₁ − F₂) and 8 + 5 = 13 N (same direction). So R must lie between 3 N and 13 N.<br>• 3 N ✓ at 180°; 13 N ✓ at 0°; 10 N ✓ at some angle in between;<br>• <b>2 N ✗</b> – less than the minimum 3 N.<br><b>Trap:</b> the minimum is the difference, not zero – two unequal forces can never cancel."},
+hi:{q:"8 N व 5 N के दो बल एक बिंदु पर किसी कोण पर कार्य करते हैं। निम्न में से कौन उनका परिणामी नहीं हो सकता?",
+o:["3 N","13 N","2 N","10 N"],
+e:"दो बलों का परिणामी सदा उनके <b>अंतर</b> व <b>योग</b> के बीच होता: |P − Q| ≤ R ≤ P + Q (नोट्स Sec 2)।<br>यहाँ 8 − 5 = 3 N (विपरीत बल – RRB-CBT2 Apr'25-II: F₁ − F₂) व 8 + 5 = 13 N (समान दिशा)। अतः R, 3 N व 13 N के बीच होगा।<br>• 3 N ✓ 180° पर; 13 N ✓ 0° पर; 10 N ✓ बीच के किसी कोण पर;<br>• <b>2 N ✗</b> – न्यूनतम 3 N से कम।<br><b>जाल:</b> न्यूनतम मान अंतर है, शून्य नहीं – दो असमान बल कभी एक-दूसरे को निरस्त नहीं कर सकते।"}},
+
+/* 14 */ {ans:2, lv:"h", num:1, tag:{en:"Numerical – two strings",hi:"न्यूमेरिकल – दो डोरियाँ"},
+en:{q:"A lamp of weight 200 N is held by two strings, each making 30° with the vertical on either side. The tension in each string is about:",
+o:["100 N","173.2 N","115.5 N","200 N"],
+e:"By symmetry both tensions T are equal. Vertical equilibrium (notes Sec 4):<br>2T cos 30° = 200 → T = 200 ÷ (2 × 0.866) = <b>115.5 N</b>.<br>Check with Lami: angle between the strings = 60°, angle between each string and the weight = 150°: T ÷ sin 150° = 200 ÷ sin 60° → T = 200 × 0.5 ÷ 0.866 = 115.5 N.<br><b>Distractor check:</b> (a) 100 N = 200 ÷ 2 – angle ignored; (b) 173.2 N = 200 × cos 30°; (d) 200 N – whole weight on one string.<br><b>Insight:</b> the flatter the strings, the larger the tension."},
+hi:{q:"200 N भार का एक लैंप दो डोरियों से थमा है, प्रत्येक दोनों ओर ऊर्ध्वाधर से 30° बनाती है। प्रत्येक डोरी में तनाव लगभग है:",
+o:["100 N","173.2 N","115.5 N","200 N"],
+e:"सममिति से दोनों तनाव T बराबर। ऊर्ध्वाधर साम्य (नोट्स Sec 4):<br>2T cos 30° = 200 → T = 200 ÷ (2 × 0.866) = <b>115.5 N</b>।<br>लामी से जाँच: डोरियों के बीच कोण = 60°, हर डोरी व भार के बीच कोण = 150°: T ÷ sin 150° = 200 ÷ sin 60° → T = 200 × 0.5 ÷ 0.866 = 115.5 N।<br><b>गलत विकल्प कैसे बने:</b> (a) 100 N = 200 ÷ 2 – कोण अनदेखा; (b) 173.2 N = 200 × cos 30°; (d) 200 N – पूरा भार एक डोरी पर।<br><b>अंतर्दृष्टि:</b> डोरियाँ जितनी सपाट, तनाव उतना अधिक।"}},
+
+/* 15 */ {ans:0, lv:"p", num:1, tag:{en:"Numerical – resolution",hi:"न्यूमेरिकल – वियोजन"},
+en:{q:"A rope pulls a crate with a force of 50 N at 30° above the horizontal. The horizontal and vertical components of the pull are:",
+o:["43.3 N and 25 N","25 N and 43.3 N","50 N and 0 N","35.4 N and 35.4 N"],
+e:"Resolution splits a force into two <b>mutually perpendicular</b> components without changing its effect (RRB-CBT2 Apr'25-I; RRB-CBT2 Jun'25):<br>• horizontal F_x = F cos θ = 50 × cos 30° = 50 × 0.866 = <b>43.3 N</b>;<br>• vertical F_y = F sin θ = 50 × sin 30° = 50 × 0.5 = <b>25 N</b> (notes Sec 2).<br><b>Distractor check:</b> (b) sin and cos swapped; (c) whole force taken as horizontal; (d) the 45° answer.<br><b>Same idea (RRB-CBT2 Jul'26):</b> 100 N at 37° → 80 N and 60 N."},
+hi:{q:"एक रस्सी क्रेट को क्षैतिज से 30° ऊपर 50 N बल से खींचती है। खिंचाव के क्षैतिज व ऊर्ध्वाधर घटक हैं:",
+o:["43.3 N व 25 N","25 N व 43.3 N","50 N व 0 N","35.4 N व 35.4 N"],
+e:"वियोजन बल को उसका प्रभाव बदले बिना दो <b>परस्पर लंबवत</b> घटकों में बाँटता है (RRB-CBT2 Apr'25-I; RRB-CBT2 Jun'25):<br>• क्षैतिज F_x = F cos θ = 50 × cos 30° = 50 × 0.866 = <b>43.3 N</b>;<br>• ऊर्ध्वाधर F_y = F sin θ = 50 × sin 30° = 50 × 0.5 = <b>25 N</b> (नोट्स Sec 2)।<br><b>गलत विकल्प कैसे बने:</b> (b) sin व cos उलटे; (c) पूरा बल क्षैतिज माना; (d) 45° का उत्तर।<br><b>समान (RRB-CBT2 Jul'26):</b> 37° पर 100 N → 80 N व 60 N।"}},
+
+/* 16 */ {ans:0, lv:"e", tag:{en:"Perpendicular component",hi:"लंबवत घटक"},
+en:{q:"The component of a force in a direction perpendicular to its own line of action is:",
+o:["zero","equal to the force itself","half of the force","twice the force"],
+e:"The component of F along a direction making angle θ with it is <b>F cos θ</b> (notes Sec 2).<br>Perpendicular direction → θ = 90° → F cos 90° = <b>0</b>.<br>Along its own line → θ = 0° → F cos 0° = F.<br><b>Why not the others:</b> (b) is the component along its own line; (c) is the component at 60°; (d) is impossible – a component can never exceed the force.<br><b>RRB link:</b> at 90° the resultant of two forces is √(F₁² + F₂²) because cos 90° = 0 (RRB-CBT2 Apr'25-I)."},
+hi:{q:"किसी बल का उसकी अपनी क्रिया रेखा के लंबवत दिशा में घटक है:",
+o:["शून्य","स्वयं बल के बराबर","बल का आधा","बल का दोगुना"],
+e:"F का उससे θ कोण बनाती दिशा में घटक <b>F cos θ</b> है (नोट्स Sec 2)।<br>लंबवत दिशा → θ = 90° → F cos 90° = <b>0</b>।<br>अपनी ही रेखा पर → θ = 0° → F cos 0° = F।<br><b>अन्य क्यों नहीं:</b> (b) अपनी रेखा पर घटक; (c) 60° पर घटक; (d) असंभव – घटक कभी बल से अधिक नहीं हो सकता।<br><b>RRB संबंध:</b> 90° पर दो बलों का परिणामी √(F₁² + F₂²) क्योंकि cos 90° = 0 (RRB-CBT2 Apr'25-I)।"}},
+
+/* 17 */ {ans:1, lv:"h", tag:{en:"Resultant · assertion–reason",hi:"परिणामी · कथन–कारण"},
+en:{q:"Assertion (A): The resultant of two forces acting at a point is maximum when both forces act in the same direction.<br>Reason (R): The principle of transmissibility of forces is valid only for rigid bodies.",
+o:["Both A and R are true and R explains A","Both are true but R does not explain A","A is true but R is false","A is false but R is true"],
+e:"<b>A is true:</b> R = √(P² + Q² + 2PQ cos θ) is largest when cos θ = 1, i.e. θ = 0° → R = P + Q (notes Sec 2; RRB-CBT2 Jun'25: collinear forces in the same sense are simply added).<br><b>R is true:</b> transmissibility holds only for rigid bodies, because they do not deform (RRB-CBT2 Apr'25-I).<br>But R is about shifting a force along its line, not about combining two forces – it does <b>not explain</b> A.<br><b>So the answer is (b)</b>."},
+hi:{q:"कथन (A): एक बिंदु पर कार्यरत दो बलों का परिणामी तब अधिकतम होता है जब दोनों बल एक ही दिशा में कार्य करें।<br>कारण (R): बलों की संचरणीयता का सिद्धांत केवल दृढ़ पिंडों हेतु मान्य है।",
+o:["A व R दोनों सत्य और R से A की व्याख्या होती है","दोनों सत्य पर R से A की व्याख्या नहीं होती","A सत्य है पर R असत्य है","A असत्य है पर R सत्य है"],
+e:"<b>A सत्य:</b> R = √(P² + Q² + 2PQ cos θ) तब अधिकतम जब cos θ = 1, यानी θ = 0° → R = P + Q (नोट्स Sec 2; RRB-CBT2 Jun'25: समान दिशा के संरेख बल सीधे जोड़े जाते)।<br><b>R सत्य:</b> संचरणीयता केवल दृढ़ पिंडों हेतु, क्योंकि वे विकृत नहीं होते (RRB-CBT2 Apr'25-I)।<br>पर R बल को उसकी रेखा पर खिसकाने के बारे में है, दो बलों को जोड़ने के बारे में नहीं – यह A की <b>व्याख्या नहीं</b> करता।<br><b>अतः उत्तर (b)</b>।"}},
+
+/* 18 */ {ans:3, lv:"p", tag:{en:"Triangle law",hi:"त्रिभुज नियम"},
+en:{q:"Three coplanar concurrent forces acting on a particle can be represented in magnitude and direction by the three sides of a triangle taken in order. The particle will be:",
+o:["accelerating along the longest side","rotating about the centroid","moving in a circular path","in equilibrium"],
+e:"<b>Triangle law of equilibrium:</b> if three forces acting at a point can be represented by the sides of a triangle <b>taken in order</b>, the triangle closes – the vector sum is zero – so the particle is <b>in equilibrium</b> (notes Sec 2 and 4).<br>Its extension is the <b>polygon law</b>: forces represented by the sides of a closed polygon in order are in equilibrium; for finding the resultant, the <b>closing side</b> taken in the opposite order gives R (RRB-CBT2 Apr'25-I).<br><b>Why not the others:</b> (a), (b) and (c) need a non-zero net force or moment."},
+hi:{q:"किसी कण पर कार्यरत तीन समतलीय संगामी बल परिमाण व दिशा में क्रम से लिए गए त्रिभुज की तीन भुजाओं द्वारा दर्शाए जा सकते हैं। कण होगा:",
+o:["सबसे लंबी भुजा पर त्वरित","केंद्रक के परितः घूर्णन में","वृत्तीय पथ पर गतिमान","साम्य में"],
+e:"<b>साम्य का त्रिभुज नियम:</b> यदि एक बिंदु पर तीन बल त्रिभुज की भुजाओं द्वारा <b>क्रम से</b> दर्शाए जा सकें, तो त्रिभुज बंद होता – सदिश योग शून्य – अतः कण <b>साम्य में</b> (नोट्स Sec 2 व 4)।<br>इसका विस्तार <b>बहुभुज नियम</b> है: बंद बहुभुज की भुजाओं द्वारा क्रम से दर्शाए बल साम्य में; परिणामी ज्ञात करने में विपरीत क्रम में ली गई <b>समापन भुजा</b> R देती (RRB-CBT2 Apr'25-I)।<br><b>अन्य क्यों नहीं:</b> (a), (b) व (c) हेतु शून्येतर कुल बल या आघूर्ण चाहिए।"}},
+
+/* 19 */ {ans:2, lv:"e", num:1, tag:{en:"Numerical – resultant at 90°",hi:"न्यूमेरिकल – 90° पर परिणामी"},
+en:{q:"Two forces of 30 N and 40 N act at a point at right angles to each other. The magnitude of their resultant is:",
+o:["70 N","10 N","50 N","35 N"],
+e:"For two forces at <b>90°</b>, cos 90° = 0, so R = √(P² + Q²) (notes Sec 2; RRB-CBT2 Apr'25-I).<br>R = √(30² + 40²) = √(900 + 1600) = √2500 = <b>50 N</b>.<br><b>Distractor check:</b> (a) 70 N = 30 + 40 – forces in the same direction; (b) 10 N = 40 − 30 – opposite directions; (d) 35 N – simple average.<br><b>Hook:</b> 3-4-5 triangle – 30, 40, 50."},
+hi:{q:"30 N व 40 N के दो बल एक बिंदु पर एक-दूसरे से समकोण पर कार्य करते हैं। उनके परिणामी का परिमाण है:",
+o:["70 N","10 N","50 N","35 N"],
+e:"<b>90°</b> पर दो बलों हेतु cos 90° = 0, अतः R = √(P² + Q²) (नोट्स Sec 2; RRB-CBT2 Apr'25-I)।<br>R = √(30² + 40²) = √(900 + 1600) = √2500 = <b>50 N</b>।<br><b>गलत विकल्प कैसे बने:</b> (a) 70 N = 30 + 40 – एक ही दिशा में; (b) 10 N = 40 − 30 – विपरीत दिशा; (d) 35 N – साधारण औसत।<br><b>ट्रिक:</b> 3-4-5 त्रिभुज – 30, 40, 50।"}},
+
+/* 20 */ {ans:3, lv:"p", tag:{en:"Parallelogram law",hi:"समांतर चतुर्भुज नियम"},
+en:{q:"According to the parallelogram law of forces, if two forces acting at a point are represented by the adjacent sides of a parallelogram, their resultant is represented by the:",
+o:["longer of the two adjacent sides","diagonal not passing through that point","sum of the two adjacent sides","diagonal passing through that point"],
+e:"<b>Parallelogram law:</b> if two forces acting at a point are represented in magnitude and direction by the two <b>adjacent sides</b> of a parallelogram drawn from that point, the resultant is represented by the <b>diagonal passing through the same point</b> (notes Sec 2).<br>It gives R = √(P² + Q² + 2PQ cos θ).<br><b>Why not the others:</b> (a) a side is one of the forces, not the resultant; (b) the other diagonal gives the <b>difference</b> P − Q in vector form; (c) the arithmetic sum is correct only when θ = 0°.<br><b>Related:</b> triangle law and polygon law are its extensions."},
+hi:{q:"बलों के समांतर चतुर्भुज नियम के अनुसार, यदि एक बिंदु पर कार्यरत दो बल समांतर चतुर्भुज की आसन्न भुजाओं द्वारा दर्शाए जाएँ, तो उनका परिणामी दर्शाया जाता है:",
+o:["दोनों आसन्न भुजाओं में बड़ी भुजा से","उस बिंदु से न गुजरने वाले विकर्ण से","दोनों आसन्न भुजाओं के योग से","उस बिंदु से गुजरने वाले विकर्ण से"],
+e:"<b>समांतर चतुर्भुज नियम:</b> यदि एक बिंदु पर कार्यरत दो बल उसी बिंदु से खींचे समांतर चतुर्भुज की दो <b>आसन्न भुजाओं</b> द्वारा परिमाण व दिशा में दर्शाए जाएँ, तो परिणामी <b>उसी बिंदु से गुजरने वाले विकर्ण</b> द्वारा दर्शाया जाता (नोट्स Sec 2)।<br>इससे R = √(P² + Q² + 2PQ cos θ) मिलता।<br><b>अन्य क्यों नहीं:</b> (a) भुजा एक बल है, परिणामी नहीं; (b) दूसरा विकर्ण सदिश रूप में <b>अंतर</b> P − Q देता; (c) अंकगणितीय योग केवल θ = 0° पर सही।<br><b>संबंधित:</b> त्रिभुज व बहुभुज नियम इसके विस्तार।"}},
+
+/* 21 */ {ans:1, lv:"h", tag:{en:"Direction of resultant",hi:"परिणामी की दिशा"},
+en:{q:"Two equal forces act at a point with an angle of 80° between them. The angle that their resultant makes with either force is:",
+o:["80°","40°","20°","60°"],
+e:"Direction of the resultant: tan α = Q sin θ ÷ (P + Q cos θ), measured from P (notes Sec 2).<br>For <b>P = Q</b>: tan α = sin θ ÷ (1 + cos θ) = tan (θ ÷ 2), so <b>α = θ ÷ 2</b> – the resultant <b>bisects</b> the angle.<br>α = 80° ÷ 2 = <b>40°</b>.<br><b>Distractor check:</b> (a) 80° – the full angle; (c) 20° – halved twice; (d) 60° – a guess.<br><b>Link:</b> the parallelogram of two equal forces is a rhombus, and a rhombus diagonal bisects the angle."},
+hi:{q:"दो समान बल एक बिंदु पर उनके बीच 80° कोण के साथ कार्य करते हैं। उनका परिणामी किसी भी बल से जो कोण बनाता है वह है:",
+o:["80°","40°","20°","60°"],
+e:"परिणामी की दिशा: tan α = Q sin θ ÷ (P + Q cos θ), P से मापा (नोट्स Sec 2)।<br><b>P = Q</b> हेतु: tan α = sin θ ÷ (1 + cos θ) = tan (θ ÷ 2), अतः <b>α = θ ÷ 2</b> – परिणामी कोण को <b>समद्विभाजित</b> करता।<br>α = 80° ÷ 2 = <b>40°</b>।<br><b>गलत विकल्प कैसे बने:</b> (a) 80° – पूरा कोण; (c) 20° – दो बार आधा; (d) 60° – अनुमान।<br><b>संबंध:</b> दो समान बलों का समांतर चतुर्भुज समचतुर्भुज होता है, और उसका विकर्ण कोण समद्विभाजित करता।"}},
+
+/* 22 */ {ans:1, lv:"e", tag:{en:"Equilibrant",hi:"साम्यकारी"},
+en:{q:"The single force which, when added to a system of forces, keeps the body in equilibrium is called the:",
+o:["resultant","equilibrant","component","couple"],
+e:"The <b>equilibrant</b> is equal in magnitude to the resultant, <b>opposite</b> in direction and acts along the <b>same line</b> – so the body comes to equilibrium (notes Sec 4).<br><b>Why not the others:</b> (a) the resultant <b>replaces</b> all forces with the same effect; (c) a component is one part of a resolved force; (d) a couple is two equal, opposite, parallel forces that cause only rotation.<br><b>Hook:</b> Resultant replaces, Equilibrant cancels."},
+hi:{q:"वह एकल बल जो किसी बल प्रणाली में जोड़ने पर पिंड को साम्य में रखता है, कहलाता है:",
+o:["परिणामी","साम्यकारी","घटक","बलयुग्म"],
+e:"<b>साम्यकारी (equilibrant)</b> परिमाण में परिणामी के बराबर, दिशा में <b>विपरीत</b> और <b>उसी रेखा</b> पर कार्य करता – अतः पिंड साम्य में आता (नोट्स Sec 4)।<br><b>अन्य क्यों नहीं:</b> (a) परिणामी समान प्रभाव से सभी बलों को <b>प्रतिस्थापित</b> करता; (c) घटक वियोजित बल का एक भाग; (d) बलयुग्म दो समान, विपरीत, समांतर बल जो केवल घूर्णन करते।<br><b>ट्रिक:</b> परिणामी बदलता है, साम्यकारी निरस्त करता है।"}},
+
+/* 23 */ {ans:3, lv:"p", tag:{en:"Free-body diagram",hi:"मुक्त-पिंड आरेख"},
+en:{q:"In a free-body diagram of a ladder resting against a wall, the ladder is drawn:",
+o:["together with the wall and floor in full","with only its own weight and no reactions","with internal forces between its rungs","alone with all external forces and reactions"],
+e:"A <b>free-body diagram (FBD)</b> shows the body <b>isolated</b> from its surroundings, with <b>every external force</b> acting on it – applied loads, weight, and the <b>reactions</b> and friction that replace the supports (notes Sec 4: every sum starts with an FBD).<br>For the ladder: weight at its centre, normal reaction and friction at the floor, normal reaction (and friction if rough) at the wall.<br><b>Why not the others:</b> (a) supports are replaced by reactions, not drawn; (b) leaving out reactions makes equilibrium impossible; (c) internal forces cancel in pairs and are not shown."},
+hi:{q:"दीवार से टिकी सीढ़ी के मुक्त-पिंड आरेख में सीढ़ी को बनाया जाता है:",
+o:["दीवार व फ़र्श सहित पूर्ण रूप में","केवल उसके भार के साथ बिना प्रतिक्रियाओं के","उसके डंडों के बीच आंतरिक बलों के साथ","अलग करके सभी बाह्य बलों सहित"],
+e:"<b>मुक्त-पिंड आरेख (FBD)</b> पिंड को परिवेश से <b>पृथक</b> करके दिखाता है, उस पर कार्यरत <b>हर बाह्य बल</b> सहित – लगाए भार, भार, और आधारों की जगह <b>प्रतिक्रियाएँ</b> व घर्षण (नोट्स Sec 4: हर प्रश्न FBD से शुरू)।<br>सीढ़ी हेतु: मध्य में भार, फ़र्श पर अभिलंब प्रतिक्रिया व घर्षण, दीवार पर अभिलंब प्रतिक्रिया (खुरदरी हो तो घर्षण भी)।<br><b>अन्य क्यों नहीं:</b> (a) आधार प्रतिक्रियाओं से बदले जाते, बनाए नहीं जाते; (b) प्रतिक्रियाएँ छोड़ने से साम्य असंभव; (c) आंतरिक बल जोड़ों में निरस्त होते व नहीं दिखाए जाते।"}},
+
+/* 24 */ {ans:3, lv:"p", tag:{en:"Statics and dynamics",hi:"स्थैतिकी व गतिकी"},
+en:{q:"The branch of engineering mechanics that studies bodies at rest or moving with uniform velocity under balanced forces is:",
+o:["kinematics","kinetics","dynamics","statics"],
+e:"Divisions of engineering mechanics (notes Sec 1 tree):<br>• <b>statics</b> – bodies in <b>equilibrium</b>: at rest or in uniform motion, net force zero – forces, moments, friction, centroid;<br>• <b>dynamics</b> – bodies in accelerated motion, split into:<br>  – <b>kinematics</b> – motion <b>without</b> considering the forces – displacement, velocity, acceleration;<br>  – <b>kinetics</b> – motion <b>with</b> the forces causing it – Newton's laws, work–energy, D'Alembert (RRB-CBT2 Apr'25-I).<br><b>Why not the others:</b> (a), (b) and (c) all deal with changing motion."},
+hi:{q:"इंजीनियरिंग मैकेनिक्स की वह शाखा जो संतुलित बलों के अंतर्गत विरामावस्था या एकसमान वेग से गतिमान पिंडों का अध्ययन करती है:",
+o:["शुद्ध गतिकी","बलगतिकी","गतिकी","स्थैतिकी"],
+e:"इंजीनियरिंग मैकेनिक्स के विभाग (नोट्स Sec 1 वृक्ष):<br>• <b>स्थैतिकी (statics)</b> – <b>साम्य</b> में पिंड: विराम या एकसमान गति, कुल बल शून्य – बल, आघूर्ण, घर्षण, केंद्रक;<br>• <b>गतिकी (dynamics)</b> – त्वरित गति वाले पिंड, दो भाग:<br>  – <b>शुद्ध गतिकी (kinematics)</b> – बलों का विचार <b>किए बिना</b> गति – विस्थापन, वेग, त्वरण;<br>  – <b>बलगतिकी (kinetics)</b> – गति के कारण बलों <b>सहित</b> – न्यूटन नियम, कार्य–ऊर्जा, डी'एलेम्बर्ट (RRB-CBT2 Apr'25-I)।<br><b>अन्य क्यों नहीं:</b> (a), (b) व (c) सभी बदलती गति से संबंधित।"}},
+
+/* 25 */ {ans:2, lv:"p", tag:{en:"Conditions of equilibrium",hi:"साम्य की शर्तें"},
+en:{q:"For a rigid body acted upon by a system of coplanar non-concurrent forces to be in equilibrium, the condition required is:",
+o:["net horizontal force zero only","net horizontal and vertical forces zero only","net forces and net moment all zero","net moment about one point zero only"],
+e:"Conditions of equilibrium (notes Sec 4):<br>• <b>coplanar concurrent</b> forces – ΣH = 0 and ΣV = 0 (no moment condition needed, since all forces pass through one point);<br>• <b>coplanar non-concurrent</b> forces – ΣH = 0, ΣV = 0 <b>and ΣM = 0</b> about any point – otherwise the body may rotate.<br><b>Why not the others:</b> (a) the body could still move vertically; (b) the forces could form a couple and rotate the body; (d) the body could still translate.<br><b>Exam use:</b> beam reactions are found from ΣV = 0 and ΣM = 0."},
+hi:{q:"समतलीय असंगामी बल प्रणाली से प्रभावित दृढ़ पिंड के साम्य में होने हेतु आवश्यक शर्त है:",
+o:["केवल कुल क्षैतिज बल शून्य","केवल कुल क्षैतिज व ऊर्ध्वाधर बल शून्य","कुल बल व कुल आघूर्ण सभी शून्य","केवल एक बिंदु के परितः कुल आघूर्ण शून्य"],
+e:"साम्य की शर्तें (नोट्स Sec 4):<br>• <b>समतलीय संगामी</b> बल – ΣH = 0 व ΣV = 0 (आघूर्ण शर्त की जरूरत नहीं, क्योंकि सभी बल एक बिंदु से गुजरते);<br>• <b>समतलीय असंगामी</b> बल – ΣH = 0, ΣV = 0 <b>व ΣM = 0</b> किसी भी बिंदु के परितः – अन्यथा पिंड घूम सकता।<br><b>अन्य क्यों नहीं:</b> (a) पिंड फिर भी ऊर्ध्वाधर गति कर सकता; (b) बल बलयुग्म बनाकर पिंड घुमा सकते; (d) पिंड फिर भी स्थानांतरित हो सकता।<br><b>परीक्षा उपयोग:</b> बीम प्रतिक्रियाएँ ΣV = 0 व ΣM = 0 से।"}}
+];
+const LIMIT = 20*60;
+let lang = "en";
+let mode = "test";
+let picked = new Array(Q.length).fill(null);
+let showAll = false;
+let submitted = false;
+let autoSub = false;
+let left = LIMIT;
+let tick = null;
+const L = ["a","b","c","d"];
+const $ = id => document.getElementById(id);
+
+function fmt(t){ const m=Math.floor(t/60), s=t%60; return String(m).padStart(2,"0")+":"+String(s).padStart(2,"0"); }
+
+function startTimer(){
+  stopTimer();
+  if(mode!=="test" || submitted) return;
+  tick = setInterval(()=>{
+    left--;
+    if(left<=0){ left=0; autoSub=true; doSubmit(); return; }
+    paintTimer();
+  },1000);
+}
+function stopTimer(){ if(tick){clearInterval(tick); tick=null;} }
+function paintTimer(){
+  const t=$("timer"), u=UI[lang];
+  if(mode!=="test"){ t.classList.add("hidden"); return; }
+  t.classList.remove("hidden");
+  t.textContent = submitted ? u.taken+": "+fmt(LIMIT-left) : u.time+": "+fmt(left);
+  t.classList.toggle("low", !submitted && left<=120);
+}
+
+function isRevealed(i){ return mode==="practice" ? (picked[i]!==null || showAll) : submitted; }
+
+function render(){
+  const u = UI[lang];
+  document.documentElement.lang = lang;
+  $("title").textContent = u.title;
+  $("subtitle").textContent = u.sub;
+  $("rules").textContent = mode==="test" ? u.rules : u.rulesP;
+  $("foot").textContent = u.foot;
+  $("mTest").textContent = u.test; $("mPrac").textContent = u.prac;
+  $("mTest").setAttribute("aria-pressed", mode==="test");
+  $("mPrac").setAttribute("aria-pressed", mode==="practice");
+  $("bSubmit").textContent = u.submit;
+  $("bSubmit").classList.toggle("hidden", !(mode==="test" && !submitted));
+  $("bShow").textContent = showAll ? u.hide : u.show;
+  $("bShow").classList.toggle("hidden", mode!=="practice");
+  $("bReset").textContent = u.reset;
+  $("bEn").setAttribute("aria-pressed", lang==="en");
+  $("bHi").setAttribute("aria-pressed", lang==="hi");
+
+  let html = "";
+  Q.forEach((q,i)=>{
+    if(q.num && i>0 && !Q[i-1].num) html += `<div class="sec">${u.num}</div>`;
+    const d = q[lang], p = picked[i], rev = isRevealed(i);
+    const lvClass = q.lv==="t" ? "lv-t" : q.lv==="h" ? "lv-h" : "";
+    html += `<article class="q" id="q${i}">
+      <div class="qhead"><span class="qno">Q${i+1}.</span><span class="chip">${q.tag[lang]}</span><span class="chip ${lvClass}">${u.lv[q.lv]}</span></div>
+      <div class="qtext">${d.q}</div><div class="opts">`;
+    d.o.forEach((o,j)=>{
+      let cls = "opt";
+      if(rev && j===q.ans) cls += " right";
+      if(rev && p===j && p!==q.ans) cls += " wrong";
+      if(!rev && p===j) cls += " sel";
+      html += `<button class="${cls}" data-q="${i}" data-o="${j}" ${rev?"disabled":""} aria-pressed="${p===j}"><span class="l">(${L[j]})</span><span>${o}</span></button>`;
+    });
+    html += `</div>`;
+    if(rev){
+      let v = "";
+      if(p!==null) v = p===q.ans ? `<div>${u.right}</div>` : `<div class="verdict-bad">${u.yours}</div>`;
+      else if(mode==="test") v = `<div class="verdict-bad">${u.un}</div>`;
+      html += `<div class="ex">${v}<div class="ans">${u.ans}: (${L[q.ans]})</div>${d.e}</div>`;
+    }
+    html += `</article>`;
+  });
+  $("list").innerHTML = html;
+  stats(); paintTimer(); result();
+}
+
+function counts(){
+  let c=0,w=0,a=0;
+  picked.forEach((p,i)=>{ if(p!==null){a++; if(p===Q[i].ans)c++; else w++;} });
+  return {c,w,a,s:(c-w/3).toFixed(2)};
+}
+
+function stats(){
+  const u = UI[lang], k = counts();
+  const hide = mode==="test" && !submitted;
+  $("sAtt").textContent = `${u.att}: ${k.a}/${Q.length}`;
+  $("sC").textContent = `${u.c}: ${k.c}`;
+  $("sW").textContent = `${u.w}: ${k.w}`;
+  $("sS").textContent = `${u.s}: ${k.s}`;
+  ["sC","sW","sS"].forEach(id=>$(id).classList.toggle("hidden", hide));
+}
+
+function result(){
+  const box = $("result");
+  if(!(mode==="test" && submitted)){ box.innerHTML=""; return; }
+  const u = UI[lang], k = counts();
+  const acc = k.a ? Math.round(k.c*100/k.a) : 0;
+  box.innerHTML = `<section class="result" aria-live="polite">
+    <h2>${u.res}: ${k.s} / ${Q.length}</h2>
+    <div class="rgrid">
+      <div>${u.c}<b>${k.c}</b></div><div>${u.w}<b>${k.w}</b></div>
+      <div>${u.un}<b>${Q.length-k.a}</b></div><div>${u.acc}<b>${acc}%</b></div>
+      <div>${u.taken}<b>${fmt(LIMIT-left)}</b></div>
+    </div>
+    <p>${autoSub ? u.auto+" " : ""}${u.resNote}</p></section>`;
+}
+
+function doSubmit(){
+  submitted = true; stopTimer(); render();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function resetAll(){
+  picked = new Array(Q.length).fill(null);
+  showAll=false; submitted=false; autoSub=false; left=LIMIT;
+  render(); startTimer(); window.scrollTo({top:0});
+}
+
+$("list").addEventListener("click", e=>{
+  const b = e.target.closest(".opt");
+  if(!b || b.disabled) return;
+  const i = +b.dataset.q, j = +b.dataset.o;
+  if(mode==="test"){ picked[i] = picked[i]===j ? null : j; }
+  else { if(picked[i]!==null) return; picked[i] = j; }
+  render();
+  const btn = document.querySelector(`#q${i} .opt[data-o="${j}"]`) || document.querySelector(`#q${i} .opt`);
+  if(btn) btn.focus({preventScroll:true});
+});
+$("bEn").onclick = ()=>{ lang="en"; render(); };
+$("bHi").onclick = ()=>{ lang="hi"; render(); };
+function setMode(m){
+  if(m===mode) return;
+  const dirty = picked.some(p=>p!==null) || submitted;
+  if(dirty && !confirm(UI[lang].cMode)) return;
+  mode = m; resetAll();
+}
+$("mTest").onclick = ()=>setMode("test");
+$("mPrac").onclick = ()=>setMode("practice");
+$("bSubmit").onclick = ()=>{ if(confirm(UI[lang].cSub)) doSubmit(); };
+$("bShow").onclick = ()=>{ showAll=!showAll; render(); };
+$("bReset").onclick = resetAll;
+
+function paintStart(){
+  const u=UI[lang];
+  $("stTitle").textContent=u.title;
+  $("stSub").textContent=u.stSub;
+  $("stTest").innerHTML=u.stT+"<small>"+u.stTs+"</small>";
+  $("stPrac").innerHTML=u.stP+"<small>"+u.stPs+"</small>";
+  $("stEn").setAttribute("aria-pressed",lang==="en");
+  $("stHi").setAttribute("aria-pressed",lang==="hi");
+}
+function begin(m){ mode=m; $("start").classList.add("hidden"); resetAll(); }
+$("stTest").onclick=()=>begin("test");
+$("stPrac").onclick=()=>begin("practice");
+$("stEn").onclick=()=>{ lang="en"; render(); paintStart(); };
+$("stHi").onclick=()=>{ lang="hi"; render(); paintStart(); };
+$("bEn").addEventListener("click",paintStart);
+$("bHi").addEventListener("click",paintStart);
+render(); paintStart(); $("stTest").focus();
+</script>
+</body>
+</html>
