@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Engineering Mechanics Smart MCQ Set 2 – Moment, Couple, Varignon&#x27;s Theorem &amp; Supports | THE EXAM ENGINEER</title>
+<style>
+:root{
+  --navy:#12306b; --navy-deep:#0c2350; --orange:#f07f1a;
+  --bg:#f3f6fb; --card:#ffffff; --text:#16213a; --muted:#5b6782;
+  --line:#d9e0ec; --opt:#f7f9fd; --opt-hover:#eaf0fa;
+  --ok:#17803d; --ok-bg:#e6f6ec; --bad:#c0272d; --bad-bg:#fdecec;
+  --ex-bg:#fff7ee; --ex-line:#f3c58f; --chip:#e9eef8;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --navy:#2b4f9a; --navy-deep:#16264a; --orange:#ff9a3d;
+    --bg:#0f1524; --card:#18213a; --text:#e8edf8; --muted:#a3aec6;
+    --line:#2c3857; --opt:#1e2944; --opt-hover:#26345a;
+    --ok:#4cd17e; --ok-bg:#163a26; --bad:#ff6b70; --bad-bg:#3d1a1e;
+    --ex-bg:#2a2216; --ex-line:#6b4b22; --chip:#25304d;
+    color-scheme: dark;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:"Segoe UI","Noto Sans","Nirmala UI","Mangal",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  line-height:1.6;font-size:16px}
+header{background:var(--navy-deep);color:#fff;padding:22px 16px 18px}
+.wrap{max-width:860px;margin:0 auto}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand a{color:var(--orange);font-weight:700;text-decoration:none}
+.brand a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.channel{font-weight:800;letter-spacing:.5px}
+h1{margin:14px 0 4px;font-size:clamp(1.4rem,4.5vw,2rem);line-height:1.2}
+.sub{margin:0;color:#c9d5ee;font-size:.95rem}
+.rules{margin-top:10px;font-size:.88rem;color:#c9d5ee}
+.bar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:3px solid var(--orange);
+  box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 16px}
+.seg{display:inline-flex;border:2px solid var(--navy);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:transparent;color:var(--text);padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.stats{display:flex;gap:12px;flex-wrap:wrap;font-size:.9rem;font-weight:600}
+.stats .c{color:var(--ok)} .stats .w{color:var(--bad)} .stats .s{color:var(--orange)}
+.tools button{border:1px solid var(--line);background:var(--opt);color:var(--text);border-radius:8px;
+  padding:6px 10px;font:inherit;font-size:.85rem;cursor:pointer}
+.tools button:hover{background:var(--opt-hover)}
+button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+main{padding:18px 16px 40px}
+.q{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--navy);
+  border-radius:10px;padding:16px 16px 14px;margin:0 0 16px}
+.qhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.qno{font-weight:800;color:var(--navy)}
+@media (prefers-color-scheme: dark){.qno{color:#8fb0f5}}
+.chip{background:var(--chip);color:var(--muted);font-size:.75rem;font-weight:700;padding:2px 9px;border-radius:999px}
+.chip.lv-t{background:var(--bad-bg);color:var(--bad)}
+.chip.lv-h{background:var(--ex-bg);color:var(--orange)}
+.qtext{font-weight:600;margin:4px 0 12px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;border:1.5px solid var(--line);
+  background:var(--opt);color:var(--text);border-radius:8px;padding:9px 12px;font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){background:var(--opt-hover)}
+.opt:disabled{cursor:default}
+.opt .l{font-weight:800;min-width:1.8em;color:var(--muted)}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.opt.right .l{color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt.wrong .l{color:var(--bad)}
+.opt.sel{border-color:var(--navy);background:var(--opt-hover);box-shadow:inset 0 0 0 1px var(--navy)}
+.opt.sel .l{color:var(--navy)}
+@media (prefers-color-scheme: dark){.opt.sel .l{color:#8fb0f5}.opt.sel{border-color:#8fb0f5;box-shadow:inset 0 0 0 1px #8fb0f5}}
+.timer{font-variant-numeric:tabular-nums;font-weight:800}
+.timer.low{color:var(--bad)}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+.tools button.primary{background:var(--orange);border-color:var(--orange);color:#fff;font-weight:700}
+.tools button.primary:hover{filter:brightness(1.05);background:var(--orange)}
+.hidden{display:none !important}
+.result{background:var(--card);border:2px solid var(--orange);border-radius:12px;padding:16px;margin-bottom:18px}
+.result h2{margin:0 0 10px;font-size:1.2rem;color:var(--orange)}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.rgrid div{background:var(--opt);border-radius:8px;padding:8px 10px}
+.rgrid b{display:block;font-size:1.3rem}
+.result p{margin:10px 0 0;color:var(--muted);font-size:.9rem}
+.start{position:fixed;inset:0;z-index:20;background:rgba(8,18,40,.78);display:flex;align-items:center;justify-content:center;padding:16px}
+.start .card{background:var(--card);color:var(--text);border-top:6px solid var(--orange);border-radius:14px;max-width:440px;width:100%;padding:22px 20px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.start h2{margin:0 0 6px;font-size:1.3rem;color:var(--navy)}
+@media (prefers-color-scheme: dark){.start h2{color:#8fb0f5}}
+.start p{margin:0 0 16px;color:var(--muted);font-size:.92rem}
+.start .big{display:block;width:100%;margin:10px 0;padding:14px;border-radius:10px;font:inherit;font-size:1.05rem;font-weight:800;cursor:pointer;border:2px solid var(--navy);background:var(--opt);color:var(--text)}
+.start .big.primary{background:var(--orange);border-color:var(--orange);color:#fff}
+.start .big small{display:block;font-weight:500;font-size:.82rem;opacity:.9;margin-top:2px}
+.start .seg{margin-top:10px}
+.ex{margin-top:12px;background:var(--ex-bg);border:1px solid var(--ex-line);border-radius:8px;padding:12px 14px;font-size:.95rem}
+.ex .ans{font-weight:800;color:var(--ok);margin-bottom:4px}
+.ex .verdict-bad{color:var(--bad)}
+.sec{margin:24px 0 12px;font-weight:800;color:var(--orange);font-size:1.05rem;border-bottom:2px solid var(--line);padding-bottom:4px}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:10px 16px 30px}
+footer a{color:var(--orange)}
+@media (prefers-reduced-motion: no-preference){.ex{animation:show .25s ease-out}
+  @keyframes show{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<div class="start" id="start" role="dialog" aria-modal="true" aria-labelledby="stTitle">
+  <div class="card">
+    <h2 id="stTitle"></h2>
+    <p id="stSub"></p>
+    <button class="big primary" id="stTest"></button>
+    <button class="big" id="stPrac"></button>
+    <div class="seg" role="group" aria-label="Language">
+      <button id="stEn" aria-pressed="true">English</button>
+      <button id="stHi" aria-pressed="false">हिंदी</button>
+    </div>
+  </div>
+</div>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <span class="channel">THE EXAM ENGINEER</span>
+      <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a>
+    </div>
+    <h1 id="title"></h1>
+    <p class="sub" id="subtitle"></p>
+    <p class="rules" id="rules"></p>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="seg" role="group" aria-label="Language">
+      <button id="bEn" aria-pressed="true">English</button>
+      <button id="bHi" aria-pressed="false">हिंदी</button>
+    </div>
+    <div class="seg" role="group" aria-label="Mode">
+      <button id="mTest" aria-pressed="true"></button>
+      <button id="mPrac" aria-pressed="false"></button>
+    </div>
+    <div class="stats" aria-live="polite">
+      <span class="timer" id="timer"></span>
+      <span id="sAtt"></span><span class="c" id="sC"></span><span class="w" id="sW"></span><span class="s" id="sS"></span>
+    </div>
+    <div class="tools">
+      <button id="bSubmit" class="primary"></button>
+      <button id="bShow"></button>
+      <button id="bReset"></button>
+    </div>
+  </div>
+</div>
+
+<main><div class="wrap"><div id="result"></div><div id="list"></div></div></main>
+
+<footer>
+  <div id="foot"></div>
+  <div>© 2026 THE EXAM ENGINEER · <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a> · theexamengineer1@gmail.com</div>
+  <div>SSC JE AIR 14 · RRB JE 2025 (DMS)</div>
+</footer>
+
+<script>
+const UI = {
+  en:{title:"Engineering Mechanics Smart MCQ – Set 2",
+      sub:"Moment, Couple, Varignon's Theorem, Parallel Forces & Support Reactions · RRB JE CBT-2 (Mechanical & Allied) · RRB JE PYQ based",
+      rules:"25 questions · 20 minutes (RRB CBT-2 pace: 150 Qs in 120 min) · +1 correct, −1/3 wrong",
+      stT:"Start Test",stTs:"20 minutes · timer · submit · full result",stP:"Practice Mode",stPs:"no timer · answer and explanation instantly",stSub:"Choose how you want to attempt this set",
+      rulesP:"Practice mode · no timer · tap an option to see the answer with full explanation instantly",
+      test:"Test",prac:"Practice",submit:"Submit test",time:"Time left",
+      cSub:"Submit the test now? You cannot change answers after submitting.",
+      cMode:"Switching mode will reset your current attempt. Continue?",
+      res:"Your result",un:"Not attempted",taken:"Time taken",acc:"Accuracy",auto:"Time over – test submitted automatically.",
+      resNote:"Answers and full explanations are now shown below each question. Read the explanation of every wrong and unattempted question.",
+      att:"Attempted",c:"Correct",w:"Wrong",s:"Score",show:"Show all answers",hide:"Hide unattempted answers",reset:"Reset",
+      ans:"Correct answer",yours:"Your answer is wrong.",right:"Your answer is correct.",num:"Simple numericals",
+      lv:{e:"Easy",p:"PYQ level",h:"Higher",t:"Tough"},
+      foot:"Original work, free for personal study. Share as it is with the channel link – no re-branding."},
+  hi:{title:"इंजीनियरिंग मैकेनिक्स स्मार्ट MCQ – सेट 2",
+      sub:"आघूर्ण, बलयुग्म, वैरिग्नॉन प्रमेय, समांतर बल एवं आधार प्रतिक्रियाएँ · RRB JE CBT-2 (मैकेनिकल एवं संबद्ध) · RRB JE PYQ आधारित",
+      rules:"25 प्रश्न · 20 मिनट (RRB CBT-2 गति: 120 मिनट में 150 प्रश्न) · सही +1, गलत −1/3",
+      stT:"टेस्ट शुरू करें",stTs:"20 मिनट · टाइमर · सबमिट · पूरा परिणाम",stP:"प्रैक्टिस मोड",stPs:"कोई टाइमर नहीं · उत्तर व व्याख्या तुरंत",stSub:"यह सेट कैसे हल करना है, चुनें",
+      rulesP:"प्रैक्टिस मोड · कोई टाइमर नहीं · विकल्प पर टैप करें, उत्तर और पूरी व्याख्या तुरंत दिखेगी",
+      test:"टेस्ट",prac:"प्रैक्टिस",submit:"टेस्ट सबमिट करें",time:"शेष समय",
+      cSub:"क्या अभी टेस्ट सबमिट करें? सबमिट के बाद उत्तर नहीं बदल सकेंगे।",
+      cMode:"मोड बदलने पर आपका वर्तमान प्रयास रीसेट हो जाएगा। जारी रखें?",
+      res:"आपका परिणाम",un:"बिना प्रयास",taken:"लिया गया समय",acc:"सटीकता",auto:"समय समाप्त – टेस्ट स्वतः सबमिट हो गया।",
+      resNote:"अब हर प्रश्न के नीचे उत्तर और पूरी व्याख्या दिख रही है। हर गलत और बिना प्रयास वाले प्रश्न की व्याख्या ज़रूर पढ़ें।",
+      att:"प्रयास",c:"सही",w:"गलत",s:"स्कोर",show:"सभी उत्तर दिखाएँ",hide:"बिना प्रयास वाले उत्तर छिपाएँ",reset:"रीसेट",
+      ans:"सही उत्तर",yours:"आपका उत्तर गलत है।",right:"आपका उत्तर सही है।",num:"सरल न्यूमेरिकल",
+      lv:{e:"आसान",p:"PYQ स्तर",h:"उच्च",t:"कठिन"},
+      foot:"मौलिक कार्य, व्यक्तिगत अध्ययन हेतु निःशुल्क। चैनल लिंक सहित जैसा है वैसा ही शेयर करें – री-ब्रांडिंग नहीं।"}
+};
+
+const Q = [
+/* 1 */ {ans:1, lv:"e", tag:{en:"Moment of a force",hi:"बल का आघूर्ण"},
+en:{q:"The moment of a force about a point is the product of the force and the:",
+o:["distance measured along its line of action","perpendicular distance to its line of action","mass of the body on which it acts","time for which the force keeps acting"],
+e:"<b>Moment M = F × d</b>, where d is the <b>perpendicular distance</b> from the point (moment centre) to the line of action of the force; unit N·m (notes Sec 3 table).<br>It measures the <b>turning effect</b> of the force about that point.<br><b>Why not the others:</b> (a) distance along the line of action gives no turning – the force could slide along it; (c) mass belongs to Newton's second law; (d) force × time is <b>impulse</b>.<br><b>Sign:</b> anticlockwise +, clockwise − – any consistent convention."},
+hi:{q:"किसी बिंदु के परितः बल का आघूर्ण बल और किसके गुणनफल के बराबर है?",
+o:["उसकी क्रिया रेखा के अनुदिश मापी दूरी","उसकी क्रिया रेखा से लंबवत दूरी","उस पिंड का द्रव्यमान जिस पर बल लगा है","वह समय जितनी देर तक बल लगा रहा"],
+e:"<b>आघूर्ण M = F × d</b>, जहाँ d बिंदु (आघूर्ण केंद्र) से बल की क्रिया रेखा की <b>लंबवत दूरी</b> है; मात्रक N·m (नोट्स Sec 3 तालिका)।<br>यह उस बिंदु के परितः बल का <b>घुमाने का प्रभाव</b> मापता।<br><b>अन्य क्यों नहीं:</b> (a) क्रिया रेखा के अनुदिश दूरी से घुमाव नहीं – बल उस पर खिसक सकता; (c) द्रव्यमान न्यूटन के दूसरे नियम का; (d) बल × समय <b>आवेग</b> है।<br><b>चिह्न:</b> वामावर्त +, दक्षिणावर्त − – कोई भी सुसंगत परिपाटी।"}},
+
+/* 2 */ {ans:3, lv:"p", tag:{en:"Roller support",hi:"रोलर आधार"},
+en:{q:"A roller support at one end of a bridge girder provides:",
+o:["two reaction components and a moment","a horizontal reaction only","a fixing moment only","one reaction normal to the surface"],
+e:"Types of supports (notes Sec 4 table):<br>• <b>roller</b> – <b>one</b> reaction, <b>normal</b> to the rolling surface; allows horizontal movement and rotation – used at one end of bridges to allow thermal expansion;<br>• <b>hinge or pin</b> – <b>two</b> reaction components, H and V; allows rotation only;<br>• <b>fixed</b> – <b>three</b>: H, V and a <b>moment</b>; allows nothing.<br><b>Why not the others:</b> (a) is a fixed support; (b) a roller cannot resist horizontal force; (c) a pure moment support is not a standard type."},
+hi:{q:"पुल के गर्डर के एक सिरे पर रोलर आधार देता है:",
+o:["दो प्रतिक्रिया घटक व एक आघूर्ण","केवल क्षैतिज प्रतिक्रिया","केवल स्थिरक आघूर्ण","सतह के अभिलंब एक प्रतिक्रिया"],
+e:"आधारों के प्रकार (नोट्स Sec 4 तालिका):<br>• <b>रोलर</b> – <b>एक</b> प्रतिक्रिया, रोलिंग सतह के <b>अभिलंब</b>; क्षैतिज गति व घूर्णन की अनुमति – तापीय प्रसार हेतु पुलों के एक सिरे पर;<br>• <b>हिंज या पिन</b> – <b>दो</b> प्रतिक्रिया घटक, H व V; केवल घूर्णन की अनुमति;<br>• <b>स्थिर (fixed)</b> – <b>तीन</b>: H, V व <b>आघूर्ण</b>; कोई गति नहीं।<br><b>अन्य क्यों नहीं:</b> (a) स्थिर आधार; (b) रोलर क्षैतिज बल नहीं रोक सकता; (c) शुद्ध आघूर्ण आधार मानक प्रकार नहीं।"}},
+
+/* 3 */ {ans:0, lv:"p", tag:{en:"Zero moment arm · scenario",hi:"शून्य आघूर्ण भुजा · परिस्थिति"},
+en:{q:"A heavy door does not open at all when it is pushed exactly at the hinge line, however hard one pushes. This is because:",
+o:["the moment arm of the push is zero","the push is not large enough","friction at the floor is too high","the door has too much mass"],
+e:"A force passing <b>through the hinge</b> has <b>zero perpendicular distance</b> from the axis of rotation, so its moment M = F × 0 = 0 – no turning effect at all, however large F is (notes Sec 3).<br>That is why door handles are fixed <b>farthest from the hinges</b> – maximum moment arm, minimum force.<br><b>Why not the others:</b> (b) even a huge force gives zero moment here; (c) and (d) would only make it harder, not impossible."},
+hi:{q:"एक भारी दरवाज़ा ठीक कब्ज़े की रेखा पर धकेलने पर बिल्कुल नहीं खुलता, चाहे कितना भी ज़ोर लगाएँ। इसका कारण है:",
+o:["धक्के की आघूर्ण भुजा शून्य है","धक्का पर्याप्त बड़ा नहीं है","फ़र्श पर घर्षण बहुत अधिक है","दरवाज़े का द्रव्यमान बहुत अधिक है"],
+e:"<b>कब्ज़े से गुजरते</b> बल की घूर्णन अक्ष से <b>लंबवत दूरी शून्य</b> होती, अतः आघूर्ण M = F × 0 = 0 – कोई घुमाव प्रभाव नहीं, F कितना भी बड़ा हो (नोट्स Sec 3)।<br>इसीलिए दरवाज़े के हैंडल <b>कब्ज़ों से सबसे दूर</b> लगाए जाते – अधिकतम आघूर्ण भुजा, न्यूनतम बल।<br><b>अन्य क्यों नहीं:</b> (b) यहाँ बहुत बड़ा बल भी शून्य आघूर्ण देता; (c) व (d) केवल कठिन बनाते, असंभव नहीं।"}},
+
+/* 4 */ {ans:1, lv:"h", num:1, tag:{en:"Numerical – forces along a square",hi:"न्यूमेरिकल – वर्ग की भुजाओं पर बल"},
+en:{q:"Four equal forces of 10 N each act along the four sides of a square of side 2 m, taken in order. The resultant of the system is a couple of moment:",
+o:["20 N·m","40 N·m","80 N·m","0 N·m"],
+e:"Forces along opposite sides are equal, opposite and parallel – each pair is a <b>couple</b> with arm = side a (notes Sec 3):<br>• pair 1: 10 × 2 = 20 N·m;<br>• pair 2: 10 × 2 = 20 N·m, in the <b>same sense</b> because the forces are taken in order.<br>Total M = 20 + 20 = <b>40 N·m</b>; resultant force = 0. General result: M = 2Fa.<br><b>Distractor check:</b> (a) only one couple counted; (c) both couples doubled; (d) forces cancel, but their moments add.<br><b>Notes example:</b> rectangle 80 × 60 mm with 150 N and 100 N → 9000 + 8000 = 17000 N·mm."},
+hi:{q:"2 m भुजा वाले वर्ग की चारों भुजाओं पर क्रम से 10 N के चार समान बल कार्य करते हैं। प्रणाली का परिणामी किस आघूर्ण का बलयुग्म है?",
+o:["20 N·m","40 N·m","80 N·m","0 N·m"],
+e:"सम्मुख भुजाओं के बल समान, विपरीत व समांतर – हर जोड़ा भुजा a वाला <b>बलयुग्म</b> (नोट्स Sec 3):<br>• जोड़ा 1: 10 × 2 = 20 N·m;<br>• जोड़ा 2: 10 × 2 = 20 N·m, <b>एक ही दिशा</b> में क्योंकि बल क्रम से लिए हैं।<br>कुल M = 20 + 20 = <b>40 N·m</b>; परिणामी बल = 0। सामान्य परिणाम: M = 2Fa।<br><b>गलत विकल्प कैसे बने:</b> (a) केवल एक बलयुग्म; (c) दोनों बलयुग्म दोगुने; (d) बल निरस्त, पर आघूर्ण जुड़ते।<br><b>नोट्स उदाहरण:</b> 80 × 60 mm आयत पर 150 N व 100 N → 9000 + 8000 = 17000 N·mm।"}},
+
+/* 5 */ {ans:3, lv:"e", tag:{en:"Longer spanner",hi:"लंबा स्पैनर"},
+en:{q:"A mechanic uses a longer spanner to loosen a very tight nut because the longer handle:",
+o:["reduces the friction on the threads","increases the force applied by the hand","reduces the moment needed to turn the nut","gives a larger moment for the same force"],
+e:"Moment = F × d. A longer handle increases the <b>moment arm d</b>, so the <b>same hand force</b> produces a <b>larger moment</b> on the nut (notes Sec 3).<br>Equivalently, the force needed for a given moment becomes smaller.<br><b>Why not the others:</b> (a) thread friction is unchanged; (b) the hand force itself stays the same; (c) the moment needed to loosen the nut is fixed by the nut – the spanner only makes it easier to supply.<br><b>Same idea:</b> crowbar, door handle far from hinge, long wheel brace."},
+hi:{q:"एक मिस्त्री बहुत कसे नट को ढीला करने हेतु लंबे स्पैनर का उपयोग करता है क्योंकि लंबा हैंडल:",
+o:["चूड़ियों पर घर्षण घटाता है","हाथ से लगाया बल बढ़ाता है","नट घुमाने हेतु आवश्यक आघूर्ण घटाता है","समान बल से बड़ा आघूर्ण देता है"],
+e:"आघूर्ण = F × d। लंबा हैंडल <b>आघूर्ण भुजा d</b> बढ़ाता, अतः <b>समान हाथ बल</b> नट पर <b>बड़ा आघूर्ण</b> देता (नोट्स Sec 3)।<br>दूसरे शब्दों में, दिए आघूर्ण हेतु आवश्यक बल घटता।<br><b>अन्य क्यों नहीं:</b> (a) चूड़ी घर्षण अपरिवर्तित; (b) हाथ का बल स्वयं समान रहता; (c) नट ढीला करने हेतु आवश्यक आघूर्ण नट पर निर्भर – स्पैनर केवल उसे देना आसान बनाता।<br><b>समान विचार:</b> सब्बल, कब्ज़े से दूर दरवाज़े का हैंडल, लंबा व्हील ब्रेस।"}},
+
+/* 6 */ {ans:3, lv:"p", tag:{en:"Varignon's theorem",hi:"वैरिग्नॉन प्रमेय"},
+en:{q:"Varignon's theorem states that the moment of the resultant of a system of forces about any point is equal to the:",
+o:["product of the resultant and the largest force","sum of the magnitudes of all the forces","largest moment among the component forces","algebraic sum of moments of the components"],
+e:"<b>Varignon's theorem (principle of moments):</b> the moment of the resultant about any point = <b>algebraic sum of the moments of its components</b> about the same point (notes Sec 3; Old Rly JE/SSE).<br><b>Main use:</b> to <b>locate the line of action of the resultant</b> – e.g. the position of the resultant of loads on a beam: x̄ = ΣM ÷ R.<br><b>Why not the others:</b> (a), (b) and (c) are not moment relations.<br><b>Related:</b> law of moments – in equilibrium, Σ clockwise moments = Σ anticlockwise moments (RRB-CBT2'19)."},
+hi:{q:"वैरिग्नॉन प्रमेय के अनुसार किसी बल प्रणाली के परिणामी का किसी बिंदु के परितः आघूर्ण बराबर होता है:",
+o:["परिणामी व सबसे बड़े बल के गुणनफल के","सभी बलों के परिमाणों के योग के","घटक बलों में सबसे बड़े आघूर्ण के","घटक बलों के आघूर्णों के बीजगणितीय योग के"],
+e:"<b>वैरिग्नॉन प्रमेय (आघूर्णों का सिद्धांत):</b> किसी बिंदु के परितः परिणामी का आघूर्ण = उसी बिंदु के परितः <b>घटकों के आघूर्णों का बीजगणितीय योग</b> (नोट्स Sec 3; पुराना रेलवे JE/SSE)।<br><b>मुख्य उपयोग:</b> <b>परिणामी की क्रिया रेखा ज्ञात करना</b> – जैसे बीम पर भारों के परिणामी की स्थिति: x̄ = ΣM ÷ R।<br><b>अन्य क्यों नहीं:</b> (a), (b) व (c) आघूर्ण संबंध नहीं।<br><b>संबंधित:</b> आघूर्णों का नियम – साम्य में Σ दक्षिणावर्त आघूर्ण = Σ वामावर्त आघूर्ण (RRB-CBT2'19)।"}},
+
+/* 7 */ {ans:0, lv:"e", num:1, tag:{en:"Numerical – spanner moment",hi:"न्यूमेरिकल – स्पैनर आघूर्ण"},
+en:{q:"A force of 200 N is applied at right angles to the end of a spanner 0.25 m long. The moment applied on the nut is:",
+o:["50 N·m","800 N·m","200 N·m","25 N·m"],
+e:"<b>M = F × d</b> = 200 × 0.25 = <b>50 N·m</b> (notes Sec 3).<br>The force is perpendicular to the spanner, so the full length is the moment arm.<br><b>Distractor check:</b> (b) 800 N·m = 200 ÷ 0.25 – divided instead of multiplied; (c) 200 N·m – the force itself; (d) 25 N·m – the length halved.<br><b>Insight:</b> doubling the spanner length doubles the moment for the same force."},
+hi:{q:"0.25 m लंबे स्पैनर के सिरे पर समकोण पर 200 N बल लगाया जाता है। नट पर लगा आघूर्ण है:",
+o:["50 N·m","800 N·m","200 N·m","25 N·m"],
+e:"<b>M = F × d</b> = 200 × 0.25 = <b>50 N·m</b> (नोट्स Sec 3)।<br>बल स्पैनर के लंबवत है, अतः पूरी लंबाई आघूर्ण भुजा है।<br><b>गलत विकल्प कैसे बने:</b> (b) 800 N·m = 200 ÷ 0.25 – गुणा की जगह भाग; (c) 200 N·m – स्वयं बल; (d) 25 N·m – लंबाई आधी।<br><b>अंतर्दृष्टि:</b> स्पैनर की लंबाई दोगुनी करने पर समान बल से आघूर्ण दोगुना।"}},
+
+/* 8 */ {ans:0, lv:"h", num:1, tag:{en:"Numerical – like parallel forces",hi:"न्यूमेरिकल – सजातीय समांतर बल"},
+en:{q:"Two like parallel forces of 30 N and 10 N act 40 cm apart. The magnitude of their resultant and its distance from the 30 N force are:",
+o:["40 N and 10 cm","40 N and 30 cm","20 N and 10 cm","40 N and 20 cm"],
+e:"Like parallel forces: <b>R = P + Q</b> = 30 + 10 = <b>40 N</b>; R lies <b>between</b> them, nearer the larger force (notes Sec 3).<br>By moments (Varignon): 30 × a = 10 × b and a + b = 40 → 30a = 10(40 − a) → 40a = 400 → <b>a = 10 cm</b> from the 30 N force.<br><b>Distractor check:</b> (b) distance measured from the smaller force; (c) unlike-force magnitude 30 − 10; (d) midpoint assumed.<br><b>Hook:</b> the resultant divides the gap in the <b>inverse</b> ratio of the forces – 1 : 3."},
+hi:{q:"30 N व 10 N के दो सजातीय समांतर बल 40 cm दूरी पर कार्य करते हैं। उनके परिणामी का परिमाण और 30 N बल से उसकी दूरी है:",
+o:["40 N व 10 cm","40 N व 30 cm","20 N व 10 cm","40 N व 20 cm"],
+e:"सजातीय समांतर बल: <b>R = P + Q</b> = 30 + 10 = <b>40 N</b>; R उनके <b>बीच</b>, बड़े बल के निकट (नोट्स Sec 3)।<br>आघूर्णों से (वैरिग्नॉन): 30 × a = 10 × b व a + b = 40 → 30a = 10(40 − a) → 40a = 400 → 30 N बल से <b>a = 10 cm</b>।<br><b>गलत विकल्प कैसे बने:</b> (b) छोटे बल से दूरी मापी; (c) विजातीय बलों का परिमाण 30 − 10; (d) मध्य बिंदु मान लिया।<br><b>ट्रिक:</b> परिणामी दूरी को बलों के <b>व्युत्क्रम</b> अनुपात 1 : 3 में बाँटता।"}},
+
+/* 9 */ {ans:2, lv:"p", tag:{en:"Two-force member",hi:"द्वि-बल अवयव"},
+en:{q:"A straight link is pinned at both ends and carries no load between the pins. The forces at its two ends are:",
+o:["equal but at right angles to the link","unequal and parallel to each other","equal opposite and along the link axis","zero at one end and maximum at the other"],
+e:"Such a link is a <b>two-force member</b>. Two forces in equilibrium must be <b>equal, opposite and collinear</b> (notes Sec 4; Old Rly JE/SSE), so the forces act <b>along the line joining the pins</b> – the link is in pure tension or pure compression.<br>This is the basis of <b>truss analysis</b>: every truss member is a two-force member.<br><b>Why not the others:</b> (a) perpendicular forces would form a couple; (b) unequal forces give a net force; (d) one force alone cannot be in equilibrium."},
+hi:{q:"एक सीधी कड़ी दोनों सिरों पर पिन से जुड़ी है और पिनों के बीच कोई भार नहीं है। उसके दोनों सिरों पर बल होते हैं:",
+o:["समान पर कड़ी के लंबवत","असमान व एक-दूसरे के समांतर","समान विपरीत व कड़ी की अक्ष पर","एक सिरे पर शून्य व दूसरे पर अधिकतम"],
+e:"ऐसी कड़ी <b>द्वि-बल अवयव</b> है। साम्य में दो बल <b>समान, विपरीत व संरेख</b> होने चाहिए (नोट्स Sec 4; पुराना रेलवे JE/SSE), अतः बल <b>पिनों को जोड़ने वाली रेखा</b> पर कार्य करते – कड़ी शुद्ध तनाव या शुद्ध संपीडन में।<br>यही <b>ट्रस विश्लेषण</b> का आधार है: हर ट्रस अवयव द्वि-बल अवयव है।<br><b>अन्य क्यों नहीं:</b> (a) लंबवत बल बलयुग्म बनाते; (b) असमान बलों से कुल बल; (d) अकेला बल साम्य में नहीं हो सकता।"}},
+
+/* 10 */ {ans:0, lv:"p", tag:{en:"Couple – effect",hi:"बलयुग्म – प्रभाव"},
+en:{q:"A couple acting on a rigid body produces:",
+o:["pure rotation without translation","pure translation without rotation","both translation and rotation","neither translation nor rotation"],
+e:"A <b>couple</b> = two <b>equal, opposite, parallel, non-collinear</b> forces (notes Sec 3; Old Rly JE/SSE).<br>• Their vector sum is <b>zero</b> → no translation;<br>• their moment F × arm is <b>not zero</b> → <b>pure rotation</b> (Old Rly JE/SSE; RRB-CBT2'19).<br>Examples: turning a tap, a steering wheel, winding a clock key.<br><b>Why not the others:</b> (b) needs a net force without moment; (c) a single off-centre force causes both; (d) only a balanced system does neither."},
+hi:{q:"दृढ़ पिंड पर कार्यरत बलयुग्म उत्पन्न करता है:",
+o:["बिना स्थानांतरण के शुद्ध घूर्णन","बिना घूर्णन के शुद्ध स्थानांतरण","स्थानांतरण व घूर्णन दोनों","न स्थानांतरण न घूर्णन"],
+e:"<b>बलयुग्म</b> = दो <b>समान, विपरीत, समांतर, असंरेख</b> बल (नोट्स Sec 3; पुराना रेलवे JE/SSE)।<br>• इनका सदिश योग <b>शून्य</b> → स्थानांतरण नहीं;<br>• इनका आघूर्ण F × भुजा <b>शून्य नहीं</b> → <b>शुद्ध घूर्णन</b> (पुराना रेलवे JE/SSE; RRB-CBT2'19)।<br>उदाहरण: नल घुमाना, स्टीयरिंग व्हील, घड़ी की चाबी।<br><b>अन्य क्यों नहीं:</b> (b) हेतु आघूर्ण रहित कुल बल चाहिए; (c) केंद्र से हटा एकल बल दोनों करता; (d) केवल संतुलित प्रणाली कुछ नहीं करती।"}},
+
+/* 11 */ {ans:0, lv:"p", tag:{en:"Supports · match",hi:"आधार · मिलान"},
+en:{q:"Match each support or end condition (List-I) with the reactions it provides (List-II):<br>P. Roller support<br>Q. Hinged support<br>R. Fixed support<br>S. Free end<br>1. horizontal and vertical reactions and a moment<br>2. no reaction at all<br>3. horizontal and vertical reactions only<br>4. one reaction normal to the surface",
+o:["P-4 Q-3 R-1 S-2","P-3 Q-4 R-1 S-2","P-4 Q-1 R-3 S-2","P-4 Q-3 R-2 S-1"],
+e:"Supports and reactions (notes Sec 4 table):<br><b>P – 4: Roller</b> – one reaction normal to the surface – 1 unknown.<br><b>Q – 3: Hinge or pin</b> – H and V – 2 unknowns.<br><b>R – 1: Fixed</b> – H, V and a fixing moment – 3 unknowns, as at a cantilever wall.<br><b>S – 2: Free end</b> – no reaction, as at the tip of a cantilever.<br><b>Use:</b> a beam with one hinge and one roller has 3 unknowns – solved by ΣH = 0, ΣV = 0, ΣM = 0 – a statically determinate beam.<br><b>Traps:</b> (b) swaps roller and hinge; (c) swaps hinge and fixed; (d) swaps fixed and free."},
+hi:{q:"प्रत्येक आधार या सिरा दशा (सूची-I) का उसकी प्रतिक्रियाओं (सूची-II) से मिलान करें:<br>P. रोलर आधार<br>Q. हिंज आधार<br>R. स्थिर आधार<br>S. मुक्त सिरा<br>1. क्षैतिज व ऊर्ध्वाधर प्रतिक्रियाएँ व एक आघूर्ण<br>2. कोई प्रतिक्रिया नहीं<br>3. केवल क्षैतिज व ऊर्ध्वाधर प्रतिक्रियाएँ<br>4. सतह के अभिलंब एक प्रतिक्रिया",
+o:["P-4 Q-3 R-1 S-2","P-3 Q-4 R-1 S-2","P-4 Q-1 R-3 S-2","P-4 Q-3 R-2 S-1"],
+e:"आधार व प्रतिक्रियाएँ (नोट्स Sec 4 तालिका):<br><b>P – 4: रोलर</b> – सतह के अभिलंब एक प्रतिक्रिया – 1 अज्ञात।<br><b>Q – 3: हिंज या पिन</b> – H व V – 2 अज्ञात।<br><b>R – 1: स्थिर</b> – H, V व स्थिरक आघूर्ण – 3 अज्ञात, जैसे कैंटिलीवर की दीवार पर।<br><b>S – 2: मुक्त सिरा</b> – कोई प्रतिक्रिया नहीं, जैसे कैंटिलीवर के सिरे पर।<br><b>उपयोग:</b> एक हिंज व एक रोलर वाली बीम में 3 अज्ञात – ΣH = 0, ΣV = 0, ΣM = 0 से हल – स्थैतिकतः निर्धार्य बीम।<br><b>चालें:</b> (b) रोलर व हिंज उलटे; (c) हिंज व स्थिर उलटे; (d) स्थिर व मुक्त उलटे।"}},
+
+/* 12 */ {ans:3, lv:"e", tag:{en:"Unit of moment",hi:"आघूर्ण का मात्रक"},
+en:{q:"The SI unit of the moment of a force is:",
+o:["newton","joule per second","newton per metre","newton-metre"],
+e:"Moment = force × perpendicular distance → <b>N × m = newton-metre (N·m)</b> (notes Sec 3 table).<br>Although N·m has the same dimensions as the joule, moment is <b>not energy</b> – it is written as N·m, not J.<br><b>Why not the others:</b> (a) is the unit of force; (b) J/s is the watt – unit of power; (c) N/m is the unit of stiffness or surface tension.<br><b>Also:</b> torque and bending moment use the same unit – kN·m in beams."},
+hi:{q:"बल के आघूर्ण का SI मात्रक है:",
+o:["न्यूटन","जूल प्रति सेकंड","न्यूटन प्रति मीटर","न्यूटन-मीटर"],
+e:"आघूर्ण = बल × लंबवत दूरी → <b>N × m = न्यूटन-मीटर (N·m)</b> (नोट्स Sec 3 तालिका)।<br>यद्यपि N·m की विमा जूल जैसी है, आघूर्ण <b>ऊर्जा नहीं</b> – इसे J नहीं, N·m लिखते।<br><b>अन्य क्यों नहीं:</b> (a) बल का मात्रक; (b) J/s वाट – शक्ति का मात्रक; (c) N/m दृढ़ता या पृष्ठ तनाव का मात्रक।<br><b>साथ ही:</b> टॉर्क व बंकन आघूर्ण का भी यही मात्रक – बीम में kN·m।"}},
+
+/* 13 */ {ans:3, lv:"p", num:1, tag:{en:"Numerical – law of moments",hi:"न्यूमेरिकल – आघूर्णों का नियम"},
+en:{q:"On a see-saw, a child weighing 300 N sits 2 m from the pivot. For balance, another child weighing 400 N must sit on the other side at a distance of:",
+o:["2.67 m","2 m","1 m","1.5 m"],
+e:"<b>Law of moments:</b> for equilibrium, sum of clockwise moments = sum of anticlockwise moments about the pivot (notes Sec 3; RRB-CBT2'19).<br>300 × 2 = 400 × x → x = 600 ÷ 400 = <b>1.5 m</b>.<br><b>Distractor check:</b> (a) 2.67 m = 400 × 2 ÷ 300 – ratio inverted; (b) 2 m – same distance taken; (c) 1 m – a guess.<br><b>Rule:</b> the heavier child sits <b>nearer</b> the pivot."},
+hi:{q:"एक सी-सॉ पर 300 N भार का बच्चा धुरी से 2 m पर बैठा है। संतुलन हेतु 400 N भार के दूसरे बच्चे को दूसरी ओर कितनी दूरी पर बैठना होगा?",
+o:["2.67 m","2 m","1 m","1.5 m"],
+e:"<b>आघूर्णों का नियम:</b> साम्य हेतु धुरी के परितः दक्षिणावर्त आघूर्णों का योग = वामावर्त आघूर्णों का योग (नोट्स Sec 3; RRB-CBT2'19)।<br>300 × 2 = 400 × x → x = 600 ÷ 400 = <b>1.5 m</b>।<br><b>गलत विकल्प कैसे बने:</b> (a) 2.67 m = 400 × 2 ÷ 300 – अनुपात उल्टा; (b) 2 m – समान दूरी ली; (c) 1 m – अनुमान।<br><b>नियम:</b> भारी बच्चा धुरी के <b>निकट</b> बैठता।"}},
+
+/* 14 */ {ans:1, lv:"h", num:1, tag:{en:"Numerical – position of resultant",hi:"न्यूमेरिकल – परिणामी की स्थिति"},
+en:{q:"A beam carries three downward point loads: 10 kN at 1 m, 20 kN at 3 m and 30 kN at 5 m from the left end. The resultant acts at a distance from the left end of about:",
+o:["3 m","3.67 m","2.5 m","4.5 m"],
+e:"Resultant R = 10 + 20 + 30 = 60 kN downward.<br>By <b>Varignon's theorem</b>, R × x̄ = sum of moments of the loads about the left end (notes Sec 3):<br>60 × x̄ = 10 × 1 + 20 × 3 + 30 × 5 = 10 + 60 + 150 = 220 → x̄ = 220 ÷ 60 ≈ <b>3.67 m</b>.<br><b>Distractor check:</b> (a) 3 m – simple average of positions, ignoring the loads; (c) 2.5 m – half the 5 m length; (d) 4.5 m – a guess.<br><b>Insight:</b> the resultant shifts towards the heavier loads."},
+hi:{q:"एक बीम पर तीन नीचे की ओर बिंदु भार हैं: बाएँ सिरे से 1 m पर 10 kN, 3 m पर 20 kN और 5 m पर 30 kN। परिणामी बाएँ सिरे से लगभग किस दूरी पर कार्य करता है?",
+o:["3 m","3.67 m","2.5 m","4.5 m"],
+e:"परिणामी R = 10 + 20 + 30 = 60 kN नीचे।<br><b>वैरिग्नॉन प्रमेय</b> से R × x̄ = बाएँ सिरे के परितः भारों के आघूर्णों का योग (नोट्स Sec 3):<br>60 × x̄ = 10 × 1 + 20 × 3 + 30 × 5 = 10 + 60 + 150 = 220 → x̄ = 220 ÷ 60 ≈ <b>3.67 m</b>।<br><b>गलत विकल्प कैसे बने:</b> (a) 3 m – स्थितियों का साधारण औसत, भार अनदेखे; (c) 2.5 m – 5 m लंबाई का आधा; (d) 4.5 m – अनुमान।<br><b>अंतर्दृष्टि:</b> परिणामी भारी भारों की ओर खिसकता।"}},
+
+/* 15 */ {ans:1, lv:"h", tag:{en:"Balancing a couple · scenario",hi:"बलयुग्म संतुलन · परिस्थिति"},
+en:{q:"A driver applies a couple on the steering wheel of a stationary vehicle. To hold the wheel in equilibrium, the mechanism must supply:",
+o:["a single force at the wheel centre","an equal and opposite couple","a single force at the rim","a force along the steering column"],
+e:"A couple has <b>zero resultant force</b> but a non-zero moment. A single force always adds a net force, so it can <b>never balance a couple</b>. Only an <b>equal and opposite couple</b> – same moment, opposite sense – can balance it (notes Sec 3 couple properties).<br><b>Why not the others:</b> (a) and (c) introduce a net force; (d) a force along the column has no moment about it.<br><b>Exam line:</b> a couple can be balanced only by a couple."},
+hi:{q:"एक चालक खड़े वाहन के स्टीयरिंग व्हील पर बलयुग्म लगाता है। व्हील को साम्य में रखने हेतु तंत्र को देना होगा:",
+o:["व्हील केंद्र पर एकल बल","समान व विपरीत बलयुग्म","रिम पर एकल बल","स्टीयरिंग कॉलम के अनुदिश बल"],
+e:"बलयुग्म का <b>परिणामी बल शून्य</b> पर आघूर्ण शून्येतर होता। एकल बल सदा कुल बल जोड़ता, अतः वह <b>बलयुग्म को कभी संतुलित नहीं</b> कर सकता। केवल <b>समान व विपरीत बलयुग्म</b> – समान आघूर्ण, विपरीत दिशा – इसे संतुलित करता (नोट्स Sec 3 बलयुग्म गुण)।<br><b>अन्य क्यों नहीं:</b> (a) व (c) कुल बल जोड़ते; (d) कॉलम के अनुदिश बल का उसके परितः आघूर्ण नहीं।<br><b>परीक्षा पंक्ति:</b> बलयुग्म को केवल बलयुग्म संतुलित करता।"}},
+
+/* 16 */ {ans:3, lv:"h", tag:{en:"Couple · assertion–reason",hi:"बलयुग्म · कथन–कारण"},
+en:{q:"Assertion (A): A couple acting on a body can be balanced by a single force applied at a suitable point.<br>Reason (R): The resultant force of a couple is zero.",
+o:["Both A and R are true and R explains A","Both are true but R does not explain A","A is true but R is false","A is false but R is true"],
+e:"<b>A is false:</b> a single force always produces a net force, which a couple cannot cancel. A couple can be balanced <b>only by an equal and opposite couple</b> (notes Sec 3 couple properties).<br><b>R is true:</b> the two forces of a couple are equal and opposite, so their vector sum is zero – the couple causes only rotation (Old Rly JE/SSE).<br>In fact R is the very reason A is false.<br><b>So the answer is (d)</b>."},
+hi:{q:"कथन (A): पिंड पर कार्यरत बलयुग्म को उपयुक्त बिंदु पर लगे एकल बल से संतुलित किया जा सकता है।<br>कारण (R): बलयुग्म का परिणामी बल शून्य होता है।",
+o:["A व R दोनों सत्य और R से A की व्याख्या होती है","दोनों सत्य पर R से A की व्याख्या नहीं होती","A सत्य है पर R असत्य है","A असत्य है पर R सत्य है"],
+e:"<b>A असत्य:</b> एकल बल सदा कुल बल उत्पन्न करता, जिसे बलयुग्म निरस्त नहीं कर सकता। बलयुग्म <b>केवल समान व विपरीत बलयुग्म</b> से संतुलित होता (नोट्स Sec 3 बलयुग्म गुण)।<br><b>R सत्य:</b> बलयुग्म के दोनों बल समान व विपरीत, अतः सदिश योग शून्य – बलयुग्म केवल घूर्णन करता (पुराना रेलवे JE/SSE)।<br>वास्तव में R ही A के असत्य होने का कारण है।<br><b>अतः उत्तर (d)</b>।"}},
+
+/* 17 */ {ans:2, lv:"h", num:1, tag:{en:"Numerical – beam reactions",hi:"न्यूमेरिकल – बीम प्रतिक्रियाएँ"},
+en:{q:"A simply supported beam AB of span 6 m carries a point load of 30 kN at 2 m from support A. The support reactions are:",
+o:["10 kN at A and 20 kN at B","15 kN at A and 15 kN at B","20 kN at A and 10 kN at B","30 kN at A and 0 at B"],
+e:"Take moments about A (notes Sec 4):<br>R_B × 6 = 30 × 2 → R_B = <b>10 kN</b>.<br>ΣV = 0: R_A = 30 − 10 = <b>20 kN</b>.<br>Shortcut: each reaction = load × distance to the <b>other</b> support ÷ span → R_A = 30 × 4 ÷ 6 = 20 kN.<br><b>Distractor check:</b> (a) reactions swapped – the nearer support carries <b>more</b>; (b) load shared equally – true only at mid-span; (d) whole load on one support.<br><b>Check:</b> 20 + 10 = 30 kN ✓."},
+hi:{q:"6 m स्पैन की एक सरल आधारित बीम AB पर आधार A से 2 m पर 30 kN का बिंदु भार है। आधार प्रतिक्रियाएँ हैं:",
+o:["A पर 10 kN व B पर 20 kN","A पर 15 kN व B पर 15 kN","A पर 20 kN व B पर 10 kN","A पर 30 kN व B पर 0"],
+e:"A के परितः आघूर्ण लें (नोट्स Sec 4):<br>R_B × 6 = 30 × 2 → R_B = <b>10 kN</b>।<br>ΣV = 0: R_A = 30 − 10 = <b>20 kN</b>।<br>शॉर्टकट: हर प्रतिक्रिया = भार × <b>दूसरे</b> आधार तक दूरी ÷ स्पैन → R_A = 30 × 4 ÷ 6 = 20 kN।<br><b>गलत विकल्प कैसे बने:</b> (a) प्रतिक्रियाएँ उलटी – निकट वाला आधार <b>अधिक</b> वहन करता; (b) भार बराबर बाँटा – केवल मध्य-स्पैन पर सत्य; (d) पूरा भार एक आधार पर।<br><b>जाँच:</b> 20 + 10 = 30 kN ✓।"}},
+
+/* 18 */ {ans:2, lv:"h", tag:{en:"Moments · statements",hi:"आघूर्ण · कथन"},
+en:{q:"Consider these statements:<br>I. The moment of a force about a point lying on its line of action is maximum.<br>II. Clockwise and anticlockwise moments may be given opposite signs in a calculation.<br>III. For a body in equilibrium, the sum of clockwise moments equals the sum of anticlockwise moments about any point.<br>Which of these are correct?",
+o:["I and II only","I and III only","II and III only","all three statements"],
+e:"<b>I – wrong:</b> for a point on the line of action, the perpendicular distance d = 0, so the moment is <b>zero</b>, not maximum (notes Sec 3).<br><b>II – correct:</b> any consistent convention works – usually anticlockwise +, clockwise −.<br><b>III – correct:</b> the law of moments holds about <b>every</b> point when the body is in equilibrium (RRB-CBT2'19).<br><b>So the answer is 'II and III only'</b>."},
+hi:{q:"निम्न कथनों पर विचार करें:<br>I. किसी बल का उसकी क्रिया रेखा पर स्थित बिंदु के परितः आघूर्ण अधिकतम होता है।<br>II. गणना में दक्षिणावर्त व वामावर्त आघूर्णों को विपरीत चिह्न दिए जा सकते हैं।<br>III. साम्य में पिंड हेतु किसी भी बिंदु के परितः दक्षिणावर्त आघूर्णों का योग वामावर्त आघूर्णों के योग के बराबर होता है।<br>इनमें से कौन-से सही हैं?",
+o:["केवल I और II","केवल I और III","केवल II और III","तीनों कथन"],
+e:"<b>I – गलत:</b> क्रिया रेखा पर स्थित बिंदु हेतु लंबवत दूरी d = 0, अतः आघूर्ण <b>शून्य</b>, अधिकतम नहीं (नोट्स Sec 3)।<br><b>II – सही:</b> कोई भी सुसंगत परिपाटी चलती – प्रायः वामावर्त +, दक्षिणावर्त −।<br><b>III – सही:</b> पिंड साम्य में हो तो आघूर्णों का नियम <b>हर</b> बिंदु के परितः लागू (RRB-CBT2'19)।<br><b>अतः उत्तर 'केवल II और III'</b>।"}},
+
+/* 19 */ {ans:1, lv:"p", num:1, tag:{en:"Force–couple system · scenario",hi:"बल–बलयुग्म प्रणाली · परिस्थिति"},
+en:{q:"A horizontal force of 500 N acts at the top of a vertical bracket 2 m high. To study its effect at the base, the force is shifted to the base. It must be replaced there by:",
+o:["the same 500 N force only","500 N force and 1000 N·m couple","a 1000 N·m couple only","250 N force and 500 N·m couple"],
+e:"A force can be moved to a parallel line only by adding a couple. Introduce <b>two equal and opposite 500 N forces</b> at the base: one of them with the original force forms a couple, the other remains as the shifted force (notes Sec 3; RRB-CBT2 Jun'25: purpose of the equal and opposite forces – to transfer the force to a new location).<br>Couple = F × d = 500 × 2 = <b>1000 N·m</b>; force at base = <b>500 N</b> – this is the bending moment at the base.<br><b>Distractor check:</b> (a) couple left out – the turning effect is lost; (c) force left out; (d) values halved.<br><b>Contrast:</b> sliding along its own line needs no couple – transmissibility."},
+hi:{q:"2 m ऊँचे ऊर्ध्वाधर ब्रैकेट के शीर्ष पर 500 N क्षैतिज बल कार्य करता है। आधार पर इसका प्रभाव देखने हेतु बल को आधार पर खिसकाया जाता है। वहाँ इसे बदलना होगा:",
+o:["केवल उसी 500 N बल से","500 N बल व 1000 N·m बलयुग्म","केवल 1000 N·m बलयुग्म से","250 N बल व 500 N·m बलयुग्म"],
+e:"बल को समांतर रेखा पर केवल बलयुग्म जोड़कर ले जाया जा सकता। आधार पर <b>दो समान व विपरीत 500 N बल</b> लगाएँ: उनमें से एक मूल बल के साथ बलयुग्म बनाता, दूसरा खिसकाए बल के रूप में रहता (नोट्स Sec 3; RRB-CBT2 Jun'25: समान व विपरीत बलों का उद्देश्य – बल को नई स्थिति पर ले जाना)।<br>बलयुग्म = F × d = 500 × 2 = <b>1000 N·m</b>; आधार पर बल = <b>500 N</b> – यही आधार पर बंकन आघूर्ण है।<br><b>गलत विकल्प कैसे बने:</b> (a) बलयुग्म छूटा – घुमाव प्रभाव खोया; (c) बल छूटा; (d) मान आधे।<br><b>तुलना:</b> अपनी ही रेखा पर खिसकाने हेतु बलयुग्म नहीं चाहिए – संचरणीयता।"}},
+
+/* 20 */ {ans:1, lv:"h", num:1, tag:{en:"Numerical – cantilever",hi:"न्यूमेरिकल – कैंटिलीवर"},
+en:{q:"A cantilever 2 m long carries a point load of 5 kN at its free end. The vertical reaction and the fixing moment at the fixed end are:",
+o:["10 kN and 5 kN·m","5 kN and 10 kN·m","5 kN and 2.5 kN·m","0 and 10 kN·m"],
+e:"A cantilever is <b>fixed</b> at one end – it supplies a vertical reaction and a <b>fixing moment</b> (notes Sec 4).<br>• ΣV = 0 → V = <b>5 kN</b> upward;<br>• ΣM = 0 about the fixed end → M = 5 × 2 = <b>10 kN·m</b>.<br><b>Distractor check:</b> (a) values swapped; (c) moment arm halved – that is for a load at mid-length; (d) vertical reaction forgotten.<br><b>Link:</b> the fixed support is the only one that resists a moment."},
+hi:{q:"2 m लंबे कैंटिलीवर के मुक्त सिरे पर 5 kN बिंदु भार है। स्थिर सिरे पर ऊर्ध्वाधर प्रतिक्रिया व स्थिरक आघूर्ण हैं:",
+o:["10 kN व 5 kN·m","5 kN व 10 kN·m","5 kN व 2.5 kN·m","0 व 10 kN·m"],
+e:"कैंटिलीवर एक सिरे पर <b>स्थिर</b> होता – वह ऊर्ध्वाधर प्रतिक्रिया व <b>स्थिरक आघूर्ण</b> देता (नोट्स Sec 4)।<br>• ΣV = 0 → V = <b>5 kN</b> ऊपर;<br>• स्थिर सिरे के परितः ΣM = 0 → M = 5 × 2 = <b>10 kN·m</b>।<br><b>गलत विकल्प कैसे बने:</b> (a) मान उलटे; (c) आघूर्ण भुजा आधी – मध्य लंबाई पर भार हेतु; (d) ऊर्ध्वाधर प्रतिक्रिया भूले।<br><b>संबंध:</b> केवल स्थिर आधार आघूर्ण रोकता।"}},
+
+/* 21 */ {ans:2, lv:"p", tag:{en:"Unlike parallel forces",hi:"विजातीय समांतर बल"},
+en:{q:"The resultant of two unequal unlike parallel forces lies:",
+o:["midway between the two forces","between them nearer the smaller force","outside them on the side of the larger force","outside them on the side of the smaller force"],
+e:"For <b>unlike</b> parallel forces – opposite senses – <b>R = P − Q</b>, in the direction of the larger force, and it lies <b>outside</b> the two forces on the side of the <b>larger</b> force (notes Sec 3).<br>For <b>like</b> parallel forces, R = P + Q and it lies <b>between</b> them, nearer the larger.<br><b>Why not the others:</b> (a) and (b) are positions for like forces – and even then nearer the larger; (d) wrong side.<br><b>Special case:</b> if the unlike forces are <b>equal</b>, R = 0 and they form a <b>couple</b>."},
+hi:{q:"दो असमान विजातीय समांतर बलों का परिणामी स्थित होता है:",
+o:["दोनों बलों के ठीक बीच में","उनके बीच छोटे बल के निकट","उनके बाहर बड़े बल की ओर","उनके बाहर छोटे बल की ओर"],
+e:"<b>विजातीय</b> समांतर बलों – विपरीत दिशा – हेतु <b>R = P − Q</b>, बड़े बल की दिशा में, और यह दोनों बलों के <b>बाहर बड़े</b> बल की ओर होता (नोट्स Sec 3)।<br><b>सजातीय</b> समांतर बलों हेतु R = P + Q और यह उनके <b>बीच</b>, बड़े के निकट।<br><b>अन्य क्यों नहीं:</b> (a) व (b) सजातीय बलों की स्थितियाँ – और तब भी बड़े के निकट; (d) गलत ओर।<br><b>विशेष स्थिति:</b> विजातीय बल <b>समान</b> हों तो R = 0 और वे <b>बलयुग्म</b> बनाते।"}},
+
+/* 22 */ {ans:3, lv:"h", num:1, tag:{en:"Numerical – tap wrench couple",hi:"न्यूमेरिकल – टैप रिंच बलयुग्म"},
+en:{q:"A tap wrench has two arms, each 0.15 m from the centre. A force of 40 N is applied at each end in opposite directions, perpendicular to the arms. The moment of the couple is:",
+o:["6 N·m","24 N·m","0 N·m","12 N·m"],
+e:"The two forces are equal, opposite and parallel → a <b>couple</b>. Arm of the couple = perpendicular distance between the forces = 0.15 + 0.15 = 0.3 m (notes Sec 3).<br>M = F × arm = 40 × 0.3 = <b>12 N·m</b>.<br>Check: each force gives 40 × 0.15 = 6 N·m about the centre, in the same sense → 6 + 6 = 12 N·m.<br><b>Distractor check:</b> (a) 6 N·m – only one force counted; (b) 24 N·m – arm doubled again; (c) 0 – forces cancel, but their moments add."},
+hi:{q:"एक टैप रिंच की दो भुजाएँ केंद्र से 0.15 m पर हैं। हर सिरे पर विपरीत दिशाओं में भुजाओं के लंबवत 40 N बल लगाया जाता है। बलयुग्म का आघूर्ण है:",
+o:["6 N·m","24 N·m","0 N·m","12 N·m"],
+e:"दोनों बल समान, विपरीत व समांतर → <b>बलयुग्म</b>। बलयुग्म भुजा = बलों के बीच लंबवत दूरी = 0.15 + 0.15 = 0.3 m (नोट्स Sec 3)।<br>M = F × भुजा = 40 × 0.3 = <b>12 N·m</b>।<br>जाँच: हर बल केंद्र के परितः 40 × 0.15 = 6 N·m, एक ही दिशा में → 6 + 6 = 12 N·m।<br><b>गलत विकल्प कैसे बने:</b> (a) 6 N·m – केवल एक बल; (b) 24 N·m – भुजा फिर दोगुनी; (c) 0 – बल निरस्त होते, पर आघूर्ण जुड़ते।"}},
+
+/* 23 */ {ans:0, lv:"p", tag:{en:"Three-force rule",hi:"त्रि-बल नियम"},
+en:{q:"A rigid body is in equilibrium under the action of three non-parallel coplanar forces. Their lines of action must:",
+o:["meet at a single point","be perpendicular to each other","form an equilateral triangle","be equal in magnitude"],
+e:"<b>Three-force rule:</b> if three non-parallel forces keep a body in equilibrium, their lines of action must be <b>concurrent</b> – they meet at one point (notes Sec 4; Other exams).<br>Reason: take moments about the meeting point of any two – their moments are zero, so the third must also pass through it for ΣM = 0.<br><b>Use:</b> for a ladder or a hinged bar under three forces, the reaction direction is found by joining the hinge to the meeting point of the other two.<br><b>Why not the others:</b> (b), (c) and (d) are not required.<br><b>Related:</b> two forces in equilibrium are equal, opposite and collinear (Old Rly JE/SSE)."},
+hi:{q:"एक दृढ़ पिंड तीन असमांतर समतलीय बलों की क्रिया से साम्य में है। उनकी क्रिया रेखाएँ अवश्य:",
+o:["एक ही बिंदु पर मिलती हैं","एक-दूसरे के लंबवत होती हैं","समबाहु त्रिभुज बनाती हैं","परिमाण में समान होती हैं"],
+e:"<b>त्रि-बल नियम:</b> यदि तीन असमांतर बल पिंड को साम्य में रखें, तो उनकी क्रिया रेखाएँ <b>संगामी</b> होनी चाहिए – एक बिंदु पर मिलती हैं (नोट्स Sec 4; अन्य परीक्षाएँ)।<br>कारण: किन्हीं दो के मिलन बिंदु के परितः आघूर्ण लें – उनके आघूर्ण शून्य, अतः ΣM = 0 हेतु तीसरा भी उससे गुजरे।<br><b>उपयोग:</b> तीन बलों वाली सीढ़ी या हिंज छड़ में प्रतिक्रिया की दिशा हिंज को अन्य दो के मिलन बिंदु से जोड़कर।<br><b>अन्य क्यों नहीं:</b> (b), (c) व (d) आवश्यक नहीं।<br><b>संबंधित:</b> साम्य में दो बल समान, विपरीत व संरेख (पुराना रेलवे JE/SSE)।"}},
+
+/* 24 */ {ans:2, lv:"h", tag:{en:"Couple – moment",hi:"बलयुग्म – आघूर्ण"},
+en:{q:"The moment of a couple about any point in its plane:",
+o:["is zero about the midpoint of the arm","depends on the point chosen","is the same for every point","is maximum about one of the forces"],
+e:"Take any point O at distance x from one force of the couple (arm a): moment = F(a + x) − F x = <b>F × a</b> – the distance x cancels. So the moment of a couple is the <b>same about every point</b> in its plane (notes Sec 3 couple properties).<br>That is why a couple can be <b>moved anywhere in its plane</b> without changing its effect – it is a <b>free vector</b>.<br><b>Why not the others:</b> (a) about the midpoint it is still F × a; (b) is true for a single force, not a couple; (d) it never changes."},
+hi:{q:"अपने तल में किसी बिंदु के परितः बलयुग्म का आघूर्ण:",
+o:["भुजा के मध्य बिंदु के परितः शून्य होता है","चुने गए बिंदु पर निर्भर करता है","हर बिंदु के परितः समान होता है","किसी एक बल के परितः अधिकतम होता है"],
+e:"बलयुग्म (भुजा a) के एक बल से x दूरी पर कोई बिंदु O लें: आघूर्ण = F(a + x) − F x = <b>F × a</b> – दूरी x निरस्त। अतः बलयुग्म का आघूर्ण उसके तल में <b>हर बिंदु के परितः समान</b> (नोट्स Sec 3 बलयुग्म गुण)।<br>इसीलिए बलयुग्म को उसके प्रभाव बदले बिना <b>तल में कहीं भी ले जाया</b> जा सकता – यह <b>मुक्त सदिश</b> है।<br><b>अन्य क्यों नहीं:</b> (a) मध्य बिंदु पर भी F × a; (b) एकल बल हेतु सत्य, बलयुग्म हेतु नहीं; (d) यह कभी नहीं बदलता।"}},
+
+/* 25 */ {ans:2, lv:"p", num:1, tag:{en:"Numerical – inclined force",hi:"न्यूमेरिकल – झुका बल"},
+en:{q:"A force of 100 N is applied at the end of a 0.5 m long spanner, making an angle of 30° with the spanner handle. The moment about the nut is:",
+o:["43.3 N·m","50 N·m","25 N·m","0 N·m"],
+e:"Only the component <b>perpendicular to the handle</b> turns the nut: F sin 30° = 100 × 0.5 = 50 N (notes Sec 3).<br>M = 50 × 0.5 = <b>25 N·m</b>.<br>Same answer using the perpendicular distance: d = 0.5 × sin 30° = 0.25 m → M = 100 × 0.25 = 25 N·m.<br><b>Distractor check:</b> (a) 43.3 N·m – cos 30° used; (b) 50 N·m – angle ignored; (d) 0 – the force is not along the handle.<br><b>Trap:</b> the angle is with the handle, so sin θ gives the perpendicular part."},
+hi:{q:"0.5 m लंबे स्पैनर के सिरे पर 100 N बल स्पैनर हैंडल से 30° कोण बनाते हुए लगाया जाता है। नट के परितः आघूर्ण है:",
+o:["43.3 N·m","50 N·m","25 N·m","0 N·m"],
+e:"केवल <b>हैंडल के लंबवत</b> घटक नट घुमाता: F sin 30° = 100 × 0.5 = 50 N (नोट्स Sec 3)।<br>M = 50 × 0.5 = <b>25 N·m</b>।<br>लंबवत दूरी से भी यही: d = 0.5 × sin 30° = 0.25 m → M = 100 × 0.25 = 25 N·m।<br><b>गलत विकल्प कैसे बने:</b> (a) 43.3 N·m – cos 30° लिया; (b) 50 N·m – कोण अनदेखा; (d) 0 – बल हैंडल के अनुदिश नहीं।<br><b>जाल:</b> कोण हैंडल से है, अतः sin θ लंबवत भाग देता।"}}
+];
+const LIMIT = 20*60;
+let lang = "en";
+let mode = "test";
+let picked = new Array(Q.length).fill(null);
+let showAll = false;
+let submitted = false;
+let autoSub = false;
+let left = LIMIT;
+let tick = null;
+const L = ["a","b","c","d"];
+const $ = id => document.getElementById(id);
+
+function fmt(t){ const m=Math.floor(t/60), s=t%60; return String(m).padStart(2,"0")+":"+String(s).padStart(2,"0"); }
+
+function startTimer(){
+  stopTimer();
+  if(mode!=="test" || submitted) return;
+  tick = setInterval(()=>{
+    left--;
+    if(left<=0){ left=0; autoSub=true; doSubmit(); return; }
+    paintTimer();
+  },1000);
+}
+function stopTimer(){ if(tick){clearInterval(tick); tick=null;} }
+function paintTimer(){
+  const t=$("timer"), u=UI[lang];
+  if(mode!=="test"){ t.classList.add("hidden"); return; }
+  t.classList.remove("hidden");
+  t.textContent = submitted ? u.taken+": "+fmt(LIMIT-left) : u.time+": "+fmt(left);
+  t.classList.toggle("low", !submitted && left<=120);
+}
+
+function isRevealed(i){ return mode==="practice" ? (picked[i]!==null || showAll) : submitted; }
+
+function render(){
+  const u = UI[lang];
+  document.documentElement.lang = lang;
+  $("title").textContent = u.title;
+  $("subtitle").textContent = u.sub;
+  $("rules").textContent = mode==="test" ? u.rules : u.rulesP;
+  $("foot").textContent = u.foot;
+  $("mTest").textContent = u.test; $("mPrac").textContent = u.prac;
+  $("mTest").setAttribute("aria-pressed", mode==="test");
+  $("mPrac").setAttribute("aria-pressed", mode==="practice");
+  $("bSubmit").textContent = u.submit;
+  $("bSubmit").classList.toggle("hidden", !(mode==="test" && !submitted));
+  $("bShow").textContent = showAll ? u.hide : u.show;
+  $("bShow").classList.toggle("hidden", mode!=="practice");
+  $("bReset").textContent = u.reset;
+  $("bEn").setAttribute("aria-pressed", lang==="en");
+  $("bHi").setAttribute("aria-pressed", lang==="hi");
+
+  let html = "";
+  Q.forEach((q,i)=>{
+    if(q.num && i>0 && !Q[i-1].num) html += `<div class="sec">${u.num}</div>`;
+    const d = q[lang], p = picked[i], rev = isRevealed(i);
+    const lvClass = q.lv==="t" ? "lv-t" : q.lv==="h" ? "lv-h" : "";
+    html += `<article class="q" id="q${i}">
+      <div class="qhead"><span class="qno">Q${i+1}.</span><span class="chip">${q.tag[lang]}</span><span class="chip ${lvClass}">${u.lv[q.lv]}</span></div>
+      <div class="qtext">${d.q}</div><div class="opts">`;
+    d.o.forEach((o,j)=>{
+      let cls = "opt";
+      if(rev && j===q.ans) cls += " right";
+      if(rev && p===j && p!==q.ans) cls += " wrong";
+      if(!rev && p===j) cls += " sel";
+      html += `<button class="${cls}" data-q="${i}" data-o="${j}" ${rev?"disabled":""} aria-pressed="${p===j}"><span class="l">(${L[j]})</span><span>${o}</span></button>`;
+    });
+    html += `</div>`;
+    if(rev){
+      let v = "";
+      if(p!==null) v = p===q.ans ? `<div>${u.right}</div>` : `<div class="verdict-bad">${u.yours}</div>`;
+      else if(mode==="test") v = `<div class="verdict-bad">${u.un}</div>`;
+      html += `<div class="ex">${v}<div class="ans">${u.ans}: (${L[q.ans]})</div>${d.e}</div>`;
+    }
+    html += `</article>`;
+  });
+  $("list").innerHTML = html;
+  stats(); paintTimer(); result();
+}
+
+function counts(){
+  let c=0,w=0,a=0;
+  picked.forEach((p,i)=>{ if(p!==null){a++; if(p===Q[i].ans)c++; else w++;} });
+  return {c,w,a,s:(c-w/3).toFixed(2)};
+}
+
+function stats(){
+  const u = UI[lang], k = counts();
+  const hide = mode==="test" && !submitted;
+  $("sAtt").textContent = `${u.att}: ${k.a}/${Q.length}`;
+  $("sC").textContent = `${u.c}: ${k.c}`;
+  $("sW").textContent = `${u.w}: ${k.w}`;
+  $("sS").textContent = `${u.s}: ${k.s}`;
+  ["sC","sW","sS"].forEach(id=>$(id).classList.toggle("hidden", hide));
+}
+
+function result(){
+  const box = $("result");
+  if(!(mode==="test" && submitted)){ box.innerHTML=""; return; }
+  const u = UI[lang], k = counts();
+  const acc = k.a ? Math.round(k.c*100/k.a) : 0;
+  box.innerHTML = `<section class="result" aria-live="polite">
+    <h2>${u.res}: ${k.s} / ${Q.length}</h2>
+    <div class="rgrid">
+      <div>${u.c}<b>${k.c}</b></div><div>${u.w}<b>${k.w}</b></div>
+      <div>${u.un}<b>${Q.length-k.a}</b></div><div>${u.acc}<b>${acc}%</b></div>
+      <div>${u.taken}<b>${fmt(LIMIT-left)}</b></div>
+    </div>
+    <p>${autoSub ? u.auto+" " : ""}${u.resNote}</p></section>`;
+}
+
+function doSubmit(){
+  submitted = true; stopTimer(); render();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function resetAll(){
+  picked = new Array(Q.length).fill(null);
+  showAll=false; submitted=false; autoSub=false; left=LIMIT;
+  render(); startTimer(); window.scrollTo({top:0});
+}
+
+$("list").addEventListener("click", e=>{
+  const b = e.target.closest(".opt");
+  if(!b || b.disabled) return;
+  const i = +b.dataset.q, j = +b.dataset.o;
+  if(mode==="test"){ picked[i] = picked[i]===j ? null : j; }
+  else { if(picked[i]!==null) return; picked[i] = j; }
+  render();
+  const btn = document.querySelector(`#q${i} .opt[data-o="${j}"]`) || document.querySelector(`#q${i} .opt`);
+  if(btn) btn.focus({preventScroll:true});
+});
+$("bEn").onclick = ()=>{ lang="en"; render(); };
+$("bHi").onclick = ()=>{ lang="hi"; render(); };
+function setMode(m){
+  if(m===mode) return;
+  const dirty = picked.some(p=>p!==null) || submitted;
+  if(dirty && !confirm(UI[lang].cMode)) return;
+  mode = m; resetAll();
+}
+$("mTest").onclick = ()=>setMode("test");
+$("mPrac").onclick = ()=>setMode("practice");
+$("bSubmit").onclick = ()=>{ if(confirm(UI[lang].cSub)) doSubmit(); };
+$("bShow").onclick = ()=>{ showAll=!showAll; render(); };
+$("bReset").onclick = resetAll;
+
+function paintStart(){
+  const u=UI[lang];
+  $("stTitle").textContent=u.title;
+  $("stSub").textContent=u.stSub;
+  $("stTest").innerHTML=u.stT+"<small>"+u.stTs+"</small>";
+  $("stPrac").innerHTML=u.stP+"<small>"+u.stPs+"</small>";
+  $("stEn").setAttribute("aria-pressed",lang==="en");
+  $("stHi").setAttribute("aria-pressed",lang==="hi");
+}
+function begin(m){ mode=m; $("start").classList.add("hidden"); resetAll(); }
+$("stTest").onclick=()=>begin("test");
+$("stPrac").onclick=()=>begin("practice");
+$("stEn").onclick=()=>{ lang="en"; render(); paintStart(); };
+$("stHi").onclick=()=>{ lang="hi"; render(); paintStart(); };
+$("bEn").addEventListener("click",paintStart);
+$("bHi").addEventListener("click",paintStart);
+render(); paintStart(); $("stTest").focus();
+</script>
+</body>
+</html>
