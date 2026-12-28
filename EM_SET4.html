@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Engineering Mechanics Smart MCQ Set 4 – Centroid, Centre of Gravity &amp; Moment of Inertia | THE EXAM ENGINEER</title>
+<style>
+:root{
+  --navy:#12306b; --navy-deep:#0c2350; --orange:#f07f1a;
+  --bg:#f3f6fb; --card:#ffffff; --text:#16213a; --muted:#5b6782;
+  --line:#d9e0ec; --opt:#f7f9fd; --opt-hover:#eaf0fa;
+  --ok:#17803d; --ok-bg:#e6f6ec; --bad:#c0272d; --bad-bg:#fdecec;
+  --ex-bg:#fff7ee; --ex-line:#f3c58f; --chip:#e9eef8;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --navy:#2b4f9a; --navy-deep:#16264a; --orange:#ff9a3d;
+    --bg:#0f1524; --card:#18213a; --text:#e8edf8; --muted:#a3aec6;
+    --line:#2c3857; --opt:#1e2944; --opt-hover:#26345a;
+    --ok:#4cd17e; --ok-bg:#163a26; --bad:#ff6b70; --bad-bg:#3d1a1e;
+    --ex-bg:#2a2216; --ex-line:#6b4b22; --chip:#25304d;
+    color-scheme: dark;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:"Segoe UI","Noto Sans","Nirmala UI","Mangal",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  line-height:1.6;font-size:16px}
+header{background:var(--navy-deep);color:#fff;padding:22px 16px 18px}
+.wrap{max-width:860px;margin:0 auto}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand a{color:var(--orange);font-weight:700;text-decoration:none}
+.brand a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.channel{font-weight:800;letter-spacing:.5px}
+h1{margin:14px 0 4px;font-size:clamp(1.4rem,4.5vw,2rem);line-height:1.2}
+.sub{margin:0;color:#c9d5ee;font-size:.95rem}
+.rules{margin-top:10px;font-size:.88rem;color:#c9d5ee}
+.bar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:3px solid var(--orange);
+  box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 16px}
+.seg{display:inline-flex;border:2px solid var(--navy);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:transparent;color:var(--text);padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.stats{display:flex;gap:12px;flex-wrap:wrap;font-size:.9rem;font-weight:600}
+.stats .c{color:var(--ok)} .stats .w{color:var(--bad)} .stats .s{color:var(--orange)}
+.tools button{border:1px solid var(--line);background:var(--opt);color:var(--text);border-radius:8px;
+  padding:6px 10px;font:inherit;font-size:.85rem;cursor:pointer}
+.tools button:hover{background:var(--opt-hover)}
+button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+main{padding:18px 16px 40px}
+.q{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--navy);
+  border-radius:10px;padding:16px 16px 14px;margin:0 0 16px}
+.qhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.qno{font-weight:800;color:var(--navy)}
+@media (prefers-color-scheme: dark){.qno{color:#8fb0f5}}
+.chip{background:var(--chip);color:var(--muted);font-size:.75rem;font-weight:700;padding:2px 9px;border-radius:999px}
+.chip.lv-t{background:var(--bad-bg);color:var(--bad)}
+.chip.lv-h{background:var(--ex-bg);color:var(--orange)}
+.qtext{font-weight:600;margin:4px 0 12px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;border:1.5px solid var(--line);
+  background:var(--opt);color:var(--text);border-radius:8px;padding:9px 12px;font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){background:var(--opt-hover)}
+.opt:disabled{cursor:default}
+.opt .l{font-weight:800;min-width:1.8em;color:var(--muted)}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.opt.right .l{color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt.wrong .l{color:var(--bad)}
+.opt.sel{border-color:var(--navy);background:var(--opt-hover);box-shadow:inset 0 0 0 1px var(--navy)}
+.opt.sel .l{color:var(--navy)}
+@media (prefers-color-scheme: dark){.opt.sel .l{color:#8fb0f5}.opt.sel{border-color:#8fb0f5;box-shadow:inset 0 0 0 1px #8fb0f5}}
+.timer{font-variant-numeric:tabular-nums;font-weight:800}
+.timer.low{color:var(--bad)}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+.tools button.primary{background:var(--orange);border-color:var(--orange);color:#fff;font-weight:700}
+.tools button.primary:hover{filter:brightness(1.05);background:var(--orange)}
+.hidden{display:none !important}
+.result{background:var(--card);border:2px solid var(--orange);border-radius:12px;padding:16px;margin-bottom:18px}
+.result h2{margin:0 0 10px;font-size:1.2rem;color:var(--orange)}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.rgrid div{background:var(--opt);border-radius:8px;padding:8px 10px}
+.rgrid b{display:block;font-size:1.3rem}
+.result p{margin:10px 0 0;color:var(--muted);font-size:.9rem}
+.start{position:fixed;inset:0;z-index:20;background:rgba(8,18,40,.78);display:flex;align-items:center;justify-content:center;padding:16px}
+.start .card{background:var(--card);color:var(--text);border-top:6px solid var(--orange);border-radius:14px;max-width:440px;width:100%;padding:22px 20px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.start h2{margin:0 0 6px;font-size:1.3rem;color:var(--navy)}
+@media (prefers-color-scheme: dark){.start h2{color:#8fb0f5}}
+.start p{margin:0 0 16px;color:var(--muted);font-size:.92rem}
+.start .big{display:block;width:100%;margin:10px 0;padding:14px;border-radius:10px;font:inherit;font-size:1.05rem;font-weight:800;cursor:pointer;border:2px solid var(--navy);background:var(--opt);color:var(--text)}
+.start .big.primary{background:var(--orange);border-color:var(--orange);color:#fff}
+.start .big small{display:block;font-weight:500;font-size:.82rem;opacity:.9;margin-top:2px}
+.start .seg{margin-top:10px}
+.ex{margin-top:12px;background:var(--ex-bg);border:1px solid var(--ex-line);border-radius:8px;padding:12px 14px;font-size:.95rem}
+.ex .ans{font-weight:800;color:var(--ok);margin-bottom:4px}
+.ex .verdict-bad{color:var(--bad)}
+.sec{margin:24px 0 12px;font-weight:800;color:var(--orange);font-size:1.05rem;border-bottom:2px solid var(--line);padding-bottom:4px}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:10px 16px 30px}
+footer a{color:var(--orange)}
+@media (prefers-reduced-motion: no-preference){.ex{animation:show .25s ease-out}
+  @keyframes show{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<div class="start" id="start" role="dialog" aria-modal="true" aria-labelledby="stTitle">
+  <div class="card">
+    <h2 id="stTitle"></h2>
+    <p id="stSub"></p>
+    <button class="big primary" id="stTest"></button>
+    <button class="big" id="stPrac"></button>
+    <div class="seg" role="group" aria-label="Language">
+      <button id="stEn" aria-pressed="true">English</button>
+      <button id="stHi" aria-pressed="false">हिंदी</button>
+    </div>
+  </div>
+</div>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <span class="channel">THE EXAM ENGINEER</span>
+      <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a>
+    </div>
+    <h1 id="title"></h1>
+    <p class="sub" id="subtitle"></p>
+    <p class="rules" id="rules"></p>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="seg" role="group" aria-label="Language">
+      <button id="bEn" aria-pressed="true">English</button>
+      <button id="bHi" aria-pressed="false">हिंदी</button>
+    </div>
+    <div class="seg" role="group" aria-label="Mode">
+      <button id="mTest" aria-pressed="true"></button>
+      <button id="mPrac" aria-pressed="false"></button>
+    </div>
+    <div class="stats" aria-live="polite">
+      <span class="timer" id="timer"></span>
+      <span id="sAtt"></span><span class="c" id="sC"></span><span class="w" id="sW"></span><span class="s" id="sS"></span>
+    </div>
+    <div class="tools">
+      <button id="bSubmit" class="primary"></button>
+      <button id="bShow"></button>
+      <button id="bReset"></button>
+    </div>
+  </div>
+</div>
+
+<main><div class="wrap"><div id="result"></div><div id="list"></div></div></main>
+
+<footer>
+  <div id="foot"></div>
+  <div>© 2026 THE EXAM ENGINEER · <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a> · theexamengineer1@gmail.com</div>
+  <div>SSC JE AIR 14 · RRB JE 2025 (DMS)</div>
+</footer>
+
+<script>
+const UI = {
+  en:{title:"Engineering Mechanics Smart MCQ – Set 4",
+      sub:"Centroid, Centre of Gravity, Moment of Inertia & Built-up Sections · RRB JE CBT-2 (Mechanical & Allied) · RRB JE PYQ based",
+      rules:"25 questions · 20 minutes (RRB CBT-2 pace: 150 Qs in 120 min) · +1 correct, −1/3 wrong",
+      stT:"Start Test",stTs:"20 minutes · timer · submit · full result",stP:"Practice Mode",stPs:"no timer · answer and explanation instantly",stSub:"Choose how you want to attempt this set",
+      rulesP:"Practice mode · no timer · tap an option to see the answer with full explanation instantly",
+      test:"Test",prac:"Practice",submit:"Submit test",time:"Time left",
+      cSub:"Submit the test now? You cannot change answers after submitting.",
+      cMode:"Switching mode will reset your current attempt. Continue?",
+      res:"Your result",un:"Not attempted",taken:"Time taken",acc:"Accuracy",auto:"Time over – test submitted automatically.",
+      resNote:"Answers and full explanations are now shown below each question. Read the explanation of every wrong and unattempted question.",
+      att:"Attempted",c:"Correct",w:"Wrong",s:"Score",show:"Show all answers",hide:"Hide unattempted answers",reset:"Reset",
+      ans:"Correct answer",yours:"Your answer is wrong.",right:"Your answer is correct.",num:"Simple numericals",
+      lv:{e:"Easy",p:"PYQ level",h:"Higher",t:"Tough"},
+      foot:"Original work, free for personal study. Share as it is with the channel link – no re-branding."},
+  hi:{title:"इंजीनियरिंग मैकेनिक्स स्मार्ट MCQ – सेट 4",
+      sub:"केंद्रक, गुरुत्व केंद्र, जड़त्व आघूर्ण एवं बिल्ट-अप सेक्शन · RRB JE CBT-2 (मैकेनिकल एवं संबद्ध) · RRB JE PYQ आधारित",
+      rules:"25 प्रश्न · 20 मिनट (RRB CBT-2 गति: 120 मिनट में 150 प्रश्न) · सही +1, गलत −1/3",
+      stT:"टेस्ट शुरू करें",stTs:"20 मिनट · टाइमर · सबमिट · पूरा परिणाम",stP:"प्रैक्टिस मोड",stPs:"कोई टाइमर नहीं · उत्तर व व्याख्या तुरंत",stSub:"यह सेट कैसे हल करना है, चुनें",
+      rulesP:"प्रैक्टिस मोड · कोई टाइमर नहीं · विकल्प पर टैप करें, उत्तर और पूरी व्याख्या तुरंत दिखेगी",
+      test:"टेस्ट",prac:"प्रैक्टिस",submit:"टेस्ट सबमिट करें",time:"शेष समय",
+      cSub:"क्या अभी टेस्ट सबमिट करें? सबमिट के बाद उत्तर नहीं बदल सकेंगे।",
+      cMode:"मोड बदलने पर आपका वर्तमान प्रयास रीसेट हो जाएगा। जारी रखें?",
+      res:"आपका परिणाम",un:"बिना प्रयास",taken:"लिया गया समय",acc:"सटीकता",auto:"समय समाप्त – टेस्ट स्वतः सबमिट हो गया।",
+      resNote:"अब हर प्रश्न के नीचे उत्तर और पूरी व्याख्या दिख रही है। हर गलत और बिना प्रयास वाले प्रश्न की व्याख्या ज़रूर पढ़ें।",
+      att:"प्रयास",c:"सही",w:"गलत",s:"स्कोर",show:"सभी उत्तर दिखाएँ",hide:"बिना प्रयास वाले उत्तर छिपाएँ",reset:"रीसेट",
+      ans:"सही उत्तर",yours:"आपका उत्तर गलत है।",right:"आपका उत्तर सही है।",num:"सरल न्यूमेरिकल",
+      lv:{e:"आसान",p:"PYQ स्तर",h:"उच्च",t:"कठिन"},
+      foot:"मौलिक कार्य, व्यक्तिगत अध्ययन हेतु निःशुल्क। चैनल लिंक सहित जैसा है वैसा ही शेयर करें – री-ब्रांडिंग नहीं।"}
+};
+
+const Q = [
+/* 1 */ {ans:1, lv:"e", tag:{en:"Centroid and symmetry",hi:"केंद्रक व सममिति"},
+en:{q:"For a plane area having an axis of symmetry, the centroid always lies:",
+o:["at the lowest point of the area","on the axis of symmetry","at the farthest edge from the axis","outside the area"],
+e:"If an area is symmetric about an axis, the first moments on the two sides cancel, so the centroid must lie <b>on every axis of symmetry</b> (notes Sec 6).<br>With two axes of symmetry – rectangle, circle, I-section – the centroid is at their <b>intersection</b>.<br><b>Why not the others:</b> (a) and (c) have no basis; (d) the centroid can lie outside the material – a ring, a channel – but symmetry puts it on the axis, not necessarily outside.<br><b>Use:</b> for a T-section, x̄ is fixed by symmetry; only ȳ needs calculation."},
+hi:{q:"सममिति अक्ष वाले समतल क्षेत्र का केंद्रक सदा स्थित होता है:",
+o:["क्षेत्र के सबसे निचले बिंदु पर","सममिति अक्ष पर","अक्ष से सबसे दूर के किनारे पर","क्षेत्र के बाहर"],
+e:"यदि क्षेत्र किसी अक्ष के परितः सममित हो, तो दोनों ओर के प्रथम आघूर्ण निरस्त होते, अतः केंद्रक <b>हर सममिति अक्ष पर</b> होना चाहिए (नोट्स Sec 6)।<br>दो सममिति अक्षों – आयत, वृत्त, I-सेक्शन – में केंद्रक उनके <b>प्रतिच्छेद</b> पर।<br><b>अन्य क्यों नहीं:</b> (a) व (c) निराधार; (d) केंद्रक पदार्थ के बाहर हो सकता – वलय, चैनल – पर सममिति इसे अक्ष पर रखती, आवश्यक रूप से बाहर नहीं।<br><b>उपयोग:</b> T-सेक्शन में x̄ सममिति से तय; केवल ȳ की गणना।"}},
+
+/* 2 */ {ans:0, lv:"h", num:1, tag:{en:"Numerical – flange of built-up section",hi:"न्यूमेरिकल – बिल्ट-अप सेक्शन का फ़्लेंज"},
+en:{q:"In a built-up I-section, the top flange plate is 150 mm wide and 10 mm thick. Its own centroid is 80 mm from the X–X axis of the whole section. The moment of inertia of this flange about X–X is about:",
+o:["9.61 × 10⁶ mm⁴","1.25 × 10⁴ mm⁴","1.2 × 10⁵ mm⁴","4.8 × 10⁶ mm⁴"],
+e:"Parallel axis theorem (notes Sec 7 step method; RRB-CBT2 Jun'25 type):<br>• own I<sub>G</sub> = b t³ ÷ 12 = 150 × 10³ ÷ 12 = <b>12500 mm⁴</b>;<br>• A h² = (150 × 10) × 80² = 1500 × 6400 = <b>9600000 mm⁴</b>.<br>I = 12500 + 9600000 = 9612500 ≈ <b>9.61 × 10⁶ mm⁴</b>.<br><b>Distractor check:</b> (b) 1.25 × 10⁴ – only the flange's own I; (c) 1.2 × 10⁵ = A × h – distance not squared; (d) 4.8 × 10⁶ – A h² halved.<br><b>Insight:</b> for thin flanges far from the axis, A h² is almost the whole MOI."},
+hi:{q:"एक बिल्ट-अप I-सेक्शन में ऊपरी फ़्लेंज प्लेट 150 mm चौड़ी व 10 mm मोटी है। उसका अपना केंद्रक पूरे सेक्शन की X–X अक्ष से 80 mm पर है। X–X के परितः इस फ़्लेंज का जड़त्व आघूर्ण लगभग है:",
+o:["9.61 × 10⁶ mm⁴","1.25 × 10⁴ mm⁴","1.2 × 10⁵ mm⁴","4.8 × 10⁶ mm⁴"],
+e:"समांतर अक्ष प्रमेय (नोट्स Sec 7 चरण विधि; RRB-CBT2 Jun'25 प्रकार):<br>• अपना I<sub>G</sub> = b t³ ÷ 12 = 150 × 10³ ÷ 12 = <b>12500 mm⁴</b>;<br>• A h² = (150 × 10) × 80² = 1500 × 6400 = <b>9600000 mm⁴</b>।<br>I = 12500 + 9600000 = 9612500 ≈ <b>9.61 × 10⁶ mm⁴</b>।<br><b>गलत विकल्प कैसे बने:</b> (b) 1.25 × 10⁴ – केवल फ़्लेंज का अपना I; (c) 1.2 × 10⁵ = A × h – दूरी का वर्ग नहीं; (d) 4.8 × 10⁶ – A h² आधा।<br><b>अंतर्दृष्टि:</b> अक्ष से दूर पतले फ़्लेंज हेतु A h² लगभग पूरा MOI।"}},
+
+/* 3 */ {ans:0, lv:"h", tag:{en:"Parallel axis · assertion–reason",hi:"समांतर अक्ष · कथन–कारण"},
+en:{q:"Assertion (A): The moment of inertia of an area about any axis parallel to its centroidal axis is greater than its moment of inertia about the centroidal axis.<br>Reason (R): By the parallel axis theorem, I = I<sub>G</sub> + A h², and the term A h² is always positive.",
+o:["Both A and R are true and R explains A","Both are true but R does not explain A","A is true but R is false","A is false but R is true"],
+e:"<b>A is true:</b> the centroidal MOI is the <b>minimum</b> among all parallel axes (notes Sec 7).<br><b>R is true:</b> I = I<sub>G</sub> + A h², and both A and h² are positive for any h ≠ 0.<br>R directly shows why every parallel axis gives a larger value – so <b>R explains A</b>.<br><b>So the answer is (a)</b>.<br><b>Example:</b> rectangle about its base b d³ ÷ 3 = 4 × b d³ ÷ 12."},
+hi:{q:"कथन (A): किसी क्षेत्र का उसकी केंद्रकीय अक्ष के समांतर किसी भी अक्ष के परितः जड़त्व आघूर्ण केंद्रकीय अक्ष के परितः जड़त्व आघूर्ण से अधिक होता है।<br>कारण (R): समांतर अक्ष प्रमेय से I = I<sub>G</sub> + A h², और पद A h² सदा धनात्मक होता है।",
+o:["A व R दोनों सत्य और R से A की व्याख्या होती है","दोनों सत्य पर R से A की व्याख्या नहीं होती","A सत्य है पर R असत्य है","A असत्य है पर R सत्य है"],
+e:"<b>A सत्य:</b> सभी समांतर अक्षों में केंद्रकीय MOI <b>न्यूनतम</b> (नोट्स Sec 7)।<br><b>R सत्य:</b> I = I<sub>G</sub> + A h², और किसी भी h ≠ 0 हेतु A व h² दोनों धनात्मक।<br>R सीधे दिखाता है कि हर समांतर अक्ष बड़ा मान क्यों देती – अतः <b>R से A की व्याख्या होती</b>।<br><b>अतः उत्तर (a)</b>।<br><b>उदाहरण:</b> आधार के परितः आयत b d³ ÷ 3 = 4 × b d³ ÷ 12।"}},
+
+/* 4 */ {ans:2, lv:"p", tag:{en:"Parallel axis theorem",hi:"समांतर अक्ष प्रमेय"},
+en:{q:"According to the parallel axis theorem, the moment of inertia of an area about any axis parallel to its centroidal axis at a distance h is:",
+o:["I<sub>G</sub> minus A h²","I<sub>G</sub> times A h","I<sub>G</sub> plus A h²","I<sub>G</sub> divided by A h²"],
+e:"<b>Parallel axis theorem:</b> I = I<sub>G</sub> + A h², where I<sub>G</sub> is the MOI about the parallel centroidal axis, A the area and h the distance between the two axes (notes Sec 7).<br>Since A h² is always positive, the MOI about the <b>centroidal axis is the minimum</b> among all parallel axes.<br><b>Why not the others:</b> (a) subtraction would make I less than I<sub>G</sub>; (b) and (d) have the wrong dimensions.<br><b>RRB use:</b> MOI of built-up I, channel and T sections – 'came 10 times in 2025' (notes Sec 7)."},
+hi:{q:"समांतर अक्ष प्रमेय के अनुसार किसी क्षेत्र का उसकी केंद्रकीय अक्ष के समांतर h दूरी पर स्थित किसी अक्ष के परितः जड़त्व आघूर्ण है:",
+o:["I<sub>G</sub> घटा A h²","I<sub>G</sub> गुणा A h","I<sub>G</sub> जमा A h²","I<sub>G</sub> भाग A h²"],
+e:"<b>समांतर अक्ष प्रमेय:</b> I = I<sub>G</sub> + A h², जहाँ I<sub>G</sub> समांतर केंद्रकीय अक्ष के परितः MOI, A क्षेत्रफल व h दोनों अक्षों के बीच दूरी (नोट्स Sec 7)।<br>A h² सदा धनात्मक, अतः सभी समांतर अक्षों में <b>केंद्रकीय अक्ष के परितः MOI न्यूनतम</b>।<br><b>अन्य क्यों नहीं:</b> (a) घटाने से I, I<sub>G</sub> से कम होगा; (b) व (d) की विमा गलत।<br><b>RRB उपयोग:</b> बिल्ट-अप I, चैनल व T सेक्शनों का MOI – '2025 में 10 बार आया' (नोट्स Sec 7)।"}},
+
+/* 5 */ {ans:1, lv:"p", tag:{en:"Centroids of solids · match",hi:"ठोसों के केंद्रक · मिलान"},
+en:{q:"Match each body (List-I) with the position of its centroid (List-II):<br>P. Solid cone of height h<br>Q. Solid hemisphere of radius r<br>R. Hollow cone of height h<br>S. Semicircular wire of radius r<br>1. 3r/8 from the base<br>2. h/3 from the base<br>3. 2r/π from the diameter<br>4. h/4 from the base",
+o:["P-2 Q-1 R-4 S-3","P-4 Q-1 R-2 S-3","P-4 Q-3 R-2 S-1","P-1 Q-4 R-2 S-3"],
+e:"Standard centroid positions (notes Sec 6 table):<br><b>P – 4: Solid cone</b> – h ÷ 4 from the base.<br><b>Q – 1: Solid hemisphere</b> – 3r ÷ 8 from the base; hollow hemisphere r ÷ 2.<br><b>R – 2: Hollow cone</b> – h ÷ 3 from the base – like a triangle.<br><b>S – 3: Semicircular wire</b> – 2r ÷ π from the diameter; a semicircular area is 4r ÷ 3π.<br><b>Traps:</b> (a) swaps solid and hollow cone; (c) swaps hemisphere and wire; (d) swaps cone and hemisphere."},
+hi:{q:"प्रत्येक पिंड (सूची-I) का उसके केंद्रक की स्थिति (सूची-II) से मिलान करें:<br>P. h ऊँचाई का ठोस शंकु<br>Q. r त्रिज्या का ठोस अर्धगोला<br>R. h ऊँचाई का खोखला शंकु<br>S. r त्रिज्या का अर्धवृत्ताकार तार<br>1. आधार से 3r/8<br>2. आधार से h/3<br>3. व्यास से 2r/π<br>4. आधार से h/4",
+o:["P-2 Q-1 R-4 S-3","P-4 Q-1 R-2 S-3","P-4 Q-3 R-2 S-1","P-1 Q-4 R-2 S-3"],
+e:"मानक केंद्रक स्थितियाँ (नोट्स Sec 6 तालिका):<br><b>P – 4: ठोस शंकु</b> – आधार से h ÷ 4।<br><b>Q – 1: ठोस अर्धगोला</b> – आधार से 3r ÷ 8; खोखला अर्धगोला r ÷ 2।<br><b>R – 2: खोखला शंकु</b> – आधार से h ÷ 3 – त्रिभुज जैसा।<br><b>S – 3: अर्धवृत्ताकार तार</b> – व्यास से 2r ÷ π; अर्धवृत्ताकार क्षेत्र 4r ÷ 3π।<br><b>चालें:</b> (a) ठोस व खोखला शंकु उलटे; (c) अर्धगोला व तार उलटे; (d) शंकु व अर्धगोला उलटे।"}},
+
+/* 6 */ {ans:3, lv:"e", tag:{en:"CG outside the body",hi:"पिंड के बाहर CG"},
+en:{q:"The centre of gravity of a uniform circular ring lies:",
+o:["at any point on the ring itself","at the topmost point of the ring","halfway along the radius line","at the centre with no material"],
+e:"By symmetry, the CG of a uniform ring is at its <b>geometric centre</b>, where there is <b>no material at all</b> (notes Sec 6).<br>So the CG need not lie inside the body – other examples: a hollow pipe, a channel section, a horseshoe, an L-angle.<br><b>Why not the others:</b> (a) and (b) – the material is spread equally around the centre; (c) has no basis.<br><b>Link:</b> a ring about its polar axis has radius of gyration k = r (RRB-CBT2 Apr'25-I)."},
+hi:{q:"एक समरूप वृत्ताकार वलय का गुरुत्व केंद्र स्थित होता है:",
+o:["वलय के किसी भी बिंदु पर","वलय के सबसे ऊपरी बिंदु पर","त्रिज्या रेखा के ठीक आधे पर","पदार्थ रहित केंद्र पर"],
+e:"सममिति से समरूप वलय का CG उसके <b>ज्यामितीय केंद्र</b> पर, जहाँ <b>कोई पदार्थ नहीं</b> (नोट्स Sec 6)।<br>अतः CG पिंड के भीतर होना आवश्यक नहीं – अन्य उदाहरण: खोखला पाइप, चैनल सेक्शन, घोड़े की नाल, L-एंगल।<br><b>अन्य क्यों नहीं:</b> (a) व (b) – पदार्थ केंद्र के चारों ओर समान फैला; (c) निराधार।<br><b>संबंध:</b> ध्रुवीय अक्ष के परितः वलय की घूर्णन त्रिज्या k = r (RRB-CBT2 Apr'25-I)।"}},
+
+/* 7 */ {ans:1, lv:"p", num:1, tag:{en:"Numerical – MOI of rectangle",hi:"न्यूमेरिकल – आयत का MOI"},
+en:{q:"A rectangular beam section is 100 mm wide and 200 mm deep. Its moment of inertia about the horizontal centroidal axis is about:",
+o:["1.67 × 10⁷ mm⁴","6.67 × 10⁷ mm⁴","2.67 × 10⁸ mm⁴","6.67 × 10⁶ mm⁴"],
+e:"Rectangle about its centroidal axis parallel to the width: <b>I = b d³ ÷ 12</b> (notes Sec 7 table; RRB-CBT2'19).<br>I = 100 × 200³ ÷ 12 = 100 × 8 × 10⁶ ÷ 12 = 8 × 10⁸ ÷ 12 ≈ <b>6.67 × 10⁷ mm⁴</b>.<br><b>Distractor check:</b> (a) 1.67 × 10⁷ = d b³ ÷ 12 – about the vertical axis; (c) 2.67 × 10⁸ = b d³ ÷ 3 – about the base; (d) power of ten slipped.<br><b>Insight:</b> depth is cubed – that is why beams are placed with the long side vertical."},
+hi:{q:"एक आयताकार बीम सेक्शन 100 mm चौड़ा व 200 mm गहरा है। क्षैतिज केंद्रकीय अक्ष के परितः उसका जड़त्व आघूर्ण लगभग है:",
+o:["1.67 × 10⁷ mm⁴","6.67 × 10⁷ mm⁴","2.67 × 10⁸ mm⁴","6.67 × 10⁶ mm⁴"],
+e:"चौड़ाई के समांतर केंद्रकीय अक्ष के परितः आयत: <b>I = b d³ ÷ 12</b> (नोट्स Sec 7 तालिका; RRB-CBT2'19)।<br>I = 100 × 200³ ÷ 12 = 100 × 8 × 10⁶ ÷ 12 = 8 × 10⁸ ÷ 12 ≈ <b>6.67 × 10⁷ mm⁴</b>।<br><b>गलत विकल्प कैसे बने:</b> (a) 1.67 × 10⁷ = d b³ ÷ 12 – ऊर्ध्वाधर अक्ष के परितः; (c) 2.67 × 10⁸ = b d³ ÷ 3 – आधार के परितः; (d) दस की घात खिसकी।<br><b>अंतर्दृष्टि:</b> गहराई का घन – इसीलिए बीम लंबी भुजा ऊर्ध्वाधर रखकर लगाई जाती।"}},
+
+/* 8 */ {ans:0, lv:"p", num:1, tag:{en:"Centroid of a triangle",hi:"त्रिभुज का केंद्रक"},
+en:{q:"The centroid of a triangular plate of height 9 cm lies at a distance from its base of:",
+o:["3 cm","4.5 cm","6 cm","2.25 cm"],
+e:"The centroid of a triangle lies at the meeting point of the <b>medians</b> (Old Rly JE/SSE), at <b>h ÷ 3 from the base</b> and 2h ÷ 3 from the apex (notes Sec 6 table).<br>ȳ = 9 ÷ 3 = <b>3 cm</b> from the base.<br><b>Distractor check:</b> (b) 4.5 cm = h ÷ 2 – the rectangle value; (c) 6 cm = 2h ÷ 3 – measured from the apex; (d) 2.25 cm = h ÷ 4 – the solid cone value.<br><b>Trap:</b> for a right-angled triangle the centroid is not at the geometric middle (Old Rly JE/SSE)."},
+hi:{q:"9 cm ऊँचाई वाली त्रिभुजाकार प्लेट का केंद्रक उसके आधार से किस दूरी पर है?",
+o:["3 cm","4.5 cm","6 cm","2.25 cm"],
+e:"त्रिभुज का केंद्रक <b>माध्यिकाओं</b> के मिलन बिंदु पर (पुराना रेलवे JE/SSE), <b>आधार से h ÷ 3</b> व शीर्ष से 2h ÷ 3 पर (नोट्स Sec 6 तालिका)।<br>ȳ = 9 ÷ 3 = आधार से <b>3 cm</b>।<br><b>गलत विकल्प कैसे बने:</b> (b) 4.5 cm = h ÷ 2 – आयत का मान; (c) 6 cm = 2h ÷ 3 – शीर्ष से मापा; (d) 2.25 cm = h ÷ 4 – ठोस शंकु का मान।<br><b>जाल:</b> समकोण त्रिभुज का केंद्रक ज्यामितीय मध्य पर नहीं (पुराना रेलवे JE/SSE)।"}},
+
+/* 9 */ {ans:2, lv:"h", num:1, tag:{en:"Numerical – polar MOI of circle",hi:"न्यूमेरिकल – वृत्त का ध्रुवीय MOI"},
+en:{q:"A solid circular shaft section has a diameter of 40 mm. Its polar moment of inertia is about:",
+o:["1.26 × 10⁵ mm⁴","5.03 × 10⁵ mm⁴","2.51 × 10⁵ mm⁴","6.28 × 10⁴ mm⁴"],
+e:"Polar MOI of a solid circle: <b>J = π d⁴ ÷ 32</b> (notes Sec 7 table; RRB-CBT2'19).<br>d⁴ = 40⁴ = 2560000 → J = 3.1416 × 2560000 ÷ 32 ≈ <b>2.51 × 10⁵ mm⁴</b>.<br>Check: I<sub>xx</sub> = π d⁴ ÷ 64 ≈ 1.26 × 10⁵, and J = I<sub>xx</sub> + I<sub>yy</sub> = 2 × 1.26 × 10⁵ ✓.<br><b>Distractor check:</b> (a) the diametral I only; (b) J doubled again – π d⁴ ÷ 16; (d) π d⁴ ÷ 128."},
+hi:{q:"एक ठोस वृत्ताकार शाफ़्ट सेक्शन का व्यास 40 mm है। उसका ध्रुवीय जड़त्व आघूर्ण लगभग है:",
+o:["1.26 × 10⁵ mm⁴","5.03 × 10⁵ mm⁴","2.51 × 10⁵ mm⁴","6.28 × 10⁴ mm⁴"],
+e:"ठोस वृत्त का ध्रुवीय MOI: <b>J = π d⁴ ÷ 32</b> (नोट्स Sec 7 तालिका; RRB-CBT2'19)।<br>d⁴ = 40⁴ = 2560000 → J = 3.1416 × 2560000 ÷ 32 ≈ <b>2.51 × 10⁵ mm⁴</b>।<br>जाँच: I<sub>xx</sub> = π d⁴ ÷ 64 ≈ 1.26 × 10⁵, और J = I<sub>xx</sub> + I<sub>yy</sub> = 2 × 1.26 × 10⁵ ✓।<br><b>गलत विकल्प कैसे बने:</b> (a) केवल व्यासीय I; (b) J फिर दोगुना – π d⁴ ÷ 16; (d) π d⁴ ÷ 128।"}},
+
+/* 10 */ {ans:0, lv:"e", tag:{en:"Unit of area MOI",hi:"क्षेत्र MOI का मात्रक"},
+en:{q:"The area moment of inertia of a beam section is expressed in:",
+o:["mm⁴","mm³","kg·m²","N·mm"],
+e:"Area moment of inertia I = ∫ y² dA – area × distance² → <b>length⁴</b>: mm⁴ or m⁴ (notes Sec 7; Old Rly JE/SSE; RRB-CBT2'19: product of area and square of distance).<br><b>Why not the others:</b> (b) mm³ is the unit of section modulus Z = I ÷ y or of the first moment of area; (c) kg·m² is the unit of <b>mass</b> moment of inertia (RRB-CBT2'19); (d) N·mm is a unit of moment or torque.<br><b>Trap:</b> do not mix area MOI – beams – with mass MOI – flywheels, rotors."},
+hi:{q:"बीम सेक्शन का क्षेत्र जड़त्व आघूर्ण व्यक्त किया जाता है:",
+o:["mm⁴","mm³","kg·m²","N·mm"],
+e:"क्षेत्र जड़त्व आघूर्ण I = ∫ y² dA – क्षेत्रफल × दूरी² → <b>लंबाई⁴</b>: mm⁴ या m⁴ (नोट्स Sec 7; पुराना रेलवे JE/SSE; RRB-CBT2'19: क्षेत्रफल व दूरी के वर्ग का गुणनफल)।<br><b>अन्य क्यों नहीं:</b> (b) mm³ सेक्शन मापांक Z = I ÷ y या क्षेत्र के प्रथम आघूर्ण का मात्रक; (c) kg·m² <b>द्रव्यमान</b> जड़त्व आघूर्ण का मात्रक (RRB-CBT2'19); (d) N·mm आघूर्ण या टॉर्क का मात्रक।<br><b>जाल:</b> क्षेत्र MOI – बीम – को द्रव्यमान MOI – फ़्लाइव्हील, रोटर – से न मिलाएँ।"}},
+
+/* 11 */ {ans:1, lv:"p", tag:{en:"Pappus–Guldinus",hi:"पैपस–गुल्डिनस"},
+en:{q:"The volume of a solid generated by revolving a plane area about an axis in its plane can be found directly using the:",
+o:["Varignon theorem","Pappus–Guldinus theorem","Lami theorem","parallel axis theorem"],
+e:"<b>Pappus–Guldinus theorems</b> (notes Sec 6):<br>• surface area generated = length of the curve × distance travelled by its centroid;<br>• <b>volume generated = area × 2π ȳ</b>, where ȳ is the distance of the area's centroid from the axis.<br>Example: a semicircle revolved about its diameter → π r² ÷ 2 × 2π × 4r ÷ 3π = 4π r³ ÷ 3 – the sphere.<br><b>Why not the others:</b> (a) locates resultants by moments; (c) is for three concurrent forces; (d) shifts MOI between parallel axes."},
+hi:{q:"किसी समतल क्षेत्र को उसके तल की अक्ष के परितः घुमाने से बने ठोस का आयतन सीधे किस प्रमेय से ज्ञात किया जा सकता है?",
+o:["वैरिग्नॉन प्रमेय","पैपस–गुल्डिनस प्रमेय","लामी प्रमेय","समांतर अक्ष प्रमेय"],
+e:"<b>पैपस–गुल्डिनस प्रमेय</b> (नोट्स Sec 6):<br>• उत्पन्न पृष्ठ क्षेत्रफल = वक्र की लंबाई × उसके केंद्रक द्वारा तय दूरी;<br>• <b>उत्पन्न आयतन = क्षेत्रफल × 2π ȳ</b>, जहाँ ȳ अक्ष से क्षेत्र के केंद्रक की दूरी।<br>उदाहरण: अर्धवृत्त को व्यास के परितः घुमाने पर → π r² ÷ 2 × 2π × 4r ÷ 3π = 4π r³ ÷ 3 – गोला।<br><b>अन्य क्यों नहीं:</b> (a) आघूर्णों से परिणामी की स्थिति; (c) तीन संगामी बलों हेतु; (d) समांतर अक्षों के बीच MOI स्थानांतरित करता।"}},
+
+/* 12 */ {ans:3, lv:"p", num:1, tag:{en:"Numerical – mass MOI of disc",hi:"न्यूमेरिकल – चकती का द्रव्यमान MOI"},
+en:{q:"A uniform solid disc of mass 10 kg and radius 0.2 m rotates about its central axis perpendicular to its face. Its mass moment of inertia is:",
+o:["0.4 kg·m²","0.1 kg·m²","2 kg·m²","0.2 kg·m²"],
+e:"Mass MOI of a solid disc about its central axis: <b>I = ½ m r²</b> (notes Sec 7; RRB-CBT2'19: mass MOI ∫ r² dm, unit kg·m²).<br>I = 0.5 × 10 × 0.2² = 0.5 × 10 × 0.04 = <b>0.2 kg·m²</b>.<br><b>Distractor check:</b> (a) 0.4 = m r² – the thin ring formula; (b) 0.1 = ¼ m r² – about a diameter; (c) 2 = ½ m r – radius not squared.<br><b>Link:</b> a ring stores more energy than a disc of the same mass and radius – flywheels have heavy rims."},
+hi:{q:"10 kg द्रव्यमान व 0.2 m त्रिज्या की एक समरूप ठोस चकती अपने फलक के लंबवत केंद्रीय अक्ष के परितः घूमती है। उसका द्रव्यमान जड़त्व आघूर्ण है:",
+o:["0.4 kg·m²","0.1 kg·m²","2 kg·m²","0.2 kg·m²"],
+e:"केंद्रीय अक्ष के परितः ठोस चकती का द्रव्यमान MOI: <b>I = ½ m r²</b> (नोट्स Sec 7; RRB-CBT2'19: द्रव्यमान MOI ∫ r² dm, मात्रक kg·m²)।<br>I = 0.5 × 10 × 0.2² = 0.5 × 10 × 0.04 = <b>0.2 kg·m²</b>।<br><b>गलत विकल्प कैसे बने:</b> (a) 0.4 = m r² – पतले वलय का सूत्र; (b) 0.1 = ¼ m r² – व्यास के परितः; (c) 2 = ½ m r – त्रिज्या का वर्ग नहीं।<br><b>संबंध:</b> समान द्रव्यमान व त्रिज्या पर वलय चकती से अधिक ऊर्जा संचित करता – फ़्लाइव्हील के रिम भारी।"}},
+
+/* 13 */ {ans:3, lv:"p", tag:{en:"What MOI depends on",hi:"MOI किस पर निर्भर"},
+en:{q:"The moment of inertia of a body does NOT depend on its:",
+o:["shape and size","distribution of mass or area","position of the axis of rotation","angular velocity"],
+e:"MOI = Σ m r² or ∫ y² dA – it depends only on <b>how much material there is and how far it lies from the axis</b>: shape, size, mass distribution and the chosen axis (notes Sec 7).<br>It does <b>not</b> depend on the <b>angular velocity</b> – a flywheel has the same MOI at rest and at full speed (Old Rly JE/SSE).<br><b>Why not the others:</b> (a), (b) and (c) all change the value of MOI.<br><b>Link:</b> kinetic energy of rotation = ½ I ω² – ω enters the energy, not I."},
+hi:{q:"किसी पिंड का जड़त्व आघूर्ण किस पर निर्भर नहीं करता?",
+o:["आकृति व आकार","द्रव्यमान या क्षेत्र का वितरण","घूर्णन अक्ष की स्थिति","कोणीय वेग"],
+e:"MOI = Σ m r² या ∫ y² dA – यह केवल <b>कितना पदार्थ है और अक्ष से कितनी दूर है</b> पर निर्भर: आकृति, आकार, द्रव्यमान वितरण व चुनी अक्ष (नोट्स Sec 7)।<br>यह <b>कोणीय वेग</b> पर <b>निर्भर नहीं</b> – फ़्लाइव्हील का MOI विराम व पूर्ण गति पर समान (पुराना रेलवे JE/SSE)।<br><b>अन्य क्यों नहीं:</b> (a), (b) व (c) सभी MOI का मान बदलते।<br><b>संबंध:</b> घूर्णन गतिज ऊर्जा = ½ I ω² – ω ऊर्जा में आता, I में नहीं।"}},
+
+/* 14 */ {ans:2, lv:"p", num:1, tag:{en:"Centroid of a semicircle",hi:"अर्धवृत्त का केंद्रक"},
+en:{q:"A semicircular plate has a radius of 30 mm. Its centroid lies at a distance from the diameter of about:",
+o:["15 mm","19.1 mm","12.7 mm","10 mm"],
+e:"Centroid of a semicircular <b>area</b>: ȳ = <b>4r ÷ 3π</b> ≈ 0.424 r from the diameter (notes Sec 6 table; RRB-CBT2'19).<br>ȳ = 4 × 30 ÷ (3 × 3.1416) = 120 ÷ 9.425 ≈ <b>12.7 mm</b>.<br><b>Distractor check:</b> (a) 15 mm = r ÷ 2 – taken as the middle; (b) 19.1 mm = 2r ÷ π – the semicircular <b>arc</b> or wire value; (d) 10 mm = r ÷ 3 – the triangle idea.<br><b>Hook:</b> area → 4r ÷ 3π; wire → 2r ÷ π."},
+hi:{q:"एक अर्धवृत्ताकार प्लेट की त्रिज्या 30 mm है। उसका केंद्रक व्यास से लगभग किस दूरी पर है?",
+o:["15 mm","19.1 mm","12.7 mm","10 mm"],
+e:"अर्धवृत्ताकार <b>क्षेत्र</b> का केंद्रक: ȳ = <b>4r ÷ 3π</b> ≈ व्यास से 0.424 r (नोट्स Sec 6 तालिका; RRB-CBT2'19)।<br>ȳ = 4 × 30 ÷ (3 × 3.1416) = 120 ÷ 9.425 ≈ <b>12.7 mm</b>।<br><b>गलत विकल्प कैसे बने:</b> (a) 15 mm = r ÷ 2 – मध्य माना; (b) 19.1 mm = 2r ÷ π – अर्धवृत्ताकार <b>चाप</b> या तार का मान; (d) 10 mm = r ÷ 3 – त्रिभुज वाला विचार।<br><b>ट्रिक:</b> क्षेत्र → 4r ÷ 3π; तार → 2r ÷ π।"}},
+
+/* 15 */ {ans:2, lv:"h", tag:{en:"Why I-sections · scenario",hi:"I-सेक्शन क्यों · परिस्थिति"},
+en:{q:"For the same cross-sectional area, an I-section beam resists bending much better than a solid square beam. The main reason is that the I-section:",
+o:["has a smaller overall depth than the square","has its centroid lying outside the section","keeps most material far from the axis","has a much smaller moment of inertia"],
+e:"Bending stiffness and strength depend on <b>I</b> and Z = I ÷ y. Since I = ∫ y² dA, material far from the neutral axis counts with the <b>square of its distance</b> (notes Sec 7).<br>The I-section puts most of its area in the <b>flanges</b>, far from the axis, with a thin web in between – so for the same area it has a <b>much larger I</b> and section modulus.<br><b>Why not the others:</b> (a) an I-section is usually deeper; (b) its centroid is at the centre by symmetry; (d) the opposite is true.<br><b>Same idea:</b> rails, hollow tubes, box girders."},
+hi:{q:"समान अनुप्रस्थ क्षेत्रफल हेतु I-सेक्शन बीम ठोस वर्गाकार बीम की तुलना में बंकन को बहुत बेहतर रोकती है। मुख्य कारण है कि I-सेक्शन:",
+o:["की कुल गहराई वर्ग से कम होती है","का केंद्रक सेक्शन के बाहर होता है","अधिकांश पदार्थ अक्ष से दूर रखता है","का जड़त्व आघूर्ण बहुत कम होता है"],
+e:"बंकन दृढ़ता व सामर्थ्य <b>I</b> व Z = I ÷ y पर निर्भर। चूँकि I = ∫ y² dA, उदासीन अक्ष से दूर का पदार्थ <b>दूरी के वर्ग</b> से गिना जाता (नोट्स Sec 7)।<br>I-सेक्शन अपना अधिकांश क्षेत्र अक्ष से दूर <b>फ़्लेंजों</b> में रखता, बीच में पतला वेब – अतः समान क्षेत्र हेतु <b>बहुत बड़ा I</b> व सेक्शन मापांक।<br><b>अन्य क्यों नहीं:</b> (a) I-सेक्शन प्रायः अधिक गहरा; (b) सममिति से इसका केंद्रक केंद्र पर; (d) उल्टा सत्य है।<br><b>समान विचार:</b> रेल, खोखली नलियाँ, बॉक्स गर्डर।"}},
+
+/* 16 */ {ans:3, lv:"p", tag:{en:"Circle about a tangent",hi:"स्पर्श रेखा के परितः वृत्त"},
+en:{q:"The moment of inertia of a circular area of radius r about a tangent in its own plane is:",
+o:["πr⁴/4","3πr⁴/4","πr⁴/2","5πr⁴/4"],
+e:"About a diameter: I<sub>G</sub> = π r⁴ ÷ 4. A tangent is parallel to a diameter at distance h = r (notes Sec 7):<br>I<sub>tangent</sub> = I<sub>G</sub> + A h² = π r⁴ ÷ 4 + π r² × r² = π r⁴ ÷ 4 + π r⁴ = <b>5π r⁴ ÷ 4</b> (RRB-CBT2 Jun'25: MOI about a tangent = MOI about the diameter + π r⁴).<br><b>Distractor check:</b> (a) the diametral value only; (b) A h² taken as π r⁴ ÷ 2; (c) the polar value J about the centre.<br><b>In diameter form:</b> 5π d⁴ ÷ 64."},
+hi:{q:"r त्रिज्या वाले वृत्ताकार क्षेत्र का उसके अपने तल में स्पर्श रेखा के परितः जड़त्व आघूर्ण है:",
+o:["πr⁴/4","3πr⁴/4","πr⁴/2","5πr⁴/4"],
+e:"व्यास के परितः: I<sub>G</sub> = π r⁴ ÷ 4। स्पर्श रेखा व्यास के समांतर h = r दूरी पर (नोट्स Sec 7):<br>I<sub>स्पर्श</sub> = I<sub>G</sub> + A h² = π r⁴ ÷ 4 + π r² × r² = π r⁴ ÷ 4 + π r⁴ = <b>5π r⁴ ÷ 4</b> (RRB-CBT2 Jun'25: स्पर्श रेखा के परितः MOI = व्यास के परितः MOI + π r⁴)।<br><b>गलत विकल्प कैसे बने:</b> (a) केवल व्यासीय मान; (b) A h² को π r⁴ ÷ 2 लिया; (c) केंद्र के परितः ध्रुवीय मान J।<br><b>व्यास रूप में:</b> 5π d⁴ ÷ 64।"}},
+
+/* 17 */ {ans:0, lv:"h", num:1, tag:{en:"Numerical – plate with a hole",hi:"न्यूमेरिकल – छिद्र वाली प्लेट"},
+en:{q:"A rectangular plate 200 mm long and 100 mm wide has a square hole of side 50 mm cut out, with the centre of the hole 150 mm from the left edge on the middle line. The centroid of the remaining plate from the left edge is about:",
+o:["92.9 mm","100 mm","105.6 mm","75 mm"],
+e:"A hole is taken as a <b>negative area</b> (notes Sec 6):<br>• full plate A₁ = 200 × 100 = 20000 mm², x₁ = 100 mm;<br>• hole A₂ = −50 × 50 = −2500 mm², x₂ = 150 mm.<br>x̄ = (20000 × 100 − 2500 × 150) ÷ (20000 − 2500) = (2000000 − 375000) ÷ 17500 ≈ <b>92.9 mm</b>.<br><b>Distractor check:</b> (b) 100 mm – hole ignored; (c) 105.6 mm – hole added as a positive area; (d) 75 mm – a guess.<br><b>Insight:</b> removing material on the right shifts the centroid to the <b>left</b>."},
+hi:{q:"200 mm लंबी व 100 mm चौड़ी आयताकार प्लेट में 50 mm भुजा का वर्गाकार छिद्र काटा गया है, जिसका केंद्र मध्य रेखा पर बाएँ किनारे से 150 mm पर है। बची प्लेट का केंद्रक बाएँ किनारे से लगभग है:",
+o:["92.9 mm","100 mm","105.6 mm","75 mm"],
+e:"छिद्र को <b>ऋणात्मक क्षेत्र</b> माना जाता (नोट्स Sec 6):<br>• पूर्ण प्लेट A₁ = 200 × 100 = 20000 mm², x₁ = 100 mm;<br>• छिद्र A₂ = −50 × 50 = −2500 mm², x₂ = 150 mm।<br>x̄ = (20000 × 100 − 2500 × 150) ÷ (20000 − 2500) = (2000000 − 375000) ÷ 17500 ≈ <b>92.9 mm</b>।<br><b>गलत विकल्प कैसे बने:</b> (b) 100 mm – छिद्र अनदेखा; (c) 105.6 mm – छिद्र धनात्मक क्षेत्र के रूप में जोड़ा; (d) 75 mm – अनुमान।<br><b>अंतर्दृष्टि:</b> दाईं ओर से पदार्थ हटाने पर केंद्रक <b>बाईं</b> ओर खिसकता।"}},
+
+/* 18 */ {ans:3, lv:"h", tag:{en:"Rectangle – base vs centroid",hi:"आयत – आधार बनाम केंद्रक"},
+en:{q:"The moment of inertia of a rectangle about its base is how many times its moment of inertia about the parallel centroidal axis?",
+o:["2 times","3 times","1.5 times","4 times"],
+e:"I<sub>G</sub> = b d³ ÷ 12. By the parallel axis theorem with h = d ÷ 2 (notes Sec 7):<br>I<sub>base</sub> = b d³ ÷ 12 + b d × (d ÷ 2)² = b d³ ÷ 12 + b d³ ÷ 4 = <b>b d³ ÷ 3</b>.<br>Ratio = (b d³ ÷ 3) ÷ (b d³ ÷ 12) = <b>4</b>.<br><b>Distractor check:</b> (a) 2 – distance taken as d ÷ 2 without squaring; (b) 3 – the denominator 3 read as a ratio; (c) 1.5 – a guess.<br><b>Similar:</b> triangle about its base b h³ ÷ 12 is 3 times its centroidal value b h³ ÷ 36."},
+hi:{q:"आयत का उसके आधार के परितः जड़त्व आघूर्ण समांतर केंद्रकीय अक्ष के परितः जड़त्व आघूर्ण का कितना गुना है?",
+o:["2 गुना","3 गुना","1.5 गुना","4 गुना"],
+e:"I<sub>G</sub> = b d³ ÷ 12। h = d ÷ 2 के साथ समांतर अक्ष प्रमेय से (नोट्स Sec 7):<br>I<sub>base</sub> = b d³ ÷ 12 + b d × (d ÷ 2)² = b d³ ÷ 12 + b d³ ÷ 4 = <b>b d³ ÷ 3</b>।<br>अनुपात = (b d³ ÷ 3) ÷ (b d³ ÷ 12) = <b>4</b>।<br><b>गलत विकल्प कैसे बने:</b> (a) 2 – दूरी d ÷ 2 बिना वर्ग के; (b) 3 – हर 3 को अनुपात पढ़ा; (c) 1.5 – अनुमान।<br><b>समान:</b> त्रिभुज का आधार के परितः b h³ ÷ 12 उसके केंद्रकीय मान b h³ ÷ 36 का 3 गुना।"}},
+
+/* 19 */ {ans:2, lv:"e", tag:{en:"Centre of gravity",hi:"गुरुत्व केंद्र"},
+en:{q:"The centre of gravity of a body is the point through which:",
+o:["the body always rotates when struck","the largest force on the body acts","the whole weight of the body acts","the normal reaction of the floor acts"],
+e:"<b>Centre of gravity (CG)</b> – the point through which the <b>resultant of the weights</b> of all particles, i.e. the whole weight, acts in every position of the body (notes Sec 6).<br>Related terms: <b>centroid</b> – geometric centre of an area or volume, the CG of a uniform lamina; <b>centre of mass</b> – mass-weighted centre; all three coincide for a uniform body in a uniform gravity field.<br><b>Why not the others:</b> (a) a free body rotates about its centre of mass, but a struck body may also pivot elsewhere; (b) and (d) are not definitions of CG."},
+hi:{q:"किसी पिंड का गुरुत्व केंद्र वह बिंदु है जिससे होकर:",
+o:["चोट लगने पर पिंड सदा घूमता है","पिंड पर सबसे बड़ा बल कार्य करता है","पिंड का पूरा भार कार्य करता है","फ़र्श की अभिलंब प्रतिक्रिया कार्य करती है"],
+e:"<b>गुरुत्व केंद्र (CG)</b> – वह बिंदु जिससे होकर सभी कणों के <b>भारों का परिणामी</b>, यानी पूरा भार, पिंड की हर स्थिति में कार्य करता (नोट्स Sec 6)।<br>संबंधित पद: <b>केंद्रक</b> – क्षेत्र या आयतन का ज्यामितीय केंद्र, समरूप पटल का CG; <b>द्रव्यमान केंद्र</b> – द्रव्यमान-भारित केंद्र; समरूप गुरुत्व क्षेत्र में समरूप पिंड हेतु तीनों संपाती।<br><b>अन्य क्यों नहीं:</b> (a) मुक्त पिंड द्रव्यमान केंद्र के परितः घूमता, पर चोट लगा पिंड कहीं और भी घूम सकता; (b) व (d) CG की परिभाषा नहीं।"}},
+
+/* 20 */ {ans:1, lv:"p", tag:{en:"Perpendicular axis theorem",hi:"लंबवत अक्ष प्रमेय"},
+en:{q:"The perpendicular axis theorem I<sub>z</sub> = I<sub>x</sub> + I<sub>y</sub> is applicable to:",
+o:["any three-dimensional solid body","plane areas or thin laminas only","axes that do not intersect","bodies rotating at high speed only"],
+e:"<b>Perpendicular axis theorem:</b> for a <b>plane area or thin lamina</b> in the x–y plane, the MOI about the z-axis perpendicular to the plane = I<sub>x</sub> + I<sub>y</sub>, where x, y and z all pass through the same point (notes Sec 7).<br>The z-axis MOI is the <b>polar moment of inertia J</b>. For a circle: J = πd⁴ ÷ 32 = 2 × πd⁴ ÷ 64 (RRB-CBT2'19).<br><b>Why not the others:</b> (a) it does not hold for thick 3-D bodies; (c) the three axes must meet at one point; (d) speed has nothing to do with it."},
+hi:{q:"लंबवत अक्ष प्रमेय I<sub>z</sub> = I<sub>x</sub> + I<sub>y</sub> लागू होता है:",
+o:["किसी भी त्रिविमीय ठोस पिंड पर","केवल समतल क्षेत्रों या पतले पटलों पर","न प्रतिच्छेद करने वाली अक्षों पर","केवल तेज़ घूमते पिंडों पर"],
+e:"<b>लंबवत अक्ष प्रमेय:</b> x–y तल में <b>समतल क्षेत्र या पतले पटल</b> हेतु तल के लंबवत z-अक्ष के परितः MOI = I<sub>x</sub> + I<sub>y</sub>, जहाँ x, y व z सभी एक ही बिंदु से गुजरें (नोट्स Sec 7)।<br>z-अक्ष MOI <b>ध्रुवीय जड़त्व आघूर्ण J</b> है। वृत्त हेतु: J = πd⁴ ÷ 32 = 2 × πd⁴ ÷ 64 (RRB-CBT2'19)।<br><b>अन्य क्यों नहीं:</b> (a) मोटे 3-D पिंडों पर लागू नहीं; (c) तीनों अक्षें एक बिंदु पर मिलनी चाहिए; (d) गति से संबंध नहीं।"}},
+
+/* 21 */ {ans:0, lv:"p", num:1, tag:{en:"Numerical – radius of gyration",hi:"न्यूमेरिकल – घूर्णन त्रिज्या"},
+en:{q:"A rectangular section is 120 mm deep. Its radius of gyration about the horizontal centroidal axis is about:",
+o:["34.6 mm","60 mm","40 mm","20 mm"],
+e:"Radius of gyration <b>k = √(I ÷ A)</b> – the distance at which the whole area may be assumed concentrated (notes Sec 7; Old Rly JE/SSE).<br>For a rectangle: k = √((b d³ ÷ 12) ÷ (b d)) = <b>d ÷ √12</b> – independent of the width (RRB-CBT2'19).<br>k = 120 ÷ 3.464 ≈ <b>34.6 mm</b>.<br><b>Distractor check:</b> (b) 60 mm = d ÷ 2; (c) 40 mm = d ÷ 3; (d) 20 mm = d ÷ 6.<br><b>Related:</b> thin ring about its polar axis – k = r (RRB-CBT2 Apr'25-I)."},
+hi:{q:"एक आयताकार सेक्शन 120 mm गहरा है। क्षैतिज केंद्रकीय अक्ष के परितः उसकी घूर्णन त्रिज्या लगभग है:",
+o:["34.6 mm","60 mm","40 mm","20 mm"],
+e:"घूर्णन त्रिज्या <b>k = √(I ÷ A)</b> – वह दूरी जिस पर पूरा क्षेत्र केंद्रित माना जा सके (नोट्स Sec 7; पुराना रेलवे JE/SSE)।<br>आयत हेतु: k = √((b d³ ÷ 12) ÷ (b d)) = <b>d ÷ √12</b> – चौड़ाई से स्वतंत्र (RRB-CBT2'19)।<br>k = 120 ÷ 3.464 ≈ <b>34.6 mm</b>।<br><b>गलत विकल्प कैसे बने:</b> (b) 60 mm = d ÷ 2; (c) 40 mm = d ÷ 3; (d) 20 mm = d ÷ 6।<br><b>संबंधित:</b> पतला वलय ध्रुवीय अक्ष के परितः – k = r (RRB-CBT2 Apr'25-I)।"}},
+
+/* 22 */ {ans:1, lv:"h", num:1, tag:{en:"Numerical – hollow rectangle",hi:"न्यूमेरिकल – खोखला आयत"},
+en:{q:"A hollow rectangular section has outer dimensions 100 mm wide by 200 mm deep and inner dimensions 80 mm wide by 160 mm deep, both centred. Its moment of inertia about the horizontal centroidal axis is about:",
+o:["6.67 × 10⁷ mm⁴","3.94 × 10⁷ mm⁴","2.73 × 10⁷ mm⁴","4.72 × 10⁸ mm⁴"],
+e:"Hollow rectangle: <b>I = (B D³ − b d³) ÷ 12</b> (notes Sec 7 table) – the hole is subtracted:<br>B D³ = 100 × 200³ = 8 × 10⁸; b d³ = 80 × 160³ = 3.2768 × 10⁸.<br>I = (8 − 3.2768) × 10⁸ ÷ 12 = 4.7232 × 10⁸ ÷ 12 ≈ <b>3.94 × 10⁷ mm⁴</b>.<br><b>Distractor check:</b> (a) outer rectangle only; (c) inner rectangle only; (d) division by 12 forgotten.<br><b>Insight:</b> removing the core loses only about 40 % of I but saves 36 % of material."},
+hi:{q:"एक खोखले आयताकार सेक्शन के बाहरी माप 100 mm चौड़ा × 200 mm गहरा व भीतरी माप 80 mm चौड़ा × 160 mm गहरा हैं, दोनों केंद्रित। क्षैतिज केंद्रकीय अक्ष के परितः उसका जड़त्व आघूर्ण लगभग है:",
+o:["6.67 × 10⁷ mm⁴","3.94 × 10⁷ mm⁴","2.73 × 10⁷ mm⁴","4.72 × 10⁸ mm⁴"],
+e:"खोखला आयत: <b>I = (B D³ − b d³) ÷ 12</b> (नोट्स Sec 7 तालिका) – छिद्र घटाया जाता:<br>B D³ = 100 × 200³ = 8 × 10⁸; b d³ = 80 × 160³ = 3.2768 × 10⁸।<br>I = (8 − 3.2768) × 10⁸ ÷ 12 = 4.7232 × 10⁸ ÷ 12 ≈ <b>3.94 × 10⁷ mm⁴</b>।<br><b>गलत विकल्प कैसे बने:</b> (a) केवल बाहरी आयत; (c) केवल भीतरी आयत; (d) 12 से भाग भूले।<br><b>अंतर्दृष्टि:</b> भीतरी भाग हटाने से I केवल लगभग 40 % घटता पर 36 % पदार्थ बचता।"}},
+
+/* 23 */ {ans:2, lv:"h", tag:{en:"Centroid and MOI · statements",hi:"केंद्रक व MOI · कथन"},
+en:{q:"Consider these statements:<br>I. The centroid of a right-angled triangle lies at its right-angle corner.<br>II. The centroid of a semicircular area lies at a distance 4r/3π from its diameter.<br>III. The moment of inertia of a rectangle about its base equals that about its centroidal axis.<br>Which of these are correct?",
+o:["I only","II and III only","II only","I and III only"],
+e:"<b>I – wrong:</b> the centroid of every triangle is at the meeting point of the medians – h ÷ 3 from each side – inside the triangle, not at a corner (Old Rly JE/SSE).<br><b>II – correct:</b> ȳ = 4r ÷ 3π ≈ 0.424 r (notes Sec 6; RRB-CBT2'19).<br><b>III – wrong:</b> about the base I = b d³ ÷ 3, which is <b>4 times</b> b d³ ÷ 12 (notes Sec 7).<br><b>So the answer is 'II only'</b>.<br><b>Exam tip:</b> two statements are false here – check options with a single statement."},
+hi:{q:"निम्न कथनों पर विचार करें:<br>I. समकोण त्रिभुज का केंद्रक उसके समकोण वाले शीर्ष पर होता है।<br>II. अर्धवृत्ताकार क्षेत्र का केंद्रक उसके व्यास से 4r/3π दूरी पर होता है।<br>III. आयत का उसके आधार के परितः जड़त्व आघूर्ण केंद्रकीय अक्ष के परितः के बराबर होता है।<br>इनमें से कौन-से सही हैं?",
+o:["केवल I","केवल II और III","केवल II","केवल I और III"],
+e:"<b>I – गलत:</b> हर त्रिभुज का केंद्रक माध्यिकाओं के मिलन बिंदु पर – हर भुजा से h ÷ 3 – त्रिभुज के भीतर, शीर्ष पर नहीं (पुराना रेलवे JE/SSE)।<br><b>II – सही:</b> ȳ = 4r ÷ 3π ≈ 0.424 r (नोट्स Sec 6; RRB-CBT2'19)।<br><b>III – गलत:</b> आधार के परितः I = b d³ ÷ 3, जो b d³ ÷ 12 का <b>4 गुना</b> (नोट्स Sec 7)।<br><b>अतः उत्तर 'केवल II'</b>।<br><b>परीक्षा सुझाव:</b> यहाँ दो कथन गलत – एकल कथन वाले विकल्प जाँचें।"}},
+
+/* 24 */ {ans:3, lv:"p", tag:{en:"First moment of area",hi:"क्षेत्र का प्रथम आघूर्ण"},
+en:{q:"The first moment of a plane area about an axis passing through its centroid is:",
+o:["equal to the area times its depth","equal to the second moment of area","maximum for that area","zero"],
+e:"First moment of area about an axis = ΣA y = A × ȳ, where ȳ is the distance of the centroid from that axis. For an axis <b>through the centroid</b>, ȳ = 0 → first moment = <b>zero</b> (notes Sec 6).<br>This is the very definition used to locate the centroid.<br><b>Why not the others:</b> (a) has no meaning here; (b) the second moment – MOI – about the centroidal axis is <b>minimum</b>, not zero; (c) the first moment about the centroid is the smallest possible – zero.<br><b>Beam link:</b> the neutral axis of a beam passes through the centroid for this reason."},
+hi:{q:"किसी समतल क्षेत्र का उसके केंद्रक से गुजरने वाली अक्ष के परितः प्रथम आघूर्ण है:",
+o:["क्षेत्रफल × उसकी गहराई के बराबर","क्षेत्र के द्वितीय आघूर्ण के बराबर","उस क्षेत्र हेतु अधिकतम","शून्य"],
+e:"किसी अक्ष के परितः क्षेत्र का प्रथम आघूर्ण = ΣA y = A × ȳ, जहाँ ȳ उस अक्ष से केंद्रक की दूरी। <b>केंद्रक से गुजरती</b> अक्ष हेतु ȳ = 0 → प्रथम आघूर्ण = <b>शून्य</b> (नोट्स Sec 6)।<br>केंद्रक ज्ञात करने की परिभाषा यही है।<br><b>अन्य क्यों नहीं:</b> (a) यहाँ अर्थहीन; (b) केंद्रकीय अक्ष के परितः द्वितीय आघूर्ण – MOI – <b>न्यूनतम</b> होता, शून्य नहीं; (c) केंद्रक के परितः प्रथम आघूर्ण न्यूनतम संभव – शून्य।<br><b>बीम संबंध:</b> इसी कारण बीम का उदासीन अक्ष केंद्रक से गुजरता।"}},
+
+/* 25 */ {ans:3, lv:"h", num:1, tag:{en:"Numerical – T-section centroid",hi:"न्यूमेरिकल – T-सेक्शन केंद्रक"},
+en:{q:"A T-section has a flange 120 mm × 20 mm placed on top of a web 100 mm deep and 20 mm thick, giving a total depth of 120 mm. The centroid measured from the bottom of the web is about:",
+o:["60 mm","70 mm","90 mm","82.7 mm"],
+e:"Composite area: ȳ = ΣAy ÷ ΣA (notes Sec 6, Example 6.1 method):<br>• flange A₁ = 120 × 20 = 2400 mm², y₁ = 100 + 10 = 110 mm;<br>• web A₂ = 20 × 100 = 2000 mm², y₂ = 50 mm.<br>ȳ = (2400 × 110 + 2000 × 50) ÷ (2400 + 2000) = (264000 + 100000) ÷ 4400 ≈ <b>82.7 mm</b>.<br><b>Distractor check:</b> (a) 60 mm – half the depth; (b) 70 mm – a guess; (c) 90 mm – flange area weighted too heavily.<br><b>Insight:</b> the centroid shifts towards the larger flange – above mid-depth."},
+hi:{q:"एक T-सेक्शन में 120 mm × 20 mm का फ़्लेंज 100 mm गहरे व 20 mm मोटे वेब के ऊपर रखा है, कुल गहराई 120 mm। वेब के तल से मापा केंद्रक लगभग है:",
+o:["60 mm","70 mm","90 mm","82.7 mm"],
+e:"संयुक्त क्षेत्र: ȳ = ΣAy ÷ ΣA (नोट्स Sec 6, उदाहरण 6.1 विधि):<br>• फ़्लेंज A₁ = 120 × 20 = 2400 mm², y₁ = 100 + 10 = 110 mm;<br>• वेब A₂ = 20 × 100 = 2000 mm², y₂ = 50 mm।<br>ȳ = (2400 × 110 + 2000 × 50) ÷ (2400 + 2000) = (264000 + 100000) ÷ 4400 ≈ <b>82.7 mm</b>।<br><b>गलत विकल्प कैसे बने:</b> (a) 60 mm – आधी गहराई; (b) 70 mm – अनुमान; (c) 90 mm – फ़्लेंज क्षेत्र को अधिक भार।<br><b>अंतर्दृष्टि:</b> केंद्रक बड़े फ़्लेंज की ओर खिसकता – मध्य गहराई से ऊपर।"}}
+];
+const LIMIT = 20*60;
+let lang = "en";
+let mode = "test";
+let picked = new Array(Q.length).fill(null);
+let showAll = false;
+let submitted = false;
+let autoSub = false;
+let left = LIMIT;
+let tick = null;
+const L = ["a","b","c","d"];
+const $ = id => document.getElementById(id);
+
+function fmt(t){ const m=Math.floor(t/60), s=t%60; return String(m).padStart(2,"0")+":"+String(s).padStart(2,"0"); }
+
+function startTimer(){
+  stopTimer();
+  if(mode!=="test" || submitted) return;
+  tick = setInterval(()=>{
+    left--;
+    if(left<=0){ left=0; autoSub=true; doSubmit(); return; }
+    paintTimer();
+  },1000);
+}
+function stopTimer(){ if(tick){clearInterval(tick); tick=null;} }
+function paintTimer(){
+  const t=$("timer"), u=UI[lang];
+  if(mode!=="test"){ t.classList.add("hidden"); return; }
+  t.classList.remove("hidden");
+  t.textContent = submitted ? u.taken+": "+fmt(LIMIT-left) : u.time+": "+fmt(left);
+  t.classList.toggle("low", !submitted && left<=120);
+}
+
+function isRevealed(i){ return mode==="practice" ? (picked[i]!==null || showAll) : submitted; }
+
+function render(){
+  const u = UI[lang];
+  document.documentElement.lang = lang;
+  $("title").textContent = u.title;
+  $("subtitle").textContent = u.sub;
+  $("rules").textContent = mode==="test" ? u.rules : u.rulesP;
+  $("foot").textContent = u.foot;
+  $("mTest").textContent = u.test; $("mPrac").textContent = u.prac;
+  $("mTest").setAttribute("aria-pressed", mode==="test");
+  $("mPrac").setAttribute("aria-pressed", mode==="practice");
+  $("bSubmit").textContent = u.submit;
+  $("bSubmit").classList.toggle("hidden", !(mode==="test" && !submitted));
+  $("bShow").textContent = showAll ? u.hide : u.show;
+  $("bShow").classList.toggle("hidden", mode!=="practice");
+  $("bReset").textContent = u.reset;
+  $("bEn").setAttribute("aria-pressed", lang==="en");
+  $("bHi").setAttribute("aria-pressed", lang==="hi");
+
+  let html = "";
+  Q.forEach((q,i)=>{
+    if(q.num && i>0 && !Q[i-1].num) html += `<div class="sec">${u.num}</div>`;
+    const d = q[lang], p = picked[i], rev = isRevealed(i);
+    const lvClass = q.lv==="t" ? "lv-t" : q.lv==="h" ? "lv-h" : "";
+    html += `<article class="q" id="q${i}">
+      <div class="qhead"><span class="qno">Q${i+1}.</span><span class="chip">${q.tag[lang]}</span><span class="chip ${lvClass}">${u.lv[q.lv]}</span></div>
+      <div class="qtext">${d.q}</div><div class="opts">`;
+    d.o.forEach((o,j)=>{
+      let cls = "opt";
+      if(rev && j===q.ans) cls += " right";
+      if(rev && p===j && p!==q.ans) cls += " wrong";
+      if(!rev && p===j) cls += " sel";
+      html += `<button class="${cls}" data-q="${i}" data-o="${j}" ${rev?"disabled":""} aria-pressed="${p===j}"><span class="l">(${L[j]})</span><span>${o}</span></button>`;
+    });
+    html += `</div>`;
+    if(rev){
+      let v = "";
+      if(p!==null) v = p===q.ans ? `<div>${u.right}</div>` : `<div class="verdict-bad">${u.yours}</div>`;
+      else if(mode==="test") v = `<div class="verdict-bad">${u.un}</div>`;
+      html += `<div class="ex">${v}<div class="ans">${u.ans}: (${L[q.ans]})</div>${d.e}</div>`;
+    }
+    html += `</article>`;
+  });
+  $("list").innerHTML = html;
+  stats(); paintTimer(); result();
+}
+
+function counts(){
+  let c=0,w=0,a=0;
+  picked.forEach((p,i)=>{ if(p!==null){a++; if(p===Q[i].ans)c++; else w++;} });
+  return {c,w,a,s:(c-w/3).toFixed(2)};
+}
+
+function stats(){
+  const u = UI[lang], k = counts();
+  const hide = mode==="test" && !submitted;
+  $("sAtt").textContent = `${u.att}: ${k.a}/${Q.length}`;
+  $("sC").textContent = `${u.c}: ${k.c}`;
+  $("sW").textContent = `${u.w}: ${k.w}`;
+  $("sS").textContent = `${u.s}: ${k.s}`;
+  ["sC","sW","sS"].forEach(id=>$(id).classList.toggle("hidden", hide));
+}
+
+function result(){
+  const box = $("result");
+  if(!(mode==="test" && submitted)){ box.innerHTML=""; return; }
+  const u = UI[lang], k = counts();
+  const acc = k.a ? Math.round(k.c*100/k.a) : 0;
+  box.innerHTML = `<section class="result" aria-live="polite">
+    <h2>${u.res}: ${k.s} / ${Q.length}</h2>
+    <div class="rgrid">
+      <div>${u.c}<b>${k.c}</b></div><div>${u.w}<b>${k.w}</b></div>
+      <div>${u.un}<b>${Q.length-k.a}</b></div><div>${u.acc}<b>${acc}%</b></div>
+      <div>${u.taken}<b>${fmt(LIMIT-left)}</b></div>
+    </div>
+    <p>${autoSub ? u.auto+" " : ""}${u.resNote}</p></section>`;
+}
+
+function doSubmit(){
+  submitted = true; stopTimer(); render();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function resetAll(){
+  picked = new Array(Q.length).fill(null);
+  showAll=false; submitted=false; autoSub=false; left=LIMIT;
+  render(); startTimer(); window.scrollTo({top:0});
+}
+
+$("list").addEventListener("click", e=>{
+  const b = e.target.closest(".opt");
+  if(!b || b.disabled) return;
+  const i = +b.dataset.q, j = +b.dataset.o;
+  if(mode==="test"){ picked[i] = picked[i]===j ? null : j; }
+  else { if(picked[i]!==null) return; picked[i] = j; }
+  render();
+  const btn = document.querySelector(`#q${i} .opt[data-o="${j}"]`) || document.querySelector(`#q${i} .opt`);
+  if(btn) btn.focus({preventScroll:true});
+});
+$("bEn").onclick = ()=>{ lang="en"; render(); };
+$("bHi").onclick = ()=>{ lang="hi"; render(); };
+function setMode(m){
+  if(m===mode) return;
+  const dirty = picked.some(p=>p!==null) || submitted;
+  if(dirty && !confirm(UI[lang].cMode)) return;
+  mode = m; resetAll();
+}
+$("mTest").onclick = ()=>setMode("test");
+$("mPrac").onclick = ()=>setMode("practice");
+$("bSubmit").onclick = ()=>{ if(confirm(UI[lang].cSub)) doSubmit(); };
+$("bShow").onclick = ()=>{ showAll=!showAll; render(); };
+$("bReset").onclick = resetAll;
+
+function paintStart(){
+  const u=UI[lang];
+  $("stTitle").textContent=u.title;
+  $("stSub").textContent=u.stSub;
+  $("stTest").innerHTML=u.stT+"<small>"+u.stTs+"</small>";
+  $("stPrac").innerHTML=u.stP+"<small>"+u.stPs+"</small>";
+  $("stEn").setAttribute("aria-pressed",lang==="en");
+  $("stHi").setAttribute("aria-pressed",lang==="hi");
+}
+function begin(m){ mode=m; $("start").classList.add("hidden"); resetAll(); }
+$("stTest").onclick=()=>begin("test");
+$("stPrac").onclick=()=>begin("practice");
+$("stEn").onclick=()=>{ lang="en"; render(); paintStart(); };
+$("stHi").onclick=()=>{ lang="hi"; render(); paintStart(); };
+$("bEn").addEventListener("click",paintStart);
+$("bHi").addEventListener("click",paintStart);
+render(); paintStart(); $("stTest").focus();
+</script>
+</body>
+</html>
