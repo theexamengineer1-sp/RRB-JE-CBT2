@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Engineering Mechanics Smart MCQ Set 3 – Friction – Laws, Angle of Friction, Inclined Plane &amp; Ladder | THE EXAM ENGINEER</title>
+<style>
+:root{
+  --navy:#12306b; --navy-deep:#0c2350; --orange:#f07f1a;
+  --bg:#f3f6fb; --card:#ffffff; --text:#16213a; --muted:#5b6782;
+  --line:#d9e0ec; --opt:#f7f9fd; --opt-hover:#eaf0fa;
+  --ok:#17803d; --ok-bg:#e6f6ec; --bad:#c0272d; --bad-bg:#fdecec;
+  --ex-bg:#fff7ee; --ex-line:#f3c58f; --chip:#e9eef8;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --navy:#2b4f9a; --navy-deep:#16264a; --orange:#ff9a3d;
+    --bg:#0f1524; --card:#18213a; --text:#e8edf8; --muted:#a3aec6;
+    --line:#2c3857; --opt:#1e2944; --opt-hover:#26345a;
+    --ok:#4cd17e; --ok-bg:#163a26; --bad:#ff6b70; --bad-bg:#3d1a1e;
+    --ex-bg:#2a2216; --ex-line:#6b4b22; --chip:#25304d;
+    color-scheme: dark;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:"Segoe UI","Noto Sans","Nirmala UI","Mangal",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  line-height:1.6;font-size:16px}
+header{background:var(--navy-deep);color:#fff;padding:22px 16px 18px}
+.wrap{max-width:860px;margin:0 auto}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand a{color:var(--orange);font-weight:700;text-decoration:none}
+.brand a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.channel{font-weight:800;letter-spacing:.5px}
+h1{margin:14px 0 4px;font-size:clamp(1.4rem,4.5vw,2rem);line-height:1.2}
+.sub{margin:0;color:#c9d5ee;font-size:.95rem}
+.rules{margin-top:10px;font-size:.88rem;color:#c9d5ee}
+.bar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:3px solid var(--orange);
+  box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 16px}
+.seg{display:inline-flex;border:2px solid var(--navy);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:transparent;color:var(--text);padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.stats{display:flex;gap:12px;flex-wrap:wrap;font-size:.9rem;font-weight:600}
+.stats .c{color:var(--ok)} .stats .w{color:var(--bad)} .stats .s{color:var(--orange)}
+.tools button{border:1px solid var(--line);background:var(--opt);color:var(--text);border-radius:8px;
+  padding:6px 10px;font:inherit;font-size:.85rem;cursor:pointer}
+.tools button:hover{background:var(--opt-hover)}
+button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+main{padding:18px 16px 40px}
+.q{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--navy);
+  border-radius:10px;padding:16px 16px 14px;margin:0 0 16px}
+.qhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.qno{font-weight:800;color:var(--navy)}
+@media (prefers-color-scheme: dark){.qno{color:#8fb0f5}}
+.chip{background:var(--chip);color:var(--muted);font-size:.75rem;font-weight:700;padding:2px 9px;border-radius:999px}
+.chip.lv-t{background:var(--bad-bg);color:var(--bad)}
+.chip.lv-h{background:var(--ex-bg);color:var(--orange)}
+.qtext{font-weight:600;margin:4px 0 12px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;border:1.5px solid var(--line);
+  background:var(--opt);color:var(--text);border-radius:8px;padding:9px 12px;font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){background:var(--opt-hover)}
+.opt:disabled{cursor:default}
+.opt .l{font-weight:800;min-width:1.8em;color:var(--muted)}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.opt.right .l{color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt.wrong .l{color:var(--bad)}
+.opt.sel{border-color:var(--navy);background:var(--opt-hover);box-shadow:inset 0 0 0 1px var(--navy)}
+.opt.sel .l{color:var(--navy)}
+@media (prefers-color-scheme: dark){.opt.sel .l{color:#8fb0f5}.opt.sel{border-color:#8fb0f5;box-shadow:inset 0 0 0 1px #8fb0f5}}
+.timer{font-variant-numeric:tabular-nums;font-weight:800}
+.timer.low{color:var(--bad)}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+.tools button.primary{background:var(--orange);border-color:var(--orange);color:#fff;font-weight:700}
+.tools button.primary:hover{filter:brightness(1.05);background:var(--orange)}
+.hidden{display:none !important}
+.result{background:var(--card);border:2px solid var(--orange);border-radius:12px;padding:16px;margin-bottom:18px}
+.result h2{margin:0 0 10px;font-size:1.2rem;color:var(--orange)}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.rgrid div{background:var(--opt);border-radius:8px;padding:8px 10px}
+.rgrid b{display:block;font-size:1.3rem}
+.result p{margin:10px 0 0;color:var(--muted);font-size:.9rem}
+.start{position:fixed;inset:0;z-index:20;background:rgba(8,18,40,.78);display:flex;align-items:center;justify-content:center;padding:16px}
+.start .card{background:var(--card);color:var(--text);border-top:6px solid var(--orange);border-radius:14px;max-width:440px;width:100%;padding:22px 20px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.start h2{margin:0 0 6px;font-size:1.3rem;color:var(--navy)}
+@media (prefers-color-scheme: dark){.start h2{color:#8fb0f5}}
+.start p{margin:0 0 16px;color:var(--muted);font-size:.92rem}
+.start .big{display:block;width:100%;margin:10px 0;padding:14px;border-radius:10px;font:inherit;font-size:1.05rem;font-weight:800;cursor:pointer;border:2px solid var(--navy);background:var(--opt);color:var(--text)}
+.start .big.primary{background:var(--orange);border-color:var(--orange);color:#fff}
+.start .big small{display:block;font-weight:500;font-size:.82rem;opacity:.9;margin-top:2px}
+.start .seg{margin-top:10px}
+.ex{margin-top:12px;background:var(--ex-bg);border:1px solid var(--ex-line);border-radius:8px;padding:12px 14px;font-size:.95rem}
+.ex .ans{font-weight:800;color:var(--ok);margin-bottom:4px}
+.ex .verdict-bad{color:var(--bad)}
+.sec{margin:24px 0 12px;font-weight:800;color:var(--orange);font-size:1.05rem;border-bottom:2px solid var(--line);padding-bottom:4px}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:10px 16px 30px}
+footer a{color:var(--orange)}
+@media (prefers-reduced-motion: no-preference){.ex{animation:show .25s ease-out}
+  @keyframes show{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<div class="start" id="start" role="dialog" aria-modal="true" aria-labelledby="stTitle">
+  <div class="card">
+    <h2 id="stTitle"></h2>
+    <p id="stSub"></p>
+    <button class="big primary" id="stTest"></button>
+    <button class="big" id="stPrac"></button>
+    <div class="seg" role="group" aria-label="Language">
+      <button id="stEn" aria-pressed="true">English</button>
+      <button id="stHi" aria-pressed="false">हिंदी</button>
+    </div>
+  </div>
+</div>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <span class="channel">THE EXAM ENGINEER</span>
+      <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a>
+    </div>
+    <h1 id="title"></h1>
+    <p class="sub" id="subtitle"></p>
+    <p class="rules" id="rules"></p>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="seg" role="group" aria-label="Language">
+      <button id="bEn" aria-pressed="true">English</button>
+      <button id="bHi" aria-pressed="false">हिंदी</button>
+    </div>
+    <div class="seg" role="group" aria-label="Mode">
+      <button id="mTest" aria-pressed="true"></button>
+      <button id="mPrac" aria-pressed="false"></button>
+    </div>
+    <div class="stats" aria-live="polite">
+      <span class="timer" id="timer"></span>
+      <span id="sAtt"></span><span class="c" id="sC"></span><span class="w" id="sW"></span><span class="s" id="sS"></span>
+    </div>
+    <div class="tools">
+      <button id="bSubmit" class="primary"></button>
+      <button id="bShow"></button>
+      <button id="bReset"></button>
+    </div>
+  </div>
+</div>
+
+<main><div class="wrap"><div id="result"></div><div id="list"></div></div></main>
+
+<footer>
+  <div id="foot"></div>
+  <div>© 2026 THE EXAM ENGINEER · <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a> · theexamengineer1@gmail.com</div>
+  <div>SSC JE AIR 14 · RRB JE 2025 (DMS)</div>
+</footer>
+
+<script>
+const UI = {
+  en:{title:"Engineering Mechanics Smart MCQ – Set 3",
+      sub:"Friction – Laws, Angle of Friction & Repose, Inclined Plane, Ladder & Belt · RRB JE CBT-2 (Mechanical & Allied) · RRB JE PYQ based",
+      rules:"25 questions · 20 minutes (RRB CBT-2 pace: 150 Qs in 120 min) · +1 correct, −1/3 wrong",
+      stT:"Start Test",stTs:"20 minutes · timer · submit · full result",stP:"Practice Mode",stPs:"no timer · answer and explanation instantly",stSub:"Choose how you want to attempt this set",
+      rulesP:"Practice mode · no timer · tap an option to see the answer with full explanation instantly",
+      test:"Test",prac:"Practice",submit:"Submit test",time:"Time left",
+      cSub:"Submit the test now? You cannot change answers after submitting.",
+      cMode:"Switching mode will reset your current attempt. Continue?",
+      res:"Your result",un:"Not attempted",taken:"Time taken",acc:"Accuracy",auto:"Time over – test submitted automatically.",
+      resNote:"Answers and full explanations are now shown below each question. Read the explanation of every wrong and unattempted question.",
+      att:"Attempted",c:"Correct",w:"Wrong",s:"Score",show:"Show all answers",hide:"Hide unattempted answers",reset:"Reset",
+      ans:"Correct answer",yours:"Your answer is wrong.",right:"Your answer is correct.",num:"Simple numericals",
+      lv:{e:"Easy",p:"PYQ level",h:"Higher",t:"Tough"},
+      foot:"Original work, free for personal study. Share as it is with the channel link – no re-branding."},
+  hi:{title:"इंजीनियरिंग मैकेनिक्स स्मार्ट MCQ – सेट 3",
+      sub:"घर्षण – नियम, घर्षण व विराम कोण, आनत तल, सीढ़ी एवं बेल्ट · RRB JE CBT-2 (मैकेनिकल एवं संबद्ध) · RRB JE PYQ आधारित",
+      rules:"25 प्रश्न · 20 मिनट (RRB CBT-2 गति: 120 मिनट में 150 प्रश्न) · सही +1, गलत −1/3",
+      stT:"टेस्ट शुरू करें",stTs:"20 मिनट · टाइमर · सबमिट · पूरा परिणाम",stP:"प्रैक्टिस मोड",stPs:"कोई टाइमर नहीं · उत्तर व व्याख्या तुरंत",stSub:"यह सेट कैसे हल करना है, चुनें",
+      rulesP:"प्रैक्टिस मोड · कोई टाइमर नहीं · विकल्प पर टैप करें, उत्तर और पूरी व्याख्या तुरंत दिखेगी",
+      test:"टेस्ट",prac:"प्रैक्टिस",submit:"टेस्ट सबमिट करें",time:"शेष समय",
+      cSub:"क्या अभी टेस्ट सबमिट करें? सबमिट के बाद उत्तर नहीं बदल सकेंगे।",
+      cMode:"मोड बदलने पर आपका वर्तमान प्रयास रीसेट हो जाएगा। जारी रखें?",
+      res:"आपका परिणाम",un:"बिना प्रयास",taken:"लिया गया समय",acc:"सटीकता",auto:"समय समाप्त – टेस्ट स्वतः सबमिट हो गया।",
+      resNote:"अब हर प्रश्न के नीचे उत्तर और पूरी व्याख्या दिख रही है। हर गलत और बिना प्रयास वाले प्रश्न की व्याख्या ज़रूर पढ़ें।",
+      att:"प्रयास",c:"सही",w:"गलत",s:"स्कोर",show:"सभी उत्तर दिखाएँ",hide:"बिना प्रयास वाले उत्तर छिपाएँ",reset:"रीसेट",
+      ans:"सही उत्तर",yours:"आपका उत्तर गलत है।",right:"आपका उत्तर सही है।",num:"सरल न्यूमेरिकल",
+      lv:{e:"आसान",p:"PYQ स्तर",h:"उच्च",t:"कठिन"},
+      foot:"मौलिक कार्य, व्यक्तिगत अध्ययन हेतु निःशुल्क। चैनल लिंक सहित जैसा है वैसा ही शेयर करें – री-ब्रांडिंग नहीं।"}
+};
+
+const Q = [
+/* 1 */ {ans:0, lv:"e", tag:{en:"Direction of friction",hi:"घर्षण की दिशा"},
+en:{q:"The force of friction between two surfaces in contact always acts:",
+o:["opposite to the relative motion or its tendency","in the direction of the applied force","perpendicular to the surfaces in contact","towards the centre of gravity of the body"],
+e:"First law of dry (Coulomb) friction: friction <b>always opposes the relative motion</b> – or the <b>tendency</b> of motion – between the surfaces, and acts <b>along</b> the common tangent of contact (notes Sec 5 laws table).<br><b>Why not the others:</b> (b) friction resists the applied force, it does not help it; (c) the force perpendicular to the surfaces is the <b>normal reaction</b>; (d) friction has nothing to do with the centre of gravity.<br><b>Ladder trap:</b> at the foot of a ladder, friction acts towards the wall because the foot tends to slip away from it."},
+hi:{q:"संपर्क में दो सतहों के बीच घर्षण बल सदा कार्य करता है:",
+o:["सापेक्ष गति या प्रवृत्ति के विपरीत","सदा लगाए गए बल की दिशा में","दोनों संपर्क सतहों के लंबवत","पिंड के गुरुत्व केंद्र की ओर"],
+e:"शुष्क (कूलॉम) घर्षण का पहला नियम: घर्षण सतहों के बीच <b>सापेक्ष गति</b> – या गति की <b>प्रवृत्ति</b> – का <b>सदा विरोध</b> करता है, और संपर्क की उभयनिष्ठ स्पर्श रेखा के <b>अनुदिश</b> कार्य करता (नोट्स Sec 5 नियम तालिका)।<br><b>अन्य क्यों नहीं:</b> (b) घर्षण लगाए बल का विरोध करता, सहायता नहीं; (c) सतहों के लंबवत बल <b>अभिलंब प्रतिक्रिया</b> है; (d) घर्षण का गुरुत्व केंद्र से संबंध नहीं।<br><b>सीढ़ी जाल:</b> सीढ़ी के पाद पर घर्षण दीवार की ओर, क्योंकि पाद दीवार से दूर फिसलने की प्रवृत्ति रखता।"}},
+
+/* 2 */ {ans:2, lv:"h", tag:{en:"Ladder friction",hi:"सीढ़ी घर्षण"},
+en:{q:"A ladder rests against a smooth vertical wall with its foot on a rough floor. The friction force at the foot of the ladder acts:",
+o:["vertically upward at the foot","horizontally away from the wall","horizontally towards the wall","along the length of the ladder"],
+e:"The foot of the ladder tends to <b>slip away from the wall</b>. Friction opposes this tendency, so at the floor it acts <b>horizontally towards the wall</b> (notes Sec 5 ladder).<br>Equilibrium: floor friction F = wall reaction R<sub>w</sub>; floor reaction N = weight W (smooth wall gives no vertical force).<br><b>Why not the others:</b> (a) the vertical force at the foot is the normal reaction; (b) is the direction of the slipping tendency, not of friction; (d) friction acts along the contact surface – the floor.<br><b>Opposite case:</b> smooth floor and rough wall – wall friction acts <b>upward</b> at the top (Old Rly JE/SSE)."},
+hi:{q:"एक सीढ़ी चिकनी ऊर्ध्वाधर दीवार से टिकी है और उसका पाद खुरदरे फ़र्श पर है। सीढ़ी के पाद पर घर्षण बल कार्य करता है:",
+o:["पाद पर ऊर्ध्वाधर ऊपर","क्षैतिज रूप से दीवार से दूर","क्षैतिज रूप से दीवार की ओर","सीढ़ी की लंबाई के अनुदिश"],
+e:"सीढ़ी का पाद <b>दीवार से दूर फिसलने</b> की प्रवृत्ति रखता। घर्षण इस प्रवृत्ति का विरोध करता, अतः फ़र्श पर यह <b>क्षैतिज रूप से दीवार की ओर</b> (नोट्स Sec 5 सीढ़ी)।<br>साम्य: फ़र्श घर्षण F = दीवार प्रतिक्रिया R<sub>w</sub>; फ़र्श प्रतिक्रिया N = भार W (चिकनी दीवार ऊर्ध्वाधर बल नहीं देती)।<br><b>अन्य क्यों नहीं:</b> (a) पाद पर ऊर्ध्वाधर बल अभिलंब प्रतिक्रिया है; (b) फिसलने की प्रवृत्ति की दिशा, घर्षण की नहीं; (d) घर्षण संपर्क सतह – फ़र्श – के अनुदिश।<br><b>उल्टी स्थिति:</b> चिकना फ़र्श व खुरदरी दीवार – शीर्ष पर दीवार घर्षण <b>ऊपर</b> (पुराना रेलवे JE/SSE)।"}},
+
+/* 3 */ {ans:2, lv:"p", tag:{en:"Area of contact · scenario",hi:"संपर्क क्षेत्रफल · परिस्थिति"},
+en:{q:"A brick is first laid on its large face and then on its narrow face on the same rough floor. The horizontal force needed to just slide it in the second case is:",
+o:["much larger because the area is smaller","much smaller because the area is smaller","the same as in the first case","zero because the pressure is higher"],
+e:"Law of dry friction: limiting friction <b>F = μN</b> – it depends on the <b>normal reaction</b> and the <b>nature of the surfaces</b>, and is <b>independent of the area of contact</b> (notes Sec 5; Old Rly JE/SSE).<br>The weight and therefore N are unchanged, so the force to just slide is <b>the same</b>.<br><b>Why not the others:</b> (a) and (b) assume friction depends on area; (d) higher pressure does not remove friction.<br><b>Reason:</b> a smaller area carries a higher pressure – the real contact area at the tiny peaks stays almost the same."},
+hi:{q:"एक ईंट को पहले उसके बड़े फलक पर और फिर संकरे फलक पर उसी खुरदरे फ़र्श पर रखा जाता है। दूसरी स्थिति में उसे ठीक खिसकाने हेतु आवश्यक क्षैतिज बल है:",
+o:["बहुत अधिक क्योंकि क्षेत्रफल कम है","बहुत कम क्योंकि क्षेत्रफल कम है","पहली स्थिति के समान","शून्य क्योंकि दाब अधिक है"],
+e:"शुष्क घर्षण का नियम: सीमांत घर्षण <b>F = μN</b> – यह <b>अभिलंब प्रतिक्रिया</b> व <b>सतहों की प्रकृति</b> पर निर्भर, और <b>संपर्क क्षेत्रफल से स्वतंत्र</b> (नोट्स Sec 5; पुराना रेलवे JE/SSE)।<br>भार व इसलिए N अपरिवर्तित, अतः खिसकाने का बल <b>समान</b>।<br><b>अन्य क्यों नहीं:</b> (a) व (b) घर्षण को क्षेत्रफल पर निर्भर मानते; (d) अधिक दाब घर्षण नहीं हटाता।<br><b>कारण:</b> कम क्षेत्रफल पर दाब अधिक – सूक्ष्म उभारों पर वास्तविक संपर्क क्षेत्रफल लगभग समान रहता।"}},
+
+/* 4 */ {ans:3, lv:"p", tag:{en:"Pulling vs pushing · scenario",hi:"खींचना बनाम धकेलना · परिस्थिति"},
+en:{q:"It is easier to pull a lawn roller with an inclined handle than to push it with the same handle angle because pulling:",
+o:["increases the coefficient of friction","makes the rolling radius larger","adds the full pull to the weight","reduces the normal reaction on the ground"],
+e:"With the handle inclined at θ:<br>• <b>pulling</b> – the vertical component P sin θ acts <b>upward</b> → N = W − P sin θ → <b>smaller</b> normal reaction → less resistance;<br>• <b>pushing</b> – P sin θ acts <b>downward</b> → N = W + P sin θ → larger resistance (notes Sec 5).<br><b>Why not the others:</b> (a) μ depends on the surfaces, not on the direction of handling; (b) the radius is fixed; (c) pushing, not pulling, adds to the weight.<br><b>Same idea:</b> dragging a box with a rope inclined upward."},
+hi:{q:"झुके हैंडल वाले लॉन रोलर को उसी हैंडल कोण पर धकेलने की अपेक्षा खींचना आसान होता है क्योंकि खींचना:",
+o:["घर्षण गुणांक को बढ़ा देता है","लोटन त्रिज्या को बड़ा करता है","पूरा खिंचाव भार में जोड़ता है","अभिलंब प्रतिक्रिया घटाता है"],
+e:"हैंडल θ पर झुका हो तो:<br>• <b>खींचना</b> – ऊर्ध्वाधर घटक P sin θ <b>ऊपर</b> → N = W − P sin θ → <b>कम</b> अभिलंब प्रतिक्रिया → कम प्रतिरोध;<br>• <b>धकेलना</b> – P sin θ <b>नीचे</b> → N = W + P sin θ → अधिक प्रतिरोध (नोट्स Sec 5)।<br><b>अन्य क्यों नहीं:</b> (a) μ सतहों पर निर्भर, चलाने की दिशा पर नहीं; (b) त्रिज्या स्थिर; (c) धकेलना भार में जोड़ता, खींचना नहीं।<br><b>समान विचार:</b> ऊपर झुकी रस्सी से डिब्बा घसीटना।"}},
+
+/* 5 */ {ans:1, lv:"h", num:1, tag:{en:"Numerical – least pull",hi:"न्यूमेरिकल – न्यूनतम खिंचाव"},
+en:{q:"A body of weight 200 N lies on rough level ground with a coefficient of friction of 0.75, so that sin φ = 0.6. The least pull that can just move it, applied at the best angle, is:",
+o:["150 N","120 N","160 N","200 N"],
+e:"μ = tan φ = 0.75 → φ ≈ 36.9°, sin φ = 0.6 (notes Sec 5).<br>Least pull, applied at angle φ to the horizontal: <b>P<sub>min</sub> = W sin φ</b> = 200 × 0.6 = <b>120 N</b>.<br>Compare: a horizontal pull needs μW = 0.75 × 200 = 150 N.<br><b>Distractor check:</b> (a) 150 N – the horizontal pull; (c) 160 N = W cos φ; (d) 200 N – the weight.<br><b>Insight:</b> pulling slightly upward saves effort by reducing N."},
+hi:{q:"200 N भार का एक पिंड 0.75 घर्षण गुणांक वाली खुरदरी समतल भूमि पर पड़ा है, जिससे sin φ = 0.6। सर्वोत्तम कोण पर लगाया वह न्यूनतम खिंचाव जो उसे ठीक हिला सके, है:",
+o:["150 N","120 N","160 N","200 N"],
+e:"μ = tan φ = 0.75 → φ ≈ 36.9°, sin φ = 0.6 (नोट्स Sec 5)।<br>क्षैतिज से φ कोण पर न्यूनतम खिंचाव: <b>P<sub>min</sub> = W sin φ</b> = 200 × 0.6 = <b>120 N</b>।<br>तुलना: क्षैतिज खिंचाव हेतु μW = 0.75 × 200 = 150 N।<br><b>गलत विकल्प कैसे बने:</b> (a) 150 N – क्षैतिज खिंचाव; (c) 160 N = W cos φ; (d) 200 N – भार।<br><b>अंतर्दृष्टि:</b> थोड़ा ऊपर की ओर खींचने से N घटता और प्रयास बचता।"}},
+
+/* 6 */ {ans:1, lv:"p", tag:{en:"Rolling friction · scenario",hi:"लोटनिक घर्षण · परिस्थिति"},
+en:{q:"Ball and roller bearings are used in machine shafts mainly because:",
+o:["sliding friction is less than rolling friction","rolling friction is much less than sliding friction","they increase the normal reaction on the shaft","they make static friction equal to zero"],
+e:"<b>Rolling friction</b> is much smaller than sliding friction – rolling resistance P = W b ÷ r, where b is the coefficient of rolling resistance, only a fraction of a millimetre (notes Sec 5; Old Rly JE/SSE).<br>So replacing sliding contact by rolling contact cuts power loss, heat and wear.<br><b>Why not the others:</b> (a) is the reverse; (c) the load on the shaft is unchanged; (d) static friction is still present – it is what makes the balls roll instead of skid.<br><b>Same idea:</b> wheels, rollers under heavy machines, rolling-element bearings in railway axles."},
+hi:{q:"मशीन शाफ़्टों में बॉल व रोलर बेयरिंग मुख्यतः क्यों प्रयुक्त होते हैं?",
+o:["सर्पी घर्षण लोटनिक घर्षण से कम होता है","लोटनिक घर्षण सर्पी घर्षण से बहुत कम होता है","ये शाफ़्ट पर अभिलंब प्रतिक्रिया बढ़ाते हैं","ये स्थैतिक घर्षण को शून्य कर देते हैं"],
+e:"<b>लोटनिक घर्षण</b> सर्पी घर्षण से बहुत कम – लोटन प्रतिरोध P = W b ÷ r, जहाँ b लोटन प्रतिरोध गुणांक, केवल मिलीमीटर का अंश (नोट्स Sec 5; पुराना रेलवे JE/SSE)।<br>अतः सर्पी संपर्क की जगह लोटनिक संपर्क से शक्ति हानि, ऊष्मा व घिसाव घटते।<br><b>अन्य क्यों नहीं:</b> (a) उल्टा; (c) शाफ़्ट पर भार अपरिवर्तित; (d) स्थैतिक घर्षण रहता – इसी से गेंदें फिसलने की जगह लुढ़कतीं।<br><b>समान विचार:</b> पहिए, भारी मशीनों के नीचे रोलर, रेलवे धुरों में रोलिंग-एलिमेंट बेयरिंग।"}},
+
+/* 7 */ {ans:3, lv:"e", tag:{en:"Useful friction",hi:"उपयोगी घर्षण"},
+en:{q:"In which of the following is friction useful rather than harmful?",
+o:["wear of gear teeth in a gearbox","heating of a shaft in its bearing","power lost in sliding machine parts","grip of the brake shoes on a wheel"],
+e:"Friction is <b>useful</b> wherever grip is needed: <b>brakes</b>, belt and rope drives, clutches, walking, tyres on roads, nuts and bolts staying tight (notes Sec 5).<br>It is <b>harmful</b> where it wastes energy: <b>wear</b> of gears, <b>heat</b> in bearings, <b>power loss</b> in sliding parts – reduced by lubrication and rolling bearings.<br><b>Why not the others:</b> (a), (b) and (c) are all losses caused by friction.<br><b>Railway link:</b> brake blocks on wheels and wheel–rail adhesion both depend on friction."},
+hi:{q:"निम्न में से किसमें घर्षण हानिकारक के बजाय उपयोगी है?",
+o:["गियरबॉक्स में गियर दाँतों का घिसाव","बेयरिंग में शाफ़्ट का गर्म होना","खिसकते मशीन पुर्ज़ों में शक्ति हानि","पहिए पर ब्रेक शू की पकड़"],
+e:"जहाँ पकड़ चाहिए वहाँ घर्षण <b>उपयोगी</b>: <b>ब्रेक</b>, बेल्ट व रस्सी ड्राइव, क्लच, चलना, सड़क पर टायर, नट-बोल्ट का कसा रहना (नोट्स Sec 5)।<br>जहाँ ऊर्जा व्यर्थ हो वहाँ <b>हानिकारक</b>: गियरों का <b>घिसाव</b>, बेयरिंग में <b>ऊष्मा</b>, खिसकते पुर्ज़ों में <b>शक्ति हानि</b> – स्नेहन व रोलिंग बेयरिंग से घटाया जाता।<br><b>अन्य क्यों नहीं:</b> (a), (b) व (c) सभी घर्षण से होने वाली हानियाँ।<br><b>रेलवे संबंध:</b> पहियों पर ब्रेक ब्लॉक व पहिया–पटरी आसंजन दोनों घर्षण पर निर्भर।"}},
+
+/* 8 */ {ans:3, lv:"p", tag:{en:"Cone of friction",hi:"घर्षण शंकु"},
+en:{q:"A body on a rough surface will NOT slip as long as the resultant of the applied forces:",
+o:["is larger than the weight of the body","acts parallel to the surface","passes through the centre of gravity","lies within the cone of friction"],
+e:"The <b>cone of friction</b> is the cone traced by the resultant reaction R about the normal, with semi-vertex angle equal to the <b>angle of friction φ</b> (notes Sec 5).<br>If the resultant of the applied forces lies <b>inside</b> this cone, the surface can supply the reaction needed → <b>no slip</b>. If it falls outside, the reaction needed exceeds the limit → slip.<br><b>Why not the others:</b> (a) size alone does not decide slip; (b) a force parallel to the surface is at 90° to the normal – far outside the cone; (c) passing through the CG decides tipping, not slipping."},
+hi:{q:"खुरदरी सतह पर पिंड तब तक नहीं फिसलेगा जब तक लगाए बलों का परिणामी:",
+o:["पिंड के भार से बड़ा हो","सतह के समांतर कार्य करे","गुरुत्व केंद्र से गुजरे","घर्षण शंकु के भीतर रहे"],
+e:"<b>घर्षण शंकु</b> अभिलंब के परितः परिणामी प्रतिक्रिया R द्वारा बना शंकु है, जिसका अर्ध-शीर्ष कोण <b>घर्षण कोण φ</b> के बराबर (नोट्स Sec 5)।<br>लगाए बलों का परिणामी इस शंकु के <b>भीतर</b> हो तो सतह आवश्यक प्रतिक्रिया दे सकती → <b>फिसलन नहीं</b>। बाहर हो तो आवश्यक प्रतिक्रिया सीमा से अधिक → फिसलन।<br><b>अन्य क्यों नहीं:</b> (a) केवल आकार फिसलन तय नहीं करता; (b) सतह के समांतर बल अभिलंब से 90° पर – शंकु से बहुत बाहर; (c) गुरुत्व केंद्र से गुजरना पलटना तय करता, फिसलना नहीं।"}},
+
+/* 9 */ {ans:2, lv:"h", tag:{en:"Least force on level ground",hi:"समतल पर न्यूनतम बल"},
+en:{q:"A body is to be dragged along rough level ground with the least possible pull. The rope should be inclined to the horizontal at an angle equal to the:",
+o:["right angle so the body is lifted","zero angle so the pull stays horizontal","angle of friction between the surfaces","angle of 45° for every surface"],
+e:"A pull P at angle θ above the horizontal lifts the body slightly: N = W − P sin θ, so less friction has to be overcome (notes Sec 5).<br>Solving for the minimum gives <b>θ = φ, the angle of friction</b>, and then <b>P<sub>min</sub> = W sin φ</b> – less than the horizontal pull μW = W tan φ.<br><b>Why not the others:</b> (a) at 90° the pull only lifts the body; (b) a horizontal pull needs W tan φ – larger; (d) 45° is optimum only if μ = 1.<br><b>Same idea up a plane:</b> least force is W sin (α + φ), with the pull at φ to the plane (Old Rly JE/SSE)."},
+hi:{q:"एक पिंड को खुरदरी समतल भूमि पर न्यूनतम संभव खिंचाव से घसीटना है। रस्सी को क्षैतिज से किस कोण पर झुकाना चाहिए?",
+o:["समकोण ताकि पिंड उठ जाए","शून्य कोण ताकि खिंचाव क्षैतिज रहे","सतहों के बीच घर्षण कोण के बराबर","हर सतह हेतु 45° कोण पर"],
+e:"क्षैतिज से θ कोण पर खिंचाव P पिंड को थोड़ा उठाता: N = W − P sin θ, अतः कम घर्षण पार करना होता (नोट्स Sec 5)।<br>न्यूनतम हेतु हल करने पर <b>θ = φ, घर्षण कोण</b>, और तब <b>P<sub>min</sub> = W sin φ</b> – क्षैतिज खिंचाव μW = W tan φ से कम।<br><b>अन्य क्यों नहीं:</b> (a) 90° पर खिंचाव केवल उठाता; (b) क्षैतिज खिंचाव हेतु W tan φ – अधिक; (d) 45° केवल μ = 1 पर इष्टतम।<br><b>तल पर ऊपर भी यही:</b> न्यूनतम बल W sin (α + φ), तल से φ पर खिंचाव (पुराना रेलवे JE/SSE)।"}},
+
+/* 10 */ {ans:3, lv:"e", num:1, tag:{en:"Numerical – force to slide",hi:"न्यूमेरिकल – खिसकाने का बल"},
+en:{q:"A crate weighing 500 N rests on a level floor. The coefficient of friction is 0.3. The horizontal force needed to just start sliding it is:",
+o:["500 N","1667 N","350 N","150 N"],
+e:"On a horizontal plane with a horizontal pull, N = W, so the force to just slide <b>P = μW</b> (notes Sec 5).<br>P = 0.3 × 500 = <b>150 N</b>.<br><b>Distractor check:</b> (a) 500 N – the whole weight; (b) 1667 N = 500 ÷ 0.3 – divided instead of multiplied; (c) 350 N = 500 − 150.<br><b>Reverse use:</b> μ = P ÷ W from a test – the ratio of limiting friction to normal reaction (Old Rly JE/SSE)."},
+hi:{q:"500 N भार का एक क्रेट समतल फ़र्श पर रखा है। घर्षण गुणांक 0.3 है। उसे ठीक खिसकाना शुरू करने हेतु आवश्यक क्षैतिज बल है:",
+o:["500 N","1667 N","350 N","150 N"],
+e:"क्षैतिज तल पर क्षैतिज खिंचाव से N = W, अतः ठीक खिसकाने का बल <b>P = μW</b> (नोट्स Sec 5)।<br>P = 0.3 × 500 = <b>150 N</b>।<br><b>गलत विकल्प कैसे बने:</b> (a) 500 N – पूरा भार; (b) 1667 N = 500 ÷ 0.3 – गुणा की जगह भाग; (c) 350 N = 500 − 150।<br><b>उल्टा उपयोग:</b> परीक्षण से μ = P ÷ W – सीमांत घर्षण व अभिलंब प्रतिक्रिया का अनुपात (पुराना रेलवे JE/SSE)।"}},
+
+/* 11 */ {ans:2, lv:"p", tag:{en:"Angle of friction",hi:"घर्षण कोण"},
+en:{q:"The angle of friction is the angle between the:",
+o:["inclined plane and the horizontal ground","applied force and the friction force","resultant reaction and normal reaction","weight and the normal reaction"],
+e:"At limiting friction, the normal reaction N and the friction F = μN combine into a <b>resultant reaction R</b>. The angle φ between <b>R and N</b> is the <b>angle of friction</b> (notes Sec 5; RRB-CBT2'19):<br>tan φ = F ÷ N = <b>μ</b>.<br><b>Why not the others:</b> (a) is the inclination of a plane – at the limit it is the <b>angle of repose</b>; (b) and (d) are not standard angles.<br><b>Link:</b> angle of repose α = angle of friction φ numerically (RRB-CBT2 Jul'26: the maximum sliding angle asked as angle of friction)."},
+hi:{q:"घर्षण कोण किनके बीच का कोण है?",
+o:["आनत तल व क्षैतिज समतल भूमि","लगाया गया बल व घर्षण बल","परिणामी व अभिलंब प्रतिक्रिया","पिंड का भार व अभिलंब प्रतिक्रिया"],
+e:"सीमांत घर्षण पर अभिलंब प्रतिक्रिया N व घर्षण F = μN मिलकर <b>परिणामी प्रतिक्रिया R</b> बनाते। <b>R व N</b> के बीच कोण φ <b>घर्षण कोण</b> है (नोट्स Sec 5; RRB-CBT2'19):<br>tan φ = F ÷ N = <b>μ</b>।<br><b>अन्य क्यों नहीं:</b> (a) तल का झुकाव – सीमा पर यह <b>विराम कोण</b> है; (b) व (d) मानक कोण नहीं।<br><b>संबंध:</b> विराम कोण α = घर्षण कोण φ संख्यात्मक रूप से (RRB-CBT2 Jul'26: अधिकतम खिसकने का कोण घर्षण कोण के रूप में पूछा)।"}},
+
+/* 12 */ {ans:1, lv:"p", tag:{en:"Types of friction · match",hi:"घर्षण के प्रकार · मिलान"},
+en:{q:"Match each kind of friction (List-I) with the situation it describes (List-II):<br>P. Static friction<br>Q. Limiting friction<br>R. Kinetic friction<br>S. Rolling friction<br>1. maximum static friction when motion is about to start<br>2. body at rest under a force smaller than the limit<br>3. a wheel or ball rolling over a surface<br>4. body actually sliding over the surface",
+o:["P-1 Q-2 R-4 S-3","P-2 Q-1 R-4 S-3","P-2 Q-1 R-3 S-4","P-2 Q-4 R-1 S-3"],
+e:"Friction types (notes Sec 5 tree):<br><b>P – 2: Static</b> – body at rest; self-adjusting, equal to the applied force up to the limit (RRB-CBT2'19).<br><b>Q – 1: Limiting</b> – the maximum static friction, when motion is just about to start – μ<sub>s</sub> N.<br><b>R – 4: Kinetic or dynamic</b> – body actually sliding; less than limiting (Old Rly JE/SSE).<br><b>S – 3: Rolling</b> – a wheel or ball rolling; much smaller than sliding (Old Rly JE/SSE).<br><b>Traps:</b> (a) swaps static and limiting; (c) swaps kinetic and rolling; (d) swaps limiting and kinetic."},
+hi:{q:"प्रत्येक घर्षण प्रकार (सूची-I) का उसकी स्थिति (सूची-II) से मिलान करें:<br>P. स्थैतिक घर्षण<br>Q. सीमांत घर्षण<br>R. गतिज घर्षण<br>S. लोटनिक घर्षण<br>1. गति ठीक शुरू होने पर अधिकतम स्थैतिक घर्षण<br>2. सीमा से कम बल के अधीन विराम में पिंड<br>3. सतह पर लुढ़कता पहिया या गेंद<br>4. सतह पर वास्तव में खिसकता पिंड",
+o:["P-1 Q-2 R-4 S-3","P-2 Q-1 R-4 S-3","P-2 Q-1 R-3 S-4","P-2 Q-4 R-1 S-3"],
+e:"घर्षण प्रकार (नोट्स Sec 5 वृक्ष):<br><b>P – 2: स्थैतिक</b> – विराम में पिंड; स्व-समायोजी, सीमा तक लगाए बल के बराबर (RRB-CBT2'19)।<br><b>Q – 1: सीमांत</b> – अधिकतम स्थैतिक घर्षण, जब गति ठीक शुरू होने वाली हो – μ<sub>s</sub> N।<br><b>R – 4: गतिज</b> – पिंड वास्तव में खिसकता; सीमांत से कम (पुराना रेलवे JE/SSE)।<br><b>S – 3: लोटनिक</b> – पहिया या गेंद लुढ़कती; सर्पी से बहुत कम (पुराना रेलवे JE/SSE)।<br><b>चालें:</b> (a) स्थैतिक व सीमांत उलटे; (c) गतिज व लोटनिक उलटे; (d) सीमांत व गतिज उलटे।"}},
+
+/* 13 */ {ans:0, lv:"h", num:1, tag:{en:"Numerical – pushing up a plane",hi:"न्यूमेरिकल – तल पर ऊपर धकेलना"},
+en:{q:"A load of 1000 N is to be pushed up a rough plane inclined at 30° by a force parallel to the plane. The coefficient of friction is 0.25. The least force that will just move the load up is about:",
+o:["716.5 N","283.5 N","500 N","991 N"],
+e:"Moving <b>up</b>: the force must overcome W sin α <b>plus</b> friction μW cos α, which now acts down the plane (notes Sec 5 incline table):<br>P = W (sin α + μ cos α) = 1000 × (0.5 + 0.25 × 0.866) = 1000 × 0.7165 = <b>716.5 N</b>.<br><b>Distractor check:</b> (b) 283.5 N = W (sin α − μ cos α) – the force just to <b>prevent sliding down</b>; (c) 500 N = W sin α – friction ignored; (d) 991 N – sin and cos swapped.<br><b>Rule:</b> friction always acts against the motion being attempted."},
+hi:{q:"1000 N भार को 30° झुके खुरदरे तल पर तल के समांतर बल से ऊपर धकेलना है। घर्षण गुणांक 0.25 है। भार को ठीक ऊपर ले जाने वाला न्यूनतम बल लगभग है:",
+o:["716.5 N","283.5 N","500 N","991 N"],
+e:"<b>ऊपर</b> ले जाते समय बल को W sin α <b>तथा</b> घर्षण μW cos α, जो अब तल पर नीचे की ओर है, पार करने होंगे (नोट्स Sec 5 आनत तल तालिका):<br>P = W (sin α + μ cos α) = 1000 × (0.5 + 0.25 × 0.866) = 1000 × 0.7165 = <b>716.5 N</b>।<br><b>गलत विकल्प कैसे बने:</b> (b) 283.5 N = W (sin α − μ cos α) – केवल <b>नीचे फिसलने से रोकने</b> का बल; (c) 500 N = W sin α – घर्षण अनदेखा; (d) 991 N – sin व cos उलटे।<br><b>नियम:</b> घर्षण सदा प्रयासित गति के विरुद्ध।"}},
+
+/* 14 */ {ans:0, lv:"e", tag:{en:"Coefficient of friction",hi:"घर्षण गुणांक"},
+en:{q:"The coefficient of friction between two surfaces has:",
+o:["no unit as it is a ratio","the unit newton per square metre","the unit newton per metre","the unit radian per second"],
+e:"<b>μ = limiting friction ÷ normal reaction</b> – a ratio of two forces, so it is a <b>pure number without units</b> (notes Sec 5; Old Rly JE/SSE).<br>It depends on the <b>nature and roughness</b> of the two surfaces; usually 0.1 to 1, though it can exceed 1 for very rough or sticky surfaces.<br><b>Why not the others:</b> (b) N/m² is the unit of pressure or stress; (c) N/m is the unit of stiffness; (d) rad/s is angular velocity – μ has no unit at all."},
+hi:{q:"दो सतहों के बीच घर्षण गुणांक का:",
+o:["कोई मात्रक नहीं क्योंकि अनुपात है","मात्रक न्यूटन प्रति वर्ग मीटर","मात्रक न्यूटन प्रति मीटर है","मात्रक रेडियन प्रति सेकंड"],
+e:"<b>μ = सीमांत घर्षण ÷ अभिलंब प्रतिक्रिया</b> – दो बलों का अनुपात, अतः यह <b>मात्रक रहित शुद्ध संख्या</b> (नोट्स Sec 5; पुराना रेलवे JE/SSE)।<br>यह दोनों सतहों की <b>प्रकृति व खुरदरेपन</b> पर निर्भर; प्रायः 0.1 से 1, यद्यपि बहुत खुरदरी या चिपचिपी सतहों हेतु 1 से अधिक हो सकता।<br><b>अन्य क्यों नहीं:</b> (b) N/m² दाब या प्रतिबल का मात्रक; (c) N/m दृढ़ता का मात्रक; (d) rad/s कोणीय वेग – μ का कोई मात्रक नहीं।"}},
+
+/* 15 */ {ans:2, lv:"h", tag:{en:"Laws of friction · assertion–reason",hi:"घर्षण नियम · कथन–कारण"},
+en:{q:"Assertion (A): The force needed to just slide a block on a rough horizontal surface does not depend on its area of contact.<br>Reason (R): Limiting friction is directly proportional to the area of contact.",
+o:["Both A and R are true and R explains A","Both are true but R does not explain A","A is true but R is false","A is false but R is true"],
+e:"<b>A is true:</b> for a given weight, the force to just slide = μN – the area of contact does not enter (notes Sec 5; Old Rly JE/SSE).<br><b>R is false:</b> limiting friction is proportional to the <b>normal reaction</b>, F = μN, and is <b>independent of the area</b> of contact.<br><b>So the answer is (c)</b>.<br><b>Exam tip:</b> laws of dry friction – opposes motion, F ∝ N, independent of area, nearly independent of speed, depends on the nature of surfaces."},
+hi:{q:"कथन (A): खुरदरी क्षैतिज सतह पर ब्लॉक को ठीक खिसकाने हेतु आवश्यक बल उसके संपर्क क्षेत्रफल पर निर्भर नहीं करता।<br>कारण (R): सीमांत घर्षण संपर्क क्षेत्रफल के सीधे समानुपाती होता है।",
+o:["A व R दोनों सत्य और R से A की व्याख्या होती है","दोनों सत्य पर R से A की व्याख्या नहीं होती","A सत्य है पर R असत्य है","A असत्य है पर R सत्य है"],
+e:"<b>A सत्य:</b> दिए भार हेतु ठीक खिसकाने का बल = μN – संपर्क क्षेत्रफल इसमें नहीं आता (नोट्स Sec 5; पुराना रेलवे JE/SSE)।<br><b>R असत्य:</b> सीमांत घर्षण <b>अभिलंब प्रतिक्रिया</b> के समानुपाती, F = μN, और संपर्क <b>क्षेत्रफल से स्वतंत्र</b>।<br><b>अतः उत्तर (c)</b>।<br><b>परीक्षा सुझाव:</b> शुष्क घर्षण के नियम – गति का विरोध, F ∝ N, क्षेत्रफल से स्वतंत्र, गति से लगभग स्वतंत्र, सतहों की प्रकृति पर निर्भर।"}},
+
+/* 16 */ {ans:0, lv:"h", num:1, tag:{en:"Numerical – ladder",hi:"न्यूमेरिकल – सीढ़ी"},
+en:{q:"A uniform ladder rests against a smooth vertical wall on a rough floor, making 60° with the floor. Taking tan 60° = 1.732, the least coefficient of friction at the floor that prevents slipping is about:",
+o:["0.289","0.577","0.866","0.5"],
+e:"For a uniform ladder, smooth wall and rough floor, at the point of slipping (notes Sec 5):<br><b>μ = 1 ÷ (2 tan α)</b>, α = angle with the floor.<br>μ = 1 ÷ (2 × 1.732) = 1 ÷ 3.464 ≈ <b>0.289</b>.<br>Derivation: moments about the foot – R<sub>w</sub> × L sin α = W × (L ÷ 2) cos α; F = R<sub>w</sub> = μW → μ = cos α ÷ (2 sin α).<br><b>Distractor check:</b> (b) 0.577 = 1 ÷ tan 60° – the factor 2 left out; (c) 0.866 = sin 60°; (d) 0.5 = cos 60°.<br><b>Insight:</b> the steeper the ladder, the less friction needed."},
+hi:{q:"एक समरूप सीढ़ी खुरदरे फ़र्श पर चिकनी ऊर्ध्वाधर दीवार से टिकी है और फ़र्श से 60° बनाती है। tan 60° = 1.732 लेकर फिसलन रोकने हेतु फ़र्श पर न्यूनतम घर्षण गुणांक लगभग है:",
+o:["0.289","0.577","0.866","0.5"],
+e:"समरूप सीढ़ी, चिकनी दीवार व खुरदरे फ़र्श हेतु, फिसलन बिंदु पर (नोट्स Sec 5):<br><b>μ = 1 ÷ (2 tan α)</b>, α = फ़र्श से कोण।<br>μ = 1 ÷ (2 × 1.732) = 1 ÷ 3.464 ≈ <b>0.289</b>।<br>व्युत्पत्ति: पाद के परितः आघूर्ण – R<sub>w</sub> × L sin α = W × (L ÷ 2) cos α; F = R<sub>w</sub> = μW → μ = cos α ÷ (2 sin α)।<br><b>गलत विकल्प कैसे बने:</b> (b) 0.577 = 1 ÷ tan 60° – 2 का गुणक छूटा; (c) 0.866 = sin 60°; (d) 0.5 = cos 60°।<br><b>अंतर्दृष्टि:</b> सीढ़ी जितनी खड़ी, उतना कम घर्षण चाहिए।"}},
+
+/* 17 */ {ans:0, lv:"p", num:1, tag:{en:"Numerical – angle of repose",hi:"न्यूमेरिकल – विराम कोण"},
+en:{q:"The coefficient of friction between a block and a wooden plank is 0.577. As the plank is tilted slowly, the block will just begin to slide when the plank makes an angle with the horizontal of about:",
+o:["30°","60°","45°","35°"],
+e:"The block just slides when the inclination reaches the <b>angle of repose</b> α, where <b>tan α = μ</b> (notes Sec 5; RRB-CBT2'19; Old Rly JE/SSE).<br>tan α = 0.577 → α = <b>30°</b> (tan 30° = 1 ÷ √3 = 0.577).<br><b>Distractor check:</b> (b) 60° – tan 60° = 1.732; (c) 45° – needs μ = 1; (d) 35° – a guess.<br><b>Link:</b> angle of repose = angle of friction φ."},
+hi:{q:"एक ब्लॉक व लकड़ी के तख्ते के बीच घर्षण गुणांक 0.577 है। तख्ते को धीरे-धीरे झुकाने पर ब्लॉक ठीक तब खिसकना शुरू करेगा जब तख्ता क्षैतिज से लगभग कोण बनाए:",
+o:["30°","60°","45°","35°"],
+e:"झुकाव <b>विराम कोण</b> α तक पहुँचने पर ब्लॉक ठीक खिसकता, जहाँ <b>tan α = μ</b> (नोट्स Sec 5; RRB-CBT2'19; पुराना रेलवे JE/SSE)।<br>tan α = 0.577 → α = <b>30°</b> (tan 30° = 1 ÷ √3 = 0.577)।<br><b>गलत विकल्प कैसे बने:</b> (b) 60° – tan 60° = 1.732; (c) 45° – μ = 1 चाहिए; (d) 35° – अनुमान।<br><b>संबंध:</b> विराम कोण = घर्षण कोण φ।"}},
+
+/* 18 */ {ans:1, lv:"p", tag:{en:"Static and kinetic friction",hi:"स्थैतिक व गतिज घर्षण"},
+en:{q:"Once a heavy cupboard starts sliding, a smaller push is enough to keep it moving. This is because:",
+o:["the weight of the cupboard reduces while moving","kinetic friction is less than limiting friction","the normal reaction becomes zero during sliding","friction acts in the direction of motion"],
+e:"<b>μ<sub>kinetic</sub> < μ<sub>static</sub></b>, so the kinetic (dynamic) friction during sliding is <b>less than the limiting friction</b> needed to start motion – it is harder to start than to keep moving (notes Sec 5; Old Rly JE/SSE).<br>Order: <b>static ≤ limiting > kinetic > rolling</b>.<br><b>Why not the others:</b> (a) weight does not change; (c) N remains equal to the weight; (d) friction always opposes motion.<br><b>Also:</b> kinetic friction is nearly independent of sliding speed at ordinary speeds."},
+hi:{q:"भारी अलमारी के एक बार खिसकना शुरू होने पर उसे चलाते रहने हेतु कम धक्का पर्याप्त होता है। इसका कारण है:",
+o:["चलते समय अलमारी का भार घट जाता है","गतिज घर्षण सीमांत घर्षण से कम होता है","खिसकते समय अभिलंब प्रतिक्रिया शून्य हो जाती है","घर्षण गति की दिशा में कार्य करता है"],
+e:"<b>μ<sub>kinetic</sub> < μ<sub>static</sub></b>, अतः खिसकते समय गतिज घर्षण गति शुरू करने हेतु आवश्यक <b>सीमांत घर्षण से कम</b> – शुरू करना चलाते रहने से कठिन (नोट्स Sec 5; पुराना रेलवे JE/SSE)।<br>क्रम: <b>स्थैतिक ≤ सीमांत > गतिज > लोटनिक</b>।<br><b>अन्य क्यों नहीं:</b> (a) भार नहीं बदलता; (c) N भार के बराबर रहता; (d) घर्षण सदा गति का विरोध करता।<br><b>साथ ही:</b> सामान्य गतियों पर गतिज घर्षण खिसकने की गति से लगभग स्वतंत्र।"}},
+
+/* 19 */ {ans:3, lv:"h", num:1, tag:{en:"Numerical – sliding down a plane",hi:"न्यूमेरिकल – तल पर नीचे फिसलना"},
+en:{q:"A block slides down a rough plane inclined at 37° to the horizontal. The coefficient of kinetic friction is 0.5. Taking sin 37° = 0.6, cos 37° = 0.8 and g = 9.81 m/s², its acceleration is about:",
+o:["5.89 m/s²","9.81 m/s²","3.92 m/s²","1.96 m/s²"],
+e:"Along the plane: driving component W sin α, friction μW cos α (notes Sec 5 incline table; RRB-CBT2 Jul'26):<br>a = g (sin α − μ cos α) = 9.81 × (0.6 − 0.5 × 0.8) = 9.81 × 0.2 = <b>1.96 m/s²</b>.<br><b>Distractor check:</b> (a) 5.89 m/s² = g sin α – friction ignored; (b) 9.81 m/s² – free fall; (c) 3.92 m/s² = μ g cos α – the friction term alone.<br><b>Same idea (RRB-CBT2 Jul'26):</b> 30°, μ = 0.2 → a = g (0.5 − 0.173) ≈ 0.326 g."},
+hi:{q:"एक ब्लॉक क्षैतिज से 37° झुके खुरदरे तल पर नीचे फिसलता है। गतिज घर्षण गुणांक 0.5 है। sin 37° = 0.6, cos 37° = 0.8 व g = 9.81 m/s² लेकर इसका त्वरण लगभग है:",
+o:["5.89 m/s²","9.81 m/s²","3.92 m/s²","1.96 m/s²"],
+e:"तल के अनुदिश: चालक घटक W sin α, घर्षण μW cos α (नोट्स Sec 5 आनत तल तालिका; RRB-CBT2 Jul'26):<br>a = g (sin α − μ cos α) = 9.81 × (0.6 − 0.5 × 0.8) = 9.81 × 0.2 = <b>1.96 m/s²</b>।<br><b>गलत विकल्प कैसे बने:</b> (a) 5.89 m/s² = g sin α – घर्षण अनदेखा; (b) 9.81 m/s² – मुक्त पतन; (c) 3.92 m/s² = μ g cos α – केवल घर्षण पद।<br><b>समान (RRB-CBT2 Jul'26):</b> 30°, μ = 0.2 → a = g (0.5 − 0.173) ≈ 0.326 g।"}},
+
+/* 20 */ {ans:0, lv:"p", tag:{en:"Boundary friction",hi:"सीमा घर्षण"},
+en:{q:"When two surfaces are separated by a very thin layer of lubricant only a few molecules thick, the friction between them is called:",
+o:["boundary friction","film friction","rolling friction","dry friction"],
+e:"Types of friction (notes Sec 5 tree):<br>• <b>dry (Coulomb)</b> – no lubricant at all (RRB-CBT2'19);<br>• <b>boundary (skin or greasy)</b> – a <b>very thin</b> layer of lubricant, a few molecules thick, partly separates the surfaces (Other exams);<br>• <b>film (fluid or viscous)</b> – a <b>full fluid film</b> completely separates the surfaces (RRB-CBT2 Jul'26: friction when surfaces are lubricated with a fluid → film friction);<br>• <b>rolling</b> – one body rolls on another.<br><b>Why not the others:</b> (b) needs a thick full film; (c) is a different kind of contact; (d) has no lubricant.<br><b>Trap:</b> 'gravitational friction' is NOT a type (RRB-CBT2 Jul'26)."},
+hi:{q:"जब दो सतहें केवल कुछ अणुओं मोटी स्नेहक की अत्यंत पतली परत से अलग हों, तो उनके बीच घर्षण कहलाता है:",
+o:["सीमा घर्षण","फ़िल्म घर्षण","लोटनिक घर्षण","शुष्क घर्षण"],
+e:"घर्षण के प्रकार (नोट्स Sec 5 वृक्ष):<br>• <b>शुष्क (कूलॉम)</b> – कोई स्नेहक नहीं (RRB-CBT2'19);<br>• <b>सीमा (boundary – स्किन या ग्रीसी)</b> – स्नेहक की कुछ अणु मोटी <b>अत्यंत पतली</b> परत सतहों को आंशिक रूप से अलग करती (अन्य परीक्षाएँ);<br>• <b>फ़िल्म (द्रव या श्यान)</b> – <b>पूर्ण द्रव फ़िल्म</b> सतहों को पूरी तरह अलग करती (RRB-CBT2 Jul'26: द्रव से स्नेहित सतहों का घर्षण → फ़िल्म घर्षण);<br>• <b>लोटनिक</b> – एक पिंड दूसरे पर लुढ़कता।<br><b>अन्य क्यों नहीं:</b> (b) हेतु मोटी पूर्ण फ़िल्म चाहिए; (c) भिन्न संपर्क; (d) में स्नेहक नहीं।<br><b>जाल:</b> 'गुरुत्वीय घर्षण' कोई प्रकार नहीं (RRB-CBT2 Jul'26)।"}},
+
+/* 21 */ {ans:3, lv:"p", num:1, tag:{en:"Numerical – crate on a truck",hi:"न्यूमेरिकल – ट्रक पर क्रेट"},
+en:{q:"A crate rests on the flat floor of a truck. The coefficient of static friction between them is 0.4. The maximum acceleration of the truck at which the crate does not slip is: (take g = 9.81 m/s²)",
+o:["0.4 m/s²","2.45 m/s²","9.81 m/s²","3.92 m/s²"],
+e:"Only friction can accelerate the crate along with the truck. Maximum friction = μmg, so maximum acceleration <b>a<sub>max</sub> = μg</b> (notes Sec 5: crate on an accelerating cart slips if a > μg).<br>a<sub>max</sub> = 0.4 × 9.81 = <b>3.92 m/s²</b> – independent of the crate's mass.<br><b>Distractor check:</b> (a) 0.4 – g left out; (b) 2.45 = g ÷ 4 – a guess; (c) 9.81 – friction taken as the whole weight.<br><b>Same idea:</b> least μ for a braking car = deceleration ÷ g."},
+hi:{q:"एक क्रेट ट्रक के समतल फ़र्श पर रखा है। उनके बीच स्थैतिक घर्षण गुणांक 0.4 है। ट्रक का वह अधिकतम त्वरण जिस पर क्रेट नहीं फिसलता, है: (g = 9.81 m/s² लें)",
+o:["0.4 m/s²","2.45 m/s²","9.81 m/s²","3.92 m/s²"],
+e:"केवल घर्षण ही क्रेट को ट्रक के साथ त्वरित कर सकता। अधिकतम घर्षण = μmg, अतः अधिकतम त्वरण <b>a<sub>max</sub> = μg</b> (नोट्स Sec 5: त्वरित गाड़ी पर क्रेट a > μg पर फिसलता)।<br>a<sub>max</sub> = 0.4 × 9.81 = <b>3.92 m/s²</b> – क्रेट के द्रव्यमान से स्वतंत्र।<br><b>गलत विकल्प कैसे बने:</b> (a) 0.4 – g छूटा; (b) 2.45 = g ÷ 4 – अनुमान; (c) 9.81 – घर्षण पूरे भार के बराबर माना।<br><b>समान विचार:</b> ब्रेक लगाती कार हेतु न्यूनतम μ = मंदन ÷ g।"}},
+
+/* 22 */ {ans:1, lv:"h", num:1, tag:{en:"Numerical – belt friction",hi:"न्यूमेरिकल – बेल्ट घर्षण"},
+en:{q:"A rope is wrapped half a turn around a fixed drum, so the angle of contact is π radians. The coefficient of friction is 0.3. The ratio of tight-side to slack-side tension when the rope is about to slip is about:",
+o:["1.94","2.56","0.94","3.14"],
+e:"Belt or rope friction (notes Sec 5): <b>T₁ ÷ T₂ = e<sup>μθ</sup></b>, θ in radians.<br>μθ = 0.3 × 3.14 ≈ 0.942 → e<sup>0.942</sup> ≈ <b>2.56</b>.<br><b>Distractor check:</b> (a) 1.94 = 1 + μθ – exponential replaced by a straight line; (c) 0.94 – the exponent μθ itself; (d) 3.14 – the angle θ.<br><b>Insight:</b> each extra turn multiplies the ratio again – that is why a few turns of rope on a bollard can hold a ship."},
+hi:{q:"एक रस्सी स्थिर ड्रम पर आधा चक्कर लिपटी है, अतः संपर्क कोण π रेडियन है। घर्षण गुणांक 0.3 है। रस्सी फिसलने की कगार पर हो तो कसी व ढीली ओर के तनावों का अनुपात लगभग है:",
+o:["1.94","2.56","0.94","3.14"],
+e:"बेल्ट या रस्सी घर्षण (नोट्स Sec 5): <b>T₁ ÷ T₂ = e<sup>μθ</sup></b>, θ रेडियन में।<br>μθ = 0.3 × 3.14 ≈ 0.942 → e<sup>0.942</sup> ≈ <b>2.56</b>।<br><b>गलत विकल्प कैसे बने:</b> (a) 1.94 = 1 + μθ – घातांक की जगह सरल रेखा; (c) 0.94 – स्वयं घातांक μθ; (d) 3.14 – कोण θ।<br><b>अंतर्दृष्टि:</b> हर अतिरिक्त चक्कर अनुपात को फिर गुणा करता – इसीलिए खूँटे पर रस्सी के कुछ चक्कर जहाज़ थाम लेते।"}},
+
+/* 23 */ {ans:3, lv:"h", tag:{en:"Friction · statements",hi:"घर्षण · कथन"},
+en:{q:"Consider these statements:<br>I. The coefficient of friction equals the tangent of the angle of friction.<br>II. The angle of repose is numerically equal to the angle of friction.<br>III. Kinetic friction between two surfaces is greater than the limiting static friction.<br>Which of these are correct?",
+o:["II and III only","I and III only","all three statements","I and II only"],
+e:"<b>I – correct:</b> tan φ = F ÷ N = μ (notes Sec 5; RRB-CBT2'19).<br><b>II – correct:</b> at the angle of repose, tan α = μ = tan φ → α = φ (RRB-CBT2'19; Old Rly JE/SSE).<br><b>III – wrong:</b> kinetic friction is <b>less</b> than limiting friction – μ<sub>k</sub> < μ<sub>s</sub> (Old Rly JE/SSE).<br><b>So the answer is 'I and II only'</b>."},
+hi:{q:"निम्न कथनों पर विचार करें:<br>I. घर्षण गुणांक घर्षण कोण की स्पर्शज्या के बराबर होता है।<br>II. विराम कोण संख्यात्मक रूप से घर्षण कोण के बराबर होता है।<br>III. दो सतहों के बीच गतिज घर्षण सीमांत स्थैतिक घर्षण से अधिक होता है।<br>इनमें से कौन-से सही हैं?",
+o:["केवल II और III","केवल I और III","तीनों कथन","केवल I और II"],
+e:"<b>I – सही:</b> tan φ = F ÷ N = μ (नोट्स Sec 5; RRB-CBT2'19)।<br><b>II – सही:</b> विराम कोण पर tan α = μ = tan φ → α = φ (RRB-CBT2'19; पुराना रेलवे JE/SSE)।<br><b>III – गलत:</b> गतिज घर्षण सीमांत घर्षण से <b>कम</b> – μ<sub>k</sub> < μ<sub>s</sub> (पुराना रेलवे JE/SSE)।<br><b>अतः उत्तर 'केवल I और II'</b>।"}},
+
+/* 24 */ {ans:1, lv:"h", num:1, tag:{en:"Static friction is self-adjusting",hi:"स्थैतिक घर्षण स्व-समायोजी"},
+en:{q:"A block of weight 100 N rests on a rough horizontal floor with a coefficient of static friction of 0.4. A horizontal pull of 25 N is applied. The friction force acting on the block is:",
+o:["40 N","25 N","15 N","65 N"],
+e:"Limiting friction = μN = 0.4 × 100 = 40 N – the <b>maximum</b> friction available (notes Sec 5).<br>The pull of 25 N is <b>less</b> than 40 N, so the block does not move. Static friction is <b>self-adjusting</b>: it equals the applied force exactly → friction = <b>25 N</b>.<br><b>Distractor check:</b> (a) 40 N – limiting value taken although the block is not on the verge of sliding; (c) 15 N = 40 − 25; (d) 65 N = 40 + 25.<br><b>Rule:</b> F = μN only at limiting – before that, F = applied force."},
+hi:{q:"100 N भार का एक ब्लॉक 0.4 स्थैतिक घर्षण गुणांक वाले खुरदरे क्षैतिज फ़र्श पर रखा है। 25 N का क्षैतिज खिंचाव लगाया जाता है। ब्लॉक पर कार्यरत घर्षण बल है:",
+o:["40 N","25 N","15 N","65 N"],
+e:"सीमांत घर्षण = μN = 0.4 × 100 = 40 N – उपलब्ध <b>अधिकतम</b> घर्षण (नोट्स Sec 5)।<br>25 N का खिंचाव 40 N से <b>कम</b>, अतः ब्लॉक नहीं हिलता। स्थैतिक घर्षण <b>स्व-समायोजी</b> है: यह लगाए बल के ठीक बराबर होता → घर्षण = <b>25 N</b>।<br><b>गलत विकल्प कैसे बने:</b> (a) 40 N – सीमांत मान लिया जबकि ब्लॉक फिसलने की कगार पर नहीं; (c) 15 N = 40 − 25; (d) 65 N = 40 + 25।<br><b>नियम:</b> F = μN केवल सीमांत पर – उससे पहले F = लगाया बल।"}},
+
+/* 25 */ {ans:2, lv:"p", tag:{en:"Slip condition · scenario",hi:"फिसलन शर्त · परिस्थिति"},
+en:{q:"A box rests on a ramp inclined at 25° to the horizontal. The coefficient of static friction is 0.5. Taking tan 25° = 0.47, the box will:",
+o:["slide down because the ramp is inclined","slide down because the friction is kinetic","stay at rest as tan 25° is below μ","move up the ramp on its own accord"],
+e:"A body on a plane slides down by itself only when <b>tan α > μ</b> – i.e. when the inclination exceeds the angle of repose (notes Sec 5; RRB-CBT2 Jul'26: slips when μ is less than the tangent of inclination).<br>Here tan 25° = 0.47 < 0.5 → the available friction can hold the box → it <b>stays at rest</b>.<br><b>Why not the others:</b> (a) every incline does not cause sliding; (b) friction is static until motion starts; (d) a body never moves up by itself.<br><b>Angle of repose here:</b> tan⁻¹ 0.5 ≈ 26.6° – just above 25°."},
+hi:{q:"एक डिब्बा क्षैतिज से 25° झुके रैंप पर रखा है। स्थैतिक घर्षण गुणांक 0.5 है। tan 25° = 0.47 लेकर डिब्बा:",
+o:["नीचे फिसलेगा क्योंकि रैंप झुका है","नीचे फिसलेगा क्योंकि घर्षण गतिज है","विराम में रहेगा क्योंकि tan 25° कम है","अपने आप रैंप पर ऊपर की ओर जाएगा"],
+e:"तल पर पिंड स्वयं नीचे तभी फिसलता जब <b>tan α > μ</b> – यानी झुकाव विराम कोण से अधिक हो (नोट्स Sec 5; RRB-CBT2 Jul'26: μ झुकाव की स्पर्शज्या से कम होने पर फिसलता)।<br>यहाँ tan 25° = 0.47 < 0.5 → उपलब्ध घर्षण डिब्बे को थाम सकता → यह <b>विराम में रहता</b>।<br><b>अन्य क्यों नहीं:</b> (a) हर झुकाव से फिसलन नहीं; (b) गति शुरू होने तक घर्षण स्थैतिक; (d) पिंड स्वयं ऊपर नहीं जाता।<br><b>यहाँ विराम कोण:</b> tan⁻¹ 0.5 ≈ 26.6° – 25° से ठीक ऊपर।"}}
+];
+const LIMIT = 20*60;
+let lang = "en";
+let mode = "test";
+let picked = new Array(Q.length).fill(null);
+let showAll = false;
+let submitted = false;
+let autoSub = false;
+let left = LIMIT;
+let tick = null;
+const L = ["a","b","c","d"];
+const $ = id => document.getElementById(id);
+
+function fmt(t){ const m=Math.floor(t/60), s=t%60; return String(m).padStart(2,"0")+":"+String(s).padStart(2,"0"); }
+
+function startTimer(){
+  stopTimer();
+  if(mode!=="test" || submitted) return;
+  tick = setInterval(()=>{
+    left--;
+    if(left<=0){ left=0; autoSub=true; doSubmit(); return; }
+    paintTimer();
+  },1000);
+}
+function stopTimer(){ if(tick){clearInterval(tick); tick=null;} }
+function paintTimer(){
+  const t=$("timer"), u=UI[lang];
+  if(mode!=="test"){ t.classList.add("hidden"); return; }
+  t.classList.remove("hidden");
+  t.textContent = submitted ? u.taken+": "+fmt(LIMIT-left) : u.time+": "+fmt(left);
+  t.classList.toggle("low", !submitted && left<=120);
+}
+
+function isRevealed(i){ return mode==="practice" ? (picked[i]!==null || showAll) : submitted; }
+
+function render(){
+  const u = UI[lang];
+  document.documentElement.lang = lang;
+  $("title").textContent = u.title;
+  $("subtitle").textContent = u.sub;
+  $("rules").textContent = mode==="test" ? u.rules : u.rulesP;
+  $("foot").textContent = u.foot;
+  $("mTest").textContent = u.test; $("mPrac").textContent = u.prac;
+  $("mTest").setAttribute("aria-pressed", mode==="test");
+  $("mPrac").setAttribute("aria-pressed", mode==="practice");
+  $("bSubmit").textContent = u.submit;
+  $("bSubmit").classList.toggle("hidden", !(mode==="test" && !submitted));
+  $("bShow").textContent = showAll ? u.hide : u.show;
+  $("bShow").classList.toggle("hidden", mode!=="practice");
+  $("bReset").textContent = u.reset;
+  $("bEn").setAttribute("aria-pressed", lang==="en");
+  $("bHi").setAttribute("aria-pressed", lang==="hi");
+
+  let html = "";
+  Q.forEach((q,i)=>{
+    if(q.num && i>0 && !Q[i-1].num) html += `<div class="sec">${u.num}</div>`;
+    const d = q[lang], p = picked[i], rev = isRevealed(i);
+    const lvClass = q.lv==="t" ? "lv-t" : q.lv==="h" ? "lv-h" : "";
+    html += `<article class="q" id="q${i}">
+      <div class="qhead"><span class="qno">Q${i+1}.</span><span class="chip">${q.tag[lang]}</span><span class="chip ${lvClass}">${u.lv[q.lv]}</span></div>
+      <div class="qtext">${d.q}</div><div class="opts">`;
+    d.o.forEach((o,j)=>{
+      let cls = "opt";
+      if(rev && j===q.ans) cls += " right";
+      if(rev && p===j && p!==q.ans) cls += " wrong";
+      if(!rev && p===j) cls += " sel";
+      html += `<button class="${cls}" data-q="${i}" data-o="${j}" ${rev?"disabled":""} aria-pressed="${p===j}"><span class="l">(${L[j]})</span><span>${o}</span></button>`;
+    });
+    html += `</div>`;
+    if(rev){
+      let v = "";
+      if(p!==null) v = p===q.ans ? `<div>${u.right}</div>` : `<div class="verdict-bad">${u.yours}</div>`;
+      else if(mode==="test") v = `<div class="verdict-bad">${u.un}</div>`;
+      html += `<div class="ex">${v}<div class="ans">${u.ans}: (${L[q.ans]})</div>${d.e}</div>`;
+    }
+    html += `</article>`;
+  });
+  $("list").innerHTML = html;
+  stats(); paintTimer(); result();
+}
+
+function counts(){
+  let c=0,w=0,a=0;
+  picked.forEach((p,i)=>{ if(p!==null){a++; if(p===Q[i].ans)c++; else w++;} });
+  return {c,w,a,s:(c-w/3).toFixed(2)};
+}
+
+function stats(){
+  const u = UI[lang], k = counts();
+  const hide = mode==="test" && !submitted;
+  $("sAtt").textContent = `${u.att}: ${k.a}/${Q.length}`;
+  $("sC").textContent = `${u.c}: ${k.c}`;
+  $("sW").textContent = `${u.w}: ${k.w}`;
+  $("sS").textContent = `${u.s}: ${k.s}`;
+  ["sC","sW","sS"].forEach(id=>$(id).classList.toggle("hidden", hide));
+}
+
+function result(){
+  const box = $("result");
+  if(!(mode==="test" && submitted)){ box.innerHTML=""; return; }
+  const u = UI[lang], k = counts();
+  const acc = k.a ? Math.round(k.c*100/k.a) : 0;
+  box.innerHTML = `<section class="result" aria-live="polite">
+    <h2>${u.res}: ${k.s} / ${Q.length}</h2>
+    <div class="rgrid">
+      <div>${u.c}<b>${k.c}</b></div><div>${u.w}<b>${k.w}</b></div>
+      <div>${u.un}<b>${Q.length-k.a}</b></div><div>${u.acc}<b>${acc}%</b></div>
+      <div>${u.taken}<b>${fmt(LIMIT-left)}</b></div>
+    </div>
+    <p>${autoSub ? u.auto+" " : ""}${u.resNote}</p></section>`;
+}
+
+function doSubmit(){
+  submitted = true; stopTimer(); render();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function resetAll(){
+  picked = new Array(Q.length).fill(null);
+  showAll=false; submitted=false; autoSub=false; left=LIMIT;
+  render(); startTimer(); window.scrollTo({top:0});
+}
+
+$("list").addEventListener("click", e=>{
+  const b = e.target.closest(".opt");
+  if(!b || b.disabled) return;
+  const i = +b.dataset.q, j = +b.dataset.o;
+  if(mode==="test"){ picked[i] = picked[i]===j ? null : j; }
+  else { if(picked[i]!==null) return; picked[i] = j; }
+  render();
+  const btn = document.querySelector(`#q${i} .opt[data-o="${j}"]`) || document.querySelector(`#q${i} .opt`);
+  if(btn) btn.focus({preventScroll:true});
+});
+$("bEn").onclick = ()=>{ lang="en"; render(); };
+$("bHi").onclick = ()=>{ lang="hi"; render(); };
+function setMode(m){
+  if(m===mode) return;
+  const dirty = picked.some(p=>p!==null) || submitted;
+  if(dirty && !confirm(UI[lang].cMode)) return;
+  mode = m; resetAll();
+}
+$("mTest").onclick = ()=>setMode("test");
+$("mPrac").onclick = ()=>setMode("practice");
+$("bSubmit").onclick = ()=>{ if(confirm(UI[lang].cSub)) doSubmit(); };
+$("bShow").onclick = ()=>{ showAll=!showAll; render(); };
+$("bReset").onclick = resetAll;
+
+function paintStart(){
+  const u=UI[lang];
+  $("stTitle").textContent=u.title;
+  $("stSub").textContent=u.stSub;
+  $("stTest").innerHTML=u.stT+"<small>"+u.stTs+"</small>";
+  $("stPrac").innerHTML=u.stP+"<small>"+u.stPs+"</small>";
+  $("stEn").setAttribute("aria-pressed",lang==="en");
+  $("stHi").setAttribute("aria-pressed",lang==="hi");
+}
+function begin(m){ mode=m; $("start").classList.add("hidden"); resetAll(); }
+$("stTest").onclick=()=>begin("test");
+$("stPrac").onclick=()=>begin("practice");
+$("stEn").onclick=()=>{ lang="en"; render(); paintStart(); };
+$("stHi").onclick=()=>{ lang="hi"; render(); paintStart(); };
+$("bEn").addEventListener("click",paintStart);
+$("bHi").addEventListener("click",paintStart);
+render(); paintStart(); $("stTest").focus();
+</script>
+</body>
+</html>
