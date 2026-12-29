@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Engineering Mechanics Smart MCQ Set 5 – Newton&#x27;s Laws, Kinematics, Projectile &amp; D&#x27;Alembert | THE EXAM ENGINEER</title>
+<style>
+:root{
+  --navy:#12306b; --navy-deep:#0c2350; --orange:#f07f1a;
+  --bg:#f3f6fb; --card:#ffffff; --text:#16213a; --muted:#5b6782;
+  --line:#d9e0ec; --opt:#f7f9fd; --opt-hover:#eaf0fa;
+  --ok:#17803d; --ok-bg:#e6f6ec; --bad:#c0272d; --bad-bg:#fdecec;
+  --ex-bg:#fff7ee; --ex-line:#f3c58f; --chip:#e9eef8;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --navy:#2b4f9a; --navy-deep:#16264a; --orange:#ff9a3d;
+    --bg:#0f1524; --card:#18213a; --text:#e8edf8; --muted:#a3aec6;
+    --line:#2c3857; --opt:#1e2944; --opt-hover:#26345a;
+    --ok:#4cd17e; --ok-bg:#163a26; --bad:#ff6b70; --bad-bg:#3d1a1e;
+    --ex-bg:#2a2216; --ex-line:#6b4b22; --chip:#25304d;
+    color-scheme: dark;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:"Segoe UI","Noto Sans","Nirmala UI","Mangal",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  line-height:1.6;font-size:16px}
+header{background:var(--navy-deep);color:#fff;padding:22px 16px 18px}
+.wrap{max-width:860px;margin:0 auto}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand a{color:var(--orange);font-weight:700;text-decoration:none}
+.brand a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.channel{font-weight:800;letter-spacing:.5px}
+h1{margin:14px 0 4px;font-size:clamp(1.4rem,4.5vw,2rem);line-height:1.2}
+.sub{margin:0;color:#c9d5ee;font-size:.95rem}
+.rules{margin-top:10px;font-size:.88rem;color:#c9d5ee}
+.bar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:3px solid var(--orange);
+  box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 16px}
+.seg{display:inline-flex;border:2px solid var(--navy);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:transparent;color:var(--text);padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.stats{display:flex;gap:12px;flex-wrap:wrap;font-size:.9rem;font-weight:600}
+.stats .c{color:var(--ok)} .stats .w{color:var(--bad)} .stats .s{color:var(--orange)}
+.tools button{border:1px solid var(--line);background:var(--opt);color:var(--text);border-radius:8px;
+  padding:6px 10px;font:inherit;font-size:.85rem;cursor:pointer}
+.tools button:hover{background:var(--opt-hover)}
+button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+main{padding:18px 16px 40px}
+.q{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--navy);
+  border-radius:10px;padding:16px 16px 14px;margin:0 0 16px}
+.qhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.qno{font-weight:800;color:var(--navy)}
+@media (prefers-color-scheme: dark){.qno{color:#8fb0f5}}
+.chip{background:var(--chip);color:var(--muted);font-size:.75rem;font-weight:700;padding:2px 9px;border-radius:999px}
+.chip.lv-t{background:var(--bad-bg);color:var(--bad)}
+.chip.lv-h{background:var(--ex-bg);color:var(--orange)}
+.qtext{font-weight:600;margin:4px 0 12px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;border:1.5px solid var(--line);
+  background:var(--opt);color:var(--text);border-radius:8px;padding:9px 12px;font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){background:var(--opt-hover)}
+.opt:disabled{cursor:default}
+.opt .l{font-weight:800;min-width:1.8em;color:var(--muted)}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.opt.right .l{color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt.wrong .l{color:var(--bad)}
+.opt.sel{border-color:var(--navy);background:var(--opt-hover);box-shadow:inset 0 0 0 1px var(--navy)}
+.opt.sel .l{color:var(--navy)}
+@media (prefers-color-scheme: dark){.opt.sel .l{color:#8fb0f5}.opt.sel{border-color:#8fb0f5;box-shadow:inset 0 0 0 1px #8fb0f5}}
+.timer{font-variant-numeric:tabular-nums;font-weight:800}
+.timer.low{color:var(--bad)}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+.tools button.primary{background:var(--orange);border-color:var(--orange);color:#fff;font-weight:700}
+.tools button.primary:hover{filter:brightness(1.05);background:var(--orange)}
+.hidden{display:none !important}
+.result{background:var(--card);border:2px solid var(--orange);border-radius:12px;padding:16px;margin-bottom:18px}
+.result h2{margin:0 0 10px;font-size:1.2rem;color:var(--orange)}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.rgrid div{background:var(--opt);border-radius:8px;padding:8px 10px}
+.rgrid b{display:block;font-size:1.3rem}
+.result p{margin:10px 0 0;color:var(--muted);font-size:.9rem}
+.start{position:fixed;inset:0;z-index:20;background:rgba(8,18,40,.78);display:flex;align-items:center;justify-content:center;padding:16px}
+.start .card{background:var(--card);color:var(--text);border-top:6px solid var(--orange);border-radius:14px;max-width:440px;width:100%;padding:22px 20px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.start h2{margin:0 0 6px;font-size:1.3rem;color:var(--navy)}
+@media (prefers-color-scheme: dark){.start h2{color:#8fb0f5}}
+.start p{margin:0 0 16px;color:var(--muted);font-size:.92rem}
+.start .big{display:block;width:100%;margin:10px 0;padding:14px;border-radius:10px;font:inherit;font-size:1.05rem;font-weight:800;cursor:pointer;border:2px solid var(--navy);background:var(--opt);color:var(--text)}
+.start .big.primary{background:var(--orange);border-color:var(--orange);color:#fff}
+.start .big small{display:block;font-weight:500;font-size:.82rem;opacity:.9;margin-top:2px}
+.start .seg{margin-top:10px}
+.ex{margin-top:12px;background:var(--ex-bg);border:1px solid var(--ex-line);border-radius:8px;padding:12px 14px;font-size:.95rem}
+.ex .ans{font-weight:800;color:var(--ok);margin-bottom:4px}
+.ex .verdict-bad{color:var(--bad)}
+.sec{margin:24px 0 12px;font-weight:800;color:var(--orange);font-size:1.05rem;border-bottom:2px solid var(--line);padding-bottom:4px}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:10px 16px 30px}
+footer a{color:var(--orange)}
+@media (prefers-reduced-motion: no-preference){.ex{animation:show .25s ease-out}
+  @keyframes show{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<div class="start" id="start" role="dialog" aria-modal="true" aria-labelledby="stTitle">
+  <div class="card">
+    <h2 id="stTitle"></h2>
+    <p id="stSub"></p>
+    <button class="big primary" id="stTest"></button>
+    <button class="big" id="stPrac"></button>
+    <div class="seg" role="group" aria-label="Language">
+      <button id="stEn" aria-pressed="true">English</button>
+      <button id="stHi" aria-pressed="false">हिंदी</button>
+    </div>
+  </div>
+</div>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <span class="channel">THE EXAM ENGINEER</span>
+      <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a>
+    </div>
+    <h1 id="title"></h1>
+    <p class="sub" id="subtitle"></p>
+    <p class="rules" id="rules"></p>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="seg" role="group" aria-label="Language">
+      <button id="bEn" aria-pressed="true">English</button>
+      <button id="bHi" aria-pressed="false">हिंदी</button>
+    </div>
+    <div class="seg" role="group" aria-label="Mode">
+      <button id="mTest" aria-pressed="true"></button>
+      <button id="mPrac" aria-pressed="false"></button>
+    </div>
+    <div class="stats" aria-live="polite">
+      <span class="timer" id="timer"></span>
+      <span id="sAtt"></span><span class="c" id="sC"></span><span class="w" id="sW"></span><span class="s" id="sS"></span>
+    </div>
+    <div class="tools">
+      <button id="bSubmit" class="primary"></button>
+      <button id="bShow"></button>
+      <button id="bReset"></button>
+    </div>
+  </div>
+</div>
+
+<main><div class="wrap"><div id="result"></div><div id="list"></div></div></main>
+
+<footer>
+  <div id="foot"></div>
+  <div>© 2026 THE EXAM ENGINEER · <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a> · theexamengineer1@gmail.com</div>
+  <div>SSC JE AIR 14 · RRB JE 2025 (DMS)</div>
+</footer>
+
+<script>
+const UI = {
+  en:{title:"Engineering Mechanics Smart MCQ – Set 5",
+      sub:"Newton's Laws, Kinematics, Projectile, D'Alembert's Principle & Circular Motion · RRB JE CBT-2 (Mechanical & Allied) · RRB JE PYQ based",
+      rules:"25 questions · 20 minutes (RRB CBT-2 pace: 150 Qs in 120 min) · +1 correct, −1/3 wrong",
+      stT:"Start Test",stTs:"20 minutes · timer · submit · full result",stP:"Practice Mode",stPs:"no timer · answer and explanation instantly",stSub:"Choose how you want to attempt this set",
+      rulesP:"Practice mode · no timer · tap an option to see the answer with full explanation instantly",
+      test:"Test",prac:"Practice",submit:"Submit test",time:"Time left",
+      cSub:"Submit the test now? You cannot change answers after submitting.",
+      cMode:"Switching mode will reset your current attempt. Continue?",
+      res:"Your result",un:"Not attempted",taken:"Time taken",acc:"Accuracy",auto:"Time over – test submitted automatically.",
+      resNote:"Answers and full explanations are now shown below each question. Read the explanation of every wrong and unattempted question.",
+      att:"Attempted",c:"Correct",w:"Wrong",s:"Score",show:"Show all answers",hide:"Hide unattempted answers",reset:"Reset",
+      ans:"Correct answer",yours:"Your answer is wrong.",right:"Your answer is correct.",num:"Simple numericals",
+      lv:{e:"Easy",p:"PYQ level",h:"Higher",t:"Tough"},
+      foot:"Original work, free for personal study. Share as it is with the channel link – no re-branding."},
+  hi:{title:"इंजीनियरिंग मैकेनिक्स स्मार्ट MCQ – सेट 5",
+      sub:"न्यूटन के नियम, शुद्ध गतिकी, प्रक्षेप्य, डी'एलेम्बर्ट सिद्धांत एवं वृत्तीय गति · RRB JE CBT-2 (मैकेनिकल एवं संबद्ध) · RRB JE PYQ आधारित",
+      rules:"25 प्रश्न · 20 मिनट (RRB CBT-2 गति: 120 मिनट में 150 प्रश्न) · सही +1, गलत −1/3",
+      stT:"टेस्ट शुरू करें",stTs:"20 मिनट · टाइमर · सबमिट · पूरा परिणाम",stP:"प्रैक्टिस मोड",stPs:"कोई टाइमर नहीं · उत्तर व व्याख्या तुरंत",stSub:"यह सेट कैसे हल करना है, चुनें",
+      rulesP:"प्रैक्टिस मोड · कोई टाइमर नहीं · विकल्प पर टैप करें, उत्तर और पूरी व्याख्या तुरंत दिखेगी",
+      test:"टेस्ट",prac:"प्रैक्टिस",submit:"टेस्ट सबमिट करें",time:"शेष समय",
+      cSub:"क्या अभी टेस्ट सबमिट करें? सबमिट के बाद उत्तर नहीं बदल सकेंगे।",
+      cMode:"मोड बदलने पर आपका वर्तमान प्रयास रीसेट हो जाएगा। जारी रखें?",
+      res:"आपका परिणाम",un:"बिना प्रयास",taken:"लिया गया समय",acc:"सटीकता",auto:"समय समाप्त – टेस्ट स्वतः सबमिट हो गया।",
+      resNote:"अब हर प्रश्न के नीचे उत्तर और पूरी व्याख्या दिख रही है। हर गलत और बिना प्रयास वाले प्रश्न की व्याख्या ज़रूर पढ़ें।",
+      att:"प्रयास",c:"सही",w:"गलत",s:"स्कोर",show:"सभी उत्तर दिखाएँ",hide:"बिना प्रयास वाले उत्तर छिपाएँ",reset:"रीसेट",
+      ans:"सही उत्तर",yours:"आपका उत्तर गलत है।",right:"आपका उत्तर सही है।",num:"सरल न्यूमेरिकल",
+      lv:{e:"आसान",p:"PYQ स्तर",h:"उच्च",t:"कठिन"},
+      foot:"मौलिक कार्य, व्यक्तिगत अध्ययन हेतु निःशुल्क। चैनल लिंक सहित जैसा है वैसा ही शेयर करें – री-ब्रांडिंग नहीं।"}
+};
+
+const Q = [
+/* 1 */ {ans:1, lv:"e", tag:{en:"First law · scenario",hi:"प्रथम नियम · परिस्थिति"},
+en:{q:"When a moving bus stops suddenly, the standing passengers lean forward. This is explained by:",
+o:["Newton's third law of motion","inertia of motion – Newton's first law","the law of conservation of energy","D'Alembert's principle of statics"],
+e:"<b>Newton's first law</b> – a body continues in its state of rest or uniform motion unless an external force acts on it; this property is <b>inertia</b> (notes Sec 8; Old Rly JE/SSE).<br>The feet stop with the bus because of friction with the floor, but the upper body tends to <b>keep moving</b> – inertia of motion – so the passenger leans forward.<br><b>Why not the others:</b> (a) the third law is about action–reaction pairs; (c) energy conservation does not explain the direction of lean; (d) D'Alembert's principle is a method of analysis, not the cause.<br><b>Opposite case:</b> a sudden start throws passengers backward – inertia of rest."},
+hi:{q:"चलती बस अचानक रुकने पर खड़े यात्री आगे की ओर झुक जाते हैं। इसकी व्याख्या होती है:",
+o:["न्यूटन का गति का तीसरा नियम","गति का जड़त्व – प्रथम नियम","ऊर्जा संरक्षण का सामान्य नियम","स्थैतिकी का डी'एलेम्बर्ट सिद्धांत"],
+e:"<b>न्यूटन का प्रथम नियम</b> – कोई पिंड विराम या एकसमान गति की अवस्था में बना रहता है जब तक कोई बाह्य बल न लगे; यह गुण <b>जड़त्व</b> है (नोट्स Sec 8; पुराना रेलवे JE/SSE)।<br>फ़र्श से घर्षण के कारण पैर बस के साथ रुक जाते, पर ऊपरी शरीर <b>चलते रहने</b> की प्रवृत्ति रखता – गति का जड़त्व – अतः यात्री आगे झुकता।<br><b>अन्य क्यों नहीं:</b> (a) तीसरा नियम क्रिया–प्रतिक्रिया जोड़ों का; (c) ऊर्जा संरक्षण झुकाव की दिशा नहीं समझाता; (d) डी'एलेम्बर्ट सिद्धांत विश्लेषण की विधि है, कारण नहीं।<br><b>उल्टी स्थिति:</b> अचानक चलने पर यात्री पीछे गिरते – विराम का जड़त्व।"}},
+
+/* 2 */ {ans:0, lv:"h", num:1, tag:{en:"Numerical – stopping distance",hi:"न्यूमेरिकल – रुकने की दूरी"},
+en:{q:"A car moving at 72 km/h is brought to rest with a uniform retardation of 5 m/s². The distance it covers before stopping is:",
+o:["40 m","80 m","4 m","20 m"],
+e:"u = 72 km/h = 20 m/s, v = 0, a = −5 m/s².<br>v² = u² + 2 a s → 0 = 400 − 2 × 5 × s → s = 400 ÷ 10 = <b>40 m</b> (notes Sec 8).<br><b>Distractor check:</b> (b) 80 m – the factor 2 left out; (c) 4 m = 20 ÷ 5 – the stopping <b>time</b>, not distance; (d) 20 m – speed in m/s taken as distance.<br><b>Insight:</b> stopping distance ∝ u² – doubling the speed makes it four times."},
+hi:{q:"72 km/h से चलती कार को 5 m/s² के एकसमान मंदन से रोका जाता है। रुकने से पहले तय दूरी है:",
+o:["40 m","80 m","4 m","20 m"],
+e:"u = 72 km/h = 20 m/s, v = 0, a = −5 m/s²।<br>v² = u² + 2 a s → 0 = 400 − 2 × 5 × s → s = 400 ÷ 10 = <b>40 m</b> (नोट्स Sec 8)।<br><b>गलत विकल्प कैसे बने:</b> (b) 80 m – 2 का गुणक छूटा; (c) 4 m = 20 ÷ 5 – रुकने का <b>समय</b>, दूरी नहीं; (d) 20 m – m/s चाल को दूरी माना।<br><b>अंतर्दृष्टि:</b> रुकने की दूरी ∝ u² – चाल दोगुनी करने पर चार गुनी।"}},
+
+/* 3 */ {ans:1, lv:"p", num:1, tag:{en:"Numerical – centripetal force",hi:"न्यूमेरिकल – अभिकेंद्र बल"},
+en:{q:"A 2 kg stone tied to a string is whirled in a horizontal circle of radius 0.5 m at a constant speed of 4 m/s. Neglecting gravity effects, the tension in the string is:",
+o:["16 N","64 N","32 N","8 N"],
+e:"The string tension supplies the <b>centripetal force F = m v² ÷ r</b>, directed towards the centre (notes Sec 9).<br>F = 2 × 4² ÷ 0.5 = 2 × 16 ÷ 0.5 = <b>64 N</b>.<br>In angular form F = m ω² r (notes Example 9.4: 1 kg, 1 m, 5 rad/s → 25 N).<br><b>Distractor check:</b> (a) 16 N = m v² × r – multiplied by r; (c) 32 N = m v² – r left out; (d) 8 N = m v – speed not squared."},
+hi:{q:"डोरी से बँधा 2 kg का पत्थर 0.5 m त्रिज्या के क्षैतिज वृत्त में 4 m/s की स्थिर चाल से घुमाया जाता है। गुरुत्व प्रभाव नगण्य मानकर डोरी में तनाव है:",
+o:["16 N","64 N","32 N","8 N"],
+e:"डोरी का तनाव केंद्र की ओर <b>अभिकेंद्र बल F = m v² ÷ r</b> देता (नोट्स Sec 9)।<br>F = 2 × 4² ÷ 0.5 = 2 × 16 ÷ 0.5 = <b>64 N</b>।<br>कोणीय रूप में F = m ω² r (नोट्स उदाहरण 9.4: 1 kg, 1 m, 5 rad/s → 25 N)।<br><b>गलत विकल्प कैसे बने:</b> (a) 16 N = m v² × r – r से गुणा; (c) 32 N = m v² – r छूटा; (d) 8 N = m v – चाल का वर्ग नहीं।"}},
+
+/* 4 */ {ans:3, lv:"p", tag:{en:"Velocity–time graph",hi:"वेग–समय ग्राफ़"},
+en:{q:"On a velocity–time graph of a body moving in a straight line, the slope of the graph and the area under it give respectively the:",
+o:["displacement and acceleration","speed and distance","force and work done","acceleration and displacement"],
+e:"For a velocity–time graph (notes Sec 8 kinematics):<br>• <b>slope</b> = Δv ÷ Δt = <b>acceleration</b>;<br>• <b>area under the curve</b> = ∫ v dt = <b>displacement</b>.<br>For a displacement–time graph, the slope gives velocity.<br><b>Why not the others:</b> (a) the order is reversed; (b) speed is the value on the graph itself, not its slope; (c) force and work need mass and are read from other graphs.<br><b>Uniform acceleration:</b> v–t graph is a straight line; the area of the trapezium gives s = ½ (u + v) t."},
+hi:{q:"सीधी रेखा में चलते पिंड के वेग–समय ग्राफ़ पर ग्राफ़ की ढलान व उसके नीचे का क्षेत्रफल क्रमशः देते हैं:",
+o:["विस्थापन व त्वरण","चाल व दूरी","बल व किया गया कार्य","त्वरण व विस्थापन"],
+e:"वेग–समय ग्राफ़ हेतु (नोट्स Sec 8 शुद्ध गतिकी):<br>• <b>ढलान</b> = Δv ÷ Δt = <b>त्वरण</b>;<br>• <b>वक्र के नीचे क्षेत्रफल</b> = ∫ v dt = <b>विस्थापन</b>।<br>विस्थापन–समय ग्राफ़ की ढलान वेग देती।<br><b>अन्य क्यों नहीं:</b> (a) क्रम उल्टा; (b) चाल स्वयं ग्राफ़ का मान, ढलान नहीं; (c) बल व कार्य हेतु द्रव्यमान चाहिए और अन्य ग्राफ़ों से पढ़े जाते।<br><b>एकसमान त्वरण:</b> v–t ग्राफ़ सीधी रेखा; समलंब का क्षेत्रफल s = ½ (u + v) t देता।"}},
+
+/* 5 */ {ans:2, lv:"p", tag:{en:"Laws of motion · match",hi:"गति के नियम · मिलान"},
+en:{q:"Match each law or principle (List-I) with its idea or example (List-II):<br>P. Newton's first law<br>Q. Newton's second law<br>R. Newton's third law<br>S. D'Alembert's principle<br>1. recoil of a gun when fired<br>2. dynamic equilibrium by adding an inertia force<br>3. inertia of rest and of motion<br>4. force equals the rate of change of momentum",
+o:["P-3 Q-1 R-4 S-2","P-4 Q-3 R-1 S-2","P-3 Q-4 R-1 S-2","P-3 Q-4 R-2 S-1"],
+e:"Laws of motion (notes Sec 8 and 9):<br><b>P – 3: First law</b> – a body keeps its state of rest or uniform motion – <b>inertia</b> (Old Rly JE/SSE).<br><b>Q – 4: Second law</b> – force ∝ <b>rate of change of momentum</b>, F = m a.<br><b>R – 1: Third law</b> – action and reaction – <b>recoil of a gun</b>, jet propulsion (Old Rly JE/SSE).<br><b>S – 2: D'Alembert</b> – add −m a to get <b>dynamic equilibrium</b> (RRB-CBT2 Jul'26).<br><b>Traps:</b> (a) swaps second and third laws; (b) swaps first and second; (d) swaps third law and D'Alembert."},
+hi:{q:"प्रत्येक नियम या सिद्धांत (सूची-I) का उसके विचार या उदाहरण (सूची-II) से मिलान करें:<br>P. न्यूटन का प्रथम नियम<br>Q. न्यूटन का दूसरा नियम<br>R. न्यूटन का तीसरा नियम<br>S. डी'एलेम्बर्ट सिद्धांत<br>1. गोली चलाने पर बंदूक का प्रतिक्षेप<br>2. जड़त्व बल जोड़कर गतिक साम्य<br>3. विराम व गति का जड़त्व<br>4. बल संवेग परिवर्तन की दर के बराबर",
+o:["P-3 Q-1 R-4 S-2","P-4 Q-3 R-1 S-2","P-3 Q-4 R-1 S-2","P-3 Q-4 R-2 S-1"],
+e:"गति के नियम (नोट्स Sec 8 व 9):<br><b>P – 3: प्रथम नियम</b> – पिंड विराम या एकसमान गति की अवस्था बनाए रखता – <b>जड़त्व</b> (पुराना रेलवे JE/SSE)।<br><b>Q – 4: दूसरा नियम</b> – बल ∝ <b>संवेग परिवर्तन की दर</b>, F = m a।<br><b>R – 1: तीसरा नियम</b> – क्रिया व प्रतिक्रिया – <b>बंदूक का प्रतिक्षेप</b>, जेट प्रणोदन (पुराना रेलवे JE/SSE)।<br><b>S – 2: डी'एलेम्बर्ट</b> – −m a जोड़कर <b>गतिक साम्य</b> (RRB-CBT2 Jul'26)।<br><b>चालें:</b> (a) दूसरा व तीसरा नियम उलटे; (b) पहला व दूसरा उलटे; (d) तीसरा नियम व डी'एलेम्बर्ट उलटे।"}},
+
+/* 6 */ {ans:3, lv:"h", num:1, tag:{en:"Numerical – masses over a pulley",hi:"न्यूमेरिकल – घिरनी पर द्रव्यमान"},
+en:{q:"Masses of 5 kg and 3 kg hang from the two ends of a light string passing over a smooth pulley. Taking g = 10 m/s², the acceleration of the masses and the tension in the string are:",
+o:["5 m/s² and 30 N","2.5 m/s² and 50 N","10 m/s² and 80 N","2.5 m/s² and 37.5 N"],
+e:"Two masses over a smooth pulley (notes Sec 9):<br>• a = (m₁ − m₂) g ÷ (m₁ + m₂) = (5 − 3) × 10 ÷ 8 = <b>2.5 m/s²</b>;<br>• T = 2 m₁ m₂ g ÷ (m₁ + m₂) = 2 × 5 × 3 × 10 ÷ 8 = <b>37.5 N</b>.<br>Check: for the 5 kg mass, 50 − T = 5 × 2.5 → T = 37.5 N ✓.<br><b>Distractor check:</b> (a) heavier mass taken in free fall with T = weight of the lighter; (b) T taken as the heavier weight; (c) both treated as free fall.<br><b>Insight:</b> T lies between the two weights – 30 N and 50 N."},
+hi:{q:"5 kg व 3 kg के द्रव्यमान चिकनी घिरनी पर से गुजरती हल्की डोरी के दोनों सिरों से लटके हैं। g = 10 m/s² लेकर द्रव्यमानों का त्वरण व डोरी में तनाव हैं:",
+o:["5 m/s² व 30 N","2.5 m/s² व 50 N","10 m/s² व 80 N","2.5 m/s² व 37.5 N"],
+e:"चिकनी घिरनी पर दो द्रव्यमान (नोट्स Sec 9):<br>• a = (m₁ − m₂) g ÷ (m₁ + m₂) = (5 − 3) × 10 ÷ 8 = <b>2.5 m/s²</b>;<br>• T = 2 m₁ m₂ g ÷ (m₁ + m₂) = 2 × 5 × 3 × 10 ÷ 8 = <b>37.5 N</b>।<br>जाँच: 5 kg द्रव्यमान हेतु 50 − T = 5 × 2.5 → T = 37.5 N ✓।<br><b>गलत विकल्प कैसे बने:</b> (a) भारी द्रव्यमान आधा मुक्त पतन व T = हल्के का भार; (b) T = भारी का भार; (c) दोनों मुक्त पतन माने।<br><b>अंतर्दृष्टि:</b> T दोनों भारों – 30 N व 50 N – के बीच।"}},
+
+/* 7 */ {ans:2, lv:"p", tag:{en:"Third law",hi:"तीसरा नियम"},
+en:{q:"Action and reaction forces described by Newton's third law never cancel each other because they:",
+o:["are unequal in magnitude","act in the same direction","act on two different bodies","act at different times"],
+e:"<b>Newton's third law:</b> to every action there is an <b>equal and opposite reaction</b>, and the two forces act on <b>different bodies</b> (notes Sec 8; RRB-CBT2'19).<br>Forces can cancel only when they act on the <b>same</b> body. The gun pushes the bullet forward and the bullet pushes the gun back – each force acts on a different body, so both move.<br><b>Why not the others:</b> (a) they are always equal; (b) they are always opposite; (d) they act at the same instant.<br><b>Examples:</b> recoil of a gun, jet engine and rocket propulsion, walking (Old Rly JE/SSE)."},
+hi:{q:"न्यूटन के तीसरे नियम द्वारा वर्णित क्रिया व प्रतिक्रिया बल एक-दूसरे को कभी निरस्त नहीं करते क्योंकि वे:",
+o:["परिमाण में असमान होते हैं","एक ही दिशा में कार्य करते हैं","दो भिन्न पिंडों पर कार्य करते हैं","भिन्न समयों पर कार्य करते हैं"],
+e:"<b>न्यूटन का तीसरा नियम:</b> हर क्रिया की <b>समान व विपरीत प्रतिक्रिया</b> होती है, और दोनों बल <b>भिन्न पिंडों</b> पर कार्य करते (नोट्स Sec 8; RRB-CBT2'19)।<br>बल केवल तभी निरस्त होते जब वे <b>एक ही</b> पिंड पर हों। बंदूक गोली को आगे धकेलती और गोली बंदूक को पीछे – हर बल भिन्न पिंड पर, अतः दोनों गति करते।<br><b>अन्य क्यों नहीं:</b> (a) वे सदा समान; (b) वे सदा विपरीत; (d) वे एक ही क्षण पर कार्य करते।<br><b>उदाहरण:</b> बंदूक का प्रतिक्षेप, जेट इंजन व रॉकेट प्रणोदन, चलना (पुराना रेलवे JE/SSE)।"}},
+
+/* 8 */ {ans:0, lv:"p", tag:{en:"Complementary angles",hi:"पूरक कोण"},
+en:{q:"A projectile fired at 25° to the horizontal has a certain range on level ground. With the same speed, the other angle of projection that gives the same range is:",
+o:["65°","50°","45°","75°"],
+e:"R = u² sin 2θ ÷ g. Since sin 2θ = sin (180° − 2θ) = sin 2(90° − θ), the angles <b>θ and (90° − θ)</b> – complementary angles – give the <b>same range</b> (notes Sec 8).<br>90° − 25° = <b>65°</b>.<br>The 65° shot goes higher and stays longer in the air, but lands at the same point.<br><b>Distractor check:</b> (b) 50° = 2θ; (c) 45° gives the maximum range, not the same range; (d) 75° – a guess."},
+hi:{q:"क्षैतिज से 25° पर दागे गए प्रक्षेप्य का समतल भूमि पर कुछ परास है। समान चाल पर प्रक्षेपण का दूसरा कोण जो समान परास दे, है:",
+o:["65°","50°","45°","75°"],
+e:"R = u² sin 2θ ÷ g। चूँकि sin 2θ = sin (180° − 2θ) = sin 2(90° − θ), कोण <b>θ व (90° − θ)</b> – पूरक कोण – <b>समान परास</b> देते (नोट्स Sec 8)।<br>90° − 25° = <b>65°</b>।<br>65° वाला प्रक्षेप्य अधिक ऊँचा जाता व अधिक देर हवा में रहता, पर उसी बिंदु पर गिरता।<br><b>गलत विकल्प कैसे बने:</b> (b) 50° = 2θ; (c) 45° अधिकतम परास देता, समान परास नहीं; (d) 75° – अनुमान।"}},
+
+/* 9 */ {ans:2, lv:"p", tag:{en:"Projectile at the top",hi:"प्रक्षेप्य शीर्ष पर"},
+en:{q:"Neglecting air resistance, the velocity of a projectile at the highest point of its path is:",
+o:["zero in both directions","equal to the speed of projection","only the horizontal part u cos θ","only the vertical component u sin θ"],
+e:"In projectile motion the <b>horizontal velocity u cos θ stays constant</b> – no horizontal force – while the vertical velocity u sin θ − g t decreases (notes Sec 8; Old Rly JE/SSE).<br>At the top the vertical velocity becomes <b>zero</b>, so the velocity is <b>only u cos θ</b>, horizontal.<br><b>Why not the others:</b> (a) true only for a vertical throw, θ = 90°; (b) the speed of projection returns only at landing on level ground; (d) the vertical part is zero at the top.<br><b>Also:</b> acceleration everywhere = g downward – even at the top."},
+hi:{q:"वायु प्रतिरोध नगण्य मानकर प्रक्षेप्य का उसके पथ के उच्चतम बिंदु पर वेग है:",
+o:["शून्य","प्रक्षेपण चाल के बराबर","केवल क्षैतिज घटक u cos θ","केवल ऊर्ध्वाधर घटक u sin θ"],
+e:"प्रक्षेप्य गति में <b>क्षैतिज वेग u cos θ स्थिर</b> रहता – कोई क्षैतिज बल नहीं – जबकि ऊर्ध्वाधर वेग u sin θ − g t घटता (नोट्स Sec 8; पुराना रेलवे JE/SSE)।<br>शीर्ष पर ऊर्ध्वाधर वेग <b>शून्य</b>, अतः वेग <b>केवल u cos θ</b>, क्षैतिज।<br><b>अन्य क्यों नहीं:</b> (a) केवल ऊर्ध्वाधर फेंक θ = 90° पर सत्य; (b) प्रक्षेपण चाल केवल समतल भूमि पर गिरते समय लौटती; (d) शीर्ष पर ऊर्ध्वाधर भाग शून्य।<br><b>साथ ही:</b> त्वरण हर जगह g नीचे – शीर्ष पर भी।"}},
+
+/* 10 */ {ans:1, lv:"p", num:1, tag:{en:"Numerical – maximum range",hi:"न्यूमेरिकल – अधिकतम परास"},
+en:{q:"A batsman can hit a ball with a speed of 30 m/s. Taking g = 10 m/s² and neglecting air resistance, the maximum horizontal distance he can send it on level ground is:",
+o:["45 m","90 m","180 m","63.6 m"],
+e:"Range is maximum when sin 2θ = 1, i.e. <b>θ = 45°</b>: <b>R<sub>max</sub> = u² ÷ g</b> (notes Sec 8; Old Rly JE/SSE).<br>R<sub>max</sub> = 900 ÷ 10 = <b>90 m</b>.<br><b>Distractor check:</b> (a) 45 m = u² ÷ 2g – the maximum height of a vertical throw; (c) 180 m = 2u² ÷ g; (d) 63.6 m – sin 45° used instead of sin 90°.<br><b>Link:</b> at 45°, the maximum height = R ÷ 4 = 22.5 m."},
+hi:{q:"एक बल्लेबाज़ गेंद को 30 m/s चाल से मार सकता है। g = 10 m/s² लेकर व वायु प्रतिरोध नगण्य मानकर, समतल भूमि पर वह गेंद को अधिकतम कितनी क्षैतिज दूरी तक भेज सकता है?",
+o:["45 m","90 m","180 m","63.6 m"],
+e:"परास अधिकतम जब sin 2θ = 1, यानी <b>θ = 45°</b>: <b>R<sub>max</sub> = u² ÷ g</b> (नोट्स Sec 8; पुराना रेलवे JE/SSE)।<br>R<sub>max</sub> = 900 ÷ 10 = <b>90 m</b>।<br><b>गलत विकल्प कैसे बने:</b> (a) 45 m = u² ÷ 2g – ऊर्ध्वाधर फेंक की अधिकतम ऊँचाई; (c) 180 m = 2u² ÷ g; (d) 63.6 m – sin 90° की जगह sin 45°।<br><b>संबंध:</b> 45° पर अधिकतम ऊँचाई = R ÷ 4 = 22.5 m।"}},
+
+/* 11 */ {ans:3, lv:"p", tag:{en:"Relative path · scenario",hi:"सापेक्ष पथ · परिस्थिति"},
+en:{q:"A passenger drops a coin from the window of a train moving at uniform velocity. Neglecting air resistance, the path of the coin as seen by a person standing on the platform is:",
+o:["a vertical straight line","a horizontal straight line","a circle","a parabola"],
+e:"At the moment of release the coin already has the <b>horizontal velocity of the train</b> – inertia of motion. It keeps this horizontal velocity while gravity gives it a vertical acceleration g (notes Sec 8 projectile).<br>Constant horizontal velocity + uniformly accelerated vertical motion = <b>parabola</b> for the person on the platform – like a horizontally projected body.<br>For the passenger, who moves with the same horizontal velocity, the coin falls in a <b>vertical straight line</b>.<br><b>Why not the others:</b> (a) is the passenger's view; (b) and (c) ignore gravity or have no basis."},
+hi:{q:"एकसमान वेग से चलती ट्रेन की खिड़की से एक यात्री सिक्का गिराता है। वायु प्रतिरोध नगण्य मानकर प्लेटफ़ॉर्म पर खड़े व्यक्ति को सिक्के का पथ दिखेगा:",
+o:["ऊर्ध्वाधर सीधी रेखा","क्षैतिज सीधी रेखा","वृत्त","परवलय"],
+e:"छोड़ते क्षण सिक्के के पास पहले से <b>ट्रेन का क्षैतिज वेग</b> होता – गति का जड़त्व। यह क्षैतिज वेग बना रहता जबकि गुरुत्व उसे ऊर्ध्वाधर त्वरण g देता (नोट्स Sec 8 प्रक्षेप्य)।<br>स्थिर क्षैतिज वेग + एकसमान त्वरित ऊर्ध्वाधर गति = प्लेटफ़ॉर्म पर खड़े व्यक्ति हेतु <b>परवलय</b> – क्षैतिज प्रक्षेपित पिंड जैसा।<br>यात्री, जो समान क्षैतिज वेग से चलता है, को सिक्का <b>ऊर्ध्वाधर सीधी रेखा</b> में गिरता दिखता।<br><b>अन्य क्यों नहीं:</b> (a) यात्री का दृश्य; (b) व (c) गुरुत्व अनदेखा या निराधार।"}},
+
+/* 12 */ {ans:0, lv:"e", num:1, tag:{en:"Numerical – F = ma",hi:"न्यूमेरिकल – F = ma"},
+en:{q:"A car of mass 1500 kg is accelerated uniformly from rest to 20 m/s in 10 s. The net force acting on it is:",
+o:["3000 N","1500 N","30000 N","300 N"],
+e:"Acceleration a = (v − u) ÷ t = (20 − 0) ÷ 10 = 2 m/s².<br>By <b>Newton's second law</b>, F = m a = 1500 × 2 = <b>3000 N</b> (notes Sec 8).<br>Equivalently, F = rate of change of momentum = (1500 × 20 − 0) ÷ 10 = 3000 N.<br><b>Distractor check:</b> (b) 1500 N – acceleration taken as 1; (c) 30000 N = m v – momentum, not force; (d) 300 N – power of ten slipped."},
+hi:{q:"1500 kg द्रव्यमान की कार को विराम से 10 s में एकसमान रूप से 20 m/s तक त्वरित किया जाता है। उस पर कार्यरत कुल बल है:",
+o:["3000 N","1500 N","30000 N","300 N"],
+e:"त्वरण a = (v − u) ÷ t = (20 − 0) ÷ 10 = 2 m/s²।<br><b>न्यूटन के दूसरे नियम</b> से F = m a = 1500 × 2 = <b>3000 N</b> (नोट्स Sec 8)।<br>इसी प्रकार F = संवेग परिवर्तन की दर = (1500 × 20 − 0) ÷ 10 = 3000 N।<br><b>गलत विकल्प कैसे बने:</b> (b) 1500 N – त्वरण 1 माना; (c) 30000 N = m v – संवेग, बल नहीं; (d) 300 N – दस की घात खिसकी।"}},
+
+/* 13 */ {ans:3, lv:"p", num:1, tag:{en:"Numerical – v = u + at",hi:"न्यूमेरिकल – v = u + at"},
+en:{q:"A train starts from rest with a uniform acceleration of 0.5 m/s². Its speed after 40 s is:",
+o:["20 km/h","36 km/h","144 km/h","72 km/h"],
+e:"v = u + a t = 0 + 0.5 × 40 = <b>20 m/s</b> (notes Sec 8).<br>Convert: 20 × 18 ÷ 5 = <b>72 km/h</b>.<br><b>Distractor check:</b> (a) 20 km/h – m/s value written with km/h unit; (b) 36 km/h – acceleration halved; (c) 144 km/h – time doubled.<br><b>Quick conversion:</b> m/s × 3.6 = km/h; km/h × 5 ÷ 18 = m/s."},
+hi:{q:"एक ट्रेन 0.5 m/s² के एकसमान त्वरण से विराम से चलती है। 40 s बाद उसकी चाल है:",
+o:["20 km/h","36 km/h","144 km/h","72 km/h"],
+e:"v = u + a t = 0 + 0.5 × 40 = <b>20 m/s</b> (नोट्स Sec 8)।<br>रूपांतरण: 20 × 18 ÷ 5 = <b>72 km/h</b>।<br><b>गलत विकल्प कैसे बने:</b> (a) 20 km/h – m/s मान को km/h इकाई से लिखा; (b) 36 km/h – त्वरण आधा; (c) 144 km/h – समय दोगुना।<br><b>त्वरित रूपांतरण:</b> m/s × 3.6 = km/h; km/h × 5 ÷ 18 = m/s।"}},
+
+/* 14 */ {ans:3, lv:"p", tag:{en:"D'Alembert's principle",hi:"डी'एलेम्बर्ट सिद्धांत"},
+en:{q:"D'Alembert's principle is mainly used in engineering mechanics to:",
+o:["find the centroid of a composite area","calculate the moment of inertia of a section","prove the law of conservation of energy","turn a dynamics problem into statics"],
+e:"<b>D'Alembert's principle:</b> add a fictitious <b>inertia force −m a</b>, opposite to the acceleration; the body is then in <b>dynamic equilibrium</b>: ΣF − m a = 0 (notes Sec 9; RRB-CBT2 Jul'26).<br>This <b>turns a dynamics problem into a statics problem</b> – draw an FBD and use ΣF = 0. For rotation: ΣT − I α = 0.<br><b>Why not the others:</b> (a) and (b) are statics topics; (c) energy conservation is a separate law.<br><b>Use:</b> lift problems, connected bodies over pulleys."},
+hi:{q:"इंजीनियरिंग मैकेनिक्स में डी'एलेम्बर्ट सिद्धांत मुख्यतः किस हेतु प्रयुक्त होता है?",
+o:["संयुक्त क्षेत्र का केंद्रक ज्ञात करने","सेक्शन का जड़त्व आघूर्ण निकालने","ऊर्जा संरक्षण का नियम सिद्ध करने","गतिकी प्रश्न को स्थैतिक साम्य में बदलने"],
+e:"<b>डी'एलेम्बर्ट सिद्धांत:</b> त्वरण के विपरीत एक काल्पनिक <b>जड़त्व बल −m a</b> जोड़ें; पिंड तब <b>गतिक साम्य</b> में: ΣF − m a = 0 (नोट्स Sec 9; RRB-CBT2 Jul'26)।<br>यह <b>गतिकी प्रश्न को स्थैतिकी प्रश्न में बदलता</b> – FBD बनाएँ व ΣF = 0 लगाएँ। घूर्णन हेतु: ΣT − I α = 0।<br><b>अन्य क्यों नहीं:</b> (a) व (b) स्थैतिकी विषय; (c) ऊर्जा संरक्षण अलग नियम।<br><b>उपयोग:</b> लिफ़्ट प्रश्न, घिरनी पर जुड़े पिंड।"}},
+
+/* 15 */ {ans:1, lv:"h", num:1, tag:{en:"Numerical – n-th second",hi:"न्यूमेरिकल – n-वाँ सेकंड"},
+en:{q:"A body starts with a velocity of 2 m/s and moves with a uniform acceleration of 4 m/s². The distance it covers during the 6th second is:",
+o:["84 m","24 m","26 m","22 m"],
+e:"Distance in the n-th second: s<sub>n</sub> = u + a (2n − 1) ÷ 2 (notes Sec 8 table).<br>s₆ = 2 + 4 × (2 × 6 − 1) ÷ 2 = 2 + 4 × 11 ÷ 2 = 2 + 22 = <b>24 m</b>.<br><b>Distractor check:</b> (a) 84 m = total distance in 6 s: 2 × 6 + ½ × 4 × 36; (c) 26 m – 2n + 1 used; (d) 22 m – initial velocity left out.<br><b>Notes example (APPSC Polytechnic Lecturer 2020):</b> a = 6 m/s², 40 m in the 5th second → u = 13 m/s."},
+hi:{q:"एक पिंड 2 m/s वेग से शुरू होकर 4 m/s² के एकसमान त्वरण से चलता है। 6वें सेकंड में तय दूरी है:",
+o:["84 m","24 m","26 m","22 m"],
+e:"n-वें सेकंड में दूरी: s<sub>n</sub> = u + a (2n − 1) ÷ 2 (नोट्स Sec 8 तालिका)।<br>s₆ = 2 + 4 × (2 × 6 − 1) ÷ 2 = 2 + 4 × 11 ÷ 2 = 2 + 22 = <b>24 m</b>।<br><b>गलत विकल्प कैसे बने:</b> (a) 84 m = 6 s में कुल दूरी: 2 × 6 + ½ × 4 × 36; (c) 26 m – 2n + 1 लिया; (d) 22 m – प्रारंभिक वेग छूटा।<br><b>नोट्स उदाहरण (APPSC पॉलिटेक्निक लेक्चरर 2020):</b> a = 6 m/s², 5वें सेकंड में 40 m → u = 13 m/s।"}},
+
+/* 16 */ {ans:1, lv:"h", num:1, tag:{en:"Numerical – range",hi:"न्यूमेरिकल – परास"},
+en:{q:"A ball is projected at 20 m/s at an angle of 15° to the horizontal on level ground. Taking g = 10 m/s², its horizontal range is:",
+o:["40 m","20 m","10 m","34.6 m"],
+e:"Horizontal range <b>R = u² sin 2θ ÷ g</b> (notes Sec 8; RRB-CBT2'19).<br>R = 400 × sin 30° ÷ 10 = 400 × 0.5 ÷ 10 = <b>20 m</b>.<br><b>Distractor check:</b> (a) 40 m = u² ÷ g – the maximum range at 45°; (c) 10 m – sin 2θ halved again; (d) 34.6 m – cos 30° used.<br><b>Trap:</b> it is sin <b>2θ</b>, not sin θ."},
+hi:{q:"समतल भूमि पर एक गेंद 20 m/s से क्षैतिज से 15° कोण पर प्रक्षेपित की जाती है। g = 10 m/s² लेकर उसका क्षैतिज परास है:",
+o:["40 m","20 m","10 m","34.6 m"],
+e:"क्षैतिज परास <b>R = u² sin 2θ ÷ g</b> (नोट्स Sec 8; RRB-CBT2'19)।<br>R = 400 × sin 30° ÷ 10 = 400 × 0.5 ÷ 10 = <b>20 m</b>।<br><b>गलत विकल्प कैसे बने:</b> (a) 40 m = u² ÷ g – 45° पर अधिकतम परास; (c) 10 m – sin 2θ फिर आधा; (d) 34.6 m – cos 30° लिया।<br><b>जाल:</b> sin <b>2θ</b> है, sin θ नहीं।"}},
+
+/* 17 */ {ans:0, lv:"h", tag:{en:"Free-falling lift · scenario",hi:"मुक्त पतन लिफ़्ट · परिस्थिति"},
+en:{q:"If the cable of a lift breaks and the lift falls freely, the reading of a weighing machine on which a passenger stands becomes:",
+o:["zero","equal to the true weight","twice the true weight","half the true weight"],
+e:"In free fall the acceleration of the lift a = g downward, so the reaction R = m (g − a) = m (g − g) = <b>0</b> – the passenger feels <b>weightless</b> (notes Sec 9 lift table).<br>The weight m g still acts – only the <b>normal reaction</b>, which the scale reads, becomes zero.<br><b>Why not the others:</b> (b) is for rest or uniform velocity; (c) and (d) would need a = g upward or a = g ÷ 2 downward.<br><b>Same idea:</b> astronauts in orbit are in continuous free fall."},
+hi:{q:"यदि लिफ़्ट का केबल टूट जाए और लिफ़्ट मुक्त रूप से गिरे, तो जिस तौल मशीन पर यात्री खड़ा है उसका पाठ्यांक हो जाएगा:",
+o:["शून्य","वास्तविक भार के बराबर","वास्तविक भार का दोगुना","वास्तविक भार का आधा"],
+e:"मुक्त पतन में लिफ़्ट का त्वरण a = g नीचे, अतः प्रतिक्रिया R = m (g − a) = m (g − g) = <b>0</b> – यात्री <b>भारहीनता</b> अनुभव करता (नोट्स Sec 9 लिफ़्ट तालिका)।<br>भार m g फिर भी कार्य करता – केवल <b>अभिलंब प्रतिक्रिया</b>, जिसे मशीन पढ़ती, शून्य होती।<br><b>अन्य क्यों नहीं:</b> (b) विराम या एकसमान वेग हेतु; (c) व (d) हेतु a = g ऊपर या a = g ÷ 2 नीचे चाहिए।<br><b>समान विचार:</b> कक्षा में अंतरिक्ष यात्री निरंतर मुक्त पतन में।"}},
+
+/* 18 */ {ans:0, lv:"e", num:1, tag:{en:"Numerical – free fall",hi:"न्यूमेरिकल – मुक्त पतन"},
+en:{q:"A stone is dropped from the top of a 45 m high tower. Taking g = 10 m/s², the time it takes to reach the ground is:",
+o:["3 s","4.5 s","9 s","2 s"],
+e:"Dropped → u = 0. s = ½ g t² → 45 = ½ × 10 × t² → t² = 9 → <b>t = 3 s</b> (notes Sec 8 free fall).<br>Speed on reaching the ground v = g t = 30 m/s, or √(2 g h) = √900 = 30 m/s.<br><b>Distractor check:</b> (b) 4.5 s = h ÷ g; (c) 9 s = t² – square root not taken; (d) 2 s – a guess."},
+hi:{q:"45 m ऊँचे टावर के शीर्ष से एक पत्थर गिराया जाता है। g = 10 m/s² लेकर भूमि तक पहुँचने में लगा समय है:",
+o:["3 s","4.5 s","9 s","2 s"],
+e:"गिराया गया → u = 0। s = ½ g t² → 45 = ½ × 10 × t² → t² = 9 → <b>t = 3 s</b> (नोट्स Sec 8 मुक्त पतन)।<br>भूमि पर पहुँचने की चाल v = g t = 30 m/s, या √(2 g h) = √900 = 30 m/s।<br><b>गलत विकल्प कैसे बने:</b> (b) 4.5 s = h ÷ g; (c) 9 s = t² – वर्गमूल नहीं लिया; (d) 2 s – अनुमान।"}},
+
+/* 19 */ {ans:3, lv:"h", num:1, tag:{en:"Numerical – maximum height",hi:"न्यूमेरिकल – अधिकतम ऊँचाई"},
+en:{q:"A body is projected at 30 m/s at 30° to the horizontal. Taking g = 10 m/s², the maximum height it reaches is:",
+o:["45 m","22.5 m","33.75 m","11.25 m"],
+e:"Maximum height <b>H = u² sin²θ ÷ 2g</b> (notes Sec 8 table).<br>H = 900 × (0.5)² ÷ 20 = 900 × 0.25 ÷ 20 = <b>11.25 m</b>.<br><b>Distractor check:</b> (a) 45 m = u² ÷ 2g – vertical throw; (b) 22.5 m – sin θ not squared; (c) 33.75 m – cos²θ used.<br><b>Link:</b> at θ = 45°, R = 4H."},
+hi:{q:"एक पिंड 30 m/s से क्षैतिज से 30° पर प्रक्षेपित किया जाता है। g = 10 m/s² लेकर वह जितनी अधिकतम ऊँचाई तक पहुँचता है:",
+o:["45 m","22.5 m","33.75 m","11.25 m"],
+e:"अधिकतम ऊँचाई <b>H = u² sin²θ ÷ 2g</b> (नोट्स Sec 8 तालिका)।<br>H = 900 × (0.5)² ÷ 20 = 900 × 0.25 ÷ 20 = <b>11.25 m</b>।<br><b>गलत विकल्प कैसे बने:</b> (a) 45 m = u² ÷ 2g – ऊर्ध्वाधर फेंक; (b) 22.5 m – sin θ का वर्ग नहीं; (c) 33.75 m – cos²θ लिया।<br><b>संबंध:</b> θ = 45° पर R = 4H।"}},
+
+/* 20 */ {ans:2, lv:"p", tag:{en:"Cant on railway curves · scenario",hi:"रेल वक्र पर कैंट · परिस्थिति"},
+en:{q:"On a railway curve, the outer rail is laid higher than the inner rail. The main purpose of this superelevation is to:",
+o:["increase the weight carried by the outer wheels","make the train run faster on straight track","supply centripetal force via rail reaction","reduce the gauge of the track on curves"],
+e:"A train on a curve needs a <b>centripetal force m v² ÷ r</b> towards the centre. With the outer rail raised – <b>cant or superelevation</b> – the normal reaction of the rails is tilted inward, and its horizontal component supplies this force (notes Sec 9 circular motion).<br>Without cant, the force would come only from the wheel flanges pressing the outer rail – causing wear and risk of derailment.<br><b>Why not the others:</b> (a) cant actually <b>evens out</b> the load; (b) it is for curves, not straights; (d) the gauge is unchanged.<br><b>Same idea:</b> banking of road curves and aircraft turns."},
+hi:{q:"रेलवे वक्र पर बाहरी पटरी भीतरी पटरी से ऊँची बिछाई जाती है। इस अधिउत्थान का मुख्य उद्देश्य है:",
+o:["बाहरी पहियों द्वारा वहन भार बढ़ाना","सीधी पटरी पर ट्रेन तेज़ चलाना","पटरी प्रतिक्रिया से अभिकेंद्र बल देना","वक्रों पर पटरी का गेज घटाना"],
+e:"वक्र पर ट्रेन को केंद्र की ओर <b>अभिकेंद्र बल m v² ÷ r</b> चाहिए। बाहरी पटरी ऊँची करने – <b>कैंट या अधिउत्थान</b> – से पटरियों की अभिलंब प्रतिक्रिया भीतर की ओर झुकती, और उसका क्षैतिज घटक यह बल देता (नोट्स Sec 9 वृत्तीय गति)।<br>कैंट के बिना यह बल केवल बाहरी पटरी पर दबते पहिए के फ़्लेंज से आता – घिसाव व पटरी से उतरने का जोखिम।<br><b>अन्य क्यों नहीं:</b> (a) कैंट वास्तव में भार <b>बराबर</b> करता; (b) यह वक्रों हेतु, सीधी पटरी हेतु नहीं; (d) गेज अपरिवर्तित।<br><b>समान विचार:</b> सड़क वक्रों का बैंकिंग व विमान का मुड़ना।"}},
+
+/* 21 */ {ans:2, lv:"h", num:1, tag:{en:"Numerical – lift going up",hi:"न्यूमेरिकल – ऊपर जाती लिफ़्ट"},
+en:{q:"A person of mass 60 kg stands on a weighing machine in a lift that is accelerating upward at 2 m/s². Taking g = 10 m/s², the reading of the machine in newton is:",
+o:["480 N","600 N","720 N","0 N"],
+e:"Using D'Alembert's principle, the inertia force m a acts <b>downward</b> when the lift accelerates up (notes Sec 9 lift table):<br>R = m (g + a) = 60 × (10 + 2) = <b>720 N</b>.<br><b>Distractor check:</b> (a) 480 N = m (g − a) – lift accelerating down; (b) 600 N = m g – uniform velocity; (d) 0 – free fall.<br><b>Notes example (ISRO 2011):</b> cable tension going up is twice that going down → a = g ÷ 3."},
+hi:{q:"60 kg द्रव्यमान का व्यक्ति 2 m/s² से ऊपर त्वरित हो रही लिफ़्ट में तौल मशीन पर खड़ा है। g = 10 m/s² लेकर मशीन का पाठ्यांक न्यूटन में है:",
+o:["480 N","600 N","720 N","0 N"],
+e:"डी'एलेम्बर्ट सिद्धांत से लिफ़्ट ऊपर त्वरित होने पर जड़त्व बल m a <b>नीचे</b> (नोट्स Sec 9 लिफ़्ट तालिका):<br>R = m (g + a) = 60 × (10 + 2) = <b>720 N</b>।<br><b>गलत विकल्प कैसे बने:</b> (a) 480 N = m (g − a) – नीचे त्वरित लिफ़्ट; (b) 600 N = m g – एकसमान वेग; (d) 0 – मुक्त पतन।<br><b>नोट्स उदाहरण (ISRO 2011):</b> ऊपर जाते केबल तनाव नीचे जाते का दोगुना → a = g ÷ 3।"}},
+
+/* 22 */ {ans:3, lv:"h", tag:{en:"Circular motion · assertion–reason",hi:"वृत्तीय गति · कथन–कारण"},
+en:{q:"Assertion (A): A body moving with uniform speed in a circular path has zero acceleration.<br>Reason (R): In circular motion the direction of the velocity changes continuously.",
+o:["Both A and R are true and R explains A","Both are true but R does not explain A","A is true but R is false","A is false but R is true"],
+e:"<b>A is false:</b> although the speed is constant, the body has a <b>centripetal acceleration v² ÷ r</b> towards the centre (notes Sec 9).<br><b>R is true:</b> velocity is a vector; its <b>direction</b> changes at every instant along the circle – and that change of velocity is exactly what the centripetal acceleration measures.<br>So R actually shows why A is wrong.<br><b>So the answer is (d)</b>."},
+hi:{q:"कथन (A): वृत्तीय पथ पर एकसमान चाल से चलते पिंड का त्वरण शून्य होता है।<br>कारण (R): वृत्तीय गति में वेग की दिशा लगातार बदलती रहती है।",
+o:["A व R दोनों सत्य और R से A की व्याख्या होती है","दोनों सत्य पर R से A की व्याख्या नहीं होती","A सत्य है पर R असत्य है","A असत्य है पर R सत्य है"],
+e:"<b>A असत्य:</b> चाल स्थिर होने पर भी पिंड का केंद्र की ओर <b>अभिकेंद्र त्वरण v² ÷ r</b> होता (नोट्स Sec 9)।<br><b>R सत्य:</b> वेग सदिश है; वृत्त पर हर क्षण उसकी <b>दिशा</b> बदलती – और वेग का यही परिवर्तन अभिकेंद्र त्वरण मापता।<br>अतः R वास्तव में दिखाता है कि A गलत क्यों है।<br><b>अतः उत्तर (d)</b>।"}},
+
+/* 23 */ {ans:1, lv:"e", tag:{en:"Measure of inertia",hi:"जड़त्व की माप"},
+en:{q:"The inertia of a body, which is its resistance to a change in its state of motion, depends on its:",
+o:["speed","mass","shape","colour"],
+e:"<b>Mass is the measure of inertia</b> – the greater the mass, the greater the force needed to change its velocity by the same amount: a = F ÷ m (notes Sec 8).<br>That is why a loaded truck is harder to start and to stop than an empty one.<br><b>Why not the others:</b> (a) speed affects momentum, not inertia; (c) shape matters for MOI about an axis, not for linear inertia; (d) colour has no mechanical effect.<br><b>Rotation:</b> the rotational equivalent of mass is the moment of inertia."},
+hi:{q:"किसी पिंड का जड़त्व, यानी उसकी गति अवस्था में परिवर्तन का प्रतिरोध, किस पर निर्भर करता है?",
+o:["चाल","द्रव्यमान","आकृति","रंग"],
+e:"<b>द्रव्यमान जड़त्व की माप है</b> – द्रव्यमान जितना अधिक, वेग में समान परिवर्तन हेतु उतना अधिक बल: a = F ÷ m (नोट्स Sec 8)।<br>इसीलिए लदा ट्रक खाली ट्रक से चलाने व रोकने में कठिन।<br><b>अन्य क्यों नहीं:</b> (a) चाल संवेग को प्रभावित करती, जड़त्व को नहीं; (c) आकृति अक्ष के परितः MOI हेतु मायने रखती, रैखिक जड़त्व हेतु नहीं; (d) रंग का कोई यांत्रिक प्रभाव नहीं।<br><b>घूर्णन:</b> द्रव्यमान का घूर्णी समतुल्य जड़त्व आघूर्ण।"}},
+
+/* 24 */ {ans:0, lv:"h", tag:{en:"Projectile · statements",hi:"प्रक्षेप्य · कथन"},
+en:{q:"Consider these statements about a projectile on level ground with no air resistance:<br>I. The horizontal component of its velocity remains constant.<br>II. Its time of flight does not depend on the angle of projection.<br>III. Its horizontal range is maximum when it is projected at 60°.<br>Which of these are correct?",
+o:["I only","I and II only","II and III only","I and III only"],
+e:"<b>I – correct:</b> no horizontal force acts, so u cos θ stays constant (notes Sec 8).<br><b>II – wrong:</b> T = 2 u sin θ ÷ g – it <b>increases</b> with θ, maximum for a vertical throw.<br><b>III – wrong:</b> range u² sin 2θ ÷ g is maximum at <b>45°</b>, not 60° (Old Rly JE/SSE).<br><b>So the answer is 'I only'</b>.<br><b>Exam tip:</b> here two statements are false."},
+hi:{q:"वायु प्रतिरोध रहित समतल भूमि पर प्रक्षेप्य के बारे में निम्न कथनों पर विचार करें:<br>I. उसके वेग का क्षैतिज घटक स्थिर रहता है।<br>II. उसका उड़ान काल प्रक्षेपण कोण पर निर्भर नहीं करता।<br>III. 60° पर प्रक्षेपित करने पर उसका क्षैतिज परास अधिकतम होता है।<br>इनमें से कौन-से सही हैं?",
+o:["केवल I","केवल I और II","केवल II और III","केवल I और III"],
+e:"<b>I – सही:</b> कोई क्षैतिज बल नहीं, अतः u cos θ स्थिर (नोट्स Sec 8)।<br><b>II – गलत:</b> T = 2 u sin θ ÷ g – यह θ के साथ <b>बढ़ता</b>, ऊर्ध्वाधर फेंक पर अधिकतम।<br><b>III – गलत:</b> परास u² sin 2θ ÷ g <b>45°</b> पर अधिकतम, 60° पर नहीं (पुराना रेलवे JE/SSE)।<br><b>अतः उत्तर 'केवल I'</b>।<br><b>परीक्षा सुझाव:</b> यहाँ दो कथन गलत हैं।"}},
+
+/* 25 */ {ans:2, lv:"p", num:1, tag:{en:"Numerical – time of flight",hi:"न्यूमेरिकल – उड़ान काल"},
+en:{q:"A ball is thrown at 40 m/s at 30° above the horizontal on level ground. Taking g = 10 m/s², its time of flight is:",
+o:["2 s","6.93 s","4 s","8 s"],
+e:"Time of flight <b>T = 2 u sin θ ÷ g</b> (notes Sec 8 table).<br>T = 2 × 40 × 0.5 ÷ 10 = <b>4 s</b>; time to the top = T ÷ 2 = 2 s.<br><b>Distractor check:</b> (a) 2 s – time to reach the top only; (b) 6.93 s – cos 30° used; (d) 8 s = 2u ÷ g – angle ignored.<br><b>Notes example (Konkan Railway 2017):</b> thrown from a 60 m tower at 40 m/s, 30° → lands after 6 s."},
+hi:{q:"समतल भूमि पर एक गेंद 40 m/s से क्षैतिज से 30° ऊपर फेंकी जाती है। g = 10 m/s² लेकर उसका उड़ान काल है:",
+o:["2 s","6.93 s","4 s","8 s"],
+e:"उड़ान काल <b>T = 2 u sin θ ÷ g</b> (नोट्स Sec 8 तालिका)।<br>T = 2 × 40 × 0.5 ÷ 10 = <b>4 s</b>; शीर्ष तक समय = T ÷ 2 = 2 s।<br><b>गलत विकल्प कैसे बने:</b> (a) 2 s – केवल शीर्ष तक का समय; (b) 6.93 s – cos 30° लिया; (d) 8 s = 2u ÷ g – कोण अनदेखा।<br><b>नोट्स उदाहरण (कोंकण रेलवे 2017):</b> 60 m टावर से 40 m/s, 30° पर फेंका → 6 s बाद भूमि पर।"}}
+];
+const LIMIT = 20*60;
+let lang = "en";
+let mode = "test";
+let picked = new Array(Q.length).fill(null);
+let showAll = false;
+let submitted = false;
+let autoSub = false;
+let left = LIMIT;
+let tick = null;
+const L = ["a","b","c","d"];
+const $ = id => document.getElementById(id);
+
+function fmt(t){ const m=Math.floor(t/60), s=t%60; return String(m).padStart(2,"0")+":"+String(s).padStart(2,"0"); }
+
+function startTimer(){
+  stopTimer();
+  if(mode!=="test" || submitted) return;
+  tick = setInterval(()=>{
+    left--;
+    if(left<=0){ left=0; autoSub=true; doSubmit(); return; }
+    paintTimer();
+  },1000);
+}
+function stopTimer(){ if(tick){clearInterval(tick); tick=null;} }
+function paintTimer(){
+  const t=$("timer"), u=UI[lang];
+  if(mode!=="test"){ t.classList.add("hidden"); return; }
+  t.classList.remove("hidden");
+  t.textContent = submitted ? u.taken+": "+fmt(LIMIT-left) : u.time+": "+fmt(left);
+  t.classList.toggle("low", !submitted && left<=120);
+}
+
+function isRevealed(i){ return mode==="practice" ? (picked[i]!==null || showAll) : submitted; }
+
+function render(){
+  const u = UI[lang];
+  document.documentElement.lang = lang;
+  $("title").textContent = u.title;
+  $("subtitle").textContent = u.sub;
+  $("rules").textContent = mode==="test" ? u.rules : u.rulesP;
+  $("foot").textContent = u.foot;
+  $("mTest").textContent = u.test; $("mPrac").textContent = u.prac;
+  $("mTest").setAttribute("aria-pressed", mode==="test");
+  $("mPrac").setAttribute("aria-pressed", mode==="practice");
+  $("bSubmit").textContent = u.submit;
+  $("bSubmit").classList.toggle("hidden", !(mode==="test" && !submitted));
+  $("bShow").textContent = showAll ? u.hide : u.show;
+  $("bShow").classList.toggle("hidden", mode!=="practice");
+  $("bReset").textContent = u.reset;
+  $("bEn").setAttribute("aria-pressed", lang==="en");
+  $("bHi").setAttribute("aria-pressed", lang==="hi");
+
+  let html = "";
+  Q.forEach((q,i)=>{
+    if(q.num && i>0 && !Q[i-1].num) html += `<div class="sec">${u.num}</div>`;
+    const d = q[lang], p = picked[i], rev = isRevealed(i);
+    const lvClass = q.lv==="t" ? "lv-t" : q.lv==="h" ? "lv-h" : "";
+    html += `<article class="q" id="q${i}">
+      <div class="qhead"><span class="qno">Q${i+1}.</span><span class="chip">${q.tag[lang]}</span><span class="chip ${lvClass}">${u.lv[q.lv]}</span></div>
+      <div class="qtext">${d.q}</div><div class="opts">`;
+    d.o.forEach((o,j)=>{
+      let cls = "opt";
+      if(rev && j===q.ans) cls += " right";
+      if(rev && p===j && p!==q.ans) cls += " wrong";
+      if(!rev && p===j) cls += " sel";
+      html += `<button class="${cls}" data-q="${i}" data-o="${j}" ${rev?"disabled":""} aria-pressed="${p===j}"><span class="l">(${L[j]})</span><span>${o}</span></button>`;
+    });
+    html += `</div>`;
+    if(rev){
+      let v = "";
+      if(p!==null) v = p===q.ans ? `<div>${u.right}</div>` : `<div class="verdict-bad">${u.yours}</div>`;
+      else if(mode==="test") v = `<div class="verdict-bad">${u.un}</div>`;
+      html += `<div class="ex">${v}<div class="ans">${u.ans}: (${L[q.ans]})</div>${d.e}</div>`;
+    }
+    html += `</article>`;
+  });
+  $("list").innerHTML = html;
+  stats(); paintTimer(); result();
+}
+
+function counts(){
+  let c=0,w=0,a=0;
+  picked.forEach((p,i)=>{ if(p!==null){a++; if(p===Q[i].ans)c++; else w++;} });
+  return {c,w,a,s:(c-w/3).toFixed(2)};
+}
+
+function stats(){
+  const u = UI[lang], k = counts();
+  const hide = mode==="test" && !submitted;
+  $("sAtt").textContent = `${u.att}: ${k.a}/${Q.length}`;
+  $("sC").textContent = `${u.c}: ${k.c}`;
+  $("sW").textContent = `${u.w}: ${k.w}`;
+  $("sS").textContent = `${u.s}: ${k.s}`;
+  ["sC","sW","sS"].forEach(id=>$(id).classList.toggle("hidden", hide));
+}
+
+function result(){
+  const box = $("result");
+  if(!(mode==="test" && submitted)){ box.innerHTML=""; return; }
+  const u = UI[lang], k = counts();
+  const acc = k.a ? Math.round(k.c*100/k.a) : 0;
+  box.innerHTML = `<section class="result" aria-live="polite">
+    <h2>${u.res}: ${k.s} / ${Q.length}</h2>
+    <div class="rgrid">
+      <div>${u.c}<b>${k.c}</b></div><div>${u.w}<b>${k.w}</b></div>
+      <div>${u.un}<b>${Q.length-k.a}</b></div><div>${u.acc}<b>${acc}%</b></div>
+      <div>${u.taken}<b>${fmt(LIMIT-left)}</b></div>
+    </div>
+    <p>${autoSub ? u.auto+" " : ""}${u.resNote}</p></section>`;
+}
+
+function doSubmit(){
+  submitted = true; stopTimer(); render();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function resetAll(){
+  picked = new Array(Q.length).fill(null);
+  showAll=false; submitted=false; autoSub=false; left=LIMIT;
+  render(); startTimer(); window.scrollTo({top:0});
+}
+
+$("list").addEventListener("click", e=>{
+  const b = e.target.closest(".opt");
+  if(!b || b.disabled) return;
+  const i = +b.dataset.q, j = +b.dataset.o;
+  if(mode==="test"){ picked[i] = picked[i]===j ? null : j; }
+  else { if(picked[i]!==null) return; picked[i] = j; }
+  render();
+  const btn = document.querySelector(`#q${i} .opt[data-o="${j}"]`) || document.querySelector(`#q${i} .opt`);
+  if(btn) btn.focus({preventScroll:true});
+});
+$("bEn").onclick = ()=>{ lang="en"; render(); };
+$("bHi").onclick = ()=>{ lang="hi"; render(); };
+function setMode(m){
+  if(m===mode) return;
+  const dirty = picked.some(p=>p!==null) || submitted;
+  if(dirty && !confirm(UI[lang].cMode)) return;
+  mode = m; resetAll();
+}
+$("mTest").onclick = ()=>setMode("test");
+$("mPrac").onclick = ()=>setMode("practice");
+$("bSubmit").onclick = ()=>{ if(confirm(UI[lang].cSub)) doSubmit(); };
+$("bShow").onclick = ()=>{ showAll=!showAll; render(); };
+$("bReset").onclick = resetAll;
+
+function paintStart(){
+  const u=UI[lang];
+  $("stTitle").textContent=u.title;
+  $("stSub").textContent=u.stSub;
+  $("stTest").innerHTML=u.stT+"<small>"+u.stTs+"</small>";
+  $("stPrac").innerHTML=u.stP+"<small>"+u.stPs+"</small>";
+  $("stEn").setAttribute("aria-pressed",lang==="en");
+  $("stHi").setAttribute("aria-pressed",lang==="hi");
+}
+function begin(m){ mode=m; $("start").classList.add("hidden"); resetAll(); }
+$("stTest").onclick=()=>begin("test");
+$("stPrac").onclick=()=>begin("practice");
+$("stEn").onclick=()=>{ lang="en"; render(); paintStart(); };
+$("stHi").onclick=()=>{ lang="hi"; render(); paintStart(); };
+$("bEn").addEventListener("click",paintStart);
+$("bHi").addEventListener("click",paintStart);
+render(); paintStart(); $("stTest").focus();
+</script>
+</body>
+</html>
