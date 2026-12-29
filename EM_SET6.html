@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Engineering Mechanics Smart MCQ Set 6 – Work, Energy, Momentum, Impact &amp; Lifting Machines | THE EXAM ENGINEER</title>
+<style>
+:root{
+  --navy:#12306b; --navy-deep:#0c2350; --orange:#f07f1a;
+  --bg:#f3f6fb; --card:#ffffff; --text:#16213a; --muted:#5b6782;
+  --line:#d9e0ec; --opt:#f7f9fd; --opt-hover:#eaf0fa;
+  --ok:#17803d; --ok-bg:#e6f6ec; --bad:#c0272d; --bad-bg:#fdecec;
+  --ex-bg:#fff7ee; --ex-line:#f3c58f; --chip:#e9eef8;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --navy:#2b4f9a; --navy-deep:#16264a; --orange:#ff9a3d;
+    --bg:#0f1524; --card:#18213a; --text:#e8edf8; --muted:#a3aec6;
+    --line:#2c3857; --opt:#1e2944; --opt-hover:#26345a;
+    --ok:#4cd17e; --ok-bg:#163a26; --bad:#ff6b70; --bad-bg:#3d1a1e;
+    --ex-bg:#2a2216; --ex-line:#6b4b22; --chip:#25304d;
+    color-scheme: dark;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:"Segoe UI","Noto Sans","Nirmala UI","Mangal",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  line-height:1.6;font-size:16px}
+header{background:var(--navy-deep);color:#fff;padding:22px 16px 18px}
+.wrap{max-width:860px;margin:0 auto}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand a{color:var(--orange);font-weight:700;text-decoration:none}
+.brand a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.channel{font-weight:800;letter-spacing:.5px}
+h1{margin:14px 0 4px;font-size:clamp(1.4rem,4.5vw,2rem);line-height:1.2}
+.sub{margin:0;color:#c9d5ee;font-size:.95rem}
+.rules{margin-top:10px;font-size:.88rem;color:#c9d5ee}
+.bar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:3px solid var(--orange);
+  box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 16px}
+.seg{display:inline-flex;border:2px solid var(--navy);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:transparent;color:var(--text);padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.stats{display:flex;gap:12px;flex-wrap:wrap;font-size:.9rem;font-weight:600}
+.stats .c{color:var(--ok)} .stats .w{color:var(--bad)} .stats .s{color:var(--orange)}
+.tools button{border:1px solid var(--line);background:var(--opt);color:var(--text);border-radius:8px;
+  padding:6px 10px;font:inherit;font-size:.85rem;cursor:pointer}
+.tools button:hover{background:var(--opt-hover)}
+button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+main{padding:18px 16px 40px}
+.q{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--navy);
+  border-radius:10px;padding:16px 16px 14px;margin:0 0 16px}
+.qhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.qno{font-weight:800;color:var(--navy)}
+@media (prefers-color-scheme: dark){.qno{color:#8fb0f5}}
+.chip{background:var(--chip);color:var(--muted);font-size:.75rem;font-weight:700;padding:2px 9px;border-radius:999px}
+.chip.lv-t{background:var(--bad-bg);color:var(--bad)}
+.chip.lv-h{background:var(--ex-bg);color:var(--orange)}
+.qtext{font-weight:600;margin:4px 0 12px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;border:1.5px solid var(--line);
+  background:var(--opt);color:var(--text);border-radius:8px;padding:9px 12px;font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){background:var(--opt-hover)}
+.opt:disabled{cursor:default}
+.opt .l{font-weight:800;min-width:1.8em;color:var(--muted)}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.opt.right .l{color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt.wrong .l{color:var(--bad)}
+.opt.sel{border-color:var(--navy);background:var(--opt-hover);box-shadow:inset 0 0 0 1px var(--navy)}
+.opt.sel .l{color:var(--navy)}
+@media (prefers-color-scheme: dark){.opt.sel .l{color:#8fb0f5}.opt.sel{border-color:#8fb0f5;box-shadow:inset 0 0 0 1px #8fb0f5}}
+.timer{font-variant-numeric:tabular-nums;font-weight:800}
+.timer.low{color:var(--bad)}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+.tools button.primary{background:var(--orange);border-color:var(--orange);color:#fff;font-weight:700}
+.tools button.primary:hover{filter:brightness(1.05);background:var(--orange)}
+.hidden{display:none !important}
+.result{background:var(--card);border:2px solid var(--orange);border-radius:12px;padding:16px;margin-bottom:18px}
+.result h2{margin:0 0 10px;font-size:1.2rem;color:var(--orange)}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.rgrid div{background:var(--opt);border-radius:8px;padding:8px 10px}
+.rgrid b{display:block;font-size:1.3rem}
+.result p{margin:10px 0 0;color:var(--muted);font-size:.9rem}
+.start{position:fixed;inset:0;z-index:20;background:rgba(8,18,40,.78);display:flex;align-items:center;justify-content:center;padding:16px}
+.start .card{background:var(--card);color:var(--text);border-top:6px solid var(--orange);border-radius:14px;max-width:440px;width:100%;padding:22px 20px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.start h2{margin:0 0 6px;font-size:1.3rem;color:var(--navy)}
+@media (prefers-color-scheme: dark){.start h2{color:#8fb0f5}}
+.start p{margin:0 0 16px;color:var(--muted);font-size:.92rem}
+.start .big{display:block;width:100%;margin:10px 0;padding:14px;border-radius:10px;font:inherit;font-size:1.05rem;font-weight:800;cursor:pointer;border:2px solid var(--navy);background:var(--opt);color:var(--text)}
+.start .big.primary{background:var(--orange);border-color:var(--orange);color:#fff}
+.start .big small{display:block;font-weight:500;font-size:.82rem;opacity:.9;margin-top:2px}
+.start .seg{margin-top:10px}
+.ex{margin-top:12px;background:var(--ex-bg);border:1px solid var(--ex-line);border-radius:8px;padding:12px 14px;font-size:.95rem}
+.ex .ans{font-weight:800;color:var(--ok);margin-bottom:4px}
+.ex .verdict-bad{color:var(--bad)}
+.sec{margin:24px 0 12px;font-weight:800;color:var(--orange);font-size:1.05rem;border-bottom:2px solid var(--line);padding-bottom:4px}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:10px 16px 30px}
+footer a{color:var(--orange)}
+@media (prefers-reduced-motion: no-preference){.ex{animation:show .25s ease-out}
+  @keyframes show{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<div class="start" id="start" role="dialog" aria-modal="true" aria-labelledby="stTitle">
+  <div class="card">
+    <h2 id="stTitle"></h2>
+    <p id="stSub"></p>
+    <button class="big primary" id="stTest"></button>
+    <button class="big" id="stPrac"></button>
+    <div class="seg" role="group" aria-label="Language">
+      <button id="stEn" aria-pressed="true">English</button>
+      <button id="stHi" aria-pressed="false">हिंदी</button>
+    </div>
+  </div>
+</div>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <span class="channel">THE EXAM ENGINEER</span>
+      <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a>
+    </div>
+    <h1 id="title"></h1>
+    <p class="sub" id="subtitle"></p>
+    <p class="rules" id="rules"></p>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="seg" role="group" aria-label="Language">
+      <button id="bEn" aria-pressed="true">English</button>
+      <button id="bHi" aria-pressed="false">हिंदी</button>
+    </div>
+    <div class="seg" role="group" aria-label="Mode">
+      <button id="mTest" aria-pressed="true"></button>
+      <button id="mPrac" aria-pressed="false"></button>
+    </div>
+    <div class="stats" aria-live="polite">
+      <span class="timer" id="timer"></span>
+      <span id="sAtt"></span><span class="c" id="sC"></span><span class="w" id="sW"></span><span class="s" id="sS"></span>
+    </div>
+    <div class="tools">
+      <button id="bSubmit" class="primary"></button>
+      <button id="bShow"></button>
+      <button id="bReset"></button>
+    </div>
+  </div>
+</div>
+
+<main><div class="wrap"><div id="result"></div><div id="list"></div></div></main>
+
+<footer>
+  <div id="foot"></div>
+  <div>© 2026 THE EXAM ENGINEER · <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a> · theexamengineer1@gmail.com</div>
+  <div>SSC JE AIR 14 · RRB JE 2025 (DMS)</div>
+</footer>
+
+<script>
+const UI = {
+  en:{title:"Engineering Mechanics Smart MCQ – Set 6",
+      sub:"Work, Power, Energy, Momentum, Impact, Lifting Machines & Revision · RRB JE CBT-2 (Mechanical & Allied) · RRB JE PYQ based",
+      rules:"25 questions · 20 minutes (RRB CBT-2 pace: 150 Qs in 120 min) · +1 correct, −1/3 wrong",
+      stT:"Start Test",stTs:"20 minutes · timer · submit · full result",stP:"Practice Mode",stPs:"no timer · answer and explanation instantly",stSub:"Choose how you want to attempt this set",
+      rulesP:"Practice mode · no timer · tap an option to see the answer with full explanation instantly",
+      test:"Test",prac:"Practice",submit:"Submit test",time:"Time left",
+      cSub:"Submit the test now? You cannot change answers after submitting.",
+      cMode:"Switching mode will reset your current attempt. Continue?",
+      res:"Your result",un:"Not attempted",taken:"Time taken",acc:"Accuracy",auto:"Time over – test submitted automatically.",
+      resNote:"Answers and full explanations are now shown below each question. Read the explanation of every wrong and unattempted question.",
+      att:"Attempted",c:"Correct",w:"Wrong",s:"Score",show:"Show all answers",hide:"Hide unattempted answers",reset:"Reset",
+      ans:"Correct answer",yours:"Your answer is wrong.",right:"Your answer is correct.",num:"Simple numericals",
+      lv:{e:"Easy",p:"PYQ level",h:"Higher",t:"Tough"},
+      foot:"Original work, free for personal study. Share as it is with the channel link – no re-branding."},
+  hi:{title:"इंजीनियरिंग मैकेनिक्स स्मार्ट MCQ – सेट 6",
+      sub:"कार्य, शक्ति, ऊर्जा, संवेग, टक्कर, उत्तोलन मशीनें एवं पुनरावृत्ति · RRB JE CBT-2 (मैकेनिकल एवं संबद्ध) · RRB JE PYQ आधारित",
+      rules:"25 प्रश्न · 20 मिनट (RRB CBT-2 गति: 120 मिनट में 150 प्रश्न) · सही +1, गलत −1/3",
+      stT:"टेस्ट शुरू करें",stTs:"20 मिनट · टाइमर · सबमिट · पूरा परिणाम",stP:"प्रैक्टिस मोड",stPs:"कोई टाइमर नहीं · उत्तर व व्याख्या तुरंत",stSub:"यह सेट कैसे हल करना है, चुनें",
+      rulesP:"प्रैक्टिस मोड · कोई टाइमर नहीं · विकल्प पर टैप करें, उत्तर और पूरी व्याख्या तुरंत दिखेगी",
+      test:"टेस्ट",prac:"प्रैक्टिस",submit:"टेस्ट सबमिट करें",time:"शेष समय",
+      cSub:"क्या अभी टेस्ट सबमिट करें? सबमिट के बाद उत्तर नहीं बदल सकेंगे।",
+      cMode:"मोड बदलने पर आपका वर्तमान प्रयास रीसेट हो जाएगा। जारी रखें?",
+      res:"आपका परिणाम",un:"बिना प्रयास",taken:"लिया गया समय",acc:"सटीकता",auto:"समय समाप्त – टेस्ट स्वतः सबमिट हो गया।",
+      resNote:"अब हर प्रश्न के नीचे उत्तर और पूरी व्याख्या दिख रही है। हर गलत और बिना प्रयास वाले प्रश्न की व्याख्या ज़रूर पढ़ें।",
+      att:"प्रयास",c:"सही",w:"गलत",s:"स्कोर",show:"सभी उत्तर दिखाएँ",hide:"बिना प्रयास वाले उत्तर छिपाएँ",reset:"रीसेट",
+      ans:"सही उत्तर",yours:"आपका उत्तर गलत है।",right:"आपका उत्तर सही है।",num:"सरल न्यूमेरिकल",
+      lv:{e:"आसान",p:"PYQ स्तर",h:"उच्च",t:"कठिन"},
+      foot:"मौलिक कार्य, व्यक्तिगत अध्ययन हेतु निःशुल्क। चैनल लिंक सहित जैसा है वैसा ही शेयर करें – री-ब्रांडिंग नहीं।"}
+};
+
+const Q = [
+/* 1 */ {ans:2, lv:"p", tag:{en:"Zero work",hi:"शून्य कार्य"},
+en:{q:"A stone tied to a string moves in a horizontal circle at constant speed. The work done by the string tension in one revolution is zero because the tension:",
+o:["is smaller than the weight of the stone","acts only for a very short time","is always perpendicular to the displacement","changes its magnitude continuously"],
+e:"Work <b>W = F s cos θ</b>, where θ is the angle between force and displacement (notes Sec 9 table).<br>The tension always points to the centre while the stone moves along the tangent – θ = 90°, cos 90° = 0 → <b>W = 0</b>. That is why the speed, and the kinetic energy, do not change.<br><b>Why not the others:</b> (a) size does not decide it; (b) the tension acts all the time; (d) at constant speed the tension is constant.<br><b>Same idea:</b> the normal reaction on a body sliding on a level floor does no work."},
+hi:{q:"डोरी से बँधा पत्थर स्थिर चाल से क्षैतिज वृत्त में घूमता है। एक चक्कर में डोरी तनाव द्वारा किया कार्य शून्य है क्योंकि तनाव:",
+o:["पत्थर के भार से कम होता है","केवल बहुत कम समय तक कार्य करता है","सदा विस्थापन के लंबवत होता है","अपना परिमाण लगातार बदलता है"],
+e:"कार्य <b>W = F s cos θ</b>, जहाँ θ बल व विस्थापन के बीच कोण (नोट्स Sec 9 तालिका)।<br>तनाव सदा केंद्र की ओर जबकि पत्थर स्पर्श रेखा पर चलता – θ = 90°, cos 90° = 0 → <b>W = 0</b>। इसीलिए चाल, और गतिज ऊर्जा, नहीं बदलती।<br><b>अन्य क्यों नहीं:</b> (a) आकार निर्णायक नहीं; (b) तनाव हर समय कार्य करता; (d) स्थिर चाल पर तनाव स्थिर।<br><b>समान विचार:</b> समतल फ़र्श पर खिसकते पिंड पर अभिलंब प्रतिक्रिया कोई कार्य नहीं करती।"}},
+
+/* 2 */ {ans:0, lv:"h", num:1, tag:{en:"Numerical – plastic impact",hi:"न्यूमेरिकल – प्लास्टिक टक्कर"},
+en:{q:"A 2 kg wagon moving at 6 m/s collides with a 1 kg wagon at rest, and the two couple together and move as one. Their common velocity and the loss of kinetic energy are:",
+o:["4 m/s and 12 J","6 m/s and 0 J","3 m/s and 18 J","4 m/s and 24 J"],
+e:"Perfectly plastic impact – bodies move together (notes Sec 9):<br>• momentum: 2 × 6 + 1 × 0 = 3 × v → v = <b>4 m/s</b>;<br>• KE before = ½ × 2 × 36 = 36 J; KE after = ½ × 3 × 16 = 24 J;<br>• loss = 36 − 24 = <b>12 J</b>.<br>Check with the formula: loss = m₁m₂(u₁ − u₂)² ÷ 2(m₁ + m₂) = 2 × 1 × 36 ÷ 6 = 12 J ✓ (notes Sec 9).<br><b>Distractor check:</b> (b) no loss – elastic thinking; (c) masses taken equal; (d) final KE written as the loss."},
+hi:{q:"6 m/s से चलती 2 kg की वैगन विराम में 1 kg की वैगन से टकराती है और दोनों जुड़कर एक साथ चलती हैं। उनका उभयनिष्ठ वेग व गतिज ऊर्जा की हानि हैं:",
+o:["4 m/s व 12 J","6 m/s व 0 J","3 m/s व 18 J","4 m/s व 24 J"],
+e:"पूर्ण प्लास्टिक टक्कर – पिंड साथ चलते (नोट्स Sec 9):<br>• संवेग: 2 × 6 + 1 × 0 = 3 × v → v = <b>4 m/s</b>;<br>• पहले KE = ½ × 2 × 36 = 36 J; बाद में KE = ½ × 3 × 16 = 24 J;<br>• हानि = 36 − 24 = <b>12 J</b>।<br>सूत्र से जाँच: हानि = m₁m₂(u₁ − u₂)² ÷ 2(m₁ + m₂) = 2 × 1 × 36 ÷ 6 = 12 J ✓ (नोट्स Sec 9)।<br><b>गलत विकल्प कैसे बने:</b> (b) कोई हानि नहीं – प्रत्यास्थ सोच; (c) द्रव्यमान बराबर माने; (d) अंतिम KE को हानि लिखा।"}},
+
+/* 3 */ {ans:3, lv:"h", tag:{en:"Maximum MA",hi:"अधिकतम MA"},
+en:{q:"For a lifting machine whose law is P = mW + C, the maximum mechanical advantage that can be reached as the load becomes very large is:",
+o:["C ÷ m","m × C","1 ÷ C","1 ÷ m"],
+e:"MA = W ÷ P = W ÷ (m W + C) = 1 ÷ (m + C ÷ W) (notes Sec 10).<br>As W → very large, C ÷ W → 0, so <b>MA_max = 1 ÷ m</b>.<br>Similarly, <b>maximum efficiency = 1 ÷ (m × VR)</b>.<br><b>Why not the others:</b> (a), (b) and (c) do not follow from the limit; C affects the MA only at small loads.<br><b>Example:</b> P = 0.05 W + 10 → MA_max = 20; with VR = 25, η_max = 80 %."},
+hi:{q:"नियम P = mW + C वाली उत्तोलन मशीन हेतु भार बहुत बड़ा होने पर प्राप्त होने वाला अधिकतम यांत्रिक लाभ है:",
+o:["C ÷ m","m × C","1 ÷ C","1 ÷ m"],
+e:"MA = W ÷ P = W ÷ (m W + C) = 1 ÷ (m + C ÷ W) (नोट्स Sec 10)।<br>W → बहुत बड़ा, C ÷ W → 0, अतः <b>MA_max = 1 ÷ m</b>।<br>इसी प्रकार <b>अधिकतम दक्षता = 1 ÷ (m × VR)</b>।<br><b>अन्य क्यों नहीं:</b> (a), (b) व (c) सीमा से नहीं निकलते; C केवल छोटे भारों पर MA प्रभावित करता।<br><b>उदाहरण:</b> P = 0.05 W + 10 → MA_max = 20; VR = 25 पर η_max = 80 %।"}},
+
+/* 4 */ {ans:1, lv:"h", num:1, tag:{en:"Numerical – conservation of energy",hi:"न्यूमेरिकल – ऊर्जा संरक्षण"},
+en:{q:"A small block is released from rest at the top of a smooth curved slide 5 m high. Taking g = 10 m/s², its speed at the bottom is:",
+o:["5 m/s","10 m/s","50 m/s","7.07 m/s"],
+e:"With no friction, mechanical energy is conserved: <b>PE at top = KE at bottom</b> (notes Sec 9 law of conservation of energy).<br>m g h = ½ m v² → v = √(2 g h) = √(2 × 10 × 5) = √100 = <b>10 m/s</b> – independent of the mass and of the shape of the slide.<br><b>Distractor check:</b> (a) 5 m/s – the height written as speed; (c) 50 m/s = g h – square root not taken; (d) 7.07 m/s = √(g h) – the factor 2 left out."},
+hi:{q:"5 m ऊँची चिकनी वक्र फिसलपट्टी के शीर्ष से एक छोटा गुटका विराम से छोड़ा जाता है। g = 10 m/s² लेकर तल पर उसकी चाल है:",
+o:["5 m/s","10 m/s","50 m/s","7.07 m/s"],
+e:"घर्षण न होने पर यांत्रिक ऊर्जा संरक्षित: <b>शीर्ष पर PE = तल पर KE</b> (नोट्स Sec 9 ऊर्जा संरक्षण नियम)।<br>m g h = ½ m v² → v = √(2 g h) = √(2 × 10 × 5) = √100 = <b>10 m/s</b> – द्रव्यमान व फिसलपट्टी की आकृति से स्वतंत्र।<br><b>गलत विकल्प कैसे बने:</b> (a) 5 m/s – ऊँचाई को चाल लिखा; (c) 50 m/s = g h – वर्गमूल नहीं; (d) 7.07 m/s = √(g h) – 2 का गुणक छूटा।"}},
+
+/* 5 */ {ans:3, lv:"e", tag:{en:"Revision – scalar quantity",hi:"पुनरावृत्ति – अदिश राशि"},
+en:{q:"Which of the following is a scalar quantity?",
+o:["momentum","impulse","force","work"],
+e:"<b>Work</b> W = F s cos θ is the <b>dot product</b> of two vectors – it has magnitude only, so it is a <b>scalar</b>; so are energy, power, mass and time (notes Sec 9).<br><b>Vectors</b> need magnitude and direction: <b>momentum</b> p = m v, <b>impulse</b> J = F t, <b>force</b>, velocity, acceleration, displacement.<br><b>Why not the others:</b> (a), (b) and (c) all have direction.<br><b>Revision link:</b> moment of a force is treated as a vector – its sense is clockwise or anticlockwise."},
+hi:{q:"निम्न में से कौन अदिश राशि है?",
+o:["संवेग","आवेग","बल","कार्य"],
+e:"<b>कार्य</b> W = F s cos θ दो सदिशों का <b>अदिश गुणनफल</b> – केवल परिमाण, अतः <b>अदिश</b>; ऊर्जा, शक्ति, द्रव्यमान व समय भी (नोट्स Sec 9)।<br><b>सदिशों</b> को परिमाण व दिशा चाहिए: <b>संवेग</b> p = m v, <b>आवेग</b> J = F t, <b>बल</b>, वेग, त्वरण, विस्थापन।<br><b>अन्य क्यों नहीं:</b> (a), (b) व (c) सभी की दिशा होती।<br><b>पुनरावृत्ति संबंध:</b> बल का आघूर्ण सदिश माना जाता – दक्षिणावर्त या वामावर्त दिशा।"}},
+
+/* 6 */ {ans:0, lv:"e", tag:{en:"Revision – two forces in equilibrium",hi:"पुनरावृत्ति – साम्य में दो बल"},
+en:{q:"Two forces acting on a rigid body keep it in equilibrium only if they are:",
+o:["equal and opposite along one line","equal and at right angles","unequal and parallel to each other","equal and in the same direction"],
+e:"Two forces can balance only if they are <b>equal in magnitude, opposite in direction and collinear</b> – acting along the same line, at 180° (notes Sec 4; Old Rly JE/SSE).<br>If they are equal and opposite but <b>not</b> collinear, they form a <b>couple</b> and rotate the body.<br><b>Why not the others:</b> (b) gives a resultant √2 F; (c) gives a net force; (d) gives 2F.<br><b>Revision link:</b> three non-parallel forces in equilibrium must be concurrent."},
+hi:{q:"दृढ़ पिंड पर कार्यरत दो बल उसे साम्य में तभी रखते हैं जब वे हों:",
+o:["समान व विपरीत एक ही रेखा पर","समान व समकोण पर","असमान व एक-दूसरे के समांतर","समान व एक ही दिशा में"],
+e:"दो बल तभी संतुलित होते जब वे <b>परिमाण में समान, दिशा में विपरीत व संरेख</b> हों – एक ही रेखा पर, 180° पर (नोट्स Sec 4; पुराना रेलवे JE/SSE)।<br>यदि वे समान व विपरीत पर संरेख <b>न</b> हों, तो <b>बलयुग्म</b> बनाकर पिंड घुमाते।<br><b>अन्य क्यों नहीं:</b> (b) परिणामी √2 F; (c) कुल बल; (d) 2F।<br><b>पुनरावृत्ति संबंध:</b> साम्य में तीन असमांतर बल संगामी होने चाहिए।"}},
+
+/* 7 */ {ans:2, lv:"h", tag:{en:"Momentum and kinetic energy",hi:"संवेग व गतिज ऊर्जा"},
+en:{q:"Two bodies of masses 1 kg and 4 kg have equal kinetic energies. The ratio of their momenta is:",
+o:["1 : 4","4 : 1","1 : 2","2 : 1"],
+e:"Momentum and kinetic energy are related by <b>p = √(2 m KE)</b> (notes Sec 9; Old Rly JE/SSE).<br>For equal KE, p ∝ √m → p₁ ÷ p₂ = √(1 ÷ 4) = <b>1 : 2</b>.<br>So for the same KE, the <b>heavier body has more momentum</b>.<br><b>Distractor check:</b> (a) 1 : 4 – square root not taken; (b) 4 : 1 and (d) 2 : 1 – ratios inverted."},
+hi:{q:"1 kg व 4 kg द्रव्यमान के दो पिंडों की गतिज ऊर्जाएँ बराबर हैं। उनके संवेगों का अनुपात है:",
+o:["1 : 4","4 : 1","1 : 2","2 : 1"],
+e:"संवेग व गतिज ऊर्जा का संबंध <b>p = √(2 m KE)</b> (नोट्स Sec 9; पुराना रेलवे JE/SSE)।<br>समान KE हेतु p ∝ √m → p₁ ÷ p₂ = √(1 ÷ 4) = <b>1 : 2</b>।<br>अतः समान KE पर <b>भारी पिंड का संवेग अधिक</b>।<br><b>गलत विकल्प कैसे बने:</b> (a) 1 : 4 – वर्गमूल नहीं; (b) 4 : 1 व (d) 2 : 1 – अनुपात उलटे।"}},
+
+/* 8 */ {ans:1, lv:"p", tag:{en:"Efficiency of a machine",hi:"मशीन की दक्षता"},
+en:{q:"For a lifting machine, the efficiency is the ratio of the:",
+o:["load to the effort applied","mechanical advantage to the velocity ratio","effort to the load lifted","velocity ratio to the mechanical advantage"],
+e:"Lifting machine terms (notes Sec 10):<br>• <b>mechanical advantage MA = load W ÷ effort P</b>;<br>• <b>velocity ratio VR = distance moved by effort ÷ distance moved by load</b> – fixed by the geometry;<br>• <b>efficiency η = output work ÷ input work = MA ÷ VR</b>.<br>For an ideal frictionless machine MA = VR and η = 100 %.<br><b>Why not the others:</b> (a) is MA itself; (c) is 1 ÷ MA; (d) is 1 ÷ η.<br><b>Hook:</b> M-A over V-R – 'MAVR'."},
+hi:{q:"उत्तोलन मशीन हेतु दक्षता किसका अनुपात है?",
+o:["भार व लगाए गए प्रयास","यांत्रिक लाभ व वेग अनुपात","प्रयास व उठाए गए भार","वेग अनुपात व यांत्रिक लाभ"],
+e:"उत्तोलन मशीन पद (नोट्स Sec 10):<br>• <b>यांत्रिक लाभ MA = भार W ÷ प्रयास P</b>;<br>• <b>वेग अनुपात VR = प्रयास द्वारा चली दूरी ÷ भार द्वारा चली दूरी</b> – ज्यामिति से तय;<br>• <b>दक्षता η = निर्गत कार्य ÷ निवेश कार्य = MA ÷ VR</b>।<br>आदर्श घर्षण रहित मशीन हेतु MA = VR व η = 100 %।<br><b>अन्य क्यों नहीं:</b> (a) स्वयं MA; (c) 1 ÷ MA; (d) 1 ÷ η।<br><b>ट्रिक:</b> MA ऊपर, VR नीचे।"}},
+
+/* 9 */ {ans:0, lv:"p", num:1, tag:{en:"Numerical – law of machine",hi:"न्यूमेरिकल – मशीन का नियम"},
+en:{q:"The law of a lifting machine is found to be P = 0.05 W + 10, where P is the effort and W the load, both in newton. The effort needed to lift a load of 2000 N is:",
+o:["110 N","100 N","10 N","210 N"],
+e:"<b>Law of a machine:</b> P = m W + C – a straight line, where m is the slope and C the effort lost in friction at no load (notes Sec 10).<br>P = 0.05 × 2000 + 10 = 100 + 10 = <b>110 N</b>.<br><b>Distractor check:</b> (b) 100 N – the friction constant C left out; (c) 10 N – only C; (d) 210 N – 0.05 read as 0.1.<br><b>Link:</b> maximum MA = 1 ÷ m = 20 as W becomes very large."},
+hi:{q:"एक उत्तोलन मशीन का नियम P = 0.05 W + 10 पाया गया, जहाँ P प्रयास व W भार, दोनों न्यूटन में। 2000 N भार उठाने हेतु आवश्यक प्रयास है:",
+o:["110 N","100 N","10 N","210 N"],
+e:"<b>मशीन का नियम:</b> P = m W + C – सीधी रेखा, जहाँ m ढलान व C बिना भार पर घर्षण में खोया प्रयास (नोट्स Sec 10)।<br>P = 0.05 × 2000 + 10 = 100 + 10 = <b>110 N</b>।<br><b>गलत विकल्प कैसे बने:</b> (b) 100 N – घर्षण स्थिरांक C छूटा; (c) 10 N – केवल C; (d) 210 N – 0.05 को 0.1 पढ़ा।<br><b>संबंध:</b> W बहुत बड़ा होने पर अधिकतम MA = 1 ÷ m = 20।"}},
+
+/* 10 */ {ans:0, lv:"p", num:1, tag:{en:"Numerical – impulse on rebound",hi:"न्यूमेरिकल – पलटाव पर आवेग"},
+en:{q:"A ball of mass 0.2 kg strikes a wall normally at 10 m/s and rebounds along the same line at 10 m/s. The impulse exerted by the wall on the ball is:",
+o:["4 N·s","2 N·s","0 N·s","20 N·s"],
+e:"<b>Impulse J = change of momentum</b> = m (v − u) (notes Sec 9; Old Rly JE/SSE).<br>Taking the rebound direction as +: u = −10 m/s, v = +10 m/s → Δv = 20 m/s.<br>J = 0.2 × 20 = <b>4 N·s</b>.<br><b>Distractor check:</b> (b) 2 N·s – velocity change taken as 10 only; (c) 0 – speeds equal but <b>direction reverses</b>, so Δv adds; (d) 20 N·s – mass left out.<br><b>Rule:</b> on rebound the velocities add."},
+hi:{q:"0.2 kg द्रव्यमान की गेंद दीवार से 10 m/s पर लंबवत टकराकर उसी रेखा पर 10 m/s से लौटती है। दीवार द्वारा गेंद पर आवेग है:",
+o:["4 N·s","2 N·s","0 N·s","20 N·s"],
+e:"<b>आवेग J = संवेग परिवर्तन</b> = m (v − u) (नोट्स Sec 9; पुराना रेलवे JE/SSE)।<br>पलटाव दिशा + लेकर: u = −10 m/s, v = +10 m/s → Δv = 20 m/s।<br>J = 0.2 × 20 = <b>4 N·s</b>।<br><b>गलत विकल्प कैसे बने:</b> (b) 2 N·s – वेग परिवर्तन केवल 10 लिया; (c) 0 – चालें समान पर <b>दिशा उलटती</b>, अतः Δv जुड़ता; (d) 20 N·s – द्रव्यमान छूटा।<br><b>नियम:</b> पलटाव पर वेग जुड़ते।"}},
+
+/* 11 */ {ans:1, lv:"p", tag:{en:"What is conserved in collisions",hi:"टक्कर में क्या संरक्षित"},
+en:{q:"When two bodies collide and no external force acts on the system, the quantity that is always conserved is the:",
+o:["total kinetic energy of the bodies","total linear momentum of the system","velocity of each body separately","shape and size of each body"],
+e:"With no external force, the <b>total linear momentum is conserved in every collision</b> – elastic, inelastic or plastic (notes Sec 9).<br><b>Kinetic energy</b> is conserved <b>only in a perfectly elastic</b> collision; in real collisions some KE becomes heat, sound and deformation.<br><b>Why not the others:</b> (a) true only for e = 1; (c) the velocities change – that is what a collision does; (d) bodies may deform.<br><b>Equation:</b> m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂."},
+hi:{q:"दो पिंड टकराएँ और प्रणाली पर कोई बाह्य बल न हो, तो सदा संरक्षित रहने वाली राशि है:",
+o:["पिंडों की कुल गतिज ऊर्जा","प्रणाली का कुल रैखिक संवेग","प्रत्येक पिंड का अलग-अलग वेग","प्रत्येक पिंड की आकृति व आकार"],
+e:"बाह्य बल न होने पर <b>हर टक्कर में कुल रैखिक संवेग संरक्षित</b> – प्रत्यास्थ, अप्रत्यास्थ या प्लास्टिक (नोट्स Sec 9)।<br><b>गतिज ऊर्जा</b> <b>केवल पूर्ण प्रत्यास्थ</b> टक्कर में संरक्षित; वास्तविक टक्करों में कुछ KE ऊष्मा, ध्वनि व विरूपण में बदलती।<br><b>अन्य क्यों नहीं:</b> (a) केवल e = 1 पर सत्य; (c) वेग बदलते – टक्कर यही करती; (d) पिंड विकृत हो सकते।<br><b>समीकरण:</b> m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂।"}},
+
+/* 12 */ {ans:2, lv:"h", tag:{en:"Impact · assertion–reason",hi:"टक्कर · कथन–कारण"},
+en:{q:"Assertion (A): In a perfectly inelastic collision, the colliding bodies move together as one after impact.<br>Reason (R): In a perfectly inelastic collision, the total kinetic energy of the system is conserved.",
+o:["Both A and R are true and R explains A","Both are true but R does not explain A","A is true but R is false","A is false but R is true"],
+e:"<b>A is true:</b> in a perfectly inelastic or plastic impact, e = 0 – there is no separation, so the bodies <b>stick together</b> and move with a common velocity (notes Sec 9; Old Rly JE/SSE).<br><b>R is false:</b> momentum is conserved, but kinetic energy is <b>not</b> – this type gives the <b>maximum loss</b> of KE: m₁m₂(u₁ − u₂)² ÷ 2(m₁ + m₂). KE is conserved only when e = 1.<br><b>So the answer is (c)</b>."},
+hi:{q:"कथन (A): पूर्ण अप्रत्यास्थ टक्कर में टकराने वाले पिंड टक्कर के बाद एक होकर साथ चलते हैं।<br>कारण (R): पूर्ण अप्रत्यास्थ टक्कर में प्रणाली की कुल गतिज ऊर्जा संरक्षित रहती है।",
+o:["A व R दोनों सत्य और R से A की व्याख्या होती है","दोनों सत्य पर R से A की व्याख्या नहीं होती","A सत्य है पर R असत्य है","A असत्य है पर R सत्य है"],
+e:"<b>A सत्य:</b> पूर्ण अप्रत्यास्थ या प्लास्टिक टक्कर में e = 0 – अलगाव नहीं, अतः पिंड <b>चिपककर</b> उभयनिष्ठ वेग से चलते (नोट्स Sec 9; पुराना रेलवे JE/SSE)।<br><b>R असत्य:</b> संवेग संरक्षित, पर गतिज ऊर्जा <b>नहीं</b> – इस प्रकार में KE की <b>अधिकतम हानि</b>: m₁m₂(u₁ − u₂)² ÷ 2(m₁ + m₂)। KE केवल e = 1 पर संरक्षित।<br><b>अतः उत्तर (c)</b>।"}},
+
+/* 13 */ {ans:3, lv:"h", num:1, tag:{en:"Numerical – recoil of a gun",hi:"न्यूमेरिकल – बंदूक का प्रतिक्षेप"},
+en:{q:"A gun of mass 5 kg fires a bullet of mass 50 g with a muzzle velocity of 400 m/s. The recoil velocity of the gun is:",
+o:["40 m/s","0.4 m/s","400 m/s","4 m/s"],
+e:"Before firing, the total momentum is zero. No external force acts horizontally, so by <b>conservation of momentum</b> (notes Sec 9; Old Rly JE/SSE):<br>m<sub>b</sub> v<sub>b</sub> + m<sub>g</sub> v<sub>g</sub> = 0 → 0.05 × 400 + 5 × v<sub>g</sub> = 0 → v<sub>g</sub> = −20 ÷ 5 = <b>−4 m/s</b> – 4 m/s backward.<br><b>Distractor check:</b> (a) 40 m/s – 50 g taken as 0.5 kg; (b) 0.4 m/s – 50 g taken as 0.005 kg; (c) 400 m/s – masses ignored.<br><b>Same idea:</b> rocket and jet propulsion."},
+hi:{q:"5 kg द्रव्यमान की बंदूक 50 g की गोली 400 m/s के नालमुख वेग से दागती है। बंदूक का प्रतिक्षेप वेग है:",
+o:["40 m/s","0.4 m/s","400 m/s","4 m/s"],
+e:"दागने से पहले कुल संवेग शून्य। क्षैतिज दिशा में कोई बाह्य बल नहीं, अतः <b>संवेग संरक्षण</b> से (नोट्स Sec 9; पुराना रेलवे JE/SSE):<br>m<sub>b</sub> v<sub>b</sub> + m<sub>g</sub> v<sub>g</sub> = 0 → 0.05 × 400 + 5 × v<sub>g</sub> = 0 → v<sub>g</sub> = −20 ÷ 5 = <b>−4 m/s</b> – 4 m/s पीछे।<br><b>गलत विकल्प कैसे बने:</b> (a) 40 m/s – 50 g को 0.5 kg लिया; (b) 0.4 m/s – 50 g को 0.005 kg लिया; (c) 400 m/s – द्रव्यमान अनदेखे।<br><b>समान विचार:</b> रॉकेट व जेट प्रणोदन।"}},
+
+/* 14 */ {ans:0, lv:"e", num:1, tag:{en:"Numerical – work done",hi:"न्यूमेरिकल – किया गया कार्य"},
+en:{q:"A trolley is pulled 10 m along a level floor by a rope that makes 60° with the floor. The tension in the rope is 50 N. The work done by the rope is:",
+o:["250 J","500 J","433 J","0 J"],
+e:"W = F s cos θ = 50 × 10 × cos 60° = 500 × 0.5 = <b>250 J</b> (notes Sec 9).<br>Only the component of the force <b>along the displacement</b>, F cos θ = 25 N, does work.<br><b>Distractor check:</b> (b) 500 J – angle ignored; (c) 433 J – sin 60° used; (d) 0 – the force is not perpendicular to the motion."},
+hi:{q:"एक ट्रॉली को फ़र्श से 60° बनाती रस्सी द्वारा समतल फ़र्श पर 10 m खींचा जाता है। रस्सी में तनाव 50 N है। रस्सी द्वारा किया गया कार्य है:",
+o:["250 J","500 J","433 J","0 J"],
+e:"W = F s cos θ = 50 × 10 × cos 60° = 500 × 0.5 = <b>250 J</b> (नोट्स Sec 9)।<br>केवल <b>विस्थापन के अनुदिश</b> बल का घटक, F cos θ = 25 N, कार्य करता।<br><b>गलत विकल्प कैसे बने:</b> (b) 500 J – कोण अनदेखा; (c) 433 J – sin 60° लिया; (d) 0 – बल गति के लंबवत नहीं।"}},
+
+/* 15 */ {ans:3, lv:"h", num:1, tag:{en:"Numerical – work–energy",hi:"न्यूमेरिकल – कार्य–ऊर्जा"},
+en:{q:"A bullet of mass 20 g moving at 400 m/s gets embedded in a fixed wooden block after penetrating 10 cm. The average resisting force of the wood is:",
+o:["1600 N","32000 N","80 N","16000 N"],
+e:"<b>Work–energy principle:</b> work done by the resisting force = loss of kinetic energy (notes Sec 9; Old Rly JE/SSE).<br>KE = ½ × 0.02 × 400² = ½ × 0.02 × 160000 = 1600 J.<br>F × 0.1 = 1600 → F = <b>16000 N</b>.<br><b>Distractor check:</b> (a) 1600 N – the energy value in joule; (b) 32000 N – the ½ left out; (c) 80 N = m v ÷ 0.1 – momentum used instead of energy.<br><b>Units:</b> 20 g = 0.02 kg and 10 cm = 0.1 m."},
+hi:{q:"400 m/s से चलती 20 g की गोली 10 cm घुसकर स्थिर लकड़ी के गुटके में धँस जाती है। लकड़ी का औसत प्रतिरोधी बल है:",
+o:["1600 N","32000 N","80 N","16000 N"],
+e:"<b>कार्य–ऊर्जा सिद्धांत:</b> प्रतिरोधी बल द्वारा कार्य = गतिज ऊर्जा की हानि (नोट्स Sec 9; पुराना रेलवे JE/SSE)।<br>KE = ½ × 0.02 × 400² = ½ × 0.02 × 160000 = 1600 J।<br>F × 0.1 = 1600 → F = <b>16000 N</b>।<br><b>गलत विकल्प कैसे बने:</b> (a) 1600 N – जूल में ऊर्जा मान; (b) 32000 N – ½ छूटा; (c) 80 N = m v ÷ 0.1 – ऊर्जा की जगह संवेग।<br><b>इकाइयाँ:</b> 20 g = 0.02 kg व 10 cm = 0.1 m।"}},
+
+/* 16 */ {ans:0, lv:"p", num:1, tag:{en:"Numerical – kinetic energy",hi:"न्यूमेरिकल – गतिज ऊर्जा"},
+en:{q:"A car of mass 2000 kg is moving at 36 km/h. Its kinetic energy is:",
+o:["100 kJ","1296 kJ","20 kJ","200 kJ"],
+e:"First convert: 36 km/h = 36 × 5 ÷ 18 = 10 m/s.<br><b>KE = ½ m v²</b> = ½ × 2000 × 10² = 100000 J = <b>100 kJ</b> (notes Sec 9).<br><b>Distractor check:</b> (b) 1296 kJ – speed used in km/h without converting; (c) 20 kJ = m v – momentum-like value; (d) 200 kJ – the ½ left out.<br><b>Trap:</b> always convert km/h to m/s before squaring."},
+hi:{q:"2000 kg द्रव्यमान की कार 36 km/h से चल रही है। उसकी गतिज ऊर्जा है:",
+o:["100 kJ","1296 kJ","20 kJ","200 kJ"],
+e:"पहले रूपांतरण: 36 km/h = 36 × 5 ÷ 18 = 10 m/s।<br><b>KE = ½ m v²</b> = ½ × 2000 × 10² = 100000 J = <b>100 kJ</b> (नोट्स Sec 9)।<br><b>गलत विकल्प कैसे बने:</b> (b) 1296 kJ – चाल km/h में ही ली; (c) 20 kJ = m v – संवेग जैसा मान; (d) 200 kJ – ½ छूटा।<br><b>जाल:</b> वर्ग करने से पहले सदा km/h को m/s में बदलें।"}},
+
+/* 17 */ {ans:1, lv:"p", num:1, tag:{en:"Numerical – screw jack VR",hi:"न्यूमेरिकल – स्क्रू जैक VR"},
+en:{q:"A screw jack has a handle of effective length 300 mm and a screw of pitch 6 mm. Its velocity ratio is about:",
+o:["50","314","628","100"],
+e:"In one turn of the handle, the effort moves 2π L and the load rises by one pitch p (notes Sec 10):<br><b>VR = 2π L ÷ p</b> = 2 × 3.1416 × 300 ÷ 6 ≈ <b>314</b>.<br><b>Distractor check:</b> (a) 50 = L ÷ p – the 2π left out; (c) 628 – the handle length doubled; (d) 100 = π L ÷ 3p – a slip.<br><b>Other VRs:</b> wheel and axle = D ÷ d; simple pulley = 1; for a double-start screw the lead = 2p, which halves the VR."},
+hi:{q:"एक स्क्रू जैक के हैंडल की प्रभावी लंबाई 300 mm व स्क्रू का पिच 6 mm है। उसका वेग अनुपात लगभग है:",
+o:["50","314","628","100"],
+e:"हैंडल के एक चक्कर में प्रयास 2π L चलता और भार एक पिच p उठता (नोट्स Sec 10):<br><b>VR = 2π L ÷ p</b> = 2 × 3.1416 × 300 ÷ 6 ≈ <b>314</b>।<br><b>गलत विकल्प कैसे बने:</b> (a) 50 = L ÷ p – 2π छूटा; (c) 628 – हैंडल लंबाई दोगुनी; (d) 100 = π L ÷ 3p – चूक।<br><b>अन्य VR:</b> पहिया व धुरी = D ÷ d; सरल घिरनी = 1; द्वि-आरंभ स्क्रू में लीड = 2p, जो VR आधा करती।"}},
+
+/* 18 */ {ans:1, lv:"p", num:1, tag:{en:"Numerical – power of a hoist",hi:"न्यूमेरिकल – होइस्ट की शक्ति"},
+en:{q:"A hoist raises a load of 500 kg through a height of 20 m at uniform speed in 25 s. Taking g = 10 m/s², the useful power developed is:",
+o:["100 kW","4 kW","0.4 kW","40 kW"],
+e:"Work done = m g h = 500 × 10 × 20 = 100000 J.<br>Power <b>P = work ÷ time</b> = 100000 ÷ 25 = 4000 W = <b>4 kW</b> (notes Sec 9).<br>Same result from P = F v = 5000 N × (20 ÷ 25) m/s = 5000 × 0.8 = 4000 W.<br><b>Distractor check:</b> (a) 100 kW – the work in kJ written as power; (c) 0.4 kW – power of ten slipped; (d) 40 kW – time taken as 2.5 s."},
+hi:{q:"एक होइस्ट 500 kg भार को 25 s में एकसमान चाल से 20 m ऊँचाई तक उठाता है। g = 10 m/s² लेकर विकसित उपयोगी शक्ति है:",
+o:["100 kW","4 kW","0.4 kW","40 kW"],
+e:"किया गया कार्य = m g h = 500 × 10 × 20 = 100000 J।<br>शक्ति <b>P = कार्य ÷ समय</b> = 100000 ÷ 25 = 4000 W = <b>4 kW</b> (नोट्स Sec 9)।<br>P = F v से भी यही: 5000 N × (20 ÷ 25) m/s = 5000 × 0.8 = 4000 W।<br><b>गलत विकल्प कैसे बने:</b> (a) 100 kW – kJ में कार्य को शक्ति लिखा; (c) 0.4 kW – दस की घात खिसकी; (d) 40 kW – समय 2.5 s लिया।"}},
+
+/* 19 */ {ans:3, lv:"e", tag:{en:"Kilowatt-hour",hi:"किलोवाट-घंटा"},
+en:{q:"The kilowatt-hour, used on electricity bills, is a unit of:",
+o:["power","force","momentum","energy"],
+e:"kW·h = power × time = <b>energy</b>; 1 kW·h = 1000 W × 3600 s = <b>3.6 × 10⁶ J = 3.6 MJ</b> (notes Sec 9 units).<br><b>Why not the others:</b> (a) power is measured in watt or kW – the kW·h adds time; (b) force is in newton; (c) momentum is in kg·m/s.<br><b>Also:</b> 1 horsepower ≈ 746 W."},
+hi:{q:"बिजली बिलों में प्रयुक्त किलोवाट-घंटा किसका मात्रक है?",
+o:["शक्ति","बल","संवेग","ऊर्जा"],
+e:"kW·h = शक्ति × समय = <b>ऊर्जा</b>; 1 kW·h = 1000 W × 3600 s = <b>3.6 × 10⁶ J = 3.6 MJ</b> (नोट्स Sec 9 मात्रक)।<br><b>अन्य क्यों नहीं:</b> (a) शक्ति वाट या kW में – kW·h में समय जुड़ता; (b) बल न्यूटन में; (c) संवेग kg·m/s में।<br><b>साथ ही:</b> 1 अश्वशक्ति ≈ 746 W।"}},
+
+/* 20 */ {ans:2, lv:"p", tag:{en:"Units · match",hi:"मात्रक · मिलान"},
+en:{q:"Match each quantity (List-I) with its SI unit (List-II):<br>P. Work<br>Q. Power<br>R. Impulse<br>S. Mass moment of inertia<br>1. newton-second<br>2. joule<br>3. watt<br>4. kilogram-metre squared",
+o:["P-3 Q-2 R-1 S-4","P-2 Q-1 R-3 S-4","P-2 Q-3 R-1 S-4","P-2 Q-3 R-4 S-1"],
+e:"SI units (notes Sec 7 and 9 tables):<br><b>P – 2: Work</b> – joule = N·m.<br><b>Q – 3: Power</b> – watt = J/s.<br><b>R – 1: Impulse</b> – N·s, the same dimensions as momentum kg·m/s.<br><b>S – 4: Mass moment of inertia</b> – kg·m² (RRB-CBT2'19).<br><b>Traps:</b> (a) swaps work and power; (b) swaps power and impulse; (d) swaps impulse and mass MOI."},
+hi:{q:"प्रत्येक राशि (सूची-I) का उसके SI मात्रक (सूची-II) से मिलान करें:<br>P. कार्य<br>Q. शक्ति<br>R. आवेग<br>S. द्रव्यमान जड़त्व आघूर्ण<br>1. न्यूटन-सेकंड<br>2. जूल<br>3. वाट<br>4. किलोग्राम-मीटर वर्ग",
+o:["P-3 Q-2 R-1 S-4","P-2 Q-1 R-3 S-4","P-2 Q-3 R-1 S-4","P-2 Q-3 R-4 S-1"],
+e:"SI मात्रक (नोट्स Sec 7 व 9 तालिकाएँ):<br><b>P – 2: कार्य</b> – जूल = N·m।<br><b>Q – 3: शक्ति</b> – वाट = J/s।<br><b>R – 1: आवेग</b> – N·s, संवेग kg·m/s जैसी विमा।<br><b>S – 4: द्रव्यमान जड़त्व आघूर्ण</b> – kg·m² (RRB-CBT2'19)।<br><b>चालें:</b> (a) कार्य व शक्ति उलटे; (b) शक्ति व आवेग उलटे; (d) आवेग व द्रव्यमान MOI उलटे।"}},
+
+/* 21 */ {ans:3, lv:"p", tag:{en:"Coefficient of restitution",hi:"प्रत्यवस्थान गुणांक"},
+en:{q:"The coefficient of restitution between two colliding bodies is defined as the ratio of the:",
+o:["final kinetic energy to initial kinetic energy","mass of the lighter body to the heavier body","impulse during compression to total impulse","relative velocity of separation to that of approach"],
+e:"<b>Coefficient of restitution e = relative velocity of separation ÷ relative velocity of approach</b> = (v₂ − v₁) ÷ (u₁ − u₂) (notes Sec 9 impact table).<br>• <b>e = 1</b> – perfectly elastic: KE conserved;<br>• <b>0 < e < 1</b> – inelastic, real bodies: some KE lost;<br>• <b>e = 0</b> – perfectly plastic: bodies stick together, maximum KE loss (Old Rly JE/SSE).<br><b>Why not the others:</b> (a) the KE ratio equals e² only in special cases; (b) mass ratio has no role; (c) is upside down – e equals restitution impulse ÷ compression impulse."},
+hi:{q:"दो टकराते पिंडों के बीच प्रत्यवस्थान गुणांक किसके अनुपात के रूप में परिभाषित है?",
+o:["अंतिम गतिज ऊर्जा व प्रारंभिक गतिज ऊर्जा","हल्के पिंड व भारी पिंड के द्रव्यमान","संपीडन काल के आवेग व कुल आवेग","अलगाव व पहुँच के सापेक्ष वेग"],
+e:"<b>प्रत्यवस्थान गुणांक e = अलगाव का सापेक्ष वेग ÷ पहुँच का सापेक्ष वेग</b> = (v₂ − v₁) ÷ (u₁ − u₂) (नोट्स Sec 9 टक्कर तालिका)।<br>• <b>e = 1</b> – पूर्ण प्रत्यास्थ: KE संरक्षित;<br>• <b>0 < e < 1</b> – अप्रत्यास्थ, वास्तविक पिंड: कुछ KE हानि;<br>• <b>e = 0</b> – पूर्ण प्लास्टिक: पिंड चिपकते, अधिकतम KE हानि (पुराना रेलवे JE/SSE)।<br><b>अन्य क्यों नहीं:</b> (a) KE अनुपात केवल विशेष स्थितियों में e²; (b) द्रव्यमान अनुपात की भूमिका नहीं; (c) उल्टा – e = प्रत्यवस्थान आवेग ÷ संपीडन आवेग।"}},
+
+/* 22 */ {ans:3, lv:"h", num:1, tag:{en:"Numerical – machine efficiency",hi:"न्यूमेरिकल – मशीन दक्षता"},
+en:{q:"In a lifting machine with a velocity ratio of 20, an effort of 80 N lifts a load of 1000 N. The efficiency of the machine is:",
+o:["80 percent","12.5 percent","160 percent","62.5 percent"],
+e:"MA = W ÷ P = 1000 ÷ 80 = 12.5 (notes Sec 10).<br>η = MA ÷ VR = 12.5 ÷ 20 = 0.625 = <b>62.5 percent</b>.<br>Ideal effort = W ÷ VR = 50 N; the extra 30 N is lost in friction.<br><b>Distractor check:</b> (a) 80 percent – the effort value read as a percentage; (b) 12.5 – the MA itself; (c) 160 percent = VR ÷ MA – inverted, and efficiency can never exceed 100 percent.<br><b>Reversibility:</b> η > 50 percent → the machine is reversible."},
+hi:{q:"20 वेग अनुपात वाली उत्तोलन मशीन में 80 N प्रयास 1000 N भार उठाता है। मशीन की दक्षता है:",
+o:["80 प्रतिशत","12.5 प्रतिशत","160 प्रतिशत","62.5 प्रतिशत"],
+e:"MA = W ÷ P = 1000 ÷ 80 = 12.5 (नोट्स Sec 10)।<br>η = MA ÷ VR = 12.5 ÷ 20 = 0.625 = <b>62.5 प्रतिशत</b>।<br>आदर्श प्रयास = W ÷ VR = 50 N; अतिरिक्त 30 N घर्षण में खोया।<br><b>गलत विकल्प कैसे बने:</b> (a) 80 प्रतिशत – प्रयास का मान प्रतिशत पढ़ा; (b) 12.5 – स्वयं MA; (c) 160 प्रतिशत = VR ÷ MA – उल्टा, और दक्षता कभी 100 प्रतिशत से अधिक नहीं।<br><b>उत्क्रमणीयता:</b> η > 50 प्रतिशत → मशीन उत्क्रमणीय।"}},
+
+/* 23 */ {ans:1, lv:"h", tag:{en:"Work and momentum · statements",hi:"कार्य व संवेग · कथन"},
+en:{q:"Consider these statements:<br>I. Impulse acting on a body is equal to the change in its momentum.<br>II. Kinetic energy is a vector quantity.<br>III. The work done by kinetic friction on a sliding body is negative.<br>Which of these are correct?",
+o:["II and III only","I and III only","I and II only","all three statements"],
+e:"<b>I – correct:</b> J = F t = Δp (notes Sec 9; Old Rly JE/SSE).<br><b>II – wrong:</b> kinetic energy ½ m v² depends only on the magnitude of velocity – it is a <b>scalar</b>; momentum and impulse are vectors.<br><b>III – correct:</b> friction acts opposite to the displacement – θ = 180°, cos θ = −1 – so its work is <b>negative</b> and it removes kinetic energy.<br><b>So the answer is 'I and III only'</b>."},
+hi:{q:"निम्न कथनों पर विचार करें:<br>I. पिंड पर कार्यरत आवेग उसके संवेग परिवर्तन के बराबर होता है।<br>II. गतिज ऊर्जा एक सदिश राशि है।<br>III. खिसकते पिंड पर गतिज घर्षण द्वारा किया कार्य ऋणात्मक होता है।<br>इनमें से कौन-से सही हैं?",
+o:["केवल II और III","केवल I और III","केवल I और II","तीनों कथन"],
+e:"<b>I – सही:</b> J = F t = Δp (नोट्स Sec 9; पुराना रेलवे JE/SSE)।<br><b>II – गलत:</b> गतिज ऊर्जा ½ m v² केवल वेग के परिमाण पर निर्भर – यह <b>अदिश</b> है; संवेग व आवेग सदिश।<br><b>III – सही:</b> घर्षण विस्थापन के विपरीत – θ = 180°, cos θ = −1 – अतः उसका कार्य <b>ऋणात्मक</b> और यह गतिज ऊर्जा घटाता।<br><b>अतः उत्तर 'केवल I और III'</b>।"}},
+
+/* 24 */ {ans:2, lv:"h", num:1, tag:{en:"Numerical – rebound height",hi:"न्यूमेरिकल – पलटाव ऊँचाई"},
+en:{q:"A ball dropped from a height of 4 m on a hard floor rebounds to a height of 1 m. The coefficient of restitution between the ball and the floor is:",
+o:["0.25","0.75","0.5","2"],
+e:"Speed of approach = √(2 g h₁), speed of separation = √(2 g h₂). The floor does not move, so (notes Sec 9 impact table):<br><b>e = √(h₂ ÷ h₁)</b> = √(1 ÷ 4) = <b>0.5</b>.<br><b>Distractor check:</b> (a) 0.25 = h₂ ÷ h₁ – square root not taken; (b) 0.75 – fraction of height lost; (d) 2 – ratio inverted, and e can never exceed 1.<br><b>Next bounce:</b> height = e² × 1 = 0.25 m."},
+hi:{q:"4 m ऊँचाई से कठोर फ़र्श पर गिराई गेंद 1 m ऊँचाई तक उछलती है। गेंद व फ़र्श के बीच प्रत्यवस्थान गुणांक है:",
+o:["0.25","0.75","0.5","2"],
+e:"पहुँच की चाल = √(2 g h₁), अलगाव की चाल = √(2 g h₂)। फ़र्श स्थिर, अतः (नोट्स Sec 9 टक्कर तालिका):<br><b>e = √(h₂ ÷ h₁)</b> = √(1 ÷ 4) = <b>0.5</b>।<br><b>गलत विकल्प कैसे बने:</b> (a) 0.25 = h₂ ÷ h₁ – वर्गमूल नहीं; (b) 0.75 – खोई ऊँचाई का अंश; (d) 2 – अनुपात उल्टा, और e कभी 1 से अधिक नहीं।<br><b>अगला उछाल:</b> ऊँचाई = e² × 1 = 0.25 m।"}},
+
+/* 25 */ {ans:2, lv:"h", tag:{en:"Self-locking machine · scenario",hi:"स्व-बंधी मशीन · परिस्थिति"},
+en:{q:"A screw jack keeps a car raised even after the mechanic lets go of the handle. For this to happen, the efficiency of the screw jack must be:",
+o:["exactly 100 percent","more than 50 percent","less than 50 percent","exactly 75 percent"],
+e:"A machine is <b>reversible</b> if the load can run it backward when the effort is removed; this happens when <b>η > 50 %</b>. If <b>η < 50 %</b>, friction is large enough to hold the load – the machine is <b>non-reversible or self-locking</b> (notes Sec 10).<br>A screw jack must hold the car safely, so it is designed to be self-locking – efficiency below 50 %.<br><b>Why not the others:</b> (a) no real machine is 100 % efficient, and an ideal one would run back; (b) and (d) give a reversible machine – the car would come down.<br><b>Link:</b> screw jack efficiency is maximum at helix angle 45° − φ ÷ 2 (RRB-CBT2'19)."},
+hi:{q:"मिस्त्री के हैंडल छोड़ने के बाद भी स्क्रू जैक कार को उठाए रखता है। इसके लिए स्क्रू जैक की दक्षता होनी चाहिए:",
+o:["ठीक 100 प्रतिशत","50 प्रतिशत से अधिक","50 प्रतिशत से कम","ठीक 75 प्रतिशत"],
+e:"मशीन <b>उत्क्रमणीय</b> है यदि प्रयास हटाने पर भार उसे उल्टा चला सके; यह <b>η > 50 %</b> पर होता। <b>η < 50 %</b> पर घर्षण भार थामने लायक बड़ा – मशीन <b>अनुत्क्रमणीय या स्व-बंधी</b> (नोट्स Sec 10)।<br>स्क्रू जैक को कार सुरक्षित थामनी है, अतः इसे स्व-बंधी बनाया जाता – दक्षता 50 % से कम।<br><b>अन्य क्यों नहीं:</b> (a) कोई वास्तविक मशीन 100 % दक्ष नहीं, और आदर्श मशीन उल्टी चलती; (b) व (d) उत्क्रमणीय मशीन देते – कार नीचे आ जाती।<br><b>संबंध:</b> स्क्रू जैक दक्षता हेलिक्स कोण 45° − φ ÷ 2 पर अधिकतम (RRB-CBT2'19)।"}}
+];
+const LIMIT = 20*60;
+let lang = "en";
+let mode = "test";
+let picked = new Array(Q.length).fill(null);
+let showAll = false;
+let submitted = false;
+let autoSub = false;
+let left = LIMIT;
+let tick = null;
+const L = ["a","b","c","d"];
+const $ = id => document.getElementById(id);
+
+function fmt(t){ const m=Math.floor(t/60), s=t%60; return String(m).padStart(2,"0")+":"+String(s).padStart(2,"0"); }
+
+function startTimer(){
+  stopTimer();
+  if(mode!=="test" || submitted) return;
+  tick = setInterval(()=>{
+    left--;
+    if(left<=0){ left=0; autoSub=true; doSubmit(); return; }
+    paintTimer();
+  },1000);
+}
+function stopTimer(){ if(tick){clearInterval(tick); tick=null;} }
+function paintTimer(){
+  const t=$("timer"), u=UI[lang];
+  if(mode!=="test"){ t.classList.add("hidden"); return; }
+  t.classList.remove("hidden");
+  t.textContent = submitted ? u.taken+": "+fmt(LIMIT-left) : u.time+": "+fmt(left);
+  t.classList.toggle("low", !submitted && left<=120);
+}
+
+function isRevealed(i){ return mode==="practice" ? (picked[i]!==null || showAll) : submitted; }
+
+function render(){
+  const u = UI[lang];
+  document.documentElement.lang = lang;
+  $("title").textContent = u.title;
+  $("subtitle").textContent = u.sub;
+  $("rules").textContent = mode==="test" ? u.rules : u.rulesP;
+  $("foot").textContent = u.foot;
+  $("mTest").textContent = u.test; $("mPrac").textContent = u.prac;
+  $("mTest").setAttribute("aria-pressed", mode==="test");
+  $("mPrac").setAttribute("aria-pressed", mode==="practice");
+  $("bSubmit").textContent = u.submit;
+  $("bSubmit").classList.toggle("hidden", !(mode==="test" && !submitted));
+  $("bShow").textContent = showAll ? u.hide : u.show;
+  $("bShow").classList.toggle("hidden", mode!=="practice");
+  $("bReset").textContent = u.reset;
+  $("bEn").setAttribute("aria-pressed", lang==="en");
+  $("bHi").setAttribute("aria-pressed", lang==="hi");
+
+  let html = "";
+  Q.forEach((q,i)=>{
+    if(q.num && i>0 && !Q[i-1].num) html += `<div class="sec">${u.num}</div>`;
+    const d = q[lang], p = picked[i], rev = isRevealed(i);
+    const lvClass = q.lv==="t" ? "lv-t" : q.lv==="h" ? "lv-h" : "";
+    html += `<article class="q" id="q${i}">
+      <div class="qhead"><span class="qno">Q${i+1}.</span><span class="chip">${q.tag[lang]}</span><span class="chip ${lvClass}">${u.lv[q.lv]}</span></div>
+      <div class="qtext">${d.q}</div><div class="opts">`;
+    d.o.forEach((o,j)=>{
+      let cls = "opt";
+      if(rev && j===q.ans) cls += " right";
+      if(rev && p===j && p!==q.ans) cls += " wrong";
+      if(!rev && p===j) cls += " sel";
+      html += `<button class="${cls}" data-q="${i}" data-o="${j}" ${rev?"disabled":""} aria-pressed="${p===j}"><span class="l">(${L[j]})</span><span>${o}</span></button>`;
+    });
+    html += `</div>`;
+    if(rev){
+      let v = "";
+      if(p!==null) v = p===q.ans ? `<div>${u.right}</div>` : `<div class="verdict-bad">${u.yours}</div>`;
+      else if(mode==="test") v = `<div class="verdict-bad">${u.un}</div>`;
+      html += `<div class="ex">${v}<div class="ans">${u.ans}: (${L[q.ans]})</div>${d.e}</div>`;
+    }
+    html += `</article>`;
+  });
+  $("list").innerHTML = html;
+  stats(); paintTimer(); result();
+}
+
+function counts(){
+  let c=0,w=0,a=0;
+  picked.forEach((p,i)=>{ if(p!==null){a++; if(p===Q[i].ans)c++; else w++;} });
+  return {c,w,a,s:(c-w/3).toFixed(2)};
+}
+
+function stats(){
+  const u = UI[lang], k = counts();
+  const hide = mode==="test" && !submitted;
+  $("sAtt").textContent = `${u.att}: ${k.a}/${Q.length}`;
+  $("sC").textContent = `${u.c}: ${k.c}`;
+  $("sW").textContent = `${u.w}: ${k.w}`;
+  $("sS").textContent = `${u.s}: ${k.s}`;
+  ["sC","sW","sS"].forEach(id=>$(id).classList.toggle("hidden", hide));
+}
+
+function result(){
+  const box = $("result");
+  if(!(mode==="test" && submitted)){ box.innerHTML=""; return; }
+  const u = UI[lang], k = counts();
+  const acc = k.a ? Math.round(k.c*100/k.a) : 0;
+  box.innerHTML = `<section class="result" aria-live="polite">
+    <h2>${u.res}: ${k.s} / ${Q.length}</h2>
+    <div class="rgrid">
+      <div>${u.c}<b>${k.c}</b></div><div>${u.w}<b>${k.w}</b></div>
+      <div>${u.un}<b>${Q.length-k.a}</b></div><div>${u.acc}<b>${acc}%</b></div>
+      <div>${u.taken}<b>${fmt(LIMIT-left)}</b></div>
+    </div>
+    <p>${autoSub ? u.auto+" " : ""}${u.resNote}</p></section>`;
+}
+
+function doSubmit(){
+  submitted = true; stopTimer(); render();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function resetAll(){
+  picked = new Array(Q.length).fill(null);
+  showAll=false; submitted=false; autoSub=false; left=LIMIT;
+  render(); startTimer(); window.scrollTo({top:0});
+}
+
+$("list").addEventListener("click", e=>{
+  const b = e.target.closest(".opt");
+  if(!b || b.disabled) return;
+  const i = +b.dataset.q, j = +b.dataset.o;
+  if(mode==="test"){ picked[i] = picked[i]===j ? null : j; }
+  else { if(picked[i]!==null) return; picked[i] = j; }
+  render();
+  const btn = document.querySelector(`#q${i} .opt[data-o="${j}"]`) || document.querySelector(`#q${i} .opt`);
+  if(btn) btn.focus({preventScroll:true});
+});
+$("bEn").onclick = ()=>{ lang="en"; render(); };
+$("bHi").onclick = ()=>{ lang="hi"; render(); };
+function setMode(m){
+  if(m===mode) return;
+  const dirty = picked.some(p=>p!==null) || submitted;
+  if(dirty && !confirm(UI[lang].cMode)) return;
+  mode = m; resetAll();
+}
+$("mTest").onclick = ()=>setMode("test");
+$("mPrac").onclick = ()=>setMode("practice");
+$("bSubmit").onclick = ()=>{ if(confirm(UI[lang].cSub)) doSubmit(); };
+$("bShow").onclick = ()=>{ showAll=!showAll; render(); };
+$("bReset").onclick = resetAll;
+
+function paintStart(){
+  const u=UI[lang];
+  $("stTitle").textContent=u.title;
+  $("stSub").textContent=u.stSub;
+  $("stTest").innerHTML=u.stT+"<small>"+u.stTs+"</small>";
+  $("stPrac").innerHTML=u.stP+"<small>"+u.stPs+"</small>";
+  $("stEn").setAttribute("aria-pressed",lang==="en");
+  $("stHi").setAttribute("aria-pressed",lang==="hi");
+}
+function begin(m){ mode=m; $("start").classList.add("hidden"); resetAll(); }
+$("stTest").onclick=()=>begin("test");
+$("stPrac").onclick=()=>begin("practice");
+$("stEn").onclick=()=>{ lang="en"; render(); paintStart(); };
+$("stHi").onclick=()=>{ lang="hi"; render(); paintStart(); };
+$("bEn").addEventListener("click",paintStart);
+$("bHi").addEventListener("click",paintStart);
+render(); paintStart(); $("stTest").focus();
+</script>
+</body>
+</html>
