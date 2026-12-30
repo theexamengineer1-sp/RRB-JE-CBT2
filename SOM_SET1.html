@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Strength of Materials Smart MCQ Set 1 – Stress, Strain, Hooke&#x27;s Law &amp; Mechanical Properties | THE EXAM ENGINEER</title>
+<style>
+:root{
+  --navy:#12306b; --navy-deep:#0c2350; --orange:#f07f1a;
+  --bg:#f3f6fb; --card:#ffffff; --text:#16213a; --muted:#5b6782;
+  --line:#d9e0ec; --opt:#f7f9fd; --opt-hover:#eaf0fa;
+  --ok:#17803d; --ok-bg:#e6f6ec; --bad:#c0272d; --bad-bg:#fdecec;
+  --ex-bg:#fff7ee; --ex-line:#f3c58f; --chip:#e9eef8;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --navy:#2b4f9a; --navy-deep:#16264a; --orange:#ff9a3d;
+    --bg:#0f1524; --card:#18213a; --text:#e8edf8; --muted:#a3aec6;
+    --line:#2c3857; --opt:#1e2944; --opt-hover:#26345a;
+    --ok:#4cd17e; --ok-bg:#163a26; --bad:#ff6b70; --bad-bg:#3d1a1e;
+    --ex-bg:#2a2216; --ex-line:#6b4b22; --chip:#25304d;
+    color-scheme: dark;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:"Segoe UI","Noto Sans","Nirmala UI","Mangal",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  line-height:1.6;font-size:16px}
+header{background:var(--navy-deep);color:#fff;padding:22px 16px 18px}
+.wrap{max-width:860px;margin:0 auto}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand a{color:var(--orange);font-weight:700;text-decoration:none}
+.brand a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.channel{font-weight:800;letter-spacing:.5px}
+h1{margin:14px 0 4px;font-size:clamp(1.4rem,4.5vw,2rem);line-height:1.2}
+.sub{margin:0;color:#c9d5ee;font-size:.95rem}
+.rules{margin-top:10px;font-size:.88rem;color:#c9d5ee}
+.bar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:3px solid var(--orange);
+  box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 16px}
+.seg{display:inline-flex;border:2px solid var(--navy);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:transparent;color:var(--text);padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.stats{display:flex;gap:12px;flex-wrap:wrap;font-size:.9rem;font-weight:600}
+.stats .c{color:var(--ok)} .stats .w{color:var(--bad)} .stats .s{color:var(--orange)}
+.tools button{border:1px solid var(--line);background:var(--opt);color:var(--text);border-radius:8px;
+  padding:6px 10px;font:inherit;font-size:.85rem;cursor:pointer}
+.tools button:hover{background:var(--opt-hover)}
+button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+main{padding:18px 16px 40px}
+.q{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--navy);
+  border-radius:10px;padding:16px 16px 14px;margin:0 0 16px}
+.qhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.qno{font-weight:800;color:var(--navy)}
+@media (prefers-color-scheme: dark){.qno{color:#8fb0f5}}
+.chip{background:var(--chip);color:var(--muted);font-size:.75rem;font-weight:700;padding:2px 9px;border-radius:999px}
+.chip.lv-t{background:var(--bad-bg);color:var(--bad)}
+.chip.lv-h{background:var(--ex-bg);color:var(--orange)}
+.qtext{font-weight:600;margin:4px 0 12px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;border:1.5px solid var(--line);
+  background:var(--opt);color:var(--text);border-radius:8px;padding:9px 12px;font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){background:var(--opt-hover)}
+.opt:disabled{cursor:default}
+.opt .l{font-weight:800;min-width:1.8em;color:var(--muted)}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.opt.right .l{color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt.wrong .l{color:var(--bad)}
+.opt.sel{border-color:var(--navy);background:var(--opt-hover);box-shadow:inset 0 0 0 1px var(--navy)}
+.opt.sel .l{color:var(--navy)}
+@media (prefers-color-scheme: dark){.opt.sel .l{color:#8fb0f5}.opt.sel{border-color:#8fb0f5;box-shadow:inset 0 0 0 1px #8fb0f5}}
+.timer{font-variant-numeric:tabular-nums;font-weight:800}
+.timer.low{color:var(--bad)}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+.tools button.primary{background:var(--orange);border-color:var(--orange);color:#fff;font-weight:700}
+.tools button.primary:hover{filter:brightness(1.05);background:var(--orange)}
+.hidden{display:none !important}
+.result{background:var(--card);border:2px solid var(--orange);border-radius:12px;padding:16px;margin-bottom:18px}
+.result h2{margin:0 0 10px;font-size:1.2rem;color:var(--orange)}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.rgrid div{background:var(--opt);border-radius:8px;padding:8px 10px}
+.rgrid b{display:block;font-size:1.3rem}
+.result p{margin:10px 0 0;color:var(--muted);font-size:.9rem}
+.start{position:fixed;inset:0;z-index:20;background:rgba(8,18,40,.78);display:flex;align-items:center;justify-content:center;padding:16px}
+.start .card{background:var(--card);color:var(--text);border-top:6px solid var(--orange);border-radius:14px;max-width:440px;width:100%;padding:22px 20px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.start h2{margin:0 0 6px;font-size:1.3rem;color:var(--navy)}
+@media (prefers-color-scheme: dark){.start h2{color:#8fb0f5}}
+.start p{margin:0 0 16px;color:var(--muted);font-size:.92rem}
+.start .big{display:block;width:100%;margin:10px 0;padding:14px;border-radius:10px;font:inherit;font-size:1.05rem;font-weight:800;cursor:pointer;border:2px solid var(--navy);background:var(--opt);color:var(--text)}
+.start .big.primary{background:var(--orange);border-color:var(--orange);color:#fff}
+.start .big small{display:block;font-weight:500;font-size:.82rem;opacity:.9;margin-top:2px}
+.start .seg{margin-top:10px}
+.ex{margin-top:12px;background:var(--ex-bg);border:1px solid var(--ex-line);border-radius:8px;padding:12px 14px;font-size:.95rem}
+.ex .ans{font-weight:800;color:var(--ok);margin-bottom:4px}
+.ex .verdict-bad{color:var(--bad)}
+.sec{margin:24px 0 12px;font-weight:800;color:var(--orange);font-size:1.05rem;border-bottom:2px solid var(--line);padding-bottom:4px}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:10px 16px 30px}
+footer a{color:var(--orange)}
+@media (prefers-reduced-motion: no-preference){.ex{animation:show .25s ease-out}
+  @keyframes show{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<div class="start" id="start" role="dialog" aria-modal="true" aria-labelledby="stTitle">
+  <div class="card">
+    <h2 id="stTitle"></h2>
+    <p id="stSub"></p>
+    <button class="big primary" id="stTest"></button>
+    <button class="big" id="stPrac"></button>
+    <div class="seg" role="group" aria-label="Language">
+      <button id="stEn" aria-pressed="true">English</button>
+      <button id="stHi" aria-pressed="false">हिंदी</button>
+    </div>
+  </div>
+</div>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <span class="channel">THE EXAM ENGINEER</span>
+      <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a>
+    </div>
+    <h1 id="title"></h1>
+    <p class="sub" id="subtitle"></p>
+    <p class="rules" id="rules"></p>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="seg" role="group" aria-label="Language">
+      <button id="bEn" aria-pressed="true">English</button>
+      <button id="bHi" aria-pressed="false">हिंदी</button>
+    </div>
+    <div class="seg" role="group" aria-label="Mode">
+      <button id="mTest" aria-pressed="true"></button>
+      <button id="mPrac" aria-pressed="false"></button>
+    </div>
+    <div class="stats" aria-live="polite">
+      <span class="timer" id="timer"></span>
+      <span id="sAtt"></span><span class="c" id="sC"></span><span class="w" id="sW"></span><span class="s" id="sS"></span>
+    </div>
+    <div class="tools">
+      <button id="bSubmit" class="primary"></button>
+      <button id="bShow"></button>
+      <button id="bReset"></button>
+    </div>
+  </div>
+</div>
+
+<main><div class="wrap"><div id="result"></div><div id="list"></div></div></main>
+
+<footer>
+  <div id="foot"></div>
+  <div>© 2026 THE EXAM ENGINEER · <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a> · theexamengineer1@gmail.com</div>
+  <div>SSC JE AIR 14 · RRB JE 2025 (DMS)</div>
+</footer>
+
+<script>
+const UI = {
+  en:{title:"Strength of Materials Smart MCQ – Set 1",
+      sub:"Stress, Strain, Hooke's Law, Stress–Strain Curve, FoS & Axial Bars · RRB JE CBT-2 (Mechanical & Allied) · RRB JE PYQ based",
+      rules:"25 questions · 20 minutes (RRB CBT-2 pace: 150 Qs in 120 min) · +1 correct, −1/3 wrong",
+      stT:"Start Test",stTs:"20 minutes · timer · submit · full result",stP:"Practice Mode",stPs:"no timer · answer and explanation instantly",stSub:"Choose how you want to attempt this set",
+      rulesP:"Practice mode · no timer · tap an option to see the answer with full explanation instantly",
+      test:"Test",prac:"Practice",submit:"Submit test",time:"Time left",
+      cSub:"Submit the test now? You cannot change answers after submitting.",
+      cMode:"Switching mode will reset your current attempt. Continue?",
+      res:"Your result",un:"Not attempted",taken:"Time taken",acc:"Accuracy",auto:"Time over – test submitted automatically.",
+      resNote:"Answers and full explanations are now shown below each question. Read the explanation of every wrong and unattempted question.",
+      att:"Attempted",c:"Correct",w:"Wrong",s:"Score",show:"Show all answers",hide:"Hide unattempted answers",reset:"Reset",
+      ans:"Correct answer",yours:"Your answer is wrong.",right:"Your answer is correct.",num:"Simple numericals",
+      lv:{e:"Easy",p:"PYQ level",h:"Higher",t:"Tough"},
+      foot:"Original work, free for personal study. Share as it is with the channel link – no re-branding."},
+  hi:{title:"पदार्थ सामर्थ्य स्मार्ट MCQ – सेट 1",
+      sub:"प्रतिबल, विकृति, हुक का नियम, प्रतिबल–विकृति वक्र, FoS एवं अक्षीय छड़ें · RRB JE CBT-2 (मैकेनिकल एवं संबद्ध) · RRB JE PYQ आधारित",
+      rules:"25 प्रश्न · 20 मिनट (RRB CBT-2 गति: 120 मिनट में 150 प्रश्न) · सही +1, गलत −1/3",
+      stT:"टेस्ट शुरू करें",stTs:"20 मिनट · टाइमर · सबमिट · पूरा परिणाम",stP:"प्रैक्टिस मोड",stPs:"कोई टाइमर नहीं · उत्तर व व्याख्या तुरंत",stSub:"यह सेट कैसे हल करना है, चुनें",
+      rulesP:"प्रैक्टिस मोड · कोई टाइमर नहीं · विकल्प पर टैप करें, उत्तर और पूरी व्याख्या तुरंत दिखेगी",
+      test:"टेस्ट",prac:"प्रैक्टिस",submit:"टेस्ट सबमिट करें",time:"शेष समय",
+      cSub:"क्या अभी टेस्ट सबमिट करें? सबमिट के बाद उत्तर नहीं बदल सकेंगे।",
+      cMode:"मोड बदलने पर आपका वर्तमान प्रयास रीसेट हो जाएगा। जारी रखें?",
+      res:"आपका परिणाम",un:"बिना प्रयास",taken:"लिया गया समय",acc:"सटीकता",auto:"समय समाप्त – टेस्ट स्वतः सबमिट हो गया।",
+      resNote:"अब हर प्रश्न के नीचे उत्तर और पूरी व्याख्या दिख रही है। हर गलत और बिना प्रयास वाले प्रश्न की व्याख्या ज़रूर पढ़ें।",
+      att:"प्रयास",c:"सही",w:"गलत",s:"स्कोर",show:"सभी उत्तर दिखाएँ",hide:"बिना प्रयास वाले उत्तर छिपाएँ",reset:"रीसेट",
+      ans:"सही उत्तर",yours:"आपका उत्तर गलत है।",right:"आपका उत्तर सही है।",num:"सरल न्यूमेरिकल",
+      lv:{e:"आसान",p:"PYQ स्तर",h:"उच्च",t:"कठिन"},
+      foot:"मौलिक कार्य, व्यक्तिगत अध्ययन हेतु निःशुल्क। चैनल लिंक सहित जैसा है वैसा ही शेयर करें – री-ब्रांडिंग नहीं।"}
+};
+
+const Q = [
+/* 1 */ {ans:0, lv:"e", tag:{en:"Unit of stress",hi:"प्रतिबल का मात्रक"},
+en:{q:"A stress of 1 N/mm<sup>2</sup> is equal to:",
+o:["1 MPa","1 kPa","1 GPa","10 MPa"],
+e:"Stress = internal resisting force ÷ area, σ = P ÷ A (notes Sec 1).<br>1 N/mm<sup>2</sup> = 1 N ÷ 10<sup>−6</sup> m<sup>2</sup> = 10<sup>6</sup> N/m<sup>2</sup> = 10<sup>6</sup> Pa = <b>1 MPa</b>.<br><b>Why not the others:</b> (b) 1 kPa = 10<sup>3</sup> Pa; (c) 1 GPa = 10<sup>3</sup> N/mm<sup>2</sup> – the unit used for E; (d) 10 MPa – a slip.<br><b>Exam use:</b> in SOM numericals keep force in N and length in mm – the stress comes out directly in MPa."},
+hi:{q:"1 N/mm<sup>2</sup> का प्रतिबल बराबर है:",
+o:["1 MPa","1 kPa","1 GPa","10 MPa"],
+e:"प्रतिबल = आंतरिक प्रतिरोधी बल ÷ क्षेत्रफल, σ = P ÷ A (नोट्स Sec 1)।<br>1 N/mm<sup>2</sup> = 1 N ÷ 10<sup>−6</sup> m<sup>2</sup> = 10<sup>6</sup> N/m<sup>2</sup> = 10<sup>6</sup> Pa = <b>1 MPa</b>।<br><b>अन्य क्यों नहीं:</b> (b) 1 kPa = 10<sup>3</sup> Pa; (c) 1 GPa = 10<sup>3</sup> N/mm<sup>2</sup> – E हेतु प्रयुक्त मात्रक; (d) 10 MPa – चूक।<br><b>परीक्षा उपयोग:</b> SOM न्यूमेरिकल में बल N व लंबाई mm में रखें – प्रतिबल सीधे MPa में आता।"}},
+
+/* 2 */ {ans:1, lv:"e", num:1, tag:{en:"Numerical – direct stress",hi:"न्यूमेरिकल – प्रत्यक्ष प्रतिबल"},
+en:{q:"A flat bar of cross-section 10 mm × 20 mm carries an axial tensile load of 10 kN. The tensile stress in the bar is:",
+o:["500 MPa","50 MPa","5 MPa","25 MPa"],
+e:"σ = P ÷ A = 10000 N ÷ (10 × 20) mm<sup>2</sup> = 10000 ÷ 200 = <b>50 MPa</b> (notes Sec 1).<br><b>Distractor check:</b> (a) 500 MPa – area taken as 20 mm<sup>2</sup>; (c) 5 MPa – load taken as 1 kN; (d) 25 MPa – area doubled.<br><b>Units:</b> kN → N before dividing by mm<sup>2</sup>."},
+hi:{q:"10 mm × 20 mm अनुप्रस्थ काट वाली चपटी छड़ पर 10 kN का अक्षीय तनन भार है। छड़ में तनन प्रतिबल है:",
+o:["500 MPa","50 MPa","5 MPa","25 MPa"],
+e:"σ = P ÷ A = 10000 N ÷ (10 × 20) mm<sup>2</sup> = 10000 ÷ 200 = <b>50 MPa</b> (नोट्स Sec 1)।<br><b>गलत विकल्प कैसे बने:</b> (a) 500 MPa – क्षेत्रफल 20 mm<sup>2</sup> लिया; (c) 5 MPa – भार 1 kN लिया; (d) 25 MPa – क्षेत्रफल दोगुना।<br><b>इकाइयाँ:</b> mm<sup>2</sup> से भाग देने से पहले kN → N।"}},
+
+/* 3 */ {ans:3, lv:"e", tag:{en:"E of steel",hi:"इस्पात का E"},
+en:{q:"The modulus of elasticity of ordinary structural steel is about:",
+o:["70 GPa","20 GPa","2000 GPa","200 GPa"],
+e:"Young's modulus of steel <b>E ≈ 200 GPa</b> = 2 × 10<sup>5</sup> N/mm<sup>2</sup> – the standard value in RRB numericals (notes Sec 2 numbers wall).<br>E has the <b>same unit as stress</b>, because strain has no unit.<br><b>Why not the others:</b> (a) 70 GPa is aluminium; (b) 20 GPa is about concrete or wood; (c) 2000 GPa – no engineering metal is that stiff.<br><b>Also:</b> modulus of rigidity of steel G ≈ 80 GPa; Poisson's ratio ≈ 0.3."},
+hi:{q:"साधारण संरचनात्मक इस्पात का प्रत्यास्थता मापांक लगभग है:",
+o:["70 GPa","20 GPa","2000 GPa","200 GPa"],
+e:"इस्पात का यंग मापांक <b>E ≈ 200 GPa</b> = 2 × 10<sup>5</sup> N/mm<sup>2</sup> – RRB न्यूमेरिकल में मानक मान (नोट्स Sec 2 संख्या दीवार)।<br>E का <b>मात्रक प्रतिबल जैसा</b>, क्योंकि विकृति मात्रक रहित।<br><b>अन्य क्यों नहीं:</b> (a) 70 GPa एल्युमिनियम; (b) 20 GPa लगभग कंक्रीट या लकड़ी; (c) 2000 GPa – कोई इंजीनियरिंग धातु इतनी दृढ़ नहीं।<br><b>साथ ही:</b> इस्पात का दृढ़ता मापांक G ≈ 80 GPa; पॉइसन अनुपात ≈ 0.3।"}},
+
+/* 4 */ {ans:3, lv:"p", tag:{en:"FoS for brittle materials",hi:"भंगुर पदार्थों हेतु FoS"},
+en:{q:"For a brittle material such as cast iron, the factor of safety in design is normally based on its:",
+o:["yield stress","proof stress","elastic limit","ultimate stress"],
+e:"<b>FoS = failure stress ÷ working stress</b> (notes Sec 2).<br>• <b>Ductile</b> materials – mild steel – fail by yielding, so FoS is based on the <b>yield stress</b>;<br>• <b>brittle</b> materials – cast iron, concrete – have <b>no yield point</b> and break suddenly, so FoS is based on the <b>ultimate stress</b>.<br><b>Why not the others:</b> (a) and (c) do not exist clearly for brittle materials; (b) proof stress is used for ductile materials without a sharp yield point.<br><b>Note:</b> FoS is always greater than 1."},
+hi:{q:"ढलवाँ लोहे जैसे भंगुर पदार्थ हेतु डिज़ाइन में सुरक्षा गुणांक सामान्यतः किस पर आधारित होता है?",
+o:["पराभव प्रतिबल","प्रूफ़ प्रतिबल","प्रत्यास्थ सीमा","चरम प्रतिबल"],
+e:"<b>FoS = विफलता प्रतिबल ÷ कार्य प्रतिबल</b> (नोट्स Sec 2)।<br>• <b>तन्य</b> पदार्थ – मृदु इस्पात – पराभव से विफल होते, अतः FoS <b>पराभव प्रतिबल</b> पर;<br>• <b>भंगुर</b> पदार्थ – ढलवाँ लोहा, कंक्रीट – में <b>पराभव बिंदु नहीं</b> और वे अचानक टूटते, अतः FoS <b>चरम प्रतिबल</b> पर।<br><b>अन्य क्यों नहीं:</b> (a) व (c) भंगुर पदार्थों में स्पष्ट नहीं; (b) प्रूफ़ प्रतिबल तीव्र पराभव बिंदु रहित तन्य पदार्थों हेतु।<br><b>ध्यान दें:</b> FoS सदा 1 से अधिक।"}},
+
+/* 5 */ {ans:1, lv:"p", tag:{en:"Mechanical properties · match",hi:"यांत्रिक गुण · मिलान"},
+en:{q:"Match each property (List-I) with its description (List-II):<br>P. Ductility<br>Q. Brittleness<br>R. Malleability<br>S. Hardness<br>1. resistance to indentation and scratching<br>2. ability to be drawn into thin wires<br>3. fracture with very little plastic deformation<br>4. ability to be rolled or hammered into thin sheets",
+o:["P-4 Q-3 R-2 S-1","P-2 Q-3 R-4 S-1","P-2 Q-1 R-4 S-3","P-3 Q-2 R-4 S-1"],
+e:"Mechanical properties (notes Sec 1 table):<br><b>P – 2: Ductility</b> – drawn into wires under <b>tension</b> – copper, mild steel.<br><b>Q – 3: Brittleness</b> – breaks with little deformation – cast iron, glass.<br><b>R – 4: Malleability</b> – rolled or hammered into sheets under <b>compression</b> – gold, aluminium (RRB-CBT2 Jul'26: malleability → compressive stress).<br><b>S – 1: Hardness</b> – resistance to indentation – Brinell, Rockwell, Vickers.<br><b>Traps:</b> (a) swaps ductility and malleability; (c) swaps brittleness and hardness; (d) swaps ductility and brittleness."},
+hi:{q:"प्रत्येक गुण (सूची-I) का उसके विवरण (सूची-II) से मिलान करें:<br>P. तन्यता<br>Q. भंगुरता<br>R. आघातवर्धनीयता<br>S. कठोरता<br>1. धँसाव व खरोंच का प्रतिरोध<br>2. पतले तारों में खींचे जाने की क्षमता<br>3. बहुत कम प्लास्टिक विरूपण के साथ भंजन<br>4. पतली चादरों में बेले या पीटे जाने की क्षमता",
+o:["P-4 Q-3 R-2 S-1","P-2 Q-3 R-4 S-1","P-2 Q-1 R-4 S-3","P-3 Q-2 R-4 S-1"],
+e:"यांत्रिक गुण (नोट्स Sec 1 तालिका):<br><b>P – 2: तन्यता</b> – <b>तनाव</b> में तार खींचना – ताँबा, मृदु इस्पात।<br><b>Q – 3: भंगुरता</b> – कम विरूपण से टूटना – ढलवाँ लोहा, काँच।<br><b>R – 4: आघातवर्धनीयता</b> – <b>संपीडन</b> में चादरें बेलना या पीटना – सोना, एल्युमिनियम (RRB-CBT2 Jul'26: आघातवर्धनीयता → संपीडन प्रतिबल)।<br><b>S – 1: कठोरता</b> – धँसाव का प्रतिरोध – ब्रिनेल, रॉकवेल, विकर्स।<br><b>चालें:</b> (a) तन्यता व आघातवर्धनीयता उलटे; (c) भंगुरता व कठोरता उलटे; (d) तन्यता व भंगुरता उलटे।"}},
+
+/* 6 */ {ans:0, lv:"h", num:1, tag:{en:"Numerical – elongation PL/AE",hi:"न्यूमेरिकल – दीर्घन PL/AE"},
+en:{q:"A steel rod 2 m long with a cross-sectional area of 100 mm<sup>2</sup> carries an axial pull of 20 kN. Taking E = 200 GPa, the elongation of the rod is:",
+o:["2 mm","0.2 mm","20 mm","1 mm"],
+e:"<b>δ = P L ÷ (A E)</b> (notes Sec 3 bar cases).<br>δ = 20000 × 2000 ÷ (100 × 200000) = 4 × 10<sup>7</sup> ÷ 2 × 10<sup>7</sup> = <b>2 mm</b>.<br>Check: σ = 20000 ÷ 100 = 200 MPa; ε = σ ÷ E = 0.001; δ = 0.001 × 2000 = 2 mm ✓.<br><b>Distractor check:</b> (b) 0.2 mm – E taken as 2000 GPa; (c) 20 mm – E taken as 20 GPa; (d) 1 mm – length halved.<br><b>Units:</b> N, mm and N/mm<sup>2</sup> – E = 200 GPa = 200000 N/mm<sup>2</sup>."},
+hi:{q:"100 mm<sup>2</sup> अनुप्रस्थ क्षेत्रफल वाली 2 m लंबी इस्पात छड़ पर 20 kN का अक्षीय खिंचाव है। E = 200 GPa लेकर छड़ का दीर्घन है:",
+o:["2 mm","0.2 mm","20 mm","1 mm"],
+e:"<b>δ = P L ÷ (A E)</b> (नोट्स Sec 3 छड़ स्थितियाँ)।<br>δ = 20000 × 2000 ÷ (100 × 200000) = 4 × 10<sup>7</sup> ÷ 2 × 10<sup>7</sup> = <b>2 mm</b>।<br>जाँच: σ = 20000 ÷ 100 = 200 MPa; ε = σ ÷ E = 0.001; δ = 0.001 × 2000 = 2 mm ✓।<br><b>गलत विकल्प कैसे बने:</b> (b) 0.2 mm – E को 2000 GPa लिया; (c) 20 mm – E को 20 GPa लिया; (d) 1 mm – लंबाई आधी।<br><b>इकाइयाँ:</b> N, mm व N/mm<sup>2</sup> – E = 200 GPa = 200000 N/mm<sup>2</sup>।"}},
+
+/* 7 */ {ans:3, lv:"p", tag:{en:"Measure of ductility",hi:"तन्यता की माप"},
+en:{q:"The ductility of a metal is commonly measured in a tensile test by its:",
+o:["Young's modulus","ultimate tensile stress","Brinell hardness number","percentage elongation"],
+e:"<b>Ductility</b> – the ability to undergo large <b>plastic deformation</b> in tension before fracture, e.g. drawing into wires (notes Sec 1 properties).<br>It is measured by <b>percentage elongation</b> = (final gauge length − original) ÷ original × 100, or by <b>percentage reduction in area</b>. Mild steel shows about 25 %; cast iron below 5 %.<br><b>Why not the others:</b> (a) E measures stiffness; (b) measures strength; (c) measures hardness – resistance to indentation."},
+hi:{q:"तनन परीक्षण में धातु की तन्यता सामान्यतः किससे मापी जाती है?",
+o:["यंग मापांक","चरम तनन प्रतिबल","ब्रिनेल कठोरता संख्या","प्रतिशत दीर्घन"],
+e:"<b>तन्यता</b> – भंजन से पहले तनाव में बड़ा <b>प्लास्टिक विरूपण</b> सहने की क्षमता, जैसे तार खींचना (नोट्स Sec 1 गुण)।<br>यह <b>प्रतिशत दीर्घन</b> = (अंतिम गेज लंबाई − मूल) ÷ मूल × 100, या <b>प्रतिशत क्षेत्रफल कमी</b> से मापी जाती। मृदु इस्पात लगभग 25 %; ढलवाँ लोहा 5 % से कम।<br><b>अन्य क्यों नहीं:</b> (a) E दृढ़ता मापता; (b) सामर्थ्य मापता; (c) कठोरता – खरोंच व धँसाव का प्रतिरोध।"}},
+
+/* 8 */ {ans:2, lv:"h", num:1, tag:{en:"Numerical – factor of safety",hi:"न्यूमेरिकल – सुरक्षा गुणांक"},
+en:{q:"A tie bar must carry an axial pull of 50 kN. The yield stress of its material is 250 MPa and a factor of safety of 2 is to be used. The minimum cross-sectional area needed is:",
+o:["200 mm<sup>2</sup>","800 mm<sup>2</sup>","400 mm<sup>2</sup>","100 mm<sup>2</sup>"],
+e:"Allowable (working) stress = yield stress ÷ FoS = 250 ÷ 2 = 125 MPa (notes Sec 2 FoS).<br>A = P ÷ σ<sub>allow</sub> = 50000 ÷ 125 = <b>400 mm<sup>2</sup></b>.<br><b>Distractor check:</b> (a) 200 mm<sup>2</sup> = 50000 ÷ 250 – FoS ignored; (b) 800 mm<sup>2</sup> – FoS applied twice; (d) 100 mm<sup>2</sup> – FoS multiplied into the stress instead of dividing.<br><b>Rule:</b> FoS is always greater than 1 – it lowers the stress we allow."},
+hi:{q:"एक टाई छड़ को 50 kN अक्षीय खिंचाव वहन करना है। उसके पदार्थ का पराभव प्रतिबल 250 MPa है और 2 का सुरक्षा गुणांक लेना है। आवश्यक न्यूनतम अनुप्रस्थ क्षेत्रफल है:",
+o:["200 mm<sup>2</sup>","800 mm<sup>2</sup>","400 mm<sup>2</sup>","100 mm<sup>2</sup>"],
+e:"अनुमेय (कार्य) प्रतिबल = पराभव प्रतिबल ÷ FoS = 250 ÷ 2 = 125 MPa (नोट्स Sec 2 FoS)।<br>A = P ÷ σ<sub>allow</sub> = 50000 ÷ 125 = <b>400 mm<sup>2</sup></b>।<br><b>गलत विकल्प कैसे बने:</b> (a) 200 mm<sup>2</sup> = 50000 ÷ 250 – FoS अनदेखा; (b) 800 mm<sup>2</sup> – FoS दो बार; (d) 100 mm<sup>2</sup> – FoS से भाग की जगह गुणा।<br><b>नियम:</b> FoS सदा 1 से अधिक – यह अनुमेय प्रतिबल घटाता।"}},
+
+/* 9 */ {ans:0, lv:"p", tag:{en:"Yield point",hi:"पराभव बिंदु"},
+en:{q:"A distinct upper and lower yield point is clearly seen in the tensile test of:",
+o:["mild steel","cast iron","glass","concrete"],
+e:"<b>Mild steel</b> – a ductile, low-carbon steel – shows a sharp <b>upper yield point</b>, a drop to the <b>lower yield point</b> and a plateau of yielding at nearly constant stress (notes Sec 2 curve).<br><b>Why not the others:</b> (b), (c) and (d) are <b>brittle</b> – they break with almost no plastic deformation, so they show no yield point at all.<br><b>Link:</b> materials like aluminium and high-strength steels have no clear yield point; their <b>0.2 % proof stress</b> is used instead."},
+hi:{q:"तनन परीक्षण में स्पष्ट उच्च व निम्न पराभव बिंदु किसमें दिखता है?",
+o:["मृदु इस्पात","ढलवाँ लोहा","काँच","कंक्रीट"],
+e:"<b>मृदु इस्पात</b> – तन्य, कम कार्बन इस्पात – तीव्र <b>उच्च पराभव बिंदु</b>, फिर <b>निम्न पराभव बिंदु</b> तक गिरावट और लगभग स्थिर प्रतिबल पर पराभव का समतल भाग दिखाता (नोट्स Sec 2 वक्र)।<br><b>अन्य क्यों नहीं:</b> (b), (c) व (d) <b>भंगुर</b> – लगभग बिना प्लास्टिक विरूपण के टूटते, अतः कोई पराभव बिंदु नहीं।<br><b>संबंध:</b> एल्युमिनियम व उच्च सामर्थ्य इस्पात में स्पष्ट पराभव बिंदु नहीं; इनके लिए <b>0.2 % प्रूफ़ प्रतिबल</b> प्रयुक्त।"}},
+
+/* 10 */ {ans:3, lv:"e", tag:{en:"Elasticity",hi:"प्रत्यास्थता"},
+en:{q:"The property by which a body returns to its original shape and size after the load is removed is called:",
+o:["plasticity","ductility","malleability","elasticity"],
+e:"<b>Elasticity</b> – complete recovery of shape and size on unloading; holds up to the <b>elastic limit</b> (notes Sec 1).<br>Beyond it, part of the deformation stays permanently – <b>plasticity</b>.<br><b>Why not the others:</b> (a) plasticity is permanent deformation; (b) and (c) are forms of plastic deformation – wires and sheets.<br><b>Link:</b> energy stored in the elastic range is <b>resilience</b>."},
+hi:{q:"वह गुण जिससे भार हटाने पर पिंड अपने मूल आकार व माप में लौट आता है, कहलाता है:",
+o:["सुघट्यता","तन्यता","आघातवर्धनीयता","प्रत्यास्थता"],
+e:"<b>प्रत्यास्थता</b> – भार हटाने पर आकार व माप की पूर्ण पुनर्प्राप्ति; <b>प्रत्यास्थ सीमा</b> तक मान्य (नोट्स Sec 1)।<br>उसके बाद विरूपण का कुछ भाग स्थायी रहता – <b>सुघट्यता</b>।<br><b>अन्य क्यों नहीं:</b> (a) सुघट्यता स्थायी विरूपण; (b) व (c) प्लास्टिक विरूपण के रूप – तार व चादरें।<br><b>संबंध:</b> प्रत्यास्थ परास में संचित ऊर्जा <b>प्रत्यास्थता ऊर्जा (resilience)</b> है।"}},
+
+/* 11 */ {ans:1, lv:"p", tag:{en:"Shear stress in a rivet",hi:"रिवेट में अपरूपण प्रतिबल"},
+en:{q:"Two plates joined by a single rivet in a lap joint are pulled apart by forces along the plates. The rivet is mainly subjected to:",
+o:["tensile stress along its axis","shear stress across its section","compressive stress along its axis","torsional shear stress"],
+e:"The two plates try to slide over each other, so the rivet is cut across at the plane between the plates – <b>direct shear stress</b> τ = P ÷ A, where A = π d<sup>2</sup> ÷ 4 is the rivet cross-section (notes Sec 1 types of stress).<br>Lap joint → <b>single shear</b> – one plane; butt joint with two cover plates → <b>double shear</b> – two planes, area 2A.<br><b>Why not the others:</b> (a) and (c) act along the axis – not the case here; (d) needs a twisting couple.<br><b>Also present:</b> bearing or crushing stress between rivet and plate."},
+hi:{q:"लैप जोड़ में एक रिवेट से जुड़ी दो प्लेटें प्लेटों के अनुदिश बलों से खींची जाती हैं। रिवेट मुख्यतः किस प्रतिबल के अधीन है?",
+o:["अपनी अक्ष के अनुदिश तनन प्रतिबल","अपनी काट के आर-पार अपरूपण प्रतिबल","अपनी अक्ष के अनुदिश संपीडन प्रतिबल","ऐंठन अपरूपण प्रतिबल"],
+e:"दोनों प्लेटें एक-दूसरे पर खिसकने का प्रयास करतीं, अतः रिवेट प्लेटों के बीच के तल पर आर-पार कटता – <b>प्रत्यक्ष अपरूपण प्रतिबल</b> τ = P ÷ A, जहाँ A = π d<sup>2</sup> ÷ 4 रिवेट काट (नोट्स Sec 1 प्रतिबल प्रकार)।<br>लैप जोड़ → <b>एकल अपरूपण</b> – एक तल; दो कवर प्लेटों वाला बट जोड़ → <b>दोहरा अपरूपण</b> – दो तल, क्षेत्रफल 2A।<br><b>अन्य क्यों नहीं:</b> (a) व (c) अक्ष के अनुदिश – यहाँ नहीं; (d) हेतु ऐंठन बलयुग्म चाहिए।<br><b>साथ ही:</b> रिवेट व प्लेट के बीच धारण या कुचलन प्रतिबल।"}},
+
+/* 12 */ {ans:1, lv:"p", tag:{en:"Toughness",hi:"चीमड़पन"},
+en:{q:"The property that allows a material to absorb a large amount of energy, deforming plastically, before it fractures is called:",
+o:["resilience","toughness","hardness","stiffness"],
+e:"<b>Toughness</b> – energy absorbed <b>up to fracture</b>, elastic plus plastic = the <b>whole area</b> under the stress–strain curve; important for parts under shock, e.g. couplings, crane hooks (notes Sec 5; RRB-CBT2 Jul'26: total area under the load–elongation curve up to fracture = toughness).<br><b>Why not the others:</b> (a) resilience is the energy stored only up to the <b>elastic limit</b>; (c) hardness is resistance to indentation or scratching; (d) stiffness is resistance to deformation – E.<br><b>Units:</b> impact strength is measured in joule (Izod and Charpy tests)."},
+hi:{q:"वह गुण जो पदार्थ को भंजन से पहले प्लास्टिक रूप से विकृत होते हुए अधिक ऊर्जा अवशोषित करने देता है, कहलाता है:",
+o:["प्रत्यास्थता ऊर्जा क्षमता","चीमड़पन","कठोरता","दृढ़ता"],
+e:"<b>चीमड़पन (toughness)</b> – <b>भंजन तक</b> अवशोषित ऊर्जा, प्रत्यास्थ व प्लास्टिक = प्रतिबल–विकृति वक्र के नीचे <b>पूरा क्षेत्रफल</b>; झटके वाले पुर्ज़ों हेतु महत्वपूर्ण, जैसे कपलिंग, क्रेन हुक (नोट्स Sec 5; RRB-CBT2 Jul'26: भंजन तक भार–दीर्घन वक्र के नीचे कुल क्षेत्रफल = चीमड़पन)।<br><b>अन्य क्यों नहीं:</b> (a) प्रत्यास्थता ऊर्जा (resilience) केवल <b>प्रत्यास्थ सीमा</b> तक संचित ऊर्जा; (c) कठोरता धँसाव या खरोंच का प्रतिरोध; (d) दृढ़ता विरूपण का प्रतिरोध – E।<br><b>मात्रक:</b> संघट्ट सामर्थ्य जूल में मापी जाती (इज़ोड व चार्पी परीक्षण)।"}},
+
+/* 13 */ {ans:0, lv:"h", tag:{en:"Elastic behaviour · statements",hi:"प्रत्यास्थ व्यवहार · कथन"},
+en:{q:"Consider these statements:<br>I. Within the limit of proportionality, stress is directly proportional to strain.<br>II. Linear strain is the ratio of the change in length to the original length.<br>III. The elastic limit is always lower than the limit of proportionality.<br>Which of these are correct?",
+o:["I and II only","II and III only","I and III only","all three statements"],
+e:"<b>I – correct:</b> Hooke's law, σ = E ε (notes Sec 2; RRB-CBT2 Jul'26).<br><b>II – correct:</b> ε = δL ÷ L – dimensionless (RRB-CBT2 Jul'26).<br><b>III – wrong:</b> the <b>limit of proportionality comes first</b>; the elastic limit is equal to or slightly <b>higher</b> – between them the material is still elastic but no longer linear.<br><b>So the answer is 'I and II only'</b>."},
+hi:{q:"निम्न कथनों पर विचार करें:<br>I. समानुपातिक सीमा के भीतर प्रतिबल विकृति के सीधे समानुपाती होता है।<br>II. रैखिक विकृति लंबाई में परिवर्तन व मूल लंबाई का अनुपात है।<br>III. प्रत्यास्थ सीमा सदा समानुपातिक सीमा से कम होती है।<br>इनमें से कौन-से सही हैं?",
+o:["केवल I और II","केवल II और III","केवल I और III","तीनों कथन"],
+e:"<b>I – सही:</b> हुक का नियम, σ = E ε (नोट्स Sec 2; RRB-CBT2 Jul'26)।<br><b>II – सही:</b> ε = δL ÷ L – विमाहीन (RRB-CBT2 Jul'26)।<br><b>III – गलत:</b> <b>समानुपातिक सीमा पहले आती</b>; प्रत्यास्थ सीमा बराबर या थोड़ी <b>अधिक</b> – इनके बीच पदार्थ अब भी प्रत्यास्थ पर रैखिक नहीं।<br><b>अतः उत्तर 'केवल I और II'</b>।"}},
+
+/* 14 */ {ans:1, lv:"p", tag:{en:"Necking",hi:"नेकिंग"},
+en:{q:"In a tensile test on a mild steel specimen, local reduction of the cross-section – necking – begins at the:",
+o:["limit of proportionality","ultimate stress point","lower yield point","elastic limit"],
+e:"Up to the <b>ultimate stress</b> point the specimen elongates uniformly along its length. At the ultimate point the load reaches its maximum and a <b>local neck</b> starts to form; after it, the load needed falls until fracture (notes Sec 2 curve).<br><b>Why not the others:</b> (a) and (d) are in the elastic range – no permanent change; (c) yielding is uniform plastic flow without a neck.<br><b>Region C–D in the 2025 figure</b> – strain hardening – lies between yielding and the ultimate point (RRB-CBT2 Jun'25)."},
+hi:{q:"मृदु इस्पात नमूने के तनन परीक्षण में अनुप्रस्थ काट का स्थानीय संकुचन – नेकिंग – किस बिंदु पर शुरू होता है?",
+o:["समानुपातिक सीमा","चरम प्रतिबल बिंदु","निम्न पराभव बिंदु","प्रत्यास्थ सीमा"],
+e:"<b>चरम प्रतिबल</b> बिंदु तक नमूना अपनी लंबाई में एकसमान रूप से बढ़ता। चरम बिंदु पर भार अधिकतम होता और <b>स्थानीय गर्दन</b> बनने लगती; उसके बाद भंजन तक आवश्यक भार घटता (नोट्स Sec 2 वक्र)।<br><b>अन्य क्यों नहीं:</b> (a) व (d) प्रत्यास्थ परास में – कोई स्थायी परिवर्तन नहीं; (c) पराभव बिना गर्दन का एकसमान प्लास्टिक प्रवाह।<br><b>2025 चित्र में क्षेत्र C–D</b> – विकृति कठोरीकरण – पराभव व चरम बिंदु के बीच (RRB-CBT2 Jun'25)।"}},
+
+/* 15 */ {ans:2, lv:"p", num:1, tag:{en:"Numerical – stepped bar",hi:"न्यूमेरिकल – सोपानी छड़"},
+en:{q:"A stepped steel bar has two parts, each 1 m long, with areas of 200 mm<sup>2</sup> and 100 mm<sup>2</sup>. It carries an axial pull of 20 kN. Taking E = 200 GPa, the total elongation is:",
+o:["1.0 mm","0.75 mm","1.5 mm","3.0 mm"],
+e:"Parts in series carry the <b>same load</b>; elongations add: <b>δ = (P ÷ E) Σ (L ÷ A)</b> (notes Sec 3 bar cases).<br>δ = 20000 ÷ 200000 × (1000 ÷ 200 + 1000 ÷ 100) = 0.1 × (5 + 10) = <b>1.5 mm</b>.<br><b>Distractor check:</b> (a) 1.0 mm – only the thinner part; (b) 0.75 mm – average area 150 mm<sup>2</sup> used wrongly as 0.1 × 7.5; (d) 3.0 mm – whole 2 m taken at 100 mm<sup>2</sup>.<br><b>Insight:</b> the thinner part stretches twice as much as the thicker part."},
+hi:{q:"एक सोपानी इस्पात छड़ के दो भाग हैं, प्रत्येक 1 m लंबा, क्षेत्रफल 200 mm<sup>2</sup> व 100 mm<sup>2</sup>। इस पर 20 kN अक्षीय खिंचाव है। E = 200 GPa लेकर कुल दीर्घन है:",
+o:["1.0 mm","0.75 mm","1.5 mm","3.0 mm"],
+e:"श्रेणी में भाग <b>समान भार</b> वहन करते; दीर्घन जुड़ते: <b>δ = (P ÷ E) Σ (L ÷ A)</b> (नोट्स Sec 3 छड़ स्थितियाँ)।<br>δ = 20000 ÷ 200000 × (1000 ÷ 200 + 1000 ÷ 100) = 0.1 × (5 + 10) = <b>1.5 mm</b>।<br><b>गलत विकल्प कैसे बने:</b> (a) 1.0 mm – केवल पतला भाग; (b) 0.75 mm – औसत क्षेत्रफल से गलत गणना; (d) 3.0 mm – पूरी 2 m छड़ 100 mm<sup>2</sup> पर मानी।<br><b>अंतर्दृष्टि:</b> पतला भाग मोटे भाग से दोगुना खिंचता।"}},
+
+/* 16 */ {ans:2, lv:"h", tag:{en:"Effect of E · scenario",hi:"E का प्रभाव · परिस्थिति"},
+en:{q:"A steel rod and an aluminium rod of the same length and diameter carry the same axial load within the elastic limit. Taking E of steel as 200 GPa and of aluminium as 70 GPa, the aluminium rod:",
+o:["has a higher stress and the same elongation","has the same elongation as the steel rod","elongates about 2.9 times as much","elongates about 0.35 times as much"],
+e:"Same load and same area → the <b>same stress</b> σ = P ÷ A in both rods (notes Sec 2).<br>Strain ε = σ ÷ E, so the elongation δ ∝ 1 ÷ E:<br>δ<sub>Al</sub> ÷ δ<sub>steel</sub> = E<sub>steel</sub> ÷ E<sub>Al</sub> = 200 ÷ 70 ≈ <b>2.9</b>.<br>A lower E means a <b>less stiff</b> material – more deformation for the same stress.<br><b>Why not the others:</b> (a) stress depends only on load and area; (b) E is different; (d) ratio inverted.<br><b>Typical E:</b> steel 200 GPa, cast iron about 100 GPa, copper about 110 GPa, aluminium about 70 GPa."},
+hi:{q:"समान लंबाई व व्यास की एक इस्पात छड़ व एक एल्युमिनियम छड़ प्रत्यास्थ सीमा में समान अक्षीय भार वहन करती हैं। इस्पात का E = 200 GPa व एल्युमिनियम का 70 GPa लेकर एल्युमिनियम छड़:",
+o:["में प्रतिबल अधिक व दीर्घन समान","का दीर्घन इस्पात छड़ के समान","लगभग 2.9 गुना अधिक लंबी होती है","लगभग 0.35 गुना ही लंबी होती है"],
+e:"समान भार व समान क्षेत्रफल → दोनों छड़ों में <b>समान प्रतिबल</b> σ = P ÷ A (नोट्स Sec 2)।<br>विकृति ε = σ ÷ E, अतः दीर्घन δ ∝ 1 ÷ E:<br>δ<sub>Al</sub> ÷ δ<sub>steel</sub> = E<sub>steel</sub> ÷ E<sub>Al</sub> = 200 ÷ 70 ≈ <b>2.9</b>।<br>कम E = <b>कम दृढ़</b> पदार्थ – समान प्रतिबल पर अधिक विरूपण।<br><b>अन्य क्यों नहीं:</b> (a) प्रतिबल केवल भार व क्षेत्रफल पर निर्भर; (b) E भिन्न; (d) अनुपात उल्टा।<br><b>सामान्य E:</b> इस्पात 200 GPa, ढलवाँ लोहा लगभग 100 GPa, ताँबा लगभग 110 GPa, एल्युमिनियम लगभग 70 GPa।"}},
+
+/* 17 */ {ans:3, lv:"h", num:1, tag:{en:"Numerical – pin in double shear",hi:"न्यूमेरिकल – दोहरे अपरूपण में पिन"},
+en:{q:"A 10 mm diameter pin in a knuckle joint carries a pull of 10 kN and is in double shear. The average shear stress in the pin is about:",
+o:["127.3 MPa","254.6 MPa","31.8 MPa","63.7 MPa"],
+e:"Double shear → two planes resist the load: <b>τ = P ÷ (2 × π d<sup>2</sup> ÷ 4)</b> (notes Sec 1).<br>Area of one plane = 3.1416 × 100 ÷ 4 = 78.54 mm<sup>2</sup>.<br>τ = 10000 ÷ (2 × 78.54) = 10000 ÷ 157.08 ≈ <b>63.7 MPa</b>.<br><b>Distractor check:</b> (a) 127.3 MPa – single shear; (b) 254.6 MPa – radius used as diameter in the wrong way, π d<sup>2</sup> ÷ 8; (c) 31.8 MPa – four planes taken."},
+hi:{q:"नकल जोड़ की 10 mm व्यास की पिन 10 kN खिंचाव वहन करती है और दोहरे अपरूपण में है। पिन में औसत अपरूपण प्रतिबल लगभग है:",
+o:["127.3 MPa","254.6 MPa","31.8 MPa","63.7 MPa"],
+e:"दोहरा अपरूपण → दो तल भार का प्रतिरोध करते: <b>τ = P ÷ (2 × π d<sup>2</sup> ÷ 4)</b> (नोट्स Sec 1)।<br>एक तल का क्षेत्रफल = 3.1416 × 100 ÷ 4 = 78.54 mm<sup>2</sup>।<br>τ = 10000 ÷ (2 × 78.54) = 10000 ÷ 157.08 ≈ <b>63.7 MPa</b>।<br><b>गलत विकल्प कैसे बने:</b> (a) 127.3 MPa – एकल अपरूपण; (b) 254.6 MPa – क्षेत्रफल π d<sup>2</sup> ÷ 8 लिया; (c) 31.8 MPa – चार तल माने।"}},
+
+/* 18 */ {ans:3, lv:"p", tag:{en:"Hooke's law",hi:"हुक का नियम"},
+en:{q:"Hooke's law, which states that stress is directly proportional to strain, holds good only up to the:",
+o:["ultimate stress point","breaking point","lower yield point","limit of proportionality"],
+e:"<b>Hooke's law:</b> σ ∝ ε, i.e. σ = E ε, valid up to the <b>limit of proportionality</b> – the straight-line part of the stress–strain curve (notes Sec 2; RRB-CBT2 Jul'26: within the elastic limit σ ∝ ε).<br>The slope of this straight line is <b>Young's modulus E</b>.<br><b>Why not the others:</b> (a), (b) and (c) all lie beyond the straight portion, where plastic deformation has begun.<br><b>Order on the mild steel curve:</b> proportional limit → elastic limit → upper yield → lower yield → ultimate → fracture."},
+hi:{q:"हुक का नियम, कि प्रतिबल विकृति के सीधे समानुपाती होता है, केवल किस तक मान्य है?",
+o:["चरम प्रतिबल बिंदु","भंजन बिंदु","निम्न पराभव बिंदु","समानुपातिक सीमा"],
+e:"<b>हुक का नियम:</b> σ ∝ ε, यानी σ = E ε, <b>समानुपातिक सीमा</b> तक मान्य – प्रतिबल–विकृति वक्र का सीधा भाग (नोट्स Sec 2; RRB-CBT2 Jul'26: प्रत्यास्थ सीमा में σ ∝ ε)।<br>इस सीधी रेखा की ढलान <b>यंग प्रत्यास्थता मापांक E</b> है।<br><b>अन्य क्यों नहीं:</b> (a), (b) व (c) सभी सीधे भाग से आगे, जहाँ प्लास्टिक विरूपण शुरू हो चुका।<br><b>मृदु इस्पात वक्र पर क्रम:</b> समानुपातिक सीमा → प्रत्यास्थ सीमा → उच्च पराभव → निम्न पराभव → चरम → भंजन।"}},
+
+/* 19 */ {ans:2, lv:"h", tag:{en:"Stress–strain curve · assertion–reason",hi:"प्रतिबल–विकृति वक्र · कथन–कारण"},
+en:{q:"Assertion (A): Beyond the ultimate point, the engineering stress in a mild steel specimen decreases although the specimen is still carrying load.<br>Reason (R): After the ultimate point the cross-sectional area of the specimen increases.",
+o:["Both A and R are true and R explains A","Both are true but R does not explain A","A is true but R is false","A is false but R is true"],
+e:"<b>A is true:</b> after the ultimate point, the load needed to continue stretching falls, and engineering stress = load ÷ <b>original</b> area, so the curve drops till fracture (notes Sec 2).<br><b>R is false:</b> after the ultimate point the area at the neck <b>decreases</b> rapidly – that is necking. The <b>true stress</b>, based on the actual smaller area, actually keeps rising.<br><b>So the answer is (c)</b>."},
+hi:{q:"कथन (A): चरम बिंदु के बाद मृदु इस्पात नमूने में इंजीनियरिंग प्रतिबल घटता है यद्यपि नमूना अब भी भार वहन कर रहा है।<br>कारण (R): चरम बिंदु के बाद नमूने का अनुप्रस्थ क्षेत्रफल बढ़ जाता है।",
+o:["A व R दोनों सत्य और R से A की व्याख्या होती है","दोनों सत्य पर R से A की व्याख्या नहीं होती","A सत्य है पर R असत्य है","A असत्य है पर R सत्य है"],
+e:"<b>A सत्य:</b> चरम बिंदु के बाद खिंचाव जारी रखने हेतु आवश्यक भार घटता, और इंजीनियरिंग प्रतिबल = भार ÷ <b>मूल</b> क्षेत्रफल, अतः वक्र भंजन तक गिरता (नोट्स Sec 2)।<br><b>R असत्य:</b> चरम बिंदु के बाद गर्दन पर क्षेत्रफल तेज़ी से <b>घटता</b> – यही नेकिंग है। वास्तविक छोटे क्षेत्रफल पर आधारित <b>वास्तविक प्रतिबल</b> वास्तव में बढ़ता रहता।<br><b>अतः उत्तर (c)</b>।"}},
+
+/* 20 */ {ans:2, lv:"p", tag:{en:"Creep",hi:"विसर्पण"},
+en:{q:"Turbine blades working at high temperature slowly and permanently elongate under a constant load over a long time. This phenomenon is called:",
+o:["fatigue","resilience","creep","hysteresis"],
+e:"<b>Creep</b> – slow, continuous, <b>time-dependent plastic deformation</b> under a <b>constant load</b>, mainly at high temperature – significant above about 0.4 times the melting point in kelvin (notes Sec 1 properties).<br>Examples: gas and steam turbine blades, boiler tubes, furnace parts; lead pipes creep even at room temperature.<br><b>Why not the others:</b> (a) fatigue is failure under <b>repeated or fluctuating</b> loads; (b) resilience is stored elastic energy; (d) hysteresis is energy loss in a loading–unloading cycle."},
+hi:{q:"उच्च ताप पर कार्यरत टर्बाइन ब्लेड लंबे समय तक स्थिर भार के अंतर्गत धीरे-धीरे स्थायी रूप से लंबे हो जाते हैं। यह परिघटना कहलाती है:",
+o:["श्रांति","प्रत्यास्थता ऊर्जा क्षमता","विसर्पण","शैथिल्य"],
+e:"<b>विसर्पण (creep)</b> – <b>स्थिर भार</b> के अंतर्गत धीमा, निरंतर, <b>समय-आश्रित प्लास्टिक विरूपण</b>, मुख्यतः उच्च ताप पर – केल्विन में गलनांक के लगभग 0.4 गुने से ऊपर महत्वपूर्ण (नोट्स Sec 1 गुण)।<br>उदाहरण: गैस व भाप टर्बाइन ब्लेड, बॉयलर ट्यूब, भट्टी पुर्ज़े; सीसे के पाइप कमरे के ताप पर भी विसर्पित।<br><b>अन्य क्यों नहीं:</b> (a) श्रांति <b>बार-बार या बदलते</b> भारों से विफलता; (b) संचित प्रत्यास्थ ऊर्जा; (d) शैथिल्य भारण–अभारण चक्र में ऊर्जा हानि।"}},
+
+/* 21 */ {ans:1, lv:"h", tag:{en:"Elongation by self-weight",hi:"स्वभार से दीर्घन"},
+en:{q:"A uniform bar hangs vertically from its top end and stretches under its own weight W. Compared with the elongation caused by a load W hung at the free end of a weightless bar of the same size, this elongation is:",
+o:["the same","half","twice","one-third"],
+e:"Under self-weight, the force at a section rises from zero at the bottom to W at the top, so on average the bar carries only <b>W ÷ 2</b> (notes Sec 3 bar cases):<br>δ<sub>self</sub> = W L ÷ (2 A E) = ρ g L<sup>2</sup> ÷ 2E.<br>A load W at the end gives δ = W L ÷ (A E). So δ<sub>self</sub> is <b>half</b>.<br><b>Distractor check:</b> (a) the varying force ignored; (c) inverted; (d) one-third is the ratio for a <b>conical</b> bar under its own weight, ρ g L<sup>2</sup> ÷ 6E, compared with a prismatic bar.<br><b>Note:</b> δ<sub>self</sub> does not depend on the area – only on ρ, g, L and E."},
+hi:{q:"एक समरूप छड़ अपने ऊपरी सिरे से ऊर्ध्वाधर लटकी है और अपने भार W से खिंचती है। समान माप की भारहीन छड़ के मुक्त सिरे पर लटके भार W से हुए दीर्घन की तुलना में यह दीर्घन है:",
+o:["समान","आधा","दोगुना","एक-तिहाई"],
+e:"स्वभार में किसी काट पर बल तल पर शून्य से शीर्ष पर W तक बढ़ता, अतः औसतन छड़ केवल <b>W ÷ 2</b> वहन करती (नोट्स Sec 3 छड़ स्थितियाँ):<br>δ<sub>self</sub> = W L ÷ (2 A E) = ρ g L<sup>2</sup> ÷ 2E।<br>सिरे पर भार W देता δ = W L ÷ (A E)। अतः δ<sub>self</sub> <b>आधा</b>।<br><b>गलत विकल्प कैसे बने:</b> (a) बदलता बल अनदेखा; (c) उल्टा; (d) एक-तिहाई अपने भार से <b>शंक्वाकार</b> छड़ का अनुपात है, ρ g L<sup>2</sup> ÷ 6E, प्रिज़्मीय छड़ की तुलना में।<br><b>ध्यान दें:</b> δ<sub>self</sub> क्षेत्रफल पर निर्भर नहीं – केवल ρ, g, L व E पर।"}},
+
+/* 22 */ {ans:2, lv:"p", num:1, tag:{en:"Numerical – strain",hi:"न्यूमेरिकल – विकृति"},
+en:{q:"A rod 2 m long elongates by 1 mm under an axial load. The longitudinal strain in the rod is:",
+o:["0.005","0.5","0.0005","0.002"],
+e:"<b>Strain ε = change in length ÷ original length</b> – a ratio of two lengths, so it has <b>no unit</b> (notes Sec 2; RRB-CBT2 Jul'26).<br>ε = 1 mm ÷ 2000 mm = <b>0.0005</b> (= 5 × 10<sup>−4</sup>).<br><b>Distractor check:</b> (a) 0.005 – 2 m taken as 200 mm; (b) 0.5 – metres and millimetres mixed; (d) 0.002 – ratio inverted and scaled.<br><b>Trap:</b> bring both lengths to the same unit first."},
+hi:{q:"2 m लंबी छड़ अक्षीय भार से 1 mm लंबी हो जाती है। छड़ में अनुदैर्ध्य विकृति है:",
+o:["0.005","0.5","0.0005","0.002"],
+e:"<b>विकृति ε = लंबाई में परिवर्तन ÷ मूल लंबाई</b> – दो लंबाइयों का अनुपात, अतः <b>मात्रक रहित</b> (नोट्स Sec 2; RRB-CBT2 Jul'26)।<br>ε = 1 mm ÷ 2000 mm = <b>0.0005</b> (= 5 × 10<sup>−4</sup>)।<br><b>गलत विकल्प कैसे बने:</b> (a) 0.005 – 2 m को 200 mm लिया; (b) 0.5 – मीटर व मिलीमीटर मिला दिए; (d) 0.002 – अनुपात उल्टा व स्केल बदला।<br><b>जाल:</b> पहले दोनों लंबाइयाँ एक ही इकाई में लाएँ।"}},
+
+/* 23 */ {ans:0, lv:"h", num:1, tag:{en:"Numerical – tapered rod",hi:"न्यूमेरिकल – शंक्वाकार छड़"},
+en:{q:"A circular rod 1 m long tapers uniformly from 20 mm diameter at one end to 10 mm at the other. It carries an axial pull of 10 kN. Taking E = 200 GPa, its elongation is about:",
+o:["0.318 mm","0.159 mm","0.637 mm","0.080 mm"],
+e:"Uniformly tapering circular bar: <b>δ = 4 P L ÷ (π E d<sub>1</sub> d<sub>2</sub>)</b> (notes Sec 3 bar cases).<br>δ = 4 × 10000 × 1000 ÷ (3.1416 × 200000 × 20 × 10) = 4 × 10<sup>7</sup> ÷ 1.2566 × 10<sup>8</sup> ≈ <b>0.318 mm</b>.<br><b>Distractor check:</b> (b) 0.159 mm – the whole rod taken as 20 mm diameter; (c) 0.637 mm – the whole rod taken as 10 mm; (d) 0.080 mm – the 4 left out.<br><b>Insight:</b> the answer uses the <b>geometric</b> mean of d<sub>1</sub> d<sub>2</sub>, not the average diameter."},
+hi:{q:"1 m लंबी वृत्ताकार छड़ एक सिरे पर 20 mm व्यास से दूसरे सिरे पर 10 mm तक एकसमान रूप से पतली होती है। इस पर 10 kN का अक्षीय खिंचाव है। E = 200 GPa लेकर उसका दीर्घन लगभग है:",
+o:["0.318 mm","0.159 mm","0.637 mm","0.080 mm"],
+e:"एकसमान शंक्वाकार वृत्तीय छड़: <b>δ = 4 P L ÷ (π E d<sub>1</sub> d<sub>2</sub>)</b> (नोट्स Sec 3 छड़ स्थितियाँ)।<br>δ = 4 × 10000 × 1000 ÷ (3.1416 × 200000 × 20 × 10) = 4 × 10<sup>7</sup> ÷ 1.2566 × 10<sup>8</sup> ≈ <b>0.318 mm</b>।<br><b>गलत विकल्प कैसे बने:</b> (b) 0.159 mm – पूरी छड़ 20 mm व्यास की मानी; (c) 0.637 mm – पूरी छड़ 10 mm की मानी; (d) 0.080 mm – 4 छूटा।<br><b>अंतर्दृष्टि:</b> उत्तर d<sub>1</sub> d<sub>2</sub> का <b>गुणोत्तर</b> माध्य लेता, औसत व्यास नहीं।"}},
+
+/* 24 */ {ans:0, lv:"p", tag:{en:"Proof stress",hi:"प्रूफ़ प्रतिबल"},
+en:{q:"For materials such as aluminium alloys, which show no clear yield point, the yield strength is taken as the:",
+o:["0.2 percent offset proof stress","stress at the point of fracture","stress at the ultimate tensile point","limit of proportionality of curve"],
+e:"When there is no distinct yield point, a line is drawn <b>parallel to the elastic straight line</b>, starting from a strain of <b>0.2 %</b> (0.002). Where it cuts the curve gives the <b>0.2 % proof stress</b>, used as the yield strength (notes Sec 2).<br>Used for aluminium, copper, high-strength steels.<br><b>Why not the others:</b> (b) and (c) are failure values, far above yielding; (d) is hard to locate exactly and is too conservative.<br><b>Link:</b> the slope of the offset line is E."},
+hi:{q:"एल्युमिनियम मिश्रधातुओं जैसे पदार्थ, जिनमें स्पष्ट पराभव बिंदु नहीं होता, उनकी पराभव सामर्थ्य किसे माना जाता है?",
+o:["0.2 प्रतिशत ऑफ़सेट प्रूफ़ प्रतिबल","भंजन बिंदु पर मापा गया प्रतिबल","चरम तनन बिंदु पर मापा प्रतिबल","वक्र की समानुपातिक सीमा का मान"],
+e:"स्पष्ट पराभव बिंदु न होने पर <b>0.2 %</b> (0.002) विकृति से <b>प्रत्यास्थ सीधी रेखा के समांतर</b> रेखा खींची जाती। वक्र से उसका कटान बिंदु <b>0.2 % प्रूफ़ प्रतिबल</b> देता, जिसे पराभव सामर्थ्य माना जाता (नोट्स Sec 2)।<br>एल्युमिनियम, ताँबा, उच्च सामर्थ्य इस्पात हेतु।<br><b>अन्य क्यों नहीं:</b> (b) व (c) विफलता मान, पराभव से बहुत ऊपर; (d) ठीक-ठीक ज्ञात करना कठिन व अति रूढ़िवादी।<br><b>संबंध:</b> ऑफ़सेट रेखा की ढलान E है।"}},
+
+/* 25 */ {ans:3, lv:"p", tag:{en:"Fatigue · scenario",hi:"श्रांति · परिस्थिति"},
+en:{q:"A rotating railway axle carrying a steady bending load breaks after many years, although the maximum stress was always well below the ultimate stress. The most likely cause is:",
+o:["creep at room temperature","a single sudden overload","thermal expansion of the axle","fatigue from reversed bending"],
+e:"In a rotating axle under steady bending, each fibre passes from tension to compression once every revolution – <b>completely reversed stress</b>. After millions of cycles, a crack starts at a surface flaw or keyway and grows until sudden fracture – <b>fatigue failure</b>, even at stresses below the yield stress (notes Sec 1).<br>Design uses the <b>endurance limit</b> – the stress that can be repeated indefinitely; for steel about half the ultimate stress.<br><b>Why not the others:</b> (a) creep needs high temperature for steel; (b) the stress was always below ultimate; (c) uniform heating causes no cyclic stress."},
+hi:{q:"स्थिर बंकन भार वहन करता घूमता रेलवे धुरा कई वर्षों बाद टूट जाता है, यद्यपि अधिकतम प्रतिबल सदा चरम प्रतिबल से काफ़ी कम था। सबसे संभावित कारण है:",
+o:["कमरे के ताप पर विसर्पण","एक अचानक अतिभार","धुरे का तापीय प्रसार","उत्क्रमित बंकन से श्रांति"],
+e:"स्थिर बंकन में घूमते धुरे का हर तंतु हर चक्कर में एक बार तनाव से संपीडन में जाता – <b>पूर्ण उत्क्रमित प्रतिबल</b>। लाखों चक्रों के बाद सतह दोष या की-वे पर दरार शुरू होकर बढ़ती और अचानक भंजन – <b>श्रांति विफलता</b>, पराभव प्रतिबल से कम पर भी (नोट्स Sec 1)।<br>डिज़ाइन में <b>सहनशीलता सीमा</b> – अनंत बार दोहराया जा सकने वाला प्रतिबल; इस्पात हेतु चरम का लगभग आधा।<br><b>अन्य क्यों नहीं:</b> (a) इस्पात में विसर्पण हेतु उच्च ताप चाहिए; (b) प्रतिबल सदा चरम से कम था; (c) एकसमान तापन से चक्रीय प्रतिबल नहीं।"}}
+];
+const LIMIT = 20*60;
+let lang = "en";
+let mode = "test";
+let picked = new Array(Q.length).fill(null);
+let showAll = false;
+let submitted = false;
+let autoSub = false;
+let left = LIMIT;
+let tick = null;
+const L = ["a","b","c","d"];
+const $ = id => document.getElementById(id);
+
+function fmt(t){ const m=Math.floor(t/60), s=t%60; return String(m).padStart(2,"0")+":"+String(s).padStart(2,"0"); }
+
+function startTimer(){
+  stopTimer();
+  if(mode!=="test" || submitted) return;
+  tick = setInterval(()=>{
+    left--;
+    if(left<=0){ left=0; autoSub=true; doSubmit(); return; }
+    paintTimer();
+  },1000);
+}
+function stopTimer(){ if(tick){clearInterval(tick); tick=null;} }
+function paintTimer(){
+  const t=$("timer"), u=UI[lang];
+  if(mode!=="test"){ t.classList.add("hidden"); return; }
+  t.classList.remove("hidden");
+  t.textContent = submitted ? u.taken+": "+fmt(LIMIT-left) : u.time+": "+fmt(left);
+  t.classList.toggle("low", !submitted && left<=120);
+}
+
+function isRevealed(i){ return mode==="practice" ? (picked[i]!==null || showAll) : submitted; }
+
+function render(){
+  const u = UI[lang];
+  document.documentElement.lang = lang;
+  $("title").textContent = u.title;
+  $("subtitle").textContent = u.sub;
+  $("rules").textContent = mode==="test" ? u.rules : u.rulesP;
+  $("foot").textContent = u.foot;
+  $("mTest").textContent = u.test; $("mPrac").textContent = u.prac;
+  $("mTest").setAttribute("aria-pressed", mode==="test");
+  $("mPrac").setAttribute("aria-pressed", mode==="practice");
+  $("bSubmit").textContent = u.submit;
+  $("bSubmit").classList.toggle("hidden", !(mode==="test" && !submitted));
+  $("bShow").textContent = showAll ? u.hide : u.show;
+  $("bShow").classList.toggle("hidden", mode!=="practice");
+  $("bReset").textContent = u.reset;
+  $("bEn").setAttribute("aria-pressed", lang==="en");
+  $("bHi").setAttribute("aria-pressed", lang==="hi");
+
+  let html = "";
+  Q.forEach((q,i)=>{
+    if(q.num && i>0 && !Q[i-1].num) html += `<div class="sec">${u.num}</div>`;
+    const d = q[lang], p = picked[i], rev = isRevealed(i);
+    const lvClass = q.lv==="t" ? "lv-t" : q.lv==="h" ? "lv-h" : "";
+    html += `<article class="q" id="q${i}">
+      <div class="qhead"><span class="qno">Q${i+1}.</span><span class="chip">${q.tag[lang]}</span><span class="chip ${lvClass}">${u.lv[q.lv]}</span></div>
+      <div class="qtext">${d.q}</div><div class="opts">`;
+    d.o.forEach((o,j)=>{
+      let cls = "opt";
+      if(rev && j===q.ans) cls += " right";
+      if(rev && p===j && p!==q.ans) cls += " wrong";
+      if(!rev && p===j) cls += " sel";
+      html += `<button class="${cls}" data-q="${i}" data-o="${j}" ${rev?"disabled":""} aria-pressed="${p===j}"><span class="l">(${L[j]})</span><span>${o}</span></button>`;
+    });
+    html += `</div>`;
+    if(rev){
+      let v = "";
+      if(p!==null) v = p===q.ans ? `<div>${u.right}</div>` : `<div class="verdict-bad">${u.yours}</div>`;
+      else if(mode==="test") v = `<div class="verdict-bad">${u.un}</div>`;
+      html += `<div class="ex">${v}<div class="ans">${u.ans}: (${L[q.ans]})</div>${d.e}</div>`;
+    }
+    html += `</article>`;
+  });
+  $("list").innerHTML = html;
+  stats(); paintTimer(); result();
+}
+
+function counts(){
+  let c=0,w=0,a=0;
+  picked.forEach((p,i)=>{ if(p!==null){a++; if(p===Q[i].ans)c++; else w++;} });
+  return {c,w,a,s:(c-w/3).toFixed(2)};
+}
+
+function stats(){
+  const u = UI[lang], k = counts();
+  const hide = mode==="test" && !submitted;
+  $("sAtt").textContent = `${u.att}: ${k.a}/${Q.length}`;
+  $("sC").textContent = `${u.c}: ${k.c}`;
+  $("sW").textContent = `${u.w}: ${k.w}`;
+  $("sS").textContent = `${u.s}: ${k.s}`;
+  ["sC","sW","sS"].forEach(id=>$(id).classList.toggle("hidden", hide));
+}
+
+function result(){
+  const box = $("result");
+  if(!(mode==="test" && submitted)){ box.innerHTML=""; return; }
+  const u = UI[lang], k = counts();
+  const acc = k.a ? Math.round(k.c*100/k.a) : 0;
+  box.innerHTML = `<section class="result" aria-live="polite">
+    <h2>${u.res}: ${k.s} / ${Q.length}</h2>
+    <div class="rgrid">
+      <div>${u.c}<b>${k.c}</b></div><div>${u.w}<b>${k.w}</b></div>
+      <div>${u.un}<b>${Q.length-k.a}</b></div><div>${u.acc}<b>${acc}%</b></div>
+      <div>${u.taken}<b>${fmt(LIMIT-left)}</b></div>
+    </div>
+    <p>${autoSub ? u.auto+" " : ""}${u.resNote}</p></section>`;
+}
+
+function doSubmit(){
+  submitted = true; stopTimer(); render();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function resetAll(){
+  picked = new Array(Q.length).fill(null);
+  showAll=false; submitted=false; autoSub=false; left=LIMIT;
+  render(); startTimer(); window.scrollTo({top:0});
+}
+
+$("list").addEventListener("click", e=>{
+  const b = e.target.closest(".opt");
+  if(!b || b.disabled) return;
+  const i = +b.dataset.q, j = +b.dataset.o;
+  if(mode==="test"){ picked[i] = picked[i]===j ? null : j; }
+  else { if(picked[i]!==null) return; picked[i] = j; }
+  render();
+  const btn = document.querySelector(`#q${i} .opt[data-o="${j}"]`) || document.querySelector(`#q${i} .opt`);
+  if(btn) btn.focus({preventScroll:true});
+});
+$("bEn").onclick = ()=>{ lang="en"; render(); };
+$("bHi").onclick = ()=>{ lang="hi"; render(); };
+function setMode(m){
+  if(m===mode) return;
+  const dirty = picked.some(p=>p!==null) || submitted;
+  if(dirty && !confirm(UI[lang].cMode)) return;
+  mode = m; resetAll();
+}
+$("mTest").onclick = ()=>setMode("test");
+$("mPrac").onclick = ()=>setMode("practice");
+$("bSubmit").onclick = ()=>{ if(confirm(UI[lang].cSub)) doSubmit(); };
+$("bShow").onclick = ()=>{ showAll=!showAll; render(); };
+$("bReset").onclick = resetAll;
+
+function paintStart(){
+  const u=UI[lang];
+  $("stTitle").textContent=u.title;
+  $("stSub").textContent=u.stSub;
+  $("stTest").innerHTML=u.stT+"<small>"+u.stTs+"</small>";
+  $("stPrac").innerHTML=u.stP+"<small>"+u.stPs+"</small>";
+  $("stEn").setAttribute("aria-pressed",lang==="en");
+  $("stHi").setAttribute("aria-pressed",lang==="hi");
+}
+function begin(m){ mode=m; $("start").classList.add("hidden"); resetAll(); }
+$("stTest").onclick=()=>begin("test");
+$("stPrac").onclick=()=>begin("practice");
+$("stEn").onclick=()=>{ lang="en"; render(); paintStart(); };
+$("stHi").onclick=()=>{ lang="hi"; render(); paintStart(); };
+$("bEn").addEventListener("click",paintStart);
+$("bHi").addEventListener("click",paintStart);
+render(); paintStart(); $("stTest").focus();
+</script>
+</body>
+</html>
