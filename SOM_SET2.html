@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Strength of Materials Smart MCQ Set 2 – Elastic Constants, Thermal Stress &amp; Strain Energy | THE EXAM ENGINEER</title>
+<style>
+:root{
+  --navy:#12306b; --navy-deep:#0c2350; --orange:#f07f1a;
+  --bg:#f3f6fb; --card:#ffffff; --text:#16213a; --muted:#5b6782;
+  --line:#d9e0ec; --opt:#f7f9fd; --opt-hover:#eaf0fa;
+  --ok:#17803d; --ok-bg:#e6f6ec; --bad:#c0272d; --bad-bg:#fdecec;
+  --ex-bg:#fff7ee; --ex-line:#f3c58f; --chip:#e9eef8;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --navy:#2b4f9a; --navy-deep:#16264a; --orange:#ff9a3d;
+    --bg:#0f1524; --card:#18213a; --text:#e8edf8; --muted:#a3aec6;
+    --line:#2c3857; --opt:#1e2944; --opt-hover:#26345a;
+    --ok:#4cd17e; --ok-bg:#163a26; --bad:#ff6b70; --bad-bg:#3d1a1e;
+    --ex-bg:#2a2216; --ex-line:#6b4b22; --chip:#25304d;
+    color-scheme: dark;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:"Segoe UI","Noto Sans","Nirmala UI","Mangal",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  line-height:1.6;font-size:16px}
+header{background:var(--navy-deep);color:#fff;padding:22px 16px 18px}
+.wrap{max-width:860px;margin:0 auto}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand a{color:var(--orange);font-weight:700;text-decoration:none}
+.brand a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.channel{font-weight:800;letter-spacing:.5px}
+h1{margin:14px 0 4px;font-size:clamp(1.4rem,4.5vw,2rem);line-height:1.2}
+.sub{margin:0;color:#c9d5ee;font-size:.95rem}
+.rules{margin-top:10px;font-size:.88rem;color:#c9d5ee}
+.bar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:3px solid var(--orange);
+  box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 16px}
+.seg{display:inline-flex;border:2px solid var(--navy);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:transparent;color:var(--text);padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.stats{display:flex;gap:12px;flex-wrap:wrap;font-size:.9rem;font-weight:600}
+.stats .c{color:var(--ok)} .stats .w{color:var(--bad)} .stats .s{color:var(--orange)}
+.tools button{border:1px solid var(--line);background:var(--opt);color:var(--text);border-radius:8px;
+  padding:6px 10px;font:inherit;font-size:.85rem;cursor:pointer}
+.tools button:hover{background:var(--opt-hover)}
+button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+main{padding:18px 16px 40px}
+.q{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--navy);
+  border-radius:10px;padding:16px 16px 14px;margin:0 0 16px}
+.qhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.qno{font-weight:800;color:var(--navy)}
+@media (prefers-color-scheme: dark){.qno{color:#8fb0f5}}
+.chip{background:var(--chip);color:var(--muted);font-size:.75rem;font-weight:700;padding:2px 9px;border-radius:999px}
+.chip.lv-t{background:var(--bad-bg);color:var(--bad)}
+.chip.lv-h{background:var(--ex-bg);color:var(--orange)}
+.qtext{font-weight:600;margin:4px 0 12px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;border:1.5px solid var(--line);
+  background:var(--opt);color:var(--text);border-radius:8px;padding:9px 12px;font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){background:var(--opt-hover)}
+.opt:disabled{cursor:default}
+.opt .l{font-weight:800;min-width:1.8em;color:var(--muted)}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.opt.right .l{color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt.wrong .l{color:var(--bad)}
+.opt.sel{border-color:var(--navy);background:var(--opt-hover);box-shadow:inset 0 0 0 1px var(--navy)}
+.opt.sel .l{color:var(--navy)}
+@media (prefers-color-scheme: dark){.opt.sel .l{color:#8fb0f5}.opt.sel{border-color:#8fb0f5;box-shadow:inset 0 0 0 1px #8fb0f5}}
+.timer{font-variant-numeric:tabular-nums;font-weight:800}
+.timer.low{color:var(--bad)}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+.tools button.primary{background:var(--orange);border-color:var(--orange);color:#fff;font-weight:700}
+.tools button.primary:hover{filter:brightness(1.05);background:var(--orange)}
+.hidden{display:none !important}
+.result{background:var(--card);border:2px solid var(--orange);border-radius:12px;padding:16px;margin-bottom:18px}
+.result h2{margin:0 0 10px;font-size:1.2rem;color:var(--orange)}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.rgrid div{background:var(--opt);border-radius:8px;padding:8px 10px}
+.rgrid b{display:block;font-size:1.3rem}
+.result p{margin:10px 0 0;color:var(--muted);font-size:.9rem}
+.start{position:fixed;inset:0;z-index:20;background:rgba(8,18,40,.78);display:flex;align-items:center;justify-content:center;padding:16px}
+.start .card{background:var(--card);color:var(--text);border-top:6px solid var(--orange);border-radius:14px;max-width:440px;width:100%;padding:22px 20px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.start h2{margin:0 0 6px;font-size:1.3rem;color:var(--navy)}
+@media (prefers-color-scheme: dark){.start h2{color:#8fb0f5}}
+.start p{margin:0 0 16px;color:var(--muted);font-size:.92rem}
+.start .big{display:block;width:100%;margin:10px 0;padding:14px;border-radius:10px;font:inherit;font-size:1.05rem;font-weight:800;cursor:pointer;border:2px solid var(--navy);background:var(--opt);color:var(--text)}
+.start .big.primary{background:var(--orange);border-color:var(--orange);color:#fff}
+.start .big small{display:block;font-weight:500;font-size:.82rem;opacity:.9;margin-top:2px}
+.start .seg{margin-top:10px}
+.ex{margin-top:12px;background:var(--ex-bg);border:1px solid var(--ex-line);border-radius:8px;padding:12px 14px;font-size:.95rem}
+.ex .ans{font-weight:800;color:var(--ok);margin-bottom:4px}
+.ex .verdict-bad{color:var(--bad)}
+.sec{margin:24px 0 12px;font-weight:800;color:var(--orange);font-size:1.05rem;border-bottom:2px solid var(--line);padding-bottom:4px}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:10px 16px 30px}
+footer a{color:var(--orange)}
+@media (prefers-reduced-motion: no-preference){.ex{animation:show .25s ease-out}
+  @keyframes show{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<div class="start" id="start" role="dialog" aria-modal="true" aria-labelledby="stTitle">
+  <div class="card">
+    <h2 id="stTitle"></h2>
+    <p id="stSub"></p>
+    <button class="big primary" id="stTest"></button>
+    <button class="big" id="stPrac"></button>
+    <div class="seg" role="group" aria-label="Language">
+      <button id="stEn" aria-pressed="true">English</button>
+      <button id="stHi" aria-pressed="false">हिंदी</button>
+    </div>
+  </div>
+</div>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <span class="channel">THE EXAM ENGINEER</span>
+      <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a>
+    </div>
+    <h1 id="title"></h1>
+    <p class="sub" id="subtitle"></p>
+    <p class="rules" id="rules"></p>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="seg" role="group" aria-label="Language">
+      <button id="bEn" aria-pressed="true">English</button>
+      <button id="bHi" aria-pressed="false">हिंदी</button>
+    </div>
+    <div class="seg" role="group" aria-label="Mode">
+      <button id="mTest" aria-pressed="true"></button>
+      <button id="mPrac" aria-pressed="false"></button>
+    </div>
+    <div class="stats" aria-live="polite">
+      <span class="timer" id="timer"></span>
+      <span id="sAtt"></span><span class="c" id="sC"></span><span class="w" id="sW"></span><span class="s" id="sS"></span>
+    </div>
+    <div class="tools">
+      <button id="bSubmit" class="primary"></button>
+      <button id="bShow"></button>
+      <button id="bReset"></button>
+    </div>
+  </div>
+</div>
+
+<main><div class="wrap"><div id="result"></div><div id="list"></div></div></main>
+
+<footer>
+  <div id="foot"></div>
+  <div>© 2026 THE EXAM ENGINEER · <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a> · theexamengineer1@gmail.com</div>
+  <div>SSC JE AIR 14 · RRB JE 2025 (DMS)</div>
+</footer>
+
+<script>
+const UI = {
+  en:{title:"Strength of Materials Smart MCQ – Set 2",
+      sub:"Elastic Constants, Poisson's Ratio, Thermal Stress, Composite Bars & Strain Energy · RRB JE CBT-2 (Mechanical & Allied) · RRB JE PYQ based",
+      rules:"25 questions · 20 minutes (RRB CBT-2 pace: 150 Qs in 120 min) · +1 correct, −1/3 wrong",
+      stT:"Start Test",stTs:"20 minutes · timer · submit · full result",stP:"Practice Mode",stPs:"no timer · answer and explanation instantly",stSub:"Choose how you want to attempt this set",
+      rulesP:"Practice mode · no timer · tap an option to see the answer with full explanation instantly",
+      test:"Test",prac:"Practice",submit:"Submit test",time:"Time left",
+      cSub:"Submit the test now? You cannot change answers after submitting.",
+      cMode:"Switching mode will reset your current attempt. Continue?",
+      res:"Your result",un:"Not attempted",taken:"Time taken",acc:"Accuracy",auto:"Time over – test submitted automatically.",
+      resNote:"Answers and full explanations are now shown below each question. Read the explanation of every wrong and unattempted question.",
+      att:"Attempted",c:"Correct",w:"Wrong",s:"Score",show:"Show all answers",hide:"Hide unattempted answers",reset:"Reset",
+      ans:"Correct answer",yours:"Your answer is wrong.",right:"Your answer is correct.",num:"Simple numericals",
+      lv:{e:"Easy",p:"PYQ level",h:"Higher",t:"Tough"},
+      foot:"Original work, free for personal study. Share as it is with the channel link – no re-branding."},
+  hi:{title:"पदार्थ सामर्थ्य स्मार्ट MCQ – सेट 2",
+      sub:"प्रत्यास्थ नियतांक, पॉइसन अनुपात, तापीय प्रतिबल, संयुक्त छड़ें एवं विकृति ऊर्जा · RRB JE CBT-2 (मैकेनिकल एवं संबद्ध) · RRB JE PYQ आधारित",
+      rules:"25 प्रश्न · 20 मिनट (RRB CBT-2 गति: 120 मिनट में 150 प्रश्न) · सही +1, गलत −1/3",
+      stT:"टेस्ट शुरू करें",stTs:"20 मिनट · टाइमर · सबमिट · पूरा परिणाम",stP:"प्रैक्टिस मोड",stPs:"कोई टाइमर नहीं · उत्तर व व्याख्या तुरंत",stSub:"यह सेट कैसे हल करना है, चुनें",
+      rulesP:"प्रैक्टिस मोड · कोई टाइमर नहीं · विकल्प पर टैप करें, उत्तर और पूरी व्याख्या तुरंत दिखेगी",
+      test:"टेस्ट",prac:"प्रैक्टिस",submit:"टेस्ट सबमिट करें",time:"शेष समय",
+      cSub:"क्या अभी टेस्ट सबमिट करें? सबमिट के बाद उत्तर नहीं बदल सकेंगे।",
+      cMode:"मोड बदलने पर आपका वर्तमान प्रयास रीसेट हो जाएगा। जारी रखें?",
+      res:"आपका परिणाम",un:"बिना प्रयास",taken:"लिया गया समय",acc:"सटीकता",auto:"समय समाप्त – टेस्ट स्वतः सबमिट हो गया।",
+      resNote:"अब हर प्रश्न के नीचे उत्तर और पूरी व्याख्या दिख रही है। हर गलत और बिना प्रयास वाले प्रश्न की व्याख्या ज़रूर पढ़ें।",
+      att:"प्रयास",c:"सही",w:"गलत",s:"स्कोर",show:"सभी उत्तर दिखाएँ",hide:"बिना प्रयास वाले उत्तर छिपाएँ",reset:"रीसेट",
+      ans:"सही उत्तर",yours:"आपका उत्तर गलत है।",right:"आपका उत्तर सही है।",num:"सरल न्यूमेरिकल",
+      lv:{e:"आसान",p:"PYQ स्तर",h:"उच्च",t:"कठिन"},
+      foot:"मौलिक कार्य, व्यक्तिगत अध्ययन हेतु निःशुल्क। चैनल लिंक सहित जैसा है वैसा ही शेयर करें – री-ब्रांडिंग नहीं।"}
+};
+
+const Q = [
+/* 1 */ {ans:0, lv:"e", tag:{en:"Poisson's ratio of metals",hi:"धातुओं का पॉइसन अनुपात"},
+en:{q:"For most engineering metals such as steel, Poisson's ratio is about:",
+o:["0.3","0.6","1.5","0.03"],
+e:"<b>Poisson's ratio μ = lateral strain ÷ longitudinal strain</b> – when a bar stretches, its diameter shrinks (notes Sec 3 elastic constants).<br>For steel μ ≈ <b>0.28 to 0.3</b>; most metals 0.25 to 0.35.<br><b>Why not the others:</b> (b) and (c) exceed 0.5 – impossible for an isotropic material; (d) 0.03 is far too small – cork is near zero.<br><b>Limits:</b> 0 ≤ μ ≤ 0.5; rubber ≈ 0.5."},
+hi:{q:"इस्पात जैसी अधिकांश इंजीनियरिंग धातुओं हेतु पॉइसन अनुपात लगभग है:",
+o:["0.3","0.6","1.5","0.03"],
+e:"<b>पॉइसन अनुपात μ = पार्श्व विकृति ÷ अनुदैर्ध्य विकृति</b> – छड़ खिंचने पर उसका व्यास घटता (नोट्स Sec 3 प्रत्यास्थ नियतांक)।<br>इस्पात हेतु μ ≈ <b>0.28 से 0.3</b>; अधिकांश धातुएँ 0.25 से 0.35।<br><b>अन्य क्यों नहीं:</b> (b) व (c) 0.5 से अधिक – समदैशिक पदार्थ हेतु असंभव; (d) 0.03 बहुत कम – कॉर्क लगभग शून्य।<br><b>सीमाएँ:</b> 0 ≤ μ ≤ 0.5; रबर ≈ 0.5।"}},
+
+/* 2 */ {ans:3, lv:"h", tag:{en:"Incompressible material",hi:"असंपीड्य पदार्थ"},
+en:{q:"A rubber-like material with a Poisson's ratio of 0.5 is stretched in simple tension. Its volume will:",
+o:["increase by twice the axial strain","decrease by the axial strain","increase by half the axial strain","remain unchanged"],
+e:"Volumetric strain of a bar in simple tension: <b>ε<sub>v</sub> = ε (1 − 2μ)</b> (notes Sec 3).<br>With μ = 0.5: ε<sub>v</sub> = ε × (1 − 1) = <b>0</b> – the increase in length is exactly balanced by the decrease in cross-section, so the <b>volume does not change</b>.<br>Such a material is <b>incompressible</b> – K → infinity.<br><b>Why not the others:</b> (a), (b) and (c) give non-zero volume change, which needs μ ≠ 0.5.<br><b>Steel:</b> μ = 0.3 → ε<sub>v</sub> = 0.4 ε – volume increases slightly."},
+hi:{q:"0.5 पॉइसन अनुपात वाला रबर जैसा पदार्थ सरल तनाव में खींचा जाता है। उसका आयतन:",
+o:["अक्षीय विकृति के दोगुने से बढ़ेगा","अक्षीय विकृति जितना घटेगा","अक्षीय विकृति के आधे से बढ़ेगा","अपरिवर्तित रहेगा"],
+e:"सरल तनाव में छड़ की आयतनी विकृति: <b>ε<sub>v</sub> = ε (1 − 2μ)</b> (नोट्स Sec 3)।<br>μ = 0.5 पर: ε<sub>v</sub> = ε × (1 − 1) = <b>0</b> – लंबाई की वृद्धि अनुप्रस्थ काट की कमी से ठीक संतुलित, अतः <b>आयतन नहीं बदलता</b>।<br>ऐसा पदार्थ <b>असंपीड्य</b> – K → अनंत।<br><b>अन्य क्यों नहीं:</b> (a), (b) व (c) शून्येतर आयतन परिवर्तन देते, जिस हेतु μ ≠ 0.5 चाहिए।<br><b>इस्पात:</b> μ = 0.3 → ε<sub>v</sub> = 0.4 ε – आयतन थोड़ा बढ़ता।"}},
+
+/* 3 */ {ans:2, lv:"e", tag:{en:"Unit of modulus of resilience",hi:"प्रत्यास्थता ऊर्जा मापांक का मात्रक"},
+en:{q:"The SI unit of the modulus of resilience is:",
+o:["joule per kilogram","newton per metre","joule per cubic metre","newton-second"],
+e:"Modulus of resilience = strain energy <b>per unit volume</b> = σ<sup>2</sup> ÷ 2E → <b>J/m<sup>3</sup></b>, which is dimensionally the same as N/m<sup>2</sup> (notes Sec 5).<br><b>Why not the others:</b> (a) J/kg is energy per unit <b>mass</b>, not per unit volume – total strain energy is in joule; (b) N/m is stiffness of a spring; (d) N·s is impulse.<br><b>Same unit:</b> modulus of toughness – energy per unit volume up to fracture."},
+hi:{q:"प्रत्यास्थता ऊर्जा मापांक का SI मात्रक है:",
+o:["जूल प्रति किलोग्राम","न्यूटन प्रति मीटर","जूल प्रति घन मीटर","न्यूटन-सेकंड"],
+e:"प्रत्यास्थता ऊर्जा मापांक = <b>प्रति इकाई आयतन</b> विकृति ऊर्जा = σ<sup>2</sup> ÷ 2E → <b>J/m<sup>3</sup></b>, जो विमीय रूप से N/m<sup>2</sup> जैसा (नोट्स Sec 5)।<br><b>अन्य क्यों नहीं:</b> (a) J/kg प्रति इकाई <b>द्रव्यमान</b> ऊर्जा, प्रति इकाई आयतन नहीं – कुल विकृति ऊर्जा जूल में; (b) N/m स्प्रिंग की दृढ़ता; (d) N·s आवेग।<br><b>समान मात्रक:</b> चीमड़पन मापांक – भंजन तक प्रति इकाई आयतन ऊर्जा।"}},
+
+/* 4 */ {ans:2, lv:"p", tag:{en:"Rail expansion gaps · scenario",hi:"रेल प्रसार अंतराल · परिस्थिति"},
+en:{q:"Small gaps are left between successive lengths of fish-plated rails. The main reason is to:",
+o:["reduce the total weight of the track","make the ride of the train smoother","allow expansion without thermal stress","let rain water drain from the track"],
+e:"When a rail heats up in summer, it tries to expand by α L ΔT. If expansion is <b>prevented</b>, a <b>compressive thermal stress σ = E α ΔT</b> develops, which can <b>buckle</b> the track (notes Sec 4 thermal stresses).<br>A gap lets the rail expand freely – no stress. If the gap is smaller than the free expansion, stress develops only for the expansion that is prevented.<br><b>Why not the others:</b> (a) and (d) are unrelated; (b) gaps actually make the ride bumpier.<br><b>Note:</b> long welded rails are instead held firmly and designed to carry the thermal stress."},
+hi:{q:"फ़िश-प्लेट वाली रेलों की क्रमिक लंबाइयों के बीच छोटे अंतराल छोड़े जाते हैं। मुख्य कारण है:",
+o:["पटरी का कुल भार घटाना","ट्रेन की सवारी को सुगम बनाना","बिना तापीय प्रतिबल के प्रसार देना","वर्षा जल को पटरी से बहने देना"],
+e:"गर्मी में रेल गर्म होने पर α L ΔT से फैलना चाहती। प्रसार <b>रोकने</b> पर <b>संपीडन तापीय प्रतिबल σ = E α ΔT</b> बनता, जो पटरी को <b>मोड़</b> सकता (नोट्स Sec 4 तापीय प्रतिबल)।<br>अंतराल रेल को मुक्त फैलने देता – कोई प्रतिबल नहीं। अंतराल मुक्त प्रसार से कम हो तो केवल रोके गए प्रसार हेतु प्रतिबल।<br><b>अन्य क्यों नहीं:</b> (a) व (d) असंबद्ध; (b) अंतराल वास्तव में सवारी झटकेदार बनाते।<br><b>ध्यान दें:</b> लंबी वेल्डेड रेलें इसके बजाय मज़बूती से थामी जातीं और तापीय प्रतिबल सहने हेतु डिज़ाइन होतीं।"}},
+
+/* 5 */ {ans:1, lv:"p", tag:{en:"Modulus of resilience",hi:"प्रत्यास्थता ऊर्जा मापांक"},
+en:{q:"The maximum strain energy that can be stored per unit volume of a material without permanent deformation is called the:",
+o:["modulus of toughness","modulus of resilience","proof resilience of the bar","modulus of elasticity"],
+e:"• <b>Resilience</b> – strain energy stored in a body up to the elastic limit;<br>• <b>proof resilience</b> – the <b>maximum</b> such energy, at the elastic limit, for the whole body;<br>• <b>modulus of resilience</b> – proof resilience <b>per unit volume</b> = σ<sub>e</sub><sup>2</sup> ÷ 2E = area under the σ–ε curve up to the elastic or proportional limit (notes Sec 5; RRB-CBT2 Jun'25).<br><b>Why not the others:</b> (a) toughness goes up to fracture; (c) is for the whole bar, not per unit volume; (d) E is the slope, not an energy.<br><b>Unit:</b> J/m<sup>3</sup> – same as N/m<sup>2</sup>."},
+hi:{q:"बिना स्थायी विरूपण के पदार्थ के प्रति इकाई आयतन में संचित की जा सकने वाली अधिकतम विकृति ऊर्जा कहलाती है:",
+o:["चीमड़पन मापांक","प्रत्यास्थता ऊर्जा मापांक","छड़ की प्रूफ़ प्रत्यास्थता ऊर्जा","प्रत्यास्थता मापांक"],
+e:"• <b>प्रत्यास्थता ऊर्जा (resilience)</b> – प्रत्यास्थ सीमा तक पिंड में संचित विकृति ऊर्जा;<br>• <b>प्रूफ़ प्रत्यास्थता ऊर्जा</b> – पूरे पिंड हेतु प्रत्यास्थ सीमा पर <b>अधिकतम</b> ऐसी ऊर्जा;<br>• <b>प्रत्यास्थता ऊर्जा मापांक</b> – <b>प्रति इकाई आयतन</b> प्रूफ़ प्रत्यास्थता ऊर्जा = σ<sub>e</sub><sup>2</sup> ÷ 2E = प्रत्यास्थ या समानुपातिक सीमा तक σ–ε वक्र के नीचे क्षेत्रफल (नोट्स Sec 5; RRB-CBT2 Jun'25)।<br><b>अन्य क्यों नहीं:</b> (a) चीमड़पन भंजन तक; (c) पूरी छड़ हेतु, प्रति इकाई आयतन नहीं; (d) E ढलान है, ऊर्जा नहीं।<br><b>मात्रक:</b> J/m<sup>3</sup> – N/m<sup>2</sup> जैसा।"}},
+
+/* 6 */ {ans:1, lv:"p", tag:{en:"Limit of Poisson's ratio",hi:"पॉइसन अनुपात की सीमा"},
+en:{q:"For a homogeneous isotropic material, the theoretical maximum value of Poisson's ratio is:",
+o:["1.0","0.5","0.25","2.0"],
+e:"From <b>E = 3K (1 − 2μ)</b>, the bulk modulus K must stay positive, so 1 − 2μ ≥ 0 → <b>μ ≤ 0.5</b> (notes Sec 3).<br>At μ = 0.5, K → infinity – the material is <b>incompressible</b>: its volume does not change, e.g. rubber, nearly.<br><b>Why not the others:</b> (a) and (d) would give a negative K; (c) is a typical value, not the limit.<br><b>Lower bound:</b> μ = 0 – cork, which is why cork is used to seal bottles."},
+hi:{q:"समांगी समदैशिक पदार्थ हेतु पॉइसन अनुपात का सैद्धांतिक अधिकतम मान है:",
+o:["1.0","0.5","0.25","2.0"],
+e:"<b>E = 3K (1 − 2μ)</b> से आयतन मापांक K धनात्मक रहना चाहिए, अतः 1 − 2μ ≥ 0 → <b>μ ≤ 0.5</b> (नोट्स Sec 3)।<br>μ = 0.5 पर K → अनंत – पदार्थ <b>असंपीड्य</b>: आयतन नहीं बदलता, जैसे लगभग रबर।<br><b>अन्य क्यों नहीं:</b> (a) व (d) से K ऋणात्मक; (c) सामान्य मान, सीमा नहीं।<br><b>निम्न सीमा:</b> μ = 0 – कॉर्क, इसीलिए बोतल बंद करने में प्रयुक्त।"}},
+
+/* 7 */ {ans:2, lv:"h", tag:{en:"Suddenly applied load",hi:"अचानक लगा भार"},
+en:{q:"Compared with the same load applied gradually, a load applied suddenly to a bar without any impact velocity produces a maximum stress that is:",
+o:["the same","half as large","twice as large","four times as large"],
+e:"Sudden load P acts in full from the start, so the work done = P δ. Equating to the strain energy (notes Sec 5):<br>P δ = (σ<sup>2</sup> ÷ 2E) A L, and with δ = σ L ÷ E → <b>σ = 2P ÷ A</b>.<br>So a suddenly applied load gives <b>twice</b> the stress of the same load applied gradually, P ÷ A.<br><b>Why not the others:</b> (a) ignores the extra work done; (b) is the reverse; (d) is the strain energy ratio, not the stress ratio.<br><b>Impact:</b> if the load also falls from a height, the stress is even higher."},
+hi:{q:"समान भार को क्रमिक रूप से लगाने की तुलना में, बिना संघट्ट वेग के अचानक छड़ पर लगा भार जो अधिकतम प्रतिबल उत्पन्न करता है, वह है:",
+o:["समान","आधा","दोगुना","चार गुना"],
+e:"अचानक भार P शुरू से पूरा कार्य करता, अतः किया कार्य = P δ। विकृति ऊर्जा से बराबर करने पर (नोट्स Sec 5):<br>P δ = (σ<sup>2</sup> ÷ 2E) A L, और δ = σ L ÷ E से → <b>σ = 2P ÷ A</b>।<br>अतः अचानक लगा भार समान क्रमिक भार P ÷ A का <b>दोगुना</b> प्रतिबल देता।<br><b>अन्य क्यों नहीं:</b> (a) अतिरिक्त कार्य अनदेखा; (b) उल्टा; (d) विकृति ऊर्जा का अनुपात, प्रतिबल का नहीं।<br><b>संघट्ट:</b> भार किसी ऊँचाई से भी गिरे तो प्रतिबल और अधिक।"}},
+
+/* 8 */ {ans:1, lv:"p", tag:{en:"Independent elastic constants",hi:"स्वतंत्र प्रत्यास्थ नियतांक"},
+en:{q:"For a homogeneous isotropic material, the number of independent elastic constants is:",
+o:["1","2","3","4"],
+e:"There are four elastic constants – E, G, K and μ – but they are linked by <b>E = 2G (1 + μ)</b> and <b>E = 3K (1 − 2μ)</b>, so only <b>two are independent</b> (notes Sec 3). Knowing any two gives the other two.<br>Combined relation: <b>E = 9KG ÷ (3K + G)</b>.<br><b>Why not the others:</b> (a) one constant cannot describe both length and shape change; (c) and (d) are not all independent.<br><b>Note:</b> an orthotropic material such as wood needs 9; a general anisotropic one needs 21."},
+hi:{q:"समांगी समदैशिक पदार्थ हेतु स्वतंत्र प्रत्यास्थ नियतांकों की संख्या है:",
+o:["1","2","3","4"],
+e:"चार प्रत्यास्थ नियतांक हैं – E, G, K व μ – पर ये <b>E = 2G (1 + μ)</b> व <b>E = 3K (1 − 2μ)</b> से जुड़े हैं, अतः केवल <b>दो स्वतंत्र</b> (नोट्स Sec 3)। कोई दो ज्ञात हों तो शेष दो मिल जाते।<br>संयुक्त संबंध: <b>E = 9KG ÷ (3K + G)</b>।<br><b>अन्य क्यों नहीं:</b> (a) एक नियतांक लंबाई व आकृति दोनों परिवर्तन नहीं बता सकता; (c) व (d) सभी स्वतंत्र नहीं।<br><b>ध्यान दें:</b> लकड़ी जैसे विषमदैशिक पदार्थ हेतु 9; सामान्य असमदैशिक हेतु 21।"}},
+
+/* 9 */ {ans:3, lv:"h", tag:{en:"Elastic constants · statements",hi:"प्रत्यास्थ नियतांक · कथन"},
+en:{q:"Consider these statements:<br>I. The modulus of rigidity of a metal is always greater than its Young's modulus.<br>II. Poisson's ratio of structural steel is about 0.6.<br>III. Young's modulus and modulus of rigidity are related by E = 2G (1 + μ).<br>Which of these are correct?",
+o:["I only","II only","I and III only","III only"],
+e:"<b>I – wrong:</b> since μ > 0, E = 2G (1 + μ) > 2G – so G is always <b>less</b> than E; for steel G ≈ 80 GPa, E ≈ 200 GPa (notes Sec 3).<br><b>II – wrong:</b> μ of steel ≈ 0.3; no isotropic material can exceed 0.5.<br><b>III – correct:</b> the standard relation between E, G and μ.<br><b>So the answer is 'III only'</b>.<br><b>Exam tip:</b> two statements are false here."},
+hi:{q:"निम्न कथनों पर विचार करें:<br>I. धातु का दृढ़ता मापांक सदा उसके यंग मापांक से अधिक होता है।<br>II. संरचनात्मक इस्पात का पॉइसन अनुपात लगभग 0.6 है।<br>III. यंग मापांक व दृढ़ता मापांक E = 2G (1 + μ) से संबंधित हैं।<br>इनमें से कौन-से सही हैं?",
+o:["केवल I","केवल II","केवल I और III","केवल III"],
+e:"<b>I – गलत:</b> μ > 0 होने से E = 2G (1 + μ) > 2G – अतः G सदा E से <b>कम</b>; इस्पात हेतु G ≈ 80 GPa, E ≈ 200 GPa (नोट्स Sec 3)।<br><b>II – गलत:</b> इस्पात का μ ≈ 0.3; कोई समदैशिक पदार्थ 0.5 से अधिक नहीं।<br><b>III – सही:</b> E, G व μ का मानक संबंध।<br><b>अतः उत्तर 'केवल III'</b>।<br><b>परीक्षा सुझाव:</b> यहाँ दो कथन गलत हैं।"}},
+
+/* 10 */ {ans:3, lv:"h", num:1, tag:{en:"Numerical – partial restraint",hi:"न्यूमेरिकल – आंशिक रोक"},
+en:{q:"A steel bar 1 m long is placed between two rigid walls with a gap of 0.2 mm at one end. The bar is heated by 50 °C. Taking α = 12 × 10<sup>−6</sup> per °C and E = 200 GPa, the stress in the bar is:",
+o:["120 MPa","40 MPa","0 MPa","80 MPa"],
+e:"Free expansion = α L ΔT = 12 × 10<sup>−6</sup> × 1000 × 50 = <b>0.6 mm</b> (notes Sec 4).<br>The gap absorbs 0.2 mm, so the expansion <b>prevented</b> = 0.6 − 0.2 = 0.4 mm.<br>σ = E × prevented strain = 200000 × 0.4 ÷ 1000 = <b>80 MPa</b>, compressive.<br><b>Distractor check:</b> (a) 120 MPa – gap ignored; (b) 40 MPa – gap taken as the prevented part; (c) 0 – true only if the gap were at least 0.6 mm."},
+hi:{q:"1 m लंबी इस्पात छड़ दो दृढ़ दीवारों के बीच रखी है और एक सिरे पर 0.2 mm का अंतराल है। छड़ को 50 °C गर्म किया जाता है। α = 12 × 10<sup>−6</sup> प्रति °C व E = 200 GPa लेकर छड़ में प्रतिबल है:",
+o:["120 MPa","40 MPa","0 MPa","80 MPa"],
+e:"मुक्त प्रसार = α L ΔT = 12 × 10<sup>−6</sup> × 1000 × 50 = <b>0.6 mm</b> (नोट्स Sec 4)।<br>अंतराल 0.2 mm सोखता, अतः <b>रोका गया</b> प्रसार = 0.6 − 0.2 = 0.4 mm।<br>σ = E × रोकी विकृति = 200000 × 0.4 ÷ 1000 = <b>80 MPa</b>, संपीडन।<br><b>गलत विकल्प कैसे बने:</b> (a) 120 MPa – अंतराल अनदेखा; (b) 40 MPa – अंतराल को रोका भाग माना; (c) 0 – केवल तब जब अंतराल कम से कम 0.6 mm हो।"}},
+
+/* 11 */ {ans:1, lv:"p", tag:{en:"Composite bar",hi:"संयुक्त छड़"},
+en:{q:"A steel rod is placed inside a copper tube of the same length, and the two together carry an axial compressive load through rigid end plates. The two materials will have equal:",
+o:["stresses","strains","loads","moduli"],
+e:"The rigid end plates force both members to shorten by the <b>same amount</b> over the same length → <b>equal strains</b>: σ<sub>s</sub> ÷ E<sub>s</sub> = σ<sub>c</sub> ÷ E<sub>c</sub> (notes Sec 3 composite bars).<br>Hence the stresses are in the ratio of their E values: σ<sub>s</sub> ÷ σ<sub>c</sub> = E<sub>s</sub> ÷ E<sub>c</sub> = <b>modular ratio</b>; the load is shared in proportion to A E.<br><b>Why not the others:</b> (a) stresses differ because E differs; (c) loads differ unless A E is the same; (d) moduli are material properties.<br><b>Total load:</b> P = σ<sub>s</sub> A<sub>s</sub> + σ<sub>c</sub> A<sub>c</sub>."},
+hi:{q:"एक इस्पात छड़ समान लंबाई की ताँबे की नली के भीतर रखी है, और दोनों मिलकर दृढ़ सिरा प्लेटों द्वारा अक्षीय संपीडन भार वहन करते हैं। दोनों पदार्थों में समान होगी:",
+o:["प्रतिबल","विकृति","भार","मापांक"],
+e:"दृढ़ सिरा प्लेटें दोनों अवयवों को समान लंबाई पर <b>समान मात्रा</b> में छोटा करतीं → <b>समान विकृति</b>: σ<sub>s</sub> ÷ E<sub>s</sub> = σ<sub>c</sub> ÷ E<sub>c</sub> (नोट्स Sec 3 संयुक्त छड़ें)।<br>अतः प्रतिबल उनके E के अनुपात में: σ<sub>s</sub> ÷ σ<sub>c</sub> = E<sub>s</sub> ÷ E<sub>c</sub> = <b>मॉड्यूलर अनुपात</b>; भार A E के अनुपात में बँटता।<br><b>अन्य क्यों नहीं:</b> (a) E भिन्न होने से प्रतिबल भिन्न; (c) A E समान न हो तो भार भिन्न; (d) मापांक पदार्थ गुण।<br><b>कुल भार:</b> P = σ<sub>s</sub> A<sub>s</sub> + σ<sub>c</sub> A<sub>c</sub>।"}},
+
+/* 12 */ {ans:0, lv:"p", tag:{en:"Strain energy – gradual load",hi:"विकृति ऊर्जा – क्रमिक भार"},
+en:{q:"When a load P is applied gradually to a bar and it elongates by δ, the strain energy stored in the bar is:",
+o:["½ P δ","P δ","2 P δ","P δ ÷ 4"],
+e:"Under a <b>gradually applied</b> load, the force rises from 0 to P while the bar stretches from 0 to δ. Work done = area of the load–extension triangle = <b>½ P δ</b>, stored as strain energy U (notes Sec 5).<br>In stress terms: <b>U = (σ<sup>2</sup> ÷ 2E) × volume</b>.<br><b>Why not the others:</b> (b) P δ would need the full load from the very start – a sudden load does that work, but stores it with twice the stress; (c) and (d) have no basis.<br><b>Unit:</b> joule or N·mm."},
+hi:{q:"छड़ पर भार P क्रमिक रूप से लगाने पर वह δ लंबी होती है। छड़ में संचित विकृति ऊर्जा है:",
+o:["½ P δ","P δ","2 P δ","P δ ÷ 4"],
+e:"<b>क्रमिक</b> भार में बल 0 से P तक बढ़ता जबकि छड़ 0 से δ तक खिंचती। किया कार्य = भार–दीर्घन त्रिभुज का क्षेत्रफल = <b>½ P δ</b>, विकृति ऊर्जा U के रूप में संचित (नोट्स Sec 5)।<br>प्रतिबल रूप में: <b>U = (σ<sup>2</sup> ÷ 2E) × आयतन</b>।<br><b>अन्य क्यों नहीं:</b> (b) P δ हेतु पूरा भार शुरू से ही चाहिए – अचानक भार यह कार्य करता, पर दोगुने प्रतिबल के साथ; (c) व (d) निराधार।<br><b>मात्रक:</b> जूल या N·mm।"}},
+
+/* 13 */ {ans:1, lv:"p", tag:{en:"Elastic constants · match",hi:"प्रत्यास्थ नियतांक · मिलान"},
+en:{q:"Match each elastic constant (List-I) with its definition (List-II):<br>P. Young's modulus<br>Q. Modulus of rigidity<br>R. Bulk modulus<br>S. Poisson's ratio<br>1. lateral strain ÷ longitudinal strain<br>2. shear stress ÷ shear strain<br>3. normal stress ÷ linear strain<br>4. hydrostatic stress ÷ volumetric strain",
+o:["P-2 Q-3 R-4 S-1","P-3 Q-2 R-4 S-1","P-3 Q-4 R-2 S-1","P-3 Q-2 R-1 S-4"],
+e:"Elastic constants (notes Sec 3 table):<br><b>P – 3: Young's modulus E</b> = normal stress ÷ linear strain.<br><b>Q – 2: Modulus of rigidity G</b> = shear stress ÷ shear strain.<br><b>R – 4: Bulk modulus K</b> = hydrostatic stress ÷ volumetric strain.<br><b>S – 1: Poisson's ratio μ</b> = lateral strain ÷ longitudinal strain – no unit.<br><b>Traps:</b> (a) swaps E and G; (c) swaps G and K; (d) swaps K and μ."},
+hi:{q:"प्रत्येक प्रत्यास्थ नियतांक (सूची-I) का उसकी परिभाषा (सूची-II) से मिलान करें:<br>P. यंग मापांक<br>Q. दृढ़ता मापांक<br>R. आयतन मापांक<br>S. पॉइसन अनुपात<br>1. पार्श्व विकृति ÷ अनुदैर्ध्य विकृति<br>2. अपरूपण प्रतिबल ÷ अपरूपण विकृति<br>3. अभिलंब प्रतिबल ÷ रैखिक विकृति<br>4. द्रवस्थैतिक प्रतिबल ÷ आयतनी विकृति",
+o:["P-2 Q-3 R-4 S-1","P-3 Q-2 R-4 S-1","P-3 Q-4 R-2 S-1","P-3 Q-2 R-1 S-4"],
+e:"प्रत्यास्थ नियतांक (नोट्स Sec 3 तालिका):<br><b>P – 3: यंग मापांक E</b> = अभिलंब प्रतिबल ÷ रैखिक विकृति।<br><b>Q – 2: दृढ़ता मापांक G</b> = अपरूपण प्रतिबल ÷ अपरूपण विकृति।<br><b>R – 4: आयतन मापांक K</b> = द्रवस्थैतिक प्रतिबल ÷ आयतनी विकृति।<br><b>S – 1: पॉइसन अनुपात μ</b> = पार्श्व विकृति ÷ अनुदैर्ध्य विकृति – मात्रक रहित।<br><b>चालें:</b> (a) E व G उलटे; (c) G व K उलटे; (d) K व μ उलटे।"}},
+
+/* 14 */ {ans:2, lv:"h", num:1, tag:{en:"Numerical – composite bar stresses",hi:"न्यूमेरिकल – संयुक्त छड़ प्रतिबल"},
+en:{q:"A steel rod of area 100 mm<sup>2</sup> with E = 200 GPa sits inside a copper tube of area 200 mm<sup>2</sup> with E = 100 GPa. Both have the same length and together carry an axial load of 40 kN. The stresses in steel and copper are:",
+o:["100 MPa and 200 MPa","133 MPa and 133 MPa","200 MPa and 100 MPa","400 MPa and 200 MPa"],
+e:"Equal strain ε in both (notes Sec 3 composite bars):<br>P = ε (A<sub>s</sub> E<sub>s</sub> + A<sub>c</sub> E<sub>c</sub>) → 40000 = ε (100 × 200000 + 200 × 100000) = ε × 4 × 10<sup>7</sup> → ε = 0.001.<br>σ<sub>s</sub> = E<sub>s</sub> ε = 200000 × 0.001 = <b>200 MPa</b>; σ<sub>c</sub> = 100000 × 0.001 = <b>100 MPa</b>.<br>Check: 200 × 100 + 100 × 200 = 40000 N ✓.<br><b>Distractor check:</b> (a) values swapped; (b) load divided by total area – equal stress assumed; (d) full load put on each member."},
+hi:{q:"100 mm<sup>2</sup> क्षेत्रफल व E = 200 GPa की इस्पात छड़ 200 mm<sup>2</sup> क्षेत्रफल व E = 100 GPa की ताँबे की नली में है। दोनों की लंबाई समान है और मिलकर 40 kN अक्षीय भार वहन करती हैं। इस्पात व ताँबे में प्रतिबल हैं:",
+o:["100 MPa व 200 MPa","133 MPa व 133 MPa","200 MPa व 100 MPa","400 MPa व 200 MPa"],
+e:"दोनों में समान विकृति ε (नोट्स Sec 3 संयुक्त छड़ें):<br>P = ε (A<sub>s</sub> E<sub>s</sub> + A<sub>c</sub> E<sub>c</sub>) → 40000 = ε (100 × 200000 + 200 × 100000) = ε × 4 × 10<sup>7</sup> → ε = 0.001।<br>σ<sub>s</sub> = E<sub>s</sub> ε = 200000 × 0.001 = <b>200 MPa</b>; σ<sub>c</sub> = 100000 × 0.001 = <b>100 MPa</b>।<br>जाँच: 200 × 100 + 100 × 200 = 40000 N ✓।<br><b>गलत विकल्प कैसे बने:</b> (a) मान उलटे; (b) भार को कुल क्षेत्रफल से भाग – समान प्रतिबल माना; (d) पूरा भार हर अवयव पर।"}},
+
+/* 15 */ {ans:0, lv:"h", num:1, tag:{en:"Numerical – volumetric strain",hi:"न्यूमेरिकल – आयतनी विकृति"},
+en:{q:"A bar under axial tension has a longitudinal strain of 0.001. If its Poisson's ratio is 0.3, its volumetric strain is:",
+o:["0.0004","0.0016","0.001","0.0006"],
+e:"For a bar under uniaxial load: <b>ε<sub>v</sub> = ε (1 − 2μ)</b> (notes Sec 3).<br>ε<sub>v</sub> = 0.001 × (1 − 0.6) = 0.001 × 0.4 = <b>0.0004</b>.<br>Derivation: ε<sub>v</sub> = ε<sub>x</sub> + ε<sub>y</sub> + ε<sub>z</sub> = ε − μ ε − μ ε.<br><b>Distractor check:</b> (b) 0.0016 – (1 + 2μ) used; (c) 0.001 – lateral contraction ignored; (d) 0.0006 – only one lateral strain subtracted."},
+hi:{q:"अक्षीय तनाव में एक छड़ की अनुदैर्ध्य विकृति 0.001 है। उसका पॉइसन अनुपात 0.3 हो तो आयतनी विकृति है:",
+o:["0.0004","0.0016","0.001","0.0006"],
+e:"एकअक्षीय भार में छड़ हेतु: <b>ε<sub>v</sub> = ε (1 − 2μ)</b> (नोट्स Sec 3)।<br>ε<sub>v</sub> = 0.001 × (1 − 0.6) = 0.001 × 0.4 = <b>0.0004</b>।<br>व्युत्पत्ति: ε<sub>v</sub> = ε<sub>x</sub> + ε<sub>y</sub> + ε<sub>z</sub> = ε − μ ε − μ ε।<br><b>गलत विकल्प कैसे बने:</b> (b) 0.0016 – (1 + 2μ) लिया; (c) 0.001 – पार्श्व संकुचन अनदेखा; (d) 0.0006 – केवल एक पार्श्व विकृति घटाई।"}},
+
+/* 16 */ {ans:0, lv:"h", tag:{en:"Bolts under shock · scenario",hi:"झटके में बोल्ट · परिस्थिति"},
+en:{q:"Bolts that must carry shock loads are often made with the shank turned down to the core diameter of the thread. This is done to:",
+o:["increase their capacity to absorb strain energy","increase the stress concentration at the thread","reduce the tensile strength of the bolt","make the bolt easier to tighten"],
+e:"Strain energy U = (σ<sup>2</sup> ÷ 2E) × volume. In an ordinary bolt the thin threaded part reaches the limit stress first while the thick shank stays lightly stressed – it stores little energy (notes Sec 5).<br>Turning the shank down to the <b>core diameter</b> makes the stress <b>uniform</b> along the whole length, so the whole bolt works near the allowable stress and <b>absorbs more energy</b> before failure – higher <b>resilience</b>.<br><b>Why not the others:</b> (b) the aim is the opposite; (c) the limit load is set by the core area anyway; (d) tightening is unchanged.<br><b>Same idea:</b> cylinder-head and connecting-rod bolts."},
+hi:{q:"झटका भार वहन करने वाले बोल्टों की शैंक को प्रायः चूड़ी के कोर व्यास तक घटाया जाता है। ऐसा किया जाता है:",
+o:["विकृति ऊर्जा अवशोषण क्षमता बढ़ाने हेतु","चूड़ी पर प्रतिबल सांद्रता बढ़ाने हेतु","बोल्ट की तनन सामर्थ्य घटाने हेतु","बोल्ट को कसना आसान बनाने हेतु"],
+e:"विकृति ऊर्जा U = (σ<sup>2</sup> ÷ 2E) × आयतन। सामान्य बोल्ट में पतला चूड़ी वाला भाग पहले सीमा प्रतिबल तक पहुँचता जबकि मोटी शैंक कम प्रतिबलित रहती – कम ऊर्जा संचित (नोट्स Sec 5)।<br>शैंक को <b>कोर व्यास</b> तक घटाने से पूरी लंबाई में प्रतिबल <b>एकसमान</b>, अतः पूरा बोल्ट अनुमेय प्रतिबल के निकट कार्य करता और विफलता से पहले <b>अधिक ऊर्जा सोखता</b> – अधिक <b>प्रत्यास्थता ऊर्जा</b>।<br><b>अन्य क्यों नहीं:</b> (b) उद्देश्य उल्टा; (c) सीमा भार वैसे भी कोर क्षेत्रफल से तय; (d) कसना अपरिवर्तित।<br><b>समान विचार:</b> सिलिंडर-हेड व कनेक्टिंग-रॉड बोल्ट।"}},
+
+/* 17 */ {ans:3, lv:"p", tag:{en:"Modulus of rigidity",hi:"दृढ़ता मापांक"},
+en:{q:"The modulus of rigidity of a material is the ratio of:",
+o:["normal stress to linear strain","hydrostatic stress to volumetric strain","lateral strain to linear strain","shear stress to shear strain"],
+e:"<b>Modulus of rigidity G = shear stress τ ÷ shear strain γ</b> within the elastic limit – also called the shear modulus; for steel G ≈ 80 GPa (notes Sec 3).<br>It is used in <b>torsion</b> of shafts and design of <b>springs</b>.<br><b>Why not the others:</b> (a) is Young's modulus E; (b) is the bulk modulus K; (c) is Poisson's ratio μ.<br><b>Shear strain γ</b> is the change in the right angle, in radians."},
+hi:{q:"पदार्थ का दृढ़ता मापांक किसका अनुपात है?",
+o:["अभिलंब प्रतिबल व रैखिक विकृति","द्रवस्थैतिक प्रतिबल व आयतनी विकृति","पार्श्व विकृति व रैखिक विकृति","अपरूपण प्रतिबल व अपरूपण विकृति"],
+e:"<b>दृढ़ता मापांक G = अपरूपण प्रतिबल τ ÷ अपरूपण विकृति γ</b> प्रत्यास्थ सीमा में – अपरूपण मापांक भी; इस्पात हेतु G ≈ 80 GPa (नोट्स Sec 3)।<br>यह शाफ़्टों की <b>ऐंठन</b> व <b>स्प्रिंग</b> डिज़ाइन में प्रयुक्त।<br><b>अन्य क्यों नहीं:</b> (a) यंग मापांक E; (b) आयतन मापांक K; (c) पॉइसन अनुपात μ।<br><b>अपरूपण विकृति γ</b> समकोण में परिवर्तन, रेडियन में।"}},
+
+/* 18 */ {ans:0, lv:"h", num:1, tag:{en:"Numerical – thermal stress",hi:"न्यूमेरिकल – तापीय प्रतिबल"},
+en:{q:"A steel rail is fully restrained between two fixed supports and its temperature rises by 40 °C. Taking α = 12 × 10<sup>−6</sup> per °C and E = 200 GPa, the thermal stress in the rail is:",
+o:["96 MPa compressive","96 MPa tensile","9.6 MPa compressive","48 MPa compressive"],
+e:"Full restraint → all the free expansion is prevented: <b>σ = E α ΔT</b> (notes Sec 4).<br>σ = 200000 × 12 × 10<sup>−6</sup> × 40 = <b>96 MPa</b>.<br>Heating with expansion prevented → the supports push back → <b>compressive</b>.<br><b>Distractor check:</b> (b) right value, wrong nature – tensile comes on cooling; (c) power of ten slipped; (d) halved.<br><b>Note:</b> the stress does <b>not depend on length or area</b> (RRB-CBT2 Jun'25)."},
+hi:{q:"एक इस्पात रेल दो स्थिर आधारों के बीच पूर्णतः रुकी है और उसका ताप 40 °C बढ़ता है। α = 12 × 10<sup>−6</sup> प्रति °C व E = 200 GPa लेकर रेल में तापीय प्रतिबल है:",
+o:["96 MPa संपीडन","96 MPa तनन","9.6 MPa संपीडन","48 MPa संपीडन"],
+e:"पूर्ण रोक → पूरा मुक्त प्रसार रुका: <b>σ = E α ΔT</b> (नोट्स Sec 4)।<br>σ = 200000 × 12 × 10<sup>−6</sup> × 40 = <b>96 MPa</b>।<br>गर्म करने पर प्रसार रुका → आधार पीछे धकेलते → <b>संपीडन</b>।<br><b>गलत विकल्प कैसे बने:</b> (b) सही मान, गलत प्रकृति – ठंडा करने पर तनन; (c) दस की घात खिसकी; (d) आधा।<br><b>ध्यान दें:</b> प्रतिबल <b>लंबाई या क्षेत्रफल पर निर्भर नहीं</b> (RRB-CBT2 Jun'25)।"}},
+
+/* 19 */ {ans:3, lv:"e", tag:{en:"Nature of thermal stress",hi:"तापीय प्रतिबल की प्रकृति"},
+en:{q:"A bar is heated while both its ends are held between rigid supports so that it cannot expand. The stress set up in the bar is:",
+o:["tensile","shear","zero","compressive"],
+e:"The bar tries to expand, but the supports push it back to its original length – the bar is <b>squeezed</b>, so the thermal stress is <b>compressive</b> (notes Sec 4).<br>If the same bar is <b>cooled</b>, it tries to contract and the supports pull it – <b>tensile</b> stress.<br><b>Why not the others:</b> (a) is for cooling; (b) there is no sliding action; (c) stress is zero only if the bar is free to expand.<br><b>Value:</b> σ = E α ΔT."},
+hi:{q:"एक छड़ को गर्म किया जाता है जबकि उसके दोनों सिरे दृढ़ आधारों के बीच थमे हैं ताकि वह फैल न सके। छड़ में उत्पन्न प्रतिबल है:",
+o:["तनन","अपरूपण","शून्य","संपीडन"],
+e:"छड़ फैलना चाहती, पर आधार उसे मूल लंबाई पर वापस धकेलते – छड़ <b>दबती</b>, अतः तापीय प्रतिबल <b>संपीडन</b> (नोट्स Sec 4)।<br>यदि वही छड़ <b>ठंडी</b> की जाए, तो वह सिकुड़ना चाहती और आधार उसे खींचते – <b>तनन</b> प्रतिबल।<br><b>अन्य क्यों नहीं:</b> (a) ठंडा करने हेतु; (b) कोई खिसकने की क्रिया नहीं; (c) प्रतिबल केवल मुक्त प्रसार पर शून्य।<br><b>मान:</b> σ = E α ΔT।"}},
+
+/* 20 */ {ans:1, lv:"h", num:1, tag:{en:"Numerical – E and G",hi:"न्यूमेरिकल – E व G"},
+en:{q:"A material has a Young's modulus of 200 GPa and a Poisson's ratio of 0.25. Its modulus of rigidity is:",
+o:["100 GPa","80 GPa","160 GPa","50 GPa"],
+e:"Relation between E and G: <b>E = 2G (1 + μ)</b> (notes Sec 3).<br>G = E ÷ 2(1 + μ) = 200 ÷ (2 × 1.25) = 200 ÷ 2.5 = <b>80 GPa</b>.<br><b>Distractor check:</b> (a) 100 GPa = E ÷ 2 – μ ignored; (c) 160 GPa = E ÷ 1.25 – factor 2 left out; (d) 50 GPa – (1 + μ) replaced by 2.<br><b>Check:</b> G is always less than E – for metals G ≈ 0.4 E."},
+hi:{q:"एक पदार्थ का यंग मापांक 200 GPa व पॉइसन अनुपात 0.25 है। उसका दृढ़ता मापांक है:",
+o:["100 GPa","80 GPa","160 GPa","50 GPa"],
+e:"E व G का संबंध: <b>E = 2G (1 + μ)</b> (नोट्स Sec 3)।<br>G = E ÷ 2(1 + μ) = 200 ÷ (2 × 1.25) = 200 ÷ 2.5 = <b>80 GPa</b>।<br><b>गलत विकल्प कैसे बने:</b> (a) 100 GPa = E ÷ 2 – μ अनदेखा; (c) 160 GPa = E ÷ 1.25 – 2 का गुणक छूटा; (d) 50 GPa – (1 + μ) की जगह 2।<br><b>जाँच:</b> G सदा E से कम – धातुओं हेतु G ≈ 0.4 E।"}},
+
+/* 21 */ {ans:2, lv:"p", num:1, tag:{en:"Numerical – lateral strain",hi:"न्यूमेरिकल – पार्श्व विकृति"},
+en:{q:"A 20 mm diameter steel rod is stretched so that its longitudinal strain is 0.001. With Poisson's ratio 0.3, the decrease in its diameter is:",
+o:["0.02 mm","0.06 mm","0.006 mm","0.0003 mm"],
+e:"Lateral strain = μ × longitudinal strain = 0.3 × 0.001 = 0.0003 (notes Sec 3).<br>Decrease in diameter = 0.0003 × 20 = <b>0.006 mm</b>.<br><b>Distractor check:</b> (a) 0.02 mm – longitudinal strain applied to the diameter; (b) 0.06 mm – decimal slipped; (d) 0.0003 – the lateral strain itself, not the change in diameter.<br><b>Sign:</b> tension → length increases, diameter decreases."},
+hi:{q:"20 mm व्यास की इस्पात छड़ इस प्रकार खींची जाती है कि उसकी अनुदैर्ध्य विकृति 0.001 हो। पॉइसन अनुपात 0.3 पर उसके व्यास में कमी है:",
+o:["0.02 mm","0.06 mm","0.006 mm","0.0003 mm"],
+e:"पार्श्व विकृति = μ × अनुदैर्ध्य विकृति = 0.3 × 0.001 = 0.0003 (नोट्स Sec 3)।<br>व्यास में कमी = 0.0003 × 20 = <b>0.006 mm</b>।<br><b>गलत विकल्प कैसे बने:</b> (a) 0.02 mm – अनुदैर्ध्य विकृति व्यास पर लगाई; (b) 0.06 mm – दशमलव खिसका; (d) 0.0003 – स्वयं पार्श्व विकृति, व्यास परिवर्तन नहीं।<br><b>चिह्न:</b> तनाव → लंबाई बढ़ती, व्यास घटता।"}},
+
+/* 22 */ {ans:3, lv:"h", num:1, tag:{en:"Numerical – sudden load",hi:"न्यूमेरिकल – अचानक भार"},
+en:{q:"A load of 20 kN is suddenly applied to a vertical tie bar of cross-sectional area 200 mm<sup>2</sup>. The maximum stress produced in the bar is:",
+o:["100 MPa","400 MPa","50 MPa","200 MPa"],
+e:"Suddenly applied load: <b>σ = 2P ÷ A</b> (notes Sec 5).<br>σ = 2 × 20000 ÷ 200 = <b>200 MPa</b>.<br><b>Distractor check:</b> (a) 100 MPa = P ÷ A – the gradual-load value; (b) 400 MPa – factor 4 used; (c) 50 MPa – halved.<br><b>Design insight:</b> sudden loads need twice the area for the same allowable stress."},
+hi:{q:"200 mm<sup>2</sup> अनुप्रस्थ क्षेत्रफल वाली ऊर्ध्वाधर टाई छड़ पर अचानक 20 kN भार लगाया जाता है। छड़ में उत्पन्न अधिकतम प्रतिबल है:",
+o:["100 MPa","400 MPa","50 MPa","200 MPa"],
+e:"अचानक लगा भार: <b>σ = 2P ÷ A</b> (नोट्स Sec 5)।<br>σ = 2 × 20000 ÷ 200 = <b>200 MPa</b>।<br><b>गलत विकल्प कैसे बने:</b> (a) 100 MPa = P ÷ A – क्रमिक भार का मान; (b) 400 MPa – 4 का गुणक; (c) 50 MPa – आधा।<br><b>डिज़ाइन अंतर्दृष्टि:</b> समान अनुमेय प्रतिबल हेतु अचानक भारों को दोगुना क्षेत्रफल चाहिए।"}},
+
+/* 23 */ {ans:3, lv:"h", num:1, tag:{en:"Numerical – strain energy",hi:"न्यूमेरिकल – विकृति ऊर्जा"},
+en:{q:"A bar 1 m long with a cross-sectional area of 100 mm<sup>2</sup> is stressed to 100 MPa by a gradually applied axial load. Taking E = 200 GPa, the strain energy stored is:",
+o:["5 J","25 J","1.25 J","2.5 J"],
+e:"<b>U = (σ<sup>2</sup> ÷ 2E) × A L</b> (notes Sec 5).<br>σ<sup>2</sup> ÷ 2E = 100<sup>2</sup> ÷ (2 × 200000) = 10000 ÷ 400000 = 0.025 N·mm/mm<sup>3</sup>.<br>Volume = 100 × 1000 = 10<sup>5</sup> mm<sup>3</sup> → U = 0.025 × 10<sup>5</sup> = 2500 N·mm = <b>2.5 J</b>.<br><b>Distractor check:</b> (a) 5 J – the ½ left out; (b) 25 J – volume taken ten times larger; (c) 1.25 J – halved twice.<br><b>Units:</b> 1 J = 1000 N·mm."},
+hi:{q:"1 m लंबी व 100 mm<sup>2</sup> अनुप्रस्थ क्षेत्रफल वाली छड़ में क्रमिक अक्षीय भार से 100 MPa प्रतिबल उत्पन्न होता है। E = 200 GPa लेकर संचित विकृति ऊर्जा है:",
+o:["5 J","25 J","1.25 J","2.5 J"],
+e:"<b>U = (σ<sup>2</sup> ÷ 2E) × A L</b> (नोट्स Sec 5)।<br>σ<sup>2</sup> ÷ 2E = 100<sup>2</sup> ÷ (2 × 200000) = 10000 ÷ 400000 = 0.025 N·mm/mm<sup>3</sup>।<br>आयतन = 100 × 1000 = 10<sup>5</sup> mm<sup>3</sup> → U = 0.025 × 10<sup>5</sup> = 2500 N·mm = <b>2.5 J</b>।<br><b>गलत विकल्प कैसे बने:</b> (a) 5 J – ½ छूटा; (b) 25 J – आयतन दस गुना; (c) 1.25 J – दो बार आधा।<br><b>इकाइयाँ:</b> 1 J = 1000 N·mm।"}},
+
+/* 24 */ {ans:0, lv:"h", tag:{en:"Thermal stress · assertion–reason",hi:"तापीय प्रतिबल · कथन–कारण"},
+en:{q:"Assertion (A): The thermal stress in a fully restrained bar heated through a given temperature rise does not depend on the length of the bar.<br>Reason (R): The thermal stress in a fully restrained bar is equal to E α ΔT.",
+o:["Both A and R are true and R explains A","Both are true but R does not explain A","A is true but R is false","A is false but R is true"],
+e:"<b>A is true:</b> a longer bar expands more, but its strain – expansion ÷ length = α ΔT – is the same, so the stress is the same (notes Sec 4).<br><b>R is true:</b> σ = E × prevented strain = <b>E α ΔT</b>.<br>The formula in R contains no L – and no area – which is exactly why A holds (RRB-CBT2 Jun'25: thermal stress does not depend on the area of cross-section).<br><b>So the answer is (a)</b>."},
+hi:{q:"कथन (A): दिए ताप वृद्धि पर गर्म की गई पूर्णतः रुकी छड़ में तापीय प्रतिबल छड़ की लंबाई पर निर्भर नहीं करता।<br>कारण (R): पूर्णतः रुकी छड़ में तापीय प्रतिबल E α ΔT के बराबर होता है।",
+o:["A व R दोनों सत्य और R से A की व्याख्या होती है","दोनों सत्य पर R से A की व्याख्या नहीं होती","A सत्य है पर R असत्य है","A असत्य है पर R सत्य है"],
+e:"<b>A सत्य:</b> लंबी छड़ अधिक फैलती, पर उसकी विकृति – प्रसार ÷ लंबाई = α ΔT – समान, अतः प्रतिबल समान (नोट्स Sec 4)।<br><b>R सत्य:</b> σ = E × रोकी विकृति = <b>E α ΔT</b>।<br>R के सूत्र में L नहीं – और क्षेत्रफल भी नहीं – यही A का कारण है (RRB-CBT2 Jun'25: तापीय प्रतिबल अनुप्रस्थ क्षेत्रफल पर निर्भर नहीं)।<br><b>अतः उत्तर (a)</b>।"}},
+
+/* 25 */ {ans:2, lv:"p", num:1, tag:{en:"Numerical – bulk modulus",hi:"न्यूमेरिकल – आयतन मापांक"},
+en:{q:"A solid block subjected to a uniform hydrostatic pressure of 100 MPa shows a volumetric strain of 0.0005. Its bulk modulus is:",
+o:["50 GPa","20 GPa","200 GPa","2 GPa"],
+e:"<b>Bulk modulus K = hydrostatic stress ÷ volumetric strain</b> (notes Sec 3).<br>K = 100 MPa ÷ 0.0005 = 200000 MPa = <b>200 GPa</b>.<br><b>Distractor check:</b> (a) 50 GPa – multiplied by 0.0005 × 10<sup>8</sup>; (b) 20 GPa and (d) 2 GPa – powers of ten slipped.<br><b>Link:</b> E = 3K (1 − 2μ); for steel K ≈ 160 GPa."},
+hi:{q:"100 MPa के एकसमान द्रवस्थैतिक दाब के अधीन एक ठोस गुटका 0.0005 आयतनी विकृति दिखाता है। उसका आयतन मापांक है:",
+o:["50 GPa","20 GPa","200 GPa","2 GPa"],
+e:"<b>आयतन मापांक K = द्रवस्थैतिक प्रतिबल ÷ आयतनी विकृति</b> (नोट्स Sec 3)।<br>K = 100 MPa ÷ 0.0005 = 200000 MPa = <b>200 GPa</b>।<br><b>गलत विकल्प कैसे बने:</b> (a) 50 GPa – गलत गुणा; (b) 20 GPa व (d) 2 GPa – दस की घात खिसकी।<br><b>संबंध:</b> E = 3K (1 − 2μ); इस्पात हेतु K ≈ 160 GPa।"}}
+];
+const LIMIT = 20*60;
+let lang = "en";
+let mode = "test";
+let picked = new Array(Q.length).fill(null);
+let showAll = false;
+let submitted = false;
+let autoSub = false;
+let left = LIMIT;
+let tick = null;
+const L = ["a","b","c","d"];
+const $ = id => document.getElementById(id);
+
+function fmt(t){ const m=Math.floor(t/60), s=t%60; return String(m).padStart(2,"0")+":"+String(s).padStart(2,"0"); }
+
+function startTimer(){
+  stopTimer();
+  if(mode!=="test" || submitted) return;
+  tick = setInterval(()=>{
+    left--;
+    if(left<=0){ left=0; autoSub=true; doSubmit(); return; }
+    paintTimer();
+  },1000);
+}
+function stopTimer(){ if(tick){clearInterval(tick); tick=null;} }
+function paintTimer(){
+  const t=$("timer"), u=UI[lang];
+  if(mode!=="test"){ t.classList.add("hidden"); return; }
+  t.classList.remove("hidden");
+  t.textContent = submitted ? u.taken+": "+fmt(LIMIT-left) : u.time+": "+fmt(left);
+  t.classList.toggle("low", !submitted && left<=120);
+}
+
+function isRevealed(i){ return mode==="practice" ? (picked[i]!==null || showAll) : submitted; }
+
+function render(){
+  const u = UI[lang];
+  document.documentElement.lang = lang;
+  $("title").textContent = u.title;
+  $("subtitle").textContent = u.sub;
+  $("rules").textContent = mode==="test" ? u.rules : u.rulesP;
+  $("foot").textContent = u.foot;
+  $("mTest").textContent = u.test; $("mPrac").textContent = u.prac;
+  $("mTest").setAttribute("aria-pressed", mode==="test");
+  $("mPrac").setAttribute("aria-pressed", mode==="practice");
+  $("bSubmit").textContent = u.submit;
+  $("bSubmit").classList.toggle("hidden", !(mode==="test" && !submitted));
+  $("bShow").textContent = showAll ? u.hide : u.show;
+  $("bShow").classList.toggle("hidden", mode!=="practice");
+  $("bReset").textContent = u.reset;
+  $("bEn").setAttribute("aria-pressed", lang==="en");
+  $("bHi").setAttribute("aria-pressed", lang==="hi");
+
+  let html = "";
+  Q.forEach((q,i)=>{
+    if(q.num && i>0 && !Q[i-1].num) html += `<div class="sec">${u.num}</div>`;
+    const d = q[lang], p = picked[i], rev = isRevealed(i);
+    const lvClass = q.lv==="t" ? "lv-t" : q.lv==="h" ? "lv-h" : "";
+    html += `<article class="q" id="q${i}">
+      <div class="qhead"><span class="qno">Q${i+1}.</span><span class="chip">${q.tag[lang]}</span><span class="chip ${lvClass}">${u.lv[q.lv]}</span></div>
+      <div class="qtext">${d.q}</div><div class="opts">`;
+    d.o.forEach((o,j)=>{
+      let cls = "opt";
+      if(rev && j===q.ans) cls += " right";
+      if(rev && p===j && p!==q.ans) cls += " wrong";
+      if(!rev && p===j) cls += " sel";
+      html += `<button class="${cls}" data-q="${i}" data-o="${j}" ${rev?"disabled":""} aria-pressed="${p===j}"><span class="l">(${L[j]})</span><span>${o}</span></button>`;
+    });
+    html += `</div>`;
+    if(rev){
+      let v = "";
+      if(p!==null) v = p===q.ans ? `<div>${u.right}</div>` : `<div class="verdict-bad">${u.yours}</div>`;
+      else if(mode==="test") v = `<div class="verdict-bad">${u.un}</div>`;
+      html += `<div class="ex">${v}<div class="ans">${u.ans}: (${L[q.ans]})</div>${d.e}</div>`;
+    }
+    html += `</article>`;
+  });
+  $("list").innerHTML = html;
+  stats(); paintTimer(); result();
+}
+
+function counts(){
+  let c=0,w=0,a=0;
+  picked.forEach((p,i)=>{ if(p!==null){a++; if(p===Q[i].ans)c++; else w++;} });
+  return {c,w,a,s:(c-w/3).toFixed(2)};
+}
+
+function stats(){
+  const u = UI[lang], k = counts();
+  const hide = mode==="test" && !submitted;
+  $("sAtt").textContent = `${u.att}: ${k.a}/${Q.length}`;
+  $("sC").textContent = `${u.c}: ${k.c}`;
+  $("sW").textContent = `${u.w}: ${k.w}`;
+  $("sS").textContent = `${u.s}: ${k.s}`;
+  ["sC","sW","sS"].forEach(id=>$(id).classList.toggle("hidden", hide));
+}
+
+function result(){
+  const box = $("result");
+  if(!(mode==="test" && submitted)){ box.innerHTML=""; return; }
+  const u = UI[lang], k = counts();
+  const acc = k.a ? Math.round(k.c*100/k.a) : 0;
+  box.innerHTML = `<section class="result" aria-live="polite">
+    <h2>${u.res}: ${k.s} / ${Q.length}</h2>
+    <div class="rgrid">
+      <div>${u.c}<b>${k.c}</b></div><div>${u.w}<b>${k.w}</b></div>
+      <div>${u.un}<b>${Q.length-k.a}</b></div><div>${u.acc}<b>${acc}%</b></div>
+      <div>${u.taken}<b>${fmt(LIMIT-left)}</b></div>
+    </div>
+    <p>${autoSub ? u.auto+" " : ""}${u.resNote}</p></section>`;
+}
+
+function doSubmit(){
+  submitted = true; stopTimer(); render();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function resetAll(){
+  picked = new Array(Q.length).fill(null);
+  showAll=false; submitted=false; autoSub=false; left=LIMIT;
+  render(); startTimer(); window.scrollTo({top:0});
+}
+
+$("list").addEventListener("click", e=>{
+  const b = e.target.closest(".opt");
+  if(!b || b.disabled) return;
+  const i = +b.dataset.q, j = +b.dataset.o;
+  if(mode==="test"){ picked[i] = picked[i]===j ? null : j; }
+  else { if(picked[i]!==null) return; picked[i] = j; }
+  render();
+  const btn = document.querySelector(`#q${i} .opt[data-o="${j}"]`) || document.querySelector(`#q${i} .opt`);
+  if(btn) btn.focus({preventScroll:true});
+});
+$("bEn").onclick = ()=>{ lang="en"; render(); };
+$("bHi").onclick = ()=>{ lang="hi"; render(); };
+function setMode(m){
+  if(m===mode) return;
+  const dirty = picked.some(p=>p!==null) || submitted;
+  if(dirty && !confirm(UI[lang].cMode)) return;
+  mode = m; resetAll();
+}
+$("mTest").onclick = ()=>setMode("test");
+$("mPrac").onclick = ()=>setMode("practice");
+$("bSubmit").onclick = ()=>{ if(confirm(UI[lang].cSub)) doSubmit(); };
+$("bShow").onclick = ()=>{ showAll=!showAll; render(); };
+$("bReset").onclick = resetAll;
+
+function paintStart(){
+  const u=UI[lang];
+  $("stTitle").textContent=u.title;
+  $("stSub").textContent=u.stSub;
+  $("stTest").innerHTML=u.stT+"<small>"+u.stTs+"</small>";
+  $("stPrac").innerHTML=u.stP+"<small>"+u.stPs+"</small>";
+  $("stEn").setAttribute("aria-pressed",lang==="en");
+  $("stHi").setAttribute("aria-pressed",lang==="hi");
+}
+function begin(m){ mode=m; $("start").classList.add("hidden"); resetAll(); }
+$("stTest").onclick=()=>begin("test");
+$("stPrac").onclick=()=>begin("practice");
+$("stEn").onclick=()=>{ lang="en"; render(); paintStart(); };
+$("stHi").onclick=()=>{ lang="hi"; render(); paintStart(); };
+$("bEn").addEventListener("click",paintStart);
+$("bHi").addEventListener("click",paintStart);
+render(); paintStart(); $("stTest").focus();
+</script>
+</body>
+</html>
