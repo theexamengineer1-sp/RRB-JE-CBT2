@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Strength of Materials Smart MCQ Set 3 – Shear Force and Bending Moment Diagrams | THE EXAM ENGINEER</title>
+<style>
+:root{
+  --navy:#12306b; --navy-deep:#0c2350; --orange:#f07f1a;
+  --bg:#f3f6fb; --card:#ffffff; --text:#16213a; --muted:#5b6782;
+  --line:#d9e0ec; --opt:#f7f9fd; --opt-hover:#eaf0fa;
+  --ok:#17803d; --ok-bg:#e6f6ec; --bad:#c0272d; --bad-bg:#fdecec;
+  --ex-bg:#fff7ee; --ex-line:#f3c58f; --chip:#e9eef8;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --navy:#2b4f9a; --navy-deep:#16264a; --orange:#ff9a3d;
+    --bg:#0f1524; --card:#18213a; --text:#e8edf8; --muted:#a3aec6;
+    --line:#2c3857; --opt:#1e2944; --opt-hover:#26345a;
+    --ok:#4cd17e; --ok-bg:#163a26; --bad:#ff6b70; --bad-bg:#3d1a1e;
+    --ex-bg:#2a2216; --ex-line:#6b4b22; --chip:#25304d;
+    color-scheme: dark;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:"Segoe UI","Noto Sans","Nirmala UI","Mangal",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  line-height:1.6;font-size:16px}
+header{background:var(--navy-deep);color:#fff;padding:22px 16px 18px}
+.wrap{max-width:860px;margin:0 auto}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand a{color:var(--orange);font-weight:700;text-decoration:none}
+.brand a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.channel{font-weight:800;letter-spacing:.5px}
+h1{margin:14px 0 4px;font-size:clamp(1.4rem,4.5vw,2rem);line-height:1.2}
+.sub{margin:0;color:#c9d5ee;font-size:.95rem}
+.rules{margin-top:10px;font-size:.88rem;color:#c9d5ee}
+.bar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:3px solid var(--orange);
+  box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 16px}
+.seg{display:inline-flex;border:2px solid var(--navy);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:transparent;color:var(--text);padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.stats{display:flex;gap:12px;flex-wrap:wrap;font-size:.9rem;font-weight:600}
+.stats .c{color:var(--ok)} .stats .w{color:var(--bad)} .stats .s{color:var(--orange)}
+.tools button{border:1px solid var(--line);background:var(--opt);color:var(--text);border-radius:8px;
+  padding:6px 10px;font:inherit;font-size:.85rem;cursor:pointer}
+.tools button:hover{background:var(--opt-hover)}
+button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+main{padding:18px 16px 40px}
+.q{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--navy);
+  border-radius:10px;padding:16px 16px 14px;margin:0 0 16px}
+.qhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.qno{font-weight:800;color:var(--navy)}
+@media (prefers-color-scheme: dark){.qno{color:#8fb0f5}}
+.chip{background:var(--chip);color:var(--muted);font-size:.75rem;font-weight:700;padding:2px 9px;border-radius:999px}
+.chip.lv-t{background:var(--bad-bg);color:var(--bad)}
+.chip.lv-h{background:var(--ex-bg);color:var(--orange)}
+.qtext{font-weight:600;margin:4px 0 12px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;border:1.5px solid var(--line);
+  background:var(--opt);color:var(--text);border-radius:8px;padding:9px 12px;font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){background:var(--opt-hover)}
+.opt:disabled{cursor:default}
+.opt .l{font-weight:800;min-width:1.8em;color:var(--muted)}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.opt.right .l{color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt.wrong .l{color:var(--bad)}
+.opt.sel{border-color:var(--navy);background:var(--opt-hover);box-shadow:inset 0 0 0 1px var(--navy)}
+.opt.sel .l{color:var(--navy)}
+@media (prefers-color-scheme: dark){.opt.sel .l{color:#8fb0f5}.opt.sel{border-color:#8fb0f5;box-shadow:inset 0 0 0 1px #8fb0f5}}
+.timer{font-variant-numeric:tabular-nums;font-weight:800}
+.timer.low{color:var(--bad)}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+.tools button.primary{background:var(--orange);border-color:var(--orange);color:#fff;font-weight:700}
+.tools button.primary:hover{filter:brightness(1.05);background:var(--orange)}
+.hidden{display:none !important}
+.result{background:var(--card);border:2px solid var(--orange);border-radius:12px;padding:16px;margin-bottom:18px}
+.result h2{margin:0 0 10px;font-size:1.2rem;color:var(--orange)}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.rgrid div{background:var(--opt);border-radius:8px;padding:8px 10px}
+.rgrid b{display:block;font-size:1.3rem}
+.result p{margin:10px 0 0;color:var(--muted);font-size:.9rem}
+.start{position:fixed;inset:0;z-index:20;background:rgba(8,18,40,.78);display:flex;align-items:center;justify-content:center;padding:16px}
+.start .card{background:var(--card);color:var(--text);border-top:6px solid var(--orange);border-radius:14px;max-width:440px;width:100%;padding:22px 20px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.start h2{margin:0 0 6px;font-size:1.3rem;color:var(--navy)}
+@media (prefers-color-scheme: dark){.start h2{color:#8fb0f5}}
+.start p{margin:0 0 16px;color:var(--muted);font-size:.92rem}
+.start .big{display:block;width:100%;margin:10px 0;padding:14px;border-radius:10px;font:inherit;font-size:1.05rem;font-weight:800;cursor:pointer;border:2px solid var(--navy);background:var(--opt);color:var(--text)}
+.start .big.primary{background:var(--orange);border-color:var(--orange);color:#fff}
+.start .big small{display:block;font-weight:500;font-size:.82rem;opacity:.9;margin-top:2px}
+.start .seg{margin-top:10px}
+.ex{margin-top:12px;background:var(--ex-bg);border:1px solid var(--ex-line);border-radius:8px;padding:12px 14px;font-size:.95rem}
+.ex .ans{font-weight:800;color:var(--ok);margin-bottom:4px}
+.ex .verdict-bad{color:var(--bad)}
+.sec{margin:24px 0 12px;font-weight:800;color:var(--orange);font-size:1.05rem;border-bottom:2px solid var(--line);padding-bottom:4px}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:10px 16px 30px}
+footer a{color:var(--orange)}
+@media (prefers-reduced-motion: no-preference){.ex{animation:show .25s ease-out}
+  @keyframes show{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<div class="start" id="start" role="dialog" aria-modal="true" aria-labelledby="stTitle">
+  <div class="card">
+    <h2 id="stTitle"></h2>
+    <p id="stSub"></p>
+    <button class="big primary" id="stTest"></button>
+    <button class="big" id="stPrac"></button>
+    <div class="seg" role="group" aria-label="Language">
+      <button id="stEn" aria-pressed="true">English</button>
+      <button id="stHi" aria-pressed="false">हिंदी</button>
+    </div>
+  </div>
+</div>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <span class="channel">THE EXAM ENGINEER</span>
+      <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a>
+    </div>
+    <h1 id="title"></h1>
+    <p class="sub" id="subtitle"></p>
+    <p class="rules" id="rules"></p>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="seg" role="group" aria-label="Language">
+      <button id="bEn" aria-pressed="true">English</button>
+      <button id="bHi" aria-pressed="false">हिंदी</button>
+    </div>
+    <div class="seg" role="group" aria-label="Mode">
+      <button id="mTest" aria-pressed="true"></button>
+      <button id="mPrac" aria-pressed="false"></button>
+    </div>
+    <div class="stats" aria-live="polite">
+      <span class="timer" id="timer"></span>
+      <span id="sAtt"></span><span class="c" id="sC"></span><span class="w" id="sW"></span><span class="s" id="sS"></span>
+    </div>
+    <div class="tools">
+      <button id="bSubmit" class="primary"></button>
+      <button id="bShow"></button>
+      <button id="bReset"></button>
+    </div>
+  </div>
+</div>
+
+<main><div class="wrap"><div id="result"></div><div id="list"></div></div></main>
+
+<footer>
+  <div id="foot"></div>
+  <div>© 2026 THE EXAM ENGINEER · <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a> · theexamengineer1@gmail.com</div>
+  <div>SSC JE AIR 14 · RRB JE 2025 (DMS)</div>
+</footer>
+
+<script>
+const UI = {
+  en:{title:"Strength of Materials Smart MCQ – Set 3",
+      sub:"Shear Force & Bending Moment Diagrams – Cantilever, Simply Supported, Overhanging & Fixed Beams · RRB JE CBT-2 (Mechanical & Allied) · RRB JE PYQ based",
+      rules:"25 questions · 20 minutes (RRB CBT-2 pace: 150 Qs in 120 min) · +1 correct, −1/3 wrong",
+      stT:"Start Test",stTs:"20 minutes · timer · submit · full result",stP:"Practice Mode",stPs:"no timer · answer and explanation instantly",stSub:"Choose how you want to attempt this set",
+      rulesP:"Practice mode · no timer · tap an option to see the answer with full explanation instantly",
+      test:"Test",prac:"Practice",submit:"Submit test",time:"Time left",
+      cSub:"Submit the test now? You cannot change answers after submitting.",
+      cMode:"Switching mode will reset your current attempt. Continue?",
+      res:"Your result",un:"Not attempted",taken:"Time taken",acc:"Accuracy",auto:"Time over – test submitted automatically.",
+      resNote:"Answers and full explanations are now shown below each question. Read the explanation of every wrong and unattempted question.",
+      att:"Attempted",c:"Correct",w:"Wrong",s:"Score",show:"Show all answers",hide:"Hide unattempted answers",reset:"Reset",
+      ans:"Correct answer",yours:"Your answer is wrong.",right:"Your answer is correct.",num:"Simple numericals",
+      lv:{e:"Easy",p:"PYQ level",h:"Higher",t:"Tough"},
+      foot:"Original work, free for personal study. Share as it is with the channel link – no re-branding."},
+  hi:{title:"पदार्थ सामर्थ्य स्मार्ट MCQ – सेट 3",
+      sub:"अपरूपण बल व बंकन आघूर्ण आरेख – कैंटिलीवर, सरल आधारित, ओवरहैंगिंग एवं स्थिर बीम · RRB JE CBT-2 (मैकेनिकल एवं संबद्ध) · RRB JE PYQ आधारित",
+      rules:"25 प्रश्न · 20 मिनट (RRB CBT-2 गति: 120 मिनट में 150 प्रश्न) · सही +1, गलत −1/3",
+      stT:"टेस्ट शुरू करें",stTs:"20 मिनट · टाइमर · सबमिट · पूरा परिणाम",stP:"प्रैक्टिस मोड",stPs:"कोई टाइमर नहीं · उत्तर व व्याख्या तुरंत",stSub:"यह सेट कैसे हल करना है, चुनें",
+      rulesP:"प्रैक्टिस मोड · कोई टाइमर नहीं · विकल्प पर टैप करें, उत्तर और पूरी व्याख्या तुरंत दिखेगी",
+      test:"टेस्ट",prac:"प्रैक्टिस",submit:"टेस्ट सबमिट करें",time:"शेष समय",
+      cSub:"क्या अभी टेस्ट सबमिट करें? सबमिट के बाद उत्तर नहीं बदल सकेंगे।",
+      cMode:"मोड बदलने पर आपका वर्तमान प्रयास रीसेट हो जाएगा। जारी रखें?",
+      res:"आपका परिणाम",un:"बिना प्रयास",taken:"लिया गया समय",acc:"सटीकता",auto:"समय समाप्त – टेस्ट स्वतः सबमिट हो गया।",
+      resNote:"अब हर प्रश्न के नीचे उत्तर और पूरी व्याख्या दिख रही है। हर गलत और बिना प्रयास वाले प्रश्न की व्याख्या ज़रूर पढ़ें।",
+      att:"प्रयास",c:"सही",w:"गलत",s:"स्कोर",show:"सभी उत्तर दिखाएँ",hide:"बिना प्रयास वाले उत्तर छिपाएँ",reset:"रीसेट",
+      ans:"सही उत्तर",yours:"आपका उत्तर गलत है।",right:"आपका उत्तर सही है।",num:"सरल न्यूमेरिकल",
+      lv:{e:"आसान",p:"PYQ स्तर",h:"उच्च",t:"कठिन"},
+      foot:"मौलिक कार्य, व्यक्तिगत अध्ययन हेतु निःशुल्क। चैनल लिंक सहित जैसा है वैसा ही शेयर करें – री-ब्रांडिंग नहीं।"}
+};
+
+const Q = [
+/* 1 */ {ans:1, lv:"e", tag:{en:"Simply supported beam",hi:"सरल आधारित बीम"},
+en:{q:"A simply supported beam is normally supported at its two ends by:",
+o:["two fixed supports","one hinge and one roller","two free ends","one fixed end and one free end"],
+e:"A <b>simply supported beam</b> rests on a <b>hinge</b> at one end and a <b>roller</b> at the other – 3 unknown reactions, so it is <b>statically determinate</b> (notes Sec 6; RRB-CBT2 Apr'25-II).<br>The roller lets the beam expand freely; both ends can rotate, so the <b>BM at the supports is zero</b>.<br><b>Why not the others:</b> (a) is a fixed beam – indeterminate; (c) a beam cannot stand without support; (d) is a <b>cantilever</b> (RRB-CBT2 Jun'25)."},
+hi:{q:"सरल आधारित बीम सामान्यतः अपने दोनों सिरों पर किससे आधारित होती है?",
+o:["दो स्थिर आधार","एक हिंज व एक रोलर","दो मुक्त सिरे","एक स्थिर व एक मुक्त सिरा"],
+e:"<b>सरल आधारित बीम</b> एक सिरे पर <b>हिंज</b> व दूसरे पर <b>रोलर</b> पर टिकी – 3 अज्ञात प्रतिक्रियाएँ, अतः <b>स्थैतिकतः निर्धार्य</b> (नोट्स Sec 6; RRB-CBT2 Apr'25-II)।<br>रोलर बीम को मुक्त फैलने देता; दोनों सिरे घूम सकते, अतः <b>आधारों पर BM शून्य</b>।<br><b>अन्य क्यों नहीं:</b> (a) स्थिर बीम – अनिर्धार्य; (c) बिना आधार बीम खड़ी नहीं रह सकती; (d) <b>कैंटिलीवर</b> (RRB-CBT2 Jun'25)।"}},
+
+/* 2 */ {ans:0, lv:"h", num:1, tag:{en:"Numerical – triangular load",hi:"न्यूमेरिकल – त्रिभुजाकार भार"},
+en:{q:"A cantilever 3 m long carries a load varying uniformly from zero at the free end to 6 kN/m at the fixed end. The bending moment at the fixed end is:",
+o:["9 kN·m","18 kN·m","27 kN·m","4.5 kN·m"],
+e:"Total load = area of the load triangle = ½ × w × L = ½ × 6 × 3 = 9 kN, acting at its centroid – <b>L ÷ 3 from the fixed end</b>, i.e. 1 m (notes Sec 6 Case 4).<br>M = 9 × 1 = <b>9 kN·m</b>; formula: <b>wL<sup>2</sup> ÷ 6</b> = 6 × 9 ÷ 6 = 9 kN·m.<br><b>Distractor check:</b> (b) 18 kN·m – load taken at L ÷ 3 from the free end, 2L ÷ 3 arm; (c) 27 kN·m = wL<sup>2</sup> ÷ 2 – treated as a UDL; (d) 4.5 kN·m – halved again.<br><b>Max SF:</b> wL ÷ 2 = 9 kN at the fixed end."},
+hi:{q:"3 m लंबे कैंटिलीवर पर मुक्त सिरे पर शून्य से स्थिर सिरे पर 6 kN/m तक एकसमान रूप से बदलता भार है। स्थिर सिरे पर बंकन आघूर्ण है:",
+o:["9 kN·m","18 kN·m","27 kN·m","4.5 kN·m"],
+e:"कुल भार = भार त्रिभुज का क्षेत्रफल = ½ × w × L = ½ × 6 × 3 = 9 kN, उसके केंद्रक पर – <b>स्थिर सिरे से L ÷ 3</b>, यानी 1 m (नोट्स Sec 6 Case 4)।<br>M = 9 × 1 = <b>9 kN·m</b>; सूत्र: <b>wL<sup>2</sup> ÷ 6</b> = 6 × 9 ÷ 6 = 9 kN·m।<br><b>गलत विकल्प कैसे बने:</b> (b) 18 kN·m – भार मुक्त सिरे से L ÷ 3 पर लिया, भुजा 2L ÷ 3; (c) 27 kN·m = wL<sup>2</sup> ÷ 2 – UDL माना; (d) 4.5 kN·m – फिर आधा।<br><b>अधिकतम SF:</b> wL ÷ 2 = 9 kN स्थिर सिरे पर।"}},
+
+/* 3 */ {ans:2, lv:"p", tag:{en:"BMD for triangular load",hi:"त्रिभुजाकार भार हेतु BMD"},
+en:{q:"A cantilever carries a uniformly varying load that increases linearly from zero at the free end to a maximum at the fixed end. The shape of its bending moment diagram is a:",
+o:["straight line","parabola","cubic curve","horizontal line"],
+e:"A uniformly varying load is of <b>degree 1</b> in x. By the degree rule (notes Sec 6):<br>load degree 1 → <b>SFD degree 2</b> – parabola → <b>BMD degree 3</b> – <b>cubic curve</b> (RRB-CBT2 Jun'25: if SFD degree is x, BMD degree is x + 1).<br><b>Why not the others:</b> (a) is for point loads only; (b) is for a UDL; (d) is for a pure couple.<br><b>Value:</b> M<sub>max</sub> = wL<sup>2</sup> ÷ 6 at the fixed end, w = peak intensity."},
+hi:{q:"एक कैंटिलीवर पर एकसमान परिवर्ती भार है जो मुक्त सिरे पर शून्य से स्थिर सिरे पर अधिकतम तक रैखिक रूप से बढ़ता है। उसके बंकन आघूर्ण आरेख की आकृति है:",
+o:["सीधी रेखा","परवलय","घनीय वक्र","क्षैतिज रेखा"],
+e:"एकसमान परिवर्ती भार x में <b>घात 1</b> का है। घात नियम से (नोट्स Sec 6):<br>भार घात 1 → <b>SFD घात 2</b> – परवलय → <b>BMD घात 3</b> – <b>घनीय वक्र</b> (RRB-CBT2 Jun'25: SFD की घात x हो तो BMD की घात x + 1)।<br><b>अन्य क्यों नहीं:</b> (a) केवल बिंदु भारों हेतु; (b) UDL हेतु; (d) शुद्ध बलयुग्म हेतु।<br><b>मान:</b> M<sub>max</sub> = wL<sup>2</sup> ÷ 6 स्थिर सिरे पर, w = शिखर तीव्रता।"}},
+
+/* 4 */ {ans:3, lv:"p", tag:{en:"Indeterminate beam",hi:"अनिर्धार्य बीम"},
+en:{q:"Which of the following beams is statically indeterminate?",
+o:["a cantilever with a point load","a simply supported beam","an overhanging simple beam","a beam fixed at both ends"],
+e:"A planar beam has <b>3 equations</b> of statics – ΣH = 0, ΣV = 0, ΣM = 0. If the supports give more than 3 unknowns, the beam is <b>indeterminate</b> (notes Sec 6).<br>• cantilever – 3 unknowns at the fixed end → determinate;<br>• simply supported and overhanging – hinge 2 + roller 1 = 3 → determinate (RRB-CBT2 Apr'25-II);<br>• <b>fixed at both ends</b> – 6 unknowns → indeterminate (RRB-CBT2 Apr'25-I); also propped cantilevers and continuous beams.<br><b>Why not the others:</b> (a), (b) and (c) are all determinate."},
+hi:{q:"निम्न में से कौन-सी बीम स्थैतिकतः अनिर्धार्य है?",
+o:["बिंदु भार वाला कैंटिलीवर","सरल आधारित बीम","ओवरहैंगिंग सरल बीम","दोनों सिरों पर स्थिर बीम"],
+e:"समतलीय बीम हेतु स्थैतिकी के <b>3 समीकरण</b> – ΣH = 0, ΣV = 0, ΣM = 0। आधार 3 से अधिक अज्ञात दें तो बीम <b>अनिर्धार्य</b> (नोट्स Sec 6)।<br>• कैंटिलीवर – स्थिर सिरे पर 3 अज्ञात → निर्धार्य;<br>• सरल आधारित व ओवरहैंगिंग – हिंज 2 + रोलर 1 = 3 → निर्धार्य (RRB-CBT2 Apr'25-II);<br>• <b>दोनों सिरों पर स्थिर</b> – 6 अज्ञात → अनिर्धार्य (RRB-CBT2 Apr'25-I); प्रॉप्ड कैंटिलीवर व सतत बीम भी।<br><b>अन्य क्यों नहीं:</b> (a), (b) व (c) सभी निर्धार्य।"}},
+
+/* 5 */ {ans:1, lv:"h", num:1, tag:{en:"Numerical – overhanging beam",hi:"न्यूमेरिकल – ओवरहैंगिंग बीम"},
+en:{q:"A beam ABC is simply supported at A and B, 4 m apart, and overhangs 1 m beyond B to C. A point load of 10 kN acts at the free end C. The bending moment at support B is:",
+o:["10 kN·m sagging","10 kN·m hogging","12.5 kN·m hogging","zero at the support"],
+e:"Take the part to the right of B – only the 10 kN load at 1 m (notes Sec 6 overhang):<br>M<sub>B</sub> = 10 × 1 = <b>10 kN·m</b>, and it bends the overhang concave downward → <b>hogging</b> (negative).<br>Reactions: moments about A → R<sub>B</sub> × 4 = 10 × 5 → R<sub>B</sub> = 12.5 kN up; R<sub>A</sub> = 10 − 12.5 = −2.5 kN – i.e. 2.5 kN <b>downward</b>.<br><b>Distractor check:</b> (a) right value, wrong sense; (c) the reaction R<sub>B</sub> used as a moment; (d) BM is zero only at free and simply supported <b>end</b> points – B is not an end."},
+hi:{q:"बीम ABC, A व B पर सरल आधारित है जो 4 m दूर हैं, और B से आगे 1 m तक C तक ओवरहैंग है। मुक्त सिरे C पर 10 kN बिंदु भार है। आधार B पर बंकन आघूर्ण है:",
+o:["10 kN·m सैगिंग","10 kN·m हॉगिंग","12.5 kN·m हॉगिंग","आधार पर शून्य"],
+e:"B के दाईं ओर का भाग लें – केवल 1 m पर 10 kN भार (नोट्स Sec 6 ओवरहैंग):<br>M<sub>B</sub> = 10 × 1 = <b>10 kN·m</b>, और यह ओवरहैंग को नीचे की ओर अवतल मोड़ता → <b>हॉगिंग</b> (ऋणात्मक)।<br>प्रतिक्रियाएँ: A के परितः आघूर्ण → R<sub>B</sub> × 4 = 10 × 5 → R<sub>B</sub> = 12.5 kN ऊपर; R<sub>A</sub> = 10 − 12.5 = −2.5 kN – यानी 2.5 kN <b>नीचे</b>।<br><b>गलत विकल्प कैसे बने:</b> (a) सही मान, गलत दिशा; (c) प्रतिक्रिया R<sub>B</sub> को आघूर्ण माना; (d) BM केवल मुक्त व सरल आधारित <b>सिरा</b> बिंदुओं पर शून्य – B सिरा नहीं।"}},
+
+/* 6 */ {ans:0, lv:"p", num:1, tag:{en:"Numerical – SS beam with UDL",hi:"न्यूमेरिकल – UDL वाली SS बीम"},
+en:{q:"A simply supported beam of span 6 m carries a uniformly distributed load of 10 kN/m over the whole span. The maximum shear force and maximum bending moment are:",
+o:["30 kN and 45 kN·m","60 kN and 45 kN·m","30 kN and 90 kN·m","60 kN and 180 kN·m"],
+e:"Total load = wL = 60 kN; each reaction = wL ÷ 2 = <b>30 kN</b> = maximum SF, at the supports (notes Sec 6 Case 7).<br>Maximum BM at mid-span = <b>wL<sup>2</sup> ÷ 8</b> = 10 × 36 ÷ 8 = <b>45 kN·m</b> (RRB-CBT2 Jul'26).<br><b>Distractor check:</b> (b) whole load taken as the SF; (c) wL<sup>2</sup> ÷ 4; (d) wL and wL<sup>2</sup> ÷ 2 – cantilever values.<br><b>Shape:</b> SFD linear, zero at mid-span; BMD parabolic."},
+hi:{q:"6 m स्पैन की सरल आधारित बीम पर पूरे स्पैन में 10 kN/m का एकसमान वितरित भार है। अधिकतम अपरूपण बल व अधिकतम बंकन आघूर्ण हैं:",
+o:["30 kN व 45 kN·m","60 kN व 45 kN·m","30 kN व 90 kN·m","60 kN व 180 kN·m"],
+e:"कुल भार = wL = 60 kN; हर प्रतिक्रिया = wL ÷ 2 = <b>30 kN</b> = अधिकतम SF, आधारों पर (नोट्स Sec 6 Case 7)।<br>मध्य-स्पैन पर अधिकतम BM = <b>wL<sup>2</sup> ÷ 8</b> = 10 × 36 ÷ 8 = <b>45 kN·m</b> (RRB-CBT2 Jul'26)।<br><b>गलत विकल्प कैसे बने:</b> (b) पूरा भार SF माना; (c) wL<sup>2</sup> ÷ 4; (d) wL व wL<sup>2</sup> ÷ 2 – कैंटिलीवर मान।<br><b>आकृति:</b> SFD रैखिक, मध्य-स्पैन पर शून्य; BMD परवलयिक।"}},
+
+/* 7 */ {ans:3, lv:"p", tag:{en:"Slope of BMD",hi:"BMD की ढलान"},
+en:{q:"At any section of a beam, the rate of change of bending moment along the length, dM/dx, is equal to the:",
+o:["load intensity at that section","deflection of the beam","slope of the elastic curve","shear force at that section"],
+e:"Load–shear–moment relations (notes Sec 6):<br>• <b>dV/dx = −w</b> – slope of the SFD = load intensity;<br>• <b>dM/dx = V</b> – slope of the BMD = <b>shear force</b>.<br>So where V = 0 or changes sign, the slope of the BMD is zero → BM is <b>maximum or minimum</b> (RRB-CBT2 Jul'26; RRB-CBT2 Jun'25).<br><b>Why not the others:</b> (a) is the slope of the SFD; (b) and (c) belong to deflection theory.<br><b>Integral form:</b> change in BM between two sections = area of the SFD between them."},
+hi:{q:"बीम के किसी भी काट पर लंबाई के अनुदिश बंकन आघूर्ण के परिवर्तन की दर dM/dx बराबर है:",
+o:["उस काट पर भार तीव्रता","बीम का विक्षेप","प्रत्यास्थ वक्र की ढलान","उस काट पर अपरूपण बल"],
+e:"भार–अपरूपण–आघूर्ण संबंध (नोट्स Sec 6):<br>• <b>dV/dx = −w</b> – SFD की ढलान = भार तीव्रता;<br>• <b>dM/dx = V</b> – BMD की ढलान = <b>अपरूपण बल</b>।<br>अतः जहाँ V = 0 या चिह्न बदले, BMD की ढलान शून्य → BM <b>अधिकतम या न्यूनतम</b> (RRB-CBT2 Jul'26; RRB-CBT2 Jun'25)।<br><b>अन्य क्यों नहीं:</b> (a) SFD की ढलान; (b) व (c) विक्षेप सिद्धांत के।<br><b>समाकल रूप:</b> दो काटों के बीच BM परिवर्तन = उनके बीच SFD का क्षेत्रफल।"}},
+
+/* 8 */ {ans:2, lv:"p", num:1, tag:{en:"Numerical – combined loads on cantilever",hi:"न्यूमेरिकल – कैंटिलीवर पर संयुक्त भार"},
+en:{q:"A cantilever 2 m long carries a UDL of 5 kN/m over its whole length and a point load of 4 kN at the free end. The maximum shear force and maximum bending moment are:",
+o:["14 kN and 28 kN·m","10 kN and 18 kN·m","14 kN and 18 kN·m","9 kN and 14 kN·m"],
+e:"Both maxima occur at the <b>fixed end</b> (notes Sec 6 Cases 1 and 3, superposition):<br>• SF = wL + W = 5 × 2 + 4 = <b>14 kN</b>;<br>• BM = wL<sup>2</sup> ÷ 2 + W L = 5 × 4 ÷ 2 + 4 × 2 = 10 + 8 = <b>18 kN·m</b>.<br><b>Distractor check:</b> (a) wL<sup>2</sup> used without ÷ 2; (b) point load left out of the SF; (d) values mixed up.<br><b>Method:</b> superposition – add the effects of each load separately."},
+hi:{q:"2 m लंबे कैंटिलीवर पर पूरी लंबाई में 5 kN/m का UDL और मुक्त सिरे पर 4 kN बिंदु भार है। अधिकतम अपरूपण बल व अधिकतम बंकन आघूर्ण हैं:",
+o:["14 kN व 28 kN·m","10 kN व 18 kN·m","14 kN व 18 kN·m","9 kN व 14 kN·m"],
+e:"दोनों अधिकतम <b>स्थिर सिरे</b> पर (नोट्स Sec 6 Case 1 व 3, अध्यारोपण):<br>• SF = wL + W = 5 × 2 + 4 = <b>14 kN</b>;<br>• BM = wL<sup>2</sup> ÷ 2 + W L = 5 × 4 ÷ 2 + 4 × 2 = 10 + 8 = <b>18 kN·m</b>।<br><b>गलत विकल्प कैसे बने:</b> (a) ÷ 2 बिना wL<sup>2</sup>; (b) SF से बिंदु भार छूटा; (d) मान मिला दिए।<br><b>विधि:</b> अध्यारोपण – हर भार का प्रभाव अलग से जोड़ें।"}},
+
+/* 9 */ {ans:0, lv:"p", tag:{en:"Load and BMD shape · match",hi:"भार व BMD आकृति · मिलान"},
+en:{q:"Match the loading on a portion of a beam (List-I) with the shape of the bending moment diagram in that portion (List-II):<br>P. No load between point loads<br>Q. Uniformly distributed load<br>R. Uniformly varying load<br>S. Only a couple with zero shear<br>1. horizontal straight line<br>2. cubic curve<br>3. inclined straight line<br>4. parabola",
+o:["P-3 Q-4 R-2 S-1","P-4 Q-3 R-2 S-1","P-3 Q-2 R-4 S-1","P-1 Q-4 R-2 S-3"],
+e:"Degree rule: load degree n → SFD n + 1 → BMD n + 2 (notes Sec 6):<br><b>P – 3: No load</b> – SF constant → BMD <b>inclined straight line</b>.<br><b>Q – 4: UDL</b> – SF linear → BMD <b>parabola</b> (RRB-CBT2 Jul'26).<br><b>R – 2: UVL</b> – SF parabolic → BMD <b>cubic</b>.<br><b>S – 1: Couple only, SF = 0</b> – BMD <b>horizontal</b> – constant BM.<br><b>Traps:</b> (b) swaps no-load and UDL; (c) swaps UDL and UVL; (d) swaps no-load and couple."},
+hi:{q:"बीम के किसी भाग पर भारण (सूची-I) का उस भाग में बंकन आघूर्ण आरेख की आकृति (सूची-II) से मिलान करें:<br>P. बिंदु भारों के बीच कोई भार नहीं<br>Q. एकसमान वितरित भार<br>R. एकसमान परिवर्ती भार<br>S. शून्य अपरूपण के साथ केवल बलयुग्म<br>1. क्षैतिज सीधी रेखा<br>2. घनीय वक्र<br>3. झुकी सीधी रेखा<br>4. परवलय",
+o:["P-3 Q-4 R-2 S-1","P-4 Q-3 R-2 S-1","P-3 Q-2 R-4 S-1","P-1 Q-4 R-2 S-3"],
+e:"घात नियम: भार घात n → SFD n + 1 → BMD n + 2 (नोट्स Sec 6):<br><b>P – 3: कोई भार नहीं</b> – SF स्थिर → BMD <b>झुकी सीधी रेखा</b>।<br><b>Q – 4: UDL</b> – SF रैखिक → BMD <b>परवलय</b> (RRB-CBT2 Jul'26)।<br><b>R – 2: UVL</b> – SF परवलयिक → BMD <b>घनीय</b>।<br><b>S – 1: केवल बलयुग्म, SF = 0</b> – BMD <b>क्षैतिज</b> – स्थिर BM।<br><b>चालें:</b> (b) भार रहित व UDL उलटे; (c) UDL व UVL उलटे; (d) भार रहित व बलयुग्म उलटे।"}},
+
+/* 10 */ {ans:1, lv:"h", num:1, tag:{en:"Numerical – fixed beam",hi:"न्यूमेरिकल – स्थिर बीम"},
+en:{q:"A beam 4 m long is fixed at both ends and carries a uniformly distributed load of 12 kN/m over the whole span. The fixing moment at each end is:",
+o:["24 kN·m","16 kN·m","8 kN·m","32 kN·m"],
+e:"Fixed–fixed beam with UDL (notes Sec 6 Case 12):<br>• <b>end moments = wL<sup>2</sup> ÷ 12</b> (hogging) = 12 × 16 ÷ 12 = <b>16 kN·m</b>;<br>• mid-span moment = wL<sup>2</sup> ÷ 24 (sagging) = 8 kN·m.<br>The BMD has <b>two points of contraflexure</b>, at about 0.21 L from each end.<br><b>Distractor check:</b> (a) 24 kN·m = wL<sup>2</sup> ÷ 8 – simply supported value; (c) 8 kN·m – mid-span value; (d) 32 kN·m – wL<sup>2</sup> ÷ 6.<br><b>Check:</b> 16 + 8 = 24 = wL<sup>2</sup> ÷ 8 – the free BM is shared."},
+hi:{q:"दोनों सिरों पर स्थिर 4 m लंबी बीम पर पूरे स्पैन में 12 kN/m का एकसमान वितरित भार है। हर सिरे पर स्थिरक आघूर्ण है:",
+o:["24 kN·m","16 kN·m","8 kN·m","32 kN·m"],
+e:"UDL वाली स्थिर–स्थिर बीम (नोट्स Sec 6 Case 12):<br>• <b>सिरा आघूर्ण = wL<sup>2</sup> ÷ 12</b> (हॉगिंग) = 12 × 16 ÷ 12 = <b>16 kN·m</b>;<br>• मध्य-स्पैन आघूर्ण = wL<sup>2</sup> ÷ 24 (सैगिंग) = 8 kN·m।<br>BMD में <b>दो प्रतिनमन बिंदु</b>, हर सिरे से लगभग 0.21 L पर।<br><b>गलत विकल्प कैसे बने:</b> (a) 24 kN·m = wL<sup>2</sup> ÷ 8 – सरल आधारित मान; (c) 8 kN·m – मध्य-स्पैन मान; (d) 32 kN·m – wL<sup>2</sup> ÷ 6।<br><b>जाँच:</b> 16 + 8 = 24 = wL<sup>2</sup> ÷ 8 – मुक्त BM बँट जाता।"}},
+
+/* 11 */ {ans:3, lv:"h", tag:{en:"Pure bending · scenario",hi:"शुद्ध बंकन · परिस्थिति"},
+en:{q:"A simply supported beam carries two equal point loads placed symmetrically, each at the same distance from its nearer support. In the portion of the beam between the two loads:",
+o:["the shear force is maximum and BM is zero","both shear force and BM vary linearly","the BM is zero and SF is constant","the shear force is zero and BM is constant"],
+e:"By symmetry each reaction = W. Between the two loads, the vertical forces on one side add up to W − W = 0 → <b>SF = 0</b>. Since dM/dx = V = 0, the <b>BM is constant</b> = W × a, where a is the distance of each load from its support (notes Sec 6 Case 10).<br>Such a region with constant BM and zero SF is in <b>pure bending</b> – the basis of the bending equation and of the four-point bending test.<br><b>Why not the others:</b> (a) and (c) – BM is maximum, not zero, there; (b) the SF is not changing.<br><b>Railway link:</b> a wagon axle between its wheels is in nearly pure bending."},
+hi:{q:"एक सरल आधारित बीम पर दो समान बिंदु भार सममित रूप से रखे हैं, प्रत्येक अपने निकट आधार से समान दूरी पर। दोनों भारों के बीच के भाग में:",
+o:["अपरूपण बल अधिकतम व BM शून्य होता है","अपरूपण बल व BM दोनों रैखिक बदलते हैं","BM शून्य व SF स्थिर होता है","अपरूपण बल शून्य व BM स्थिर होता है"],
+e:"सममिति से हर प्रतिक्रिया = W। दोनों भारों के बीच एक ओर के ऊर्ध्वाधर बलों का योग W − W = 0 → <b>SF = 0</b>। चूँकि dM/dx = V = 0, <b>BM स्थिर</b> = W × a, जहाँ a हर भार की अपने आधार से दूरी (नोट्स Sec 6 Case 10)।<br>स्थिर BM व शून्य SF वाला ऐसा क्षेत्र <b>शुद्ध बंकन</b> में – बंकन समीकरण व चार-बिंदु बंकन परीक्षण का आधार।<br><b>अन्य क्यों नहीं:</b> (a) व (c) – वहाँ BM अधिकतम है, शून्य नहीं; (b) SF नहीं बदल रहा।<br><b>रेलवे संबंध:</b> पहियों के बीच वैगन धुरा लगभग शुद्ध बंकन में।"}},
+
+/* 12 */ {ans:3, lv:"p", tag:{en:"Couple at free end",hi:"मुक्त सिरे पर बलयुग्म"},
+en:{q:"A cantilever carries only a clockwise couple applied at its free end. Along the length of the cantilever:",
+o:["SF is constant and BM varies linearly","both SF and BM are zero everywhere","SF varies linearly and BM is constant","SF is zero and BM is constant"],
+e:"A couple has <b>no net force</b>, so there is no vertical force on any part of the beam → <b>SF = 0</b> everywhere. The moment of the couple is the same about every point, so the <b>BM is constant</b> = M along the whole length (notes Sec 6 Case 2).<br>The fixed end supplies an equal and opposite couple and <b>no vertical reaction</b>.<br><b>Why not the others:</b> (a) and (c) need a transverse force; (b) the BM is not zero – it equals M.<br><b>Similar (RRB-CBT2 Jun'25):</b> a cantilever with a distributed moment has SF = 0 throughout."},
+hi:{q:"एक कैंटिलीवर पर केवल उसके मुक्त सिरे पर दक्षिणावर्त बलयुग्म लगा है। कैंटिलीवर की लंबाई के अनुदिश:",
+o:["SF स्थिर व BM रैखिक बदलता है","SF व BM दोनों हर जगह शून्य","SF रैखिक बदलता व BM स्थिर है","SF शून्य व BM स्थिर है"],
+e:"बलयुग्म का <b>कुल बल शून्य</b>, अतः बीम के किसी भाग पर ऊर्ध्वाधर बल नहीं → हर जगह <b>SF = 0</b>। बलयुग्म का आघूर्ण हर बिंदु के परितः समान, अतः पूरी लंबाई में <b>BM स्थिर</b> = M (नोट्स Sec 6 Case 2)।<br>स्थिर सिरा समान व विपरीत बलयुग्म देता और <b>कोई ऊर्ध्वाधर प्रतिक्रिया नहीं</b>।<br><b>अन्य क्यों नहीं:</b> (a) व (c) हेतु अनुप्रस्थ बल चाहिए; (b) BM शून्य नहीं – M के बराबर।<br><b>समान (RRB-CBT2 Jun'25):</b> वितरित आघूर्ण वाले कैंटिलीवर में पूरी लंबाई SF = 0।"}},
+
+/* 13 */ {ans:2, lv:"h", tag:{en:"SFD and BMD · statements",hi:"SFD व BMD · कथन"},
+en:{q:"Consider these statements:<br>I. In a cantilever with downward loads, the maximum bending moment occurs at the fixed end.<br>II. A point of contraflexure occurs where the shear force is maximum.<br>III. At a section where the shear force changes sign, the bending moment is a maximum or a minimum.<br>Which of these are correct?",
+o:["I and II only","II and III only","I and III only","all three statements"],
+e:"<b>I – correct:</b> every load adds its moment about the fixed end – M<sub>max</sub> there (RRB-CBT2 Jun'25: point load W at free end → wL at fixed end).<br><b>II – wrong:</b> a point of contraflexure is where the <b>BM changes sign</b> – passes through zero – not where SF is maximum (RRB-CBT2 Jul'26).<br><b>III – correct:</b> dM/dx = V, so V = 0 or changing sign gives a turning point of BM (RRB-CBT2 Jun'25).<br><b>So the answer is 'I and III only'</b>."},
+hi:{q:"निम्न कथनों पर विचार करें:<br>I. नीचे की ओर भारों वाले कैंटिलीवर में अधिकतम बंकन आघूर्ण स्थिर सिरे पर होता है।<br>II. प्रतिनमन बिंदु वहाँ होता है जहाँ अपरूपण बल अधिकतम हो।<br>III. जिस काट पर अपरूपण बल का चिह्न बदलता है, वहाँ बंकन आघूर्ण अधिकतम या न्यूनतम होता है।<br>इनमें से कौन-से सही हैं?",
+o:["केवल I और II","केवल II और III","केवल I और III","तीनों कथन"],
+e:"<b>I – सही:</b> हर भार स्थिर सिरे के परितः अपना आघूर्ण जोड़ता – M<sub>max</sub> वहीं (RRB-CBT2 Jun'25: मुक्त सिरे पर बिंदु भार W → स्थिर सिरे पर wL)।<br><b>II – गलत:</b> प्रतिनमन बिंदु वहाँ जहाँ <b>BM का चिह्न बदलता</b> – शून्य से गुजरता – SF अधिकतम पर नहीं (RRB-CBT2 Jul'26)।<br><b>III – सही:</b> dM/dx = V, अतः V = 0 या चिह्न परिवर्तन पर BM का मोड़ बिंदु (RRB-CBT2 Jun'25)।<br><b>अतः उत्तर 'केवल I और III'</b>।"}},
+
+/* 14 */ {ans:2, lv:"p", tag:{en:"Sagging and hogging",hi:"सैगिंग व हॉगिंग"},
+en:{q:"A bending moment that bends a beam so that it becomes concave upward, with the top fibres in compression, is called:",
+o:["hogging and taken as negative","twisting moment","sagging and taken as positive","a point of contraflexure"],
+e:"Sign convention (notes Sec 6):<br>• <b>sagging</b> BM – the beam bends <b>concave upward</b> like a smile; top fibres in compression, bottom in tension – taken <b>positive</b>; e.g. a simply supported beam with downward loads;<br>• <b>hogging</b> BM – <b>convex upward</b> like a frown; top in tension – taken <b>negative</b>; e.g. a cantilever, or the support of an overhanging beam.<br><b>Why not the others:</b> (a) is the opposite; (b) twisting is torsion; (d) is a point where BM changes sign."},
+hi:{q:"वह बंकन आघूर्ण जो बीम को ऊपर की ओर अवतल मोड़ता है, ऊपरी तंतु संपीडन में, कहलाता है:",
+o:["हॉगिंग व ऋणात्मक माना जाता","ऐंठन आघूर्ण","सैगिंग व धनात्मक माना जाता","प्रतिनमन बिंदु"],
+e:"चिह्न परिपाटी (नोट्स Sec 6):<br>• <b>सैगिंग</b> BM – बीम मुस्कान की तरह <b>ऊपर अवतल</b>; ऊपरी तंतु संपीडन, निचले तनाव में – <b>धनात्मक</b>; जैसे नीचे भार वाली सरल आधारित बीम;<br>• <b>हॉगिंग</b> BM – <b>ऊपर उत्तल</b>; ऊपरी भाग तनाव में – <b>ऋणात्मक</b>; जैसे कैंटिलीवर, या ओवरहैंगिंग बीम का आधार।<br><b>अन्य क्यों नहीं:</b> (a) उल्टा; (b) ऐंठन मरोड़ है; (d) वह बिंदु जहाँ BM चिह्न बदलता।"}},
+
+/* 15 */ {ans:0, lv:"p", tag:{en:"Unloaded portion",hi:"भार रहित भाग"},
+en:{q:"In the portion of a beam between two point loads where no load acts, the shear force diagram is a horizontal line. In the same portion the bending moment diagram is:",
+o:["an inclined straight line","a second degree parabola","a horizontal straight line","a third degree cubic curve"],
+e:"No load → w = 0 → <b>SF constant</b> (horizontal line). Since dM/dx = V = constant, the BM changes at a constant rate → <b>inclined straight line</b> (notes Sec 6 degree rule).<br><b>Degree rule:</b> load of degree n → SFD of degree n + 1 → BMD of degree n + 2. Point loads only → SFD steps, BMD straight-line segments.<br><b>Why not the others:</b> (b) needs a UDL; (c) needs V = 0 – pure bending; (d) needs a uniformly varying load."},
+hi:{q:"बीम के दो बिंदु भारों के बीच के उस भाग में जहाँ कोई भार नहीं, अपरूपण बल आरेख क्षैतिज रेखा है। उसी भाग में बंकन आघूर्ण आरेख है:",
+o:["एक झुकी सीधी रेखा","एक परवलय","एक क्षैतिज रेखा","एक घनीय वक्र"],
+e:"भार नहीं → w = 0 → <b>SF स्थिर</b> (क्षैतिज रेखा)। चूँकि dM/dx = V = स्थिर, BM स्थिर दर से बदलता → <b>झुकी सीधी रेखा</b> (नोट्स Sec 6 घात नियम)।<br><b>घात नियम:</b> n घात का भार → n + 1 घात का SFD → n + 2 घात का BMD। केवल बिंदु भार → SFD सोपान, BMD सीधी रेखा खंड।<br><b>अन्य क्यों नहीं:</b> (b) हेतु UDL चाहिए; (c) हेतु V = 0 – शुद्ध बंकन; (d) हेतु एकसमान परिवर्ती भार।"}},
+
+/* 16 */ {ans:0, lv:"p", num:1, tag:{en:"Numerical – cantilever with UDL",hi:"न्यूमेरिकल – UDL वाला कैंटिलीवर"},
+en:{q:"A cantilever 3 m long carries a uniformly distributed load of 4 kN/m over its whole length. The maximum bending moment is:",
+o:["18 kN·m","36 kN·m","9 kN·m","12 kN·m"],
+e:"Cantilever with UDL w over length L: the resultant wL acts at L ÷ 2 from the fixed end, so <b>M<sub>max</sub> = wL<sup>2</sup> ÷ 2</b>, at the <b>fixed end</b> (notes Sec 6 Case 3).<br>M = 4 × 3<sup>2</sup> ÷ 2 = 4 × 9 ÷ 2 = <b>18 kN·m</b>; max SF = wL = 12 kN, also at the fixed end.<br><b>Distractor check:</b> (b) 36 kN·m – the ÷ 2 left out; (c) 9 kN·m – wL<sup>2</sup> ÷ 4; (d) 12 kN·m – the shear force value.<br><b>Shape:</b> SFD linear, BMD parabolic (RRB-CBT2 Jul'26)."},
+hi:{q:"3 m लंबे कैंटिलीवर पर पूरी लंबाई में 4 kN/m का एकसमान वितरित भार है। अधिकतम बंकन आघूर्ण है:",
+o:["18 kN·m","36 kN·m","9 kN·m","12 kN·m"],
+e:"लंबाई L पर UDL w वाला कैंटिलीवर: परिणामी wL स्थिर सिरे से L ÷ 2 पर, अतः <b>M<sub>max</sub> = wL<sup>2</sup> ÷ 2</b>, <b>स्थिर सिरे</b> पर (नोट्स Sec 6 Case 3)।<br>M = 4 × 3<sup>2</sup> ÷ 2 = 4 × 9 ÷ 2 = <b>18 kN·m</b>; अधिकतम SF = wL = 12 kN, वह भी स्थिर सिरे पर।<br><b>गलत विकल्प कैसे बने:</b> (b) 36 kN·m – ÷ 2 छूटा; (c) 9 kN·m – wL<sup>2</sup> ÷ 4; (d) 12 kN·m – अपरूपण बल का मान।<br><b>आकृति:</b> SFD रैखिक, BMD परवलयिक (RRB-CBT2 Jul'26)।"}},
+
+/* 17 */ {ans:1, lv:"h", num:1, tag:{en:"Numerical – eccentric point load",hi:"न्यूमेरिकल – उत्केंद्री बिंदु भार"},
+en:{q:"A simply supported beam of span 6 m carries a point load of 30 kN at 2 m from the left support. The maximum bending moment is:",
+o:["45 kN·m","40 kN·m","60 kN·m","20 kN·m"],
+e:"Eccentric point load W at distances a and b from the supports: <b>M<sub>max</sub> = W a b ÷ L</b>, under the load (notes Sec 6 Case 6).<br>M = 30 × 2 × 4 ÷ 6 = <b>40 kN·m</b>.<br>Check: R<sub>A</sub> = 30 × 4 ÷ 6 = 20 kN → M = 20 × 2 = 40 kN·m ✓.<br><b>Distractor check:</b> (a) 45 kN·m = W L ÷ 4 – load taken at mid-span; (c) 60 kN·m = W × a; (d) 20 kN·m – the reaction value.<br><b>Insight:</b> the BM is largest when the load is at mid-span."},
+hi:{q:"6 m स्पैन की सरल आधारित बीम पर बाएँ आधार से 2 m पर 30 kN का बिंदु भार है। अधिकतम बंकन आघूर्ण है:",
+o:["45 kN·m","40 kN·m","60 kN·m","20 kN·m"],
+e:"आधारों से a व b दूरी पर उत्केंद्री बिंदु भार W: <b>M<sub>max</sub> = W a b ÷ L</b>, भार के नीचे (नोट्स Sec 6 Case 6)।<br>M = 30 × 2 × 4 ÷ 6 = <b>40 kN·m</b>।<br>जाँच: R<sub>A</sub> = 30 × 4 ÷ 6 = 20 kN → M = 20 × 2 = 40 kN·m ✓।<br><b>गलत विकल्प कैसे बने:</b> (a) 45 kN·m = W L ÷ 4 – भार मध्य में माना; (c) 60 kN·m = W × a; (d) 20 kN·m – प्रतिक्रिया का मान।<br><b>अंतर्दृष्टि:</b> भार मध्य-स्पैन पर हो तो BM सबसे बड़ा।"}},
+
+/* 18 */ {ans:2, lv:"p", tag:{en:"Point of contraflexure",hi:"प्रतिनमन बिंदु"},
+en:{q:"A point of contraflexure is most likely to be found in which of the following beams?",
+o:["a cantilever with a point load at its free end","a simply supported beam with a UDL","an overhanging beam with loads on the overhang","a cantilever with a UDL over its length"],
+e:"<b>Point of contraflexure</b> – where the BM <b>changes sign</b>, passing through zero (notes Sec 6; RRB-CBT2 Jul'26). It needs both sagging and hogging BM in the same beam.<br>An <b>overhanging beam</b> has sagging BM between the supports and hogging BM over the support near the overhang – so the BM crosses zero in between. Fixed and continuous beams also show it.<br><b>Why not the others:</b> (a) and (d) – a cantilever with downward loads has hogging BM throughout; (b) a simply supported beam with downward loads has sagging BM throughout."},
+hi:{q:"प्रतिनमन बिंदु निम्न में से किस बीम में सबसे अधिक मिलने की संभावना है?",
+o:["मुक्त सिरे पर बिंदु भार वाला कैंटिलीवर","UDL वाली सरल आधारित बीम","ओवरहैंग पर भार वाली ओवरहैंगिंग बीम","पूरी लंबाई पर UDL वाला कैंटिलीवर"],
+e:"<b>प्रतिनमन बिंदु</b> – जहाँ BM का <b>चिह्न बदलता</b>, शून्य से गुजरता (नोट्स Sec 6; RRB-CBT2 Jul'26)। इसके लिए एक ही बीम में सैगिंग व हॉगिंग दोनों BM चाहिए।<br><b>ओवरहैंगिंग बीम</b> में आधारों के बीच सैगिंग व ओवरहैंग के निकट आधार पर हॉगिंग BM – अतः बीच में BM शून्य पार करता। स्थिर व सतत बीमों में भी मिलता।<br><b>अन्य क्यों नहीं:</b> (a) व (d) – नीचे की ओर भारों वाले कैंटिलीवर में पूरी लंबाई हॉगिंग; (b) नीचे की ओर भारों वाली सरल आधारित बीम में पूरी लंबाई सैगिंग।"}},
+
+/* 19 */ {ans:1, lv:"h", num:1, tag:{en:"Numerical – two symmetric loads",hi:"न्यूमेरिकल – दो सममित भार"},
+en:{q:"A simply supported beam of span 3 m carries two point loads of 10 kN each, one at 1 m from each support. The bending moment in the middle portion of the beam is:",
+o:["15 kN·m","10 kN·m","20 kN·m","30 kN·m"],
+e:"By symmetry R<sub>A</sub> = R<sub>B</sub> = 10 kN (notes Sec 6 Case 10).<br>BM under the first load = R<sub>A</sub> × 1 = <b>10 kN·m</b>; between the loads, BM at x = 10x − 10(x − 1) = 10 kN·m – <b>constant</b>.<br><b>Distractor check:</b> (a) 15 kN·m = (total load) × L ÷ 4 – as if one 20 kN load at mid-span; (c) 20 kN·m – both loads multiplied by 1 m; (d) 30 kN·m = 10 × 3.<br><b>Rule:</b> M = W a in pure bending."},
+hi:{q:"3 m स्पैन की सरल आधारित बीम पर 10 kN के दो बिंदु भार हैं, प्रत्येक आधार से 1 m पर एक। बीम के मध्य भाग में बंकन आघूर्ण है:",
+o:["15 kN·m","10 kN·m","20 kN·m","30 kN·m"],
+e:"सममिति से R<sub>A</sub> = R<sub>B</sub> = 10 kN (नोट्स Sec 6 Case 10)।<br>पहले भार के नीचे BM = R<sub>A</sub> × 1 = <b>10 kN·m</b>; भारों के बीच x पर BM = 10x − 10(x − 1) = 10 kN·m – <b>स्थिर</b>।<br><b>गलत विकल्प कैसे बने:</b> (a) 15 kN·m = (कुल भार) × L ÷ 4 – मानो मध्य में एक 20 kN भार; (c) 20 kN·m – दोनों भार 1 m से गुणा; (d) 30 kN·m = 10 × 3।<br><b>नियम:</b> शुद्ध बंकन में M = W a।"}},
+
+/* 20 */ {ans:3, lv:"e", tag:{en:"Location of max BM",hi:"अधिकतम BM की स्थिति"},
+en:{q:"In a simply supported beam carrying a uniformly distributed load over the whole span, the maximum bending moment occurs:",
+o:["at the left support","at the right support","at one-third of the span","at mid-span"],
+e:"By symmetry the SF is zero at <b>mid-span</b>; since dM/dx = V, the BM is maximum there: <b>wL<sup>2</sup> ÷ 8</b> (notes Sec 6 Case 7; RRB-CBT2 Jul'26).<br><b>Why not the others:</b> (a) and (b) – BM is zero at simple supports; (c) has no basis for a symmetric load.<br><b>Compare:</b> cantilever – maximum BM at the <b>fixed end</b>."},
+hi:{q:"पूरे स्पैन पर UDL वाली सरल आधारित बीम में अधिकतम बंकन आघूर्ण होता है:",
+o:["बाएँ आधार पर","दाएँ आधार पर","स्पैन के एक-तिहाई पर","मध्य-स्पैन पर"],
+e:"सममिति से <b>मध्य-स्पैन</b> पर SF शून्य; चूँकि dM/dx = V, वहीं BM अधिकतम: <b>wL<sup>2</sup> ÷ 8</b> (नोट्स Sec 6 Case 7; RRB-CBT2 Jul'26)।<br><b>अन्य क्यों नहीं:</b> (a) व (b) – सरल आधारों पर BM शून्य; (c) सममित भार हेतु निराधार।<br><b>तुलना:</b> कैंटिलीवर – अधिकतम BM <b>स्थिर सिरे</b> पर।"}},
+
+/* 21 */ {ans:0, lv:"h", tag:{en:"Couple on SS beam",hi:"SS बीम पर बलयुग्म"},
+en:{q:"A simply supported beam of span L carries only a clockwise couple M applied at mid-span. The two support reactions are:",
+o:["equal and opposite each M/L","each equal to M/2 upward","both zero at the supports","each equal to M L upward"],
+e:"With no vertical load, ΣV = 0 → R<sub>A</sub> + R<sub>B</sub> = 0 – the reactions are <b>equal and opposite</b>. Moments about A: R<sub>B</sub> × L = M → R<sub>B</sub> = <b>M ÷ L</b>, and R<sub>A</sub> = −M ÷ L (notes Sec 6 Case 9).<br>The two reactions form a couple M that balances the applied couple.<br>SF is constant = M ÷ L along the whole span; BM jumps by M at the point where the couple acts.<br><b>Why not the others:</b> (b) has wrong units; (c) then the beam would rotate; (d) has wrong units and ΣV ≠ 0."},
+hi:{q:"L स्पैन की सरल आधारित बीम पर केवल मध्य-स्पैन पर दक्षिणावर्त बलयुग्म M लगा है। दोनों आधार प्रतिक्रियाएँ हैं:",
+o:["M/L परिमाण की समान व विपरीत","प्रत्येक M/2 के बराबर ऊपर","दोनों आधारों पर शून्य","प्रत्येक M L के बराबर ऊपर"],
+e:"कोई ऊर्ध्वाधर भार नहीं, ΣV = 0 → R<sub>A</sub> + R<sub>B</sub> = 0 – प्रतिक्रियाएँ <b>समान व विपरीत</b>। A के परितः आघूर्ण: R<sub>B</sub> × L = M → R<sub>B</sub> = <b>M ÷ L</b>, और R<sub>A</sub> = −M ÷ L (नोट्स Sec 6 Case 9)।<br>दोनों प्रतिक्रियाएँ एक बलयुग्म M बनातीं जो लगाए बलयुग्म को संतुलित करता।<br>पूरे स्पैन में SF स्थिर = M ÷ L; जहाँ बलयुग्म लगा वहाँ BM में M का उछाल।<br><b>अन्य क्यों नहीं:</b> (b) मात्रक गलत; (c) तब बीम घूम जाती; (d) मात्रक गलत व ΣV ≠ 0।"}},
+
+/* 22 */ {ans:3, lv:"e", tag:{en:"Propped cantilever",hi:"प्रॉप्ड कैंटिलीवर"},
+en:{q:"A beam that is fixed at one end and simply supported at the other end is called a:",
+o:["simply supported beam","continuous beam","overhanging beam","propped cantilever"],
+e:"<b>Propped cantilever</b> – a cantilever whose free end is given an extra simple support, a prop (notes Sec 6; RRB-CBT2'19).<br>Fixed end 3 unknowns + prop 1 = 4 unknowns → <b>statically indeterminate</b> to the first degree.<br><b>Why not the others:</b> (a) has a hinge and a roller; (b) runs over more than two supports; (c) extends beyond a support.<br><b>Compare:</b> cantilever – fixed at one end, free at the other (RRB-CBT2 Jun'25)."},
+hi:{q:"वह बीम जो एक सिरे पर स्थिर और दूसरे सिरे पर सरल आधारित हो, कहलाती है:",
+o:["सरल आधारित बीम","सतत बीम","ओवरहैंगिंग बीम","प्रॉप्ड कैंटिलीवर"],
+e:"<b>प्रॉप्ड कैंटिलीवर</b> – ऐसा कैंटिलीवर जिसके मुक्त सिरे को अतिरिक्त सरल आधार, प्रॉप, दिया गया हो (नोट्स Sec 6; RRB-CBT2'19)।<br>स्थिर सिरा 3 अज्ञात + प्रॉप 1 = 4 अज्ञात → प्रथम कोटि का <b>स्थैतिकतः अनिर्धार्य</b>।<br><b>अन्य क्यों नहीं:</b> (a) में हिंज व रोलर; (b) दो से अधिक आधारों पर; (c) आधार से आगे बढ़ी।<br><b>तुलना:</b> कैंटिलीवर – एक सिरे पर स्थिर, दूसरे पर मुक्त (RRB-CBT2 Jun'25)।"}},
+
+/* 23 */ {ans:3, lv:"e", tag:{en:"Definition of shear force",hi:"अपरूपण बल की परिभाषा"},
+en:{q:"The shear force at a section of a beam is the:",
+o:["sum of moments of all forces about the section","product of the load and the span","total load on the beam divided by its span","sum of vertical forces on one side"],
+e:"<b>Shear force</b> at a section = <b>algebraic sum of all vertical forces</b> – loads and reactions – acting on either the left or the right part of the beam (notes Sec 6).<br><b>Bending moment</b> at a section = algebraic sum of the <b>moments</b> of those forces about the section.<br><b>Why not the others:</b> (a) defines BM, not SF; (b) and (c) are not definitions.<br><b>Unit:</b> SF in kN, BM in kN·m."},
+hi:{q:"बीम के किसी काट पर अपरूपण बल है:",
+o:["काट के परितः सभी बलों के आघूर्णों का योग","भार व स्पैन का गुणनफल","बीम पर कुल भार भाग उसका स्पैन","एक ओर के ऊर्ध्वाधर बलों का योग"],
+e:"किसी काट पर <b>अपरूपण बल</b> = बीम के बाएँ या दाएँ भाग पर कार्यरत <b>सभी ऊर्ध्वाधर बलों</b> – भार व प्रतिक्रियाएँ – का <b>बीजगणितीय योग</b> (नोट्स Sec 6)।<br>किसी काट पर <b>बंकन आघूर्ण</b> = उन बलों के काट के परितः <b>आघूर्णों</b> का बीजगणितीय योग।<br><b>अन्य क्यों नहीं:</b> (a) BM की परिभाषा, SF की नहीं; (b) व (c) परिभाषाएँ नहीं।<br><b>मात्रक:</b> SF kN में, BM kN·m में।"}},
+
+/* 24 */ {ans:1, lv:"h", tag:{en:"Cantilever BMD · assertion–reason",hi:"कैंटिलीवर BMD · कथन–कारण"},
+en:{q:"Assertion (A): The bending moment diagram of a cantilever carrying a UDL over its whole length is a parabola.<br>Reason (R): The bending moment at the free end of a cantilever is zero.",
+o:["Both A and R are true and R explains A","Both are true but R does not explain A","A is true but R is false","A is false but R is true"],
+e:"<b>A is true:</b> BM at distance x from the free end = w x<sup>2</sup> ÷ 2 – second degree → <b>parabola</b> (notes Sec 6; RRB-CBT2 Jul'26).<br><b>R is true:</b> nothing lies beyond the free end, so the BM there is zero.<br>But the parabolic shape comes from the <b>UDL</b> – load of degree 0 gives BM of degree 2 – not from the zero value at the free end. A point load at the end also gives zero BM at the free end but a straight-line BMD.<br><b>So the answer is (b)</b>."},
+hi:{q:"कथन (A): पूरी लंबाई पर UDL वाले कैंटिलीवर का बंकन आघूर्ण आरेख परवलय होता है।<br>कारण (R): कैंटिलीवर के मुक्त सिरे पर बंकन आघूर्ण शून्य होता है।",
+o:["A व R दोनों सत्य और R से A की व्याख्या होती है","दोनों सत्य पर R से A की व्याख्या नहीं होती","A सत्य है पर R असत्य है","A असत्य है पर R सत्य है"],
+e:"<b>A सत्य:</b> मुक्त सिरे से x दूरी पर BM = w x<sup>2</sup> ÷ 2 – द्वितीय घात → <b>परवलय</b> (नोट्स Sec 6; RRB-CBT2 Jul'26)।<br><b>R सत्य:</b> मुक्त सिरे से आगे कुछ नहीं, अतः वहाँ BM शून्य।<br>पर परवलयिक आकृति <b>UDL</b> से आती – घात 0 का भार घात 2 का BM देता – मुक्त सिरे पर शून्य मान से नहीं। सिरे पर बिंदु भार भी मुक्त सिरे पर शून्य BM देता पर सीधी रेखा BMD।<br><b>अतः उत्तर (b)</b>।"}},
+
+/* 25 */ {ans:2, lv:"p", num:1, tag:{en:"Numerical – central point load",hi:"न्यूमेरिकल – केंद्रीय बिंदु भार"},
+en:{q:"A simply supported beam of span 4 m carries a point load of 20 kN at mid-span. The maximum bending moment is:",
+o:["40 kN·m","10 kN·m","20 kN·m","80 kN·m"],
+e:"Each reaction = W ÷ 2 = 10 kN. Maximum BM at mid-span = (W ÷ 2) × (L ÷ 2) = <b>W L ÷ 4</b> (notes Sec 6 Case 5).<br>M = 20 × 4 ÷ 4 = <b>20 kN·m</b>.<br><b>Distractor check:</b> (a) 40 kN·m = W L ÷ 2; (b) 10 kN·m = W L ÷ 8 – the UDL form; (d) 80 kN·m = W L.<br><b>Shape:</b> SFD two rectangles, BMD a triangle with its peak under the load."},
+hi:{q:"4 m स्पैन की सरल आधारित बीम के मध्य में 20 kN का बिंदु भार है। अधिकतम बंकन आघूर्ण है:",
+o:["40 kN·m","10 kN·m","20 kN·m","80 kN·m"],
+e:"हर प्रतिक्रिया = W ÷ 2 = 10 kN। मध्य-स्पैन पर अधिकतम BM = (W ÷ 2) × (L ÷ 2) = <b>W L ÷ 4</b> (नोट्स Sec 6 Case 5)।<br>M = 20 × 4 ÷ 4 = <b>20 kN·m</b>।<br><b>गलत विकल्प कैसे बने:</b> (a) 40 kN·m = W L ÷ 2; (b) 10 kN·m = W L ÷ 8 – UDL वाला रूप; (d) 80 kN·m = W L।<br><b>आकृति:</b> SFD दो आयत, BMD भार के नीचे शिखर वाला त्रिभुज।"}}
+];
+const LIMIT = 20*60;
+let lang = "en";
+let mode = "test";
+let picked = new Array(Q.length).fill(null);
+let showAll = false;
+let submitted = false;
+let autoSub = false;
+let left = LIMIT;
+let tick = null;
+const L = ["a","b","c","d"];
+const $ = id => document.getElementById(id);
+
+function fmt(t){ const m=Math.floor(t/60), s=t%60; return String(m).padStart(2,"0")+":"+String(s).padStart(2,"0"); }
+
+function startTimer(){
+  stopTimer();
+  if(mode!=="test" || submitted) return;
+  tick = setInterval(()=>{
+    left--;
+    if(left<=0){ left=0; autoSub=true; doSubmit(); return; }
+    paintTimer();
+  },1000);
+}
+function stopTimer(){ if(tick){clearInterval(tick); tick=null;} }
+function paintTimer(){
+  const t=$("timer"), u=UI[lang];
+  if(mode!=="test"){ t.classList.add("hidden"); return; }
+  t.classList.remove("hidden");
+  t.textContent = submitted ? u.taken+": "+fmt(LIMIT-left) : u.time+": "+fmt(left);
+  t.classList.toggle("low", !submitted && left<=120);
+}
+
+function isRevealed(i){ return mode==="practice" ? (picked[i]!==null || showAll) : submitted; }
+
+function render(){
+  const u = UI[lang];
+  document.documentElement.lang = lang;
+  $("title").textContent = u.title;
+  $("subtitle").textContent = u.sub;
+  $("rules").textContent = mode==="test" ? u.rules : u.rulesP;
+  $("foot").textContent = u.foot;
+  $("mTest").textContent = u.test; $("mPrac").textContent = u.prac;
+  $("mTest").setAttribute("aria-pressed", mode==="test");
+  $("mPrac").setAttribute("aria-pressed", mode==="practice");
+  $("bSubmit").textContent = u.submit;
+  $("bSubmit").classList.toggle("hidden", !(mode==="test" && !submitted));
+  $("bShow").textContent = showAll ? u.hide : u.show;
+  $("bShow").classList.toggle("hidden", mode!=="practice");
+  $("bReset").textContent = u.reset;
+  $("bEn").setAttribute("aria-pressed", lang==="en");
+  $("bHi").setAttribute("aria-pressed", lang==="hi");
+
+  let html = "";
+  Q.forEach((q,i)=>{
+    if(q.num && i>0 && !Q[i-1].num) html += `<div class="sec">${u.num}</div>`;
+    const d = q[lang], p = picked[i], rev = isRevealed(i);
+    const lvClass = q.lv==="t" ? "lv-t" : q.lv==="h" ? "lv-h" : "";
+    html += `<article class="q" id="q${i}">
+      <div class="qhead"><span class="qno">Q${i+1}.</span><span class="chip">${q.tag[lang]}</span><span class="chip ${lvClass}">${u.lv[q.lv]}</span></div>
+      <div class="qtext">${d.q}</div><div class="opts">`;
+    d.o.forEach((o,j)=>{
+      let cls = "opt";
+      if(rev && j===q.ans) cls += " right";
+      if(rev && p===j && p!==q.ans) cls += " wrong";
+      if(!rev && p===j) cls += " sel";
+      html += `<button class="${cls}" data-q="${i}" data-o="${j}" ${rev?"disabled":""} aria-pressed="${p===j}"><span class="l">(${L[j]})</span><span>${o}</span></button>`;
+    });
+    html += `</div>`;
+    if(rev){
+      let v = "";
+      if(p!==null) v = p===q.ans ? `<div>${u.right}</div>` : `<div class="verdict-bad">${u.yours}</div>`;
+      else if(mode==="test") v = `<div class="verdict-bad">${u.un}</div>`;
+      html += `<div class="ex">${v}<div class="ans">${u.ans}: (${L[q.ans]})</div>${d.e}</div>`;
+    }
+    html += `</article>`;
+  });
+  $("list").innerHTML = html;
+  stats(); paintTimer(); result();
+}
+
+function counts(){
+  let c=0,w=0,a=0;
+  picked.forEach((p,i)=>{ if(p!==null){a++; if(p===Q[i].ans)c++; else w++;} });
+  return {c,w,a,s:(c-w/3).toFixed(2)};
+}
+
+function stats(){
+  const u = UI[lang], k = counts();
+  const hide = mode==="test" && !submitted;
+  $("sAtt").textContent = `${u.att}: ${k.a}/${Q.length}`;
+  $("sC").textContent = `${u.c}: ${k.c}`;
+  $("sW").textContent = `${u.w}: ${k.w}`;
+  $("sS").textContent = `${u.s}: ${k.s}`;
+  ["sC","sW","sS"].forEach(id=>$(id).classList.toggle("hidden", hide));
+}
+
+function result(){
+  const box = $("result");
+  if(!(mode==="test" && submitted)){ box.innerHTML=""; return; }
+  const u = UI[lang], k = counts();
+  const acc = k.a ? Math.round(k.c*100/k.a) : 0;
+  box.innerHTML = `<section class="result" aria-live="polite">
+    <h2>${u.res}: ${k.s} / ${Q.length}</h2>
+    <div class="rgrid">
+      <div>${u.c}<b>${k.c}</b></div><div>${u.w}<b>${k.w}</b></div>
+      <div>${u.un}<b>${Q.length-k.a}</b></div><div>${u.acc}<b>${acc}%</b></div>
+      <div>${u.taken}<b>${fmt(LIMIT-left)}</b></div>
+    </div>
+    <p>${autoSub ? u.auto+" " : ""}${u.resNote}</p></section>`;
+}
+
+function doSubmit(){
+  submitted = true; stopTimer(); render();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function resetAll(){
+  picked = new Array(Q.length).fill(null);
+  showAll=false; submitted=false; autoSub=false; left=LIMIT;
+  render(); startTimer(); window.scrollTo({top:0});
+}
+
+$("list").addEventListener("click", e=>{
+  const b = e.target.closest(".opt");
+  if(!b || b.disabled) return;
+  const i = +b.dataset.q, j = +b.dataset.o;
+  if(mode==="test"){ picked[i] = picked[i]===j ? null : j; }
+  else { if(picked[i]!==null) return; picked[i] = j; }
+  render();
+  const btn = document.querySelector(`#q${i} .opt[data-o="${j}"]`) || document.querySelector(`#q${i} .opt`);
+  if(btn) btn.focus({preventScroll:true});
+});
+$("bEn").onclick = ()=>{ lang="en"; render(); };
+$("bHi").onclick = ()=>{ lang="hi"; render(); };
+function setMode(m){
+  if(m===mode) return;
+  const dirty = picked.some(p=>p!==null) || submitted;
+  if(dirty && !confirm(UI[lang].cMode)) return;
+  mode = m; resetAll();
+}
+$("mTest").onclick = ()=>setMode("test");
+$("mPrac").onclick = ()=>setMode("practice");
+$("bSubmit").onclick = ()=>{ if(confirm(UI[lang].cSub)) doSubmit(); };
+$("bShow").onclick = ()=>{ showAll=!showAll; render(); };
+$("bReset").onclick = resetAll;
+
+function paintStart(){
+  const u=UI[lang];
+  $("stTitle").textContent=u.title;
+  $("stSub").textContent=u.stSub;
+  $("stTest").innerHTML=u.stT+"<small>"+u.stTs+"</small>";
+  $("stPrac").innerHTML=u.stP+"<small>"+u.stPs+"</small>";
+  $("stEn").setAttribute("aria-pressed",lang==="en");
+  $("stHi").setAttribute("aria-pressed",lang==="hi");
+}
+function begin(m){ mode=m; $("start").classList.add("hidden"); resetAll(); }
+$("stTest").onclick=()=>begin("test");
+$("stPrac").onclick=()=>begin("practice");
+$("stEn").onclick=()=>{ lang="en"; render(); paintStart(); };
+$("stHi").onclick=()=>{ lang="hi"; render(); paintStart(); };
+$("bEn").addEventListener("click",paintStart);
+$("bHi").addEventListener("click",paintStart);
+render(); paintStart(); $("stTest").focus();
+</script>
+</body>
+</html>
