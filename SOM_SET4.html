@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Strength of Materials Smart MCQ Set 4 – Bending Stress, Shear Stress &amp; Deflection of Beams | THE EXAM ENGINEER</title>
+<style>
+:root{
+  --navy:#12306b; --navy-deep:#0c2350; --orange:#f07f1a;
+  --bg:#f3f6fb; --card:#ffffff; --text:#16213a; --muted:#5b6782;
+  --line:#d9e0ec; --opt:#f7f9fd; --opt-hover:#eaf0fa;
+  --ok:#17803d; --ok-bg:#e6f6ec; --bad:#c0272d; --bad-bg:#fdecec;
+  --ex-bg:#fff7ee; --ex-line:#f3c58f; --chip:#e9eef8;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --navy:#2b4f9a; --navy-deep:#16264a; --orange:#ff9a3d;
+    --bg:#0f1524; --card:#18213a; --text:#e8edf8; --muted:#a3aec6;
+    --line:#2c3857; --opt:#1e2944; --opt-hover:#26345a;
+    --ok:#4cd17e; --ok-bg:#163a26; --bad:#ff6b70; --bad-bg:#3d1a1e;
+    --ex-bg:#2a2216; --ex-line:#6b4b22; --chip:#25304d;
+    color-scheme: dark;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:"Segoe UI","Noto Sans","Nirmala UI","Mangal",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  line-height:1.6;font-size:16px}
+header{background:var(--navy-deep);color:#fff;padding:22px 16px 18px}
+.wrap{max-width:860px;margin:0 auto}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand a{color:var(--orange);font-weight:700;text-decoration:none}
+.brand a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.channel{font-weight:800;letter-spacing:.5px}
+h1{margin:14px 0 4px;font-size:clamp(1.4rem,4.5vw,2rem);line-height:1.2}
+.sub{margin:0;color:#c9d5ee;font-size:.95rem}
+.rules{margin-top:10px;font-size:.88rem;color:#c9d5ee}
+.bar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:3px solid var(--orange);
+  box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 16px}
+.seg{display:inline-flex;border:2px solid var(--navy);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:transparent;color:var(--text);padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.stats{display:flex;gap:12px;flex-wrap:wrap;font-size:.9rem;font-weight:600}
+.stats .c{color:var(--ok)} .stats .w{color:var(--bad)} .stats .s{color:var(--orange)}
+.tools button{border:1px solid var(--line);background:var(--opt);color:var(--text);border-radius:8px;
+  padding:6px 10px;font:inherit;font-size:.85rem;cursor:pointer}
+.tools button:hover{background:var(--opt-hover)}
+button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+main{padding:18px 16px 40px}
+.q{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--navy);
+  border-radius:10px;padding:16px 16px 14px;margin:0 0 16px}
+.qhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.qno{font-weight:800;color:var(--navy)}
+@media (prefers-color-scheme: dark){.qno{color:#8fb0f5}}
+.chip{background:var(--chip);color:var(--muted);font-size:.75rem;font-weight:700;padding:2px 9px;border-radius:999px}
+.chip.lv-t{background:var(--bad-bg);color:var(--bad)}
+.chip.lv-h{background:var(--ex-bg);color:var(--orange)}
+.qtext{font-weight:600;margin:4px 0 12px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;border:1.5px solid var(--line);
+  background:var(--opt);color:var(--text);border-radius:8px;padding:9px 12px;font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){background:var(--opt-hover)}
+.opt:disabled{cursor:default}
+.opt .l{font-weight:800;min-width:1.8em;color:var(--muted)}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.opt.right .l{color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt.wrong .l{color:var(--bad)}
+.opt.sel{border-color:var(--navy);background:var(--opt-hover);box-shadow:inset 0 0 0 1px var(--navy)}
+.opt.sel .l{color:var(--navy)}
+@media (prefers-color-scheme: dark){.opt.sel .l{color:#8fb0f5}.opt.sel{border-color:#8fb0f5;box-shadow:inset 0 0 0 1px #8fb0f5}}
+.timer{font-variant-numeric:tabular-nums;font-weight:800}
+.timer.low{color:var(--bad)}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+.tools button.primary{background:var(--orange);border-color:var(--orange);color:#fff;font-weight:700}
+.tools button.primary:hover{filter:brightness(1.05);background:var(--orange)}
+.hidden{display:none !important}
+.result{background:var(--card);border:2px solid var(--orange);border-radius:12px;padding:16px;margin-bottom:18px}
+.result h2{margin:0 0 10px;font-size:1.2rem;color:var(--orange)}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.rgrid div{background:var(--opt);border-radius:8px;padding:8px 10px}
+.rgrid b{display:block;font-size:1.3rem}
+.result p{margin:10px 0 0;color:var(--muted);font-size:.9rem}
+.start{position:fixed;inset:0;z-index:20;background:rgba(8,18,40,.78);display:flex;align-items:center;justify-content:center;padding:16px}
+.start .card{background:var(--card);color:var(--text);border-top:6px solid var(--orange);border-radius:14px;max-width:440px;width:100%;padding:22px 20px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.start h2{margin:0 0 6px;font-size:1.3rem;color:var(--navy)}
+@media (prefers-color-scheme: dark){.start h2{color:#8fb0f5}}
+.start p{margin:0 0 16px;color:var(--muted);font-size:.92rem}
+.start .big{display:block;width:100%;margin:10px 0;padding:14px;border-radius:10px;font:inherit;font-size:1.05rem;font-weight:800;cursor:pointer;border:2px solid var(--navy);background:var(--opt);color:var(--text)}
+.start .big.primary{background:var(--orange);border-color:var(--orange);color:#fff}
+.start .big small{display:block;font-weight:500;font-size:.82rem;opacity:.9;margin-top:2px}
+.start .seg{margin-top:10px}
+.ex{margin-top:12px;background:var(--ex-bg);border:1px solid var(--ex-line);border-radius:8px;padding:12px 14px;font-size:.95rem}
+.ex .ans{font-weight:800;color:var(--ok);margin-bottom:4px}
+.ex .verdict-bad{color:var(--bad)}
+.sec{margin:24px 0 12px;font-weight:800;color:var(--orange);font-size:1.05rem;border-bottom:2px solid var(--line);padding-bottom:4px}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:10px 16px 30px}
+footer a{color:var(--orange)}
+@media (prefers-reduced-motion: no-preference){.ex{animation:show .25s ease-out}
+  @keyframes show{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<div class="start" id="start" role="dialog" aria-modal="true" aria-labelledby="stTitle">
+  <div class="card">
+    <h2 id="stTitle"></h2>
+    <p id="stSub"></p>
+    <button class="big primary" id="stTest"></button>
+    <button class="big" id="stPrac"></button>
+    <div class="seg" role="group" aria-label="Language">
+      <button id="stEn" aria-pressed="true">English</button>
+      <button id="stHi" aria-pressed="false">हिंदी</button>
+    </div>
+  </div>
+</div>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <span class="channel">THE EXAM ENGINEER</span>
+      <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a>
+    </div>
+    <h1 id="title"></h1>
+    <p class="sub" id="subtitle"></p>
+    <p class="rules" id="rules"></p>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="seg" role="group" aria-label="Language">
+      <button id="bEn" aria-pressed="true">English</button>
+      <button id="bHi" aria-pressed="false">हिंदी</button>
+    </div>
+    <div class="seg" role="group" aria-label="Mode">
+      <button id="mTest" aria-pressed="true"></button>
+      <button id="mPrac" aria-pressed="false"></button>
+    </div>
+    <div class="stats" aria-live="polite">
+      <span class="timer" id="timer"></span>
+      <span id="sAtt"></span><span class="c" id="sC"></span><span class="w" id="sW"></span><span class="s" id="sS"></span>
+    </div>
+    <div class="tools">
+      <button id="bSubmit" class="primary"></button>
+      <button id="bShow"></button>
+      <button id="bReset"></button>
+    </div>
+  </div>
+</div>
+
+<main><div class="wrap"><div id="result"></div><div id="list"></div></div></main>
+
+<footer>
+  <div id="foot"></div>
+  <div>© 2026 THE EXAM ENGINEER · <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a> · theexamengineer1@gmail.com</div>
+  <div>SSC JE AIR 14 · RRB JE 2025 (DMS)</div>
+</footer>
+
+<script>
+const UI = {
+  en:{title:"Strength of Materials Smart MCQ – Set 4",
+      sub:"Bending Stress, Section Modulus, Shear Stress Distribution & Deflection of Beams · RRB JE CBT-2 (Mechanical & Allied) · RRB JE PYQ based",
+      rules:"25 questions · 20 minutes (RRB CBT-2 pace: 150 Qs in 120 min) · +1 correct, −1/3 wrong",
+      stT:"Start Test",stTs:"20 minutes · timer · submit · full result",stP:"Practice Mode",stPs:"no timer · answer and explanation instantly",stSub:"Choose how you want to attempt this set",
+      rulesP:"Practice mode · no timer · tap an option to see the answer with full explanation instantly",
+      test:"Test",prac:"Practice",submit:"Submit test",time:"Time left",
+      cSub:"Submit the test now? You cannot change answers after submitting.",
+      cMode:"Switching mode will reset your current attempt. Continue?",
+      res:"Your result",un:"Not attempted",taken:"Time taken",acc:"Accuracy",auto:"Time over – test submitted automatically.",
+      resNote:"Answers and full explanations are now shown below each question. Read the explanation of every wrong and unattempted question.",
+      att:"Attempted",c:"Correct",w:"Wrong",s:"Score",show:"Show all answers",hide:"Hide unattempted answers",reset:"Reset",
+      ans:"Correct answer",yours:"Your answer is wrong.",right:"Your answer is correct.",num:"Simple numericals",
+      lv:{e:"Easy",p:"PYQ level",h:"Higher",t:"Tough"},
+      foot:"Original work, free for personal study. Share as it is with the channel link – no re-branding."},
+  hi:{title:"पदार्थ सामर्थ्य स्मार्ट MCQ – सेट 4",
+      sub:"बंकन प्रतिबल, सेक्शन मापांक, अपरूपण प्रतिबल वितरण एवं बीम का विक्षेप · RRB JE CBT-2 (मैकेनिकल एवं संबद्ध) · RRB JE PYQ आधारित",
+      rules:"25 प्रश्न · 20 मिनट (RRB CBT-2 गति: 120 मिनट में 150 प्रश्न) · सही +1, गलत −1/3",
+      stT:"टेस्ट शुरू करें",stTs:"20 मिनट · टाइमर · सबमिट · पूरा परिणाम",stP:"प्रैक्टिस मोड",stPs:"कोई टाइमर नहीं · उत्तर व व्याख्या तुरंत",stSub:"यह सेट कैसे हल करना है, चुनें",
+      rulesP:"प्रैक्टिस मोड · कोई टाइमर नहीं · विकल्प पर टैप करें, उत्तर और पूरी व्याख्या तुरंत दिखेगी",
+      test:"टेस्ट",prac:"प्रैक्टिस",submit:"टेस्ट सबमिट करें",time:"शेष समय",
+      cSub:"क्या अभी टेस्ट सबमिट करें? सबमिट के बाद उत्तर नहीं बदल सकेंगे।",
+      cMode:"मोड बदलने पर आपका वर्तमान प्रयास रीसेट हो जाएगा। जारी रखें?",
+      res:"आपका परिणाम",un:"बिना प्रयास",taken:"लिया गया समय",acc:"सटीकता",auto:"समय समाप्त – टेस्ट स्वतः सबमिट हो गया।",
+      resNote:"अब हर प्रश्न के नीचे उत्तर और पूरी व्याख्या दिख रही है। हर गलत और बिना प्रयास वाले प्रश्न की व्याख्या ज़रूर पढ़ें।",
+      att:"प्रयास",c:"सही",w:"गलत",s:"स्कोर",show:"सभी उत्तर दिखाएँ",hide:"बिना प्रयास वाले उत्तर छिपाएँ",reset:"रीसेट",
+      ans:"सही उत्तर",yours:"आपका उत्तर गलत है।",right:"आपका उत्तर सही है।",num:"सरल न्यूमेरिकल",
+      lv:{e:"आसान",p:"PYQ स्तर",h:"उच्च",t:"कठिन"},
+      foot:"मौलिक कार्य, व्यक्तिगत अध्ययन हेतु निःशुल्क। चैनल लिंक सहित जैसा है वैसा ही शेयर करें – री-ब्रांडिंग नहीं।"}
+};
+
+const Q = [
+/* 1 */ {ans:1, lv:"e", tag:{en:"Bending equation",hi:"बंकन समीकरण"},
+en:{q:"In the bending equation M/I = σ/y = E/R, the symbol R stands for the:",
+o:["reaction force at the support","radius of the bent neutral axis","radius of gyration of the section","resultant force on the section"],
+e:"<b>Bending equation (flexure formula):</b> M ÷ I = σ ÷ y = E ÷ R (notes Sec 7):<br>• M – bending moment; I – MOI about the neutral axis;<br>• σ – bending stress at distance y from the neutral axis;<br>• E – Young's modulus; <b>R – radius of curvature of the neutral axis</b> of the bent beam.<br><b>Why not the others:</b> (a), (c) and (d) are different quantities; radius of gyration is k.<br><b>Use:</b> E I ÷ R = M → a stiffer beam bends to a larger radius."},
+hi:{q:"बंकन समीकरण M/I = σ/y = E/R में प्रतीक R दर्शाता है:",
+o:["आधार पर प्रतिक्रिया","उदासीन अक्ष की वक्रता त्रिज्या","सेक्शन की घूर्णन त्रिज्या","सेक्शन पर परिणामी बल"],
+e:"<b>बंकन समीकरण:</b> M ÷ I = σ ÷ y = E ÷ R (नोट्स Sec 7):<br>• M – बंकन आघूर्ण; I – उदासीन अक्ष के परितः MOI;<br>• σ – उदासीन अक्ष से y दूरी पर बंकन प्रतिबल;<br>• E – यंग मापांक; <b>R – मुड़ी बीम के उदासीन अक्ष की वक्रता त्रिज्या</b>।<br><b>अन्य क्यों नहीं:</b> (a), (c) व (d) भिन्न राशियाँ; घूर्णन त्रिज्या k है।<br><b>उपयोग:</b> E I ÷ R = M → दृढ़ बीम बड़ी त्रिज्या में मुड़ती।"}},
+
+/* 2 */ {ans:2, lv:"p", tag:{en:"Distribution of bending stress",hi:"बंकन प्रतिबल वितरण"},
+en:{q:"Across the depth of a beam section in simple bending, the bending stress varies:",
+o:["parabolically with maximum at the centre","uniformly over the whole depth","linearly from zero at the neutral axis","exponentially towards the top fibre"],
+e:"σ = (M ÷ I) × y – for a given section and moment, M ÷ I is constant, so σ ∝ y – a <b>straight-line</b> variation (notes Sec 7):<br>• <b>zero</b> at the neutral axis;<br>• <b>maximum</b> at the extreme fibres – compression on one side, tension on the other.<br><b>Why not the others:</b> (a) describes shear stress in a rectangular section; (b) is direct axial stress; (d) has no basis.<br><b>Basis:</b> plane sections remain plane → strain ∝ y → stress ∝ y within the elastic limit."},
+hi:{q:"सरल बंकन में बीम सेक्शन की गहराई में बंकन प्रतिबल बदलता है:",
+o:["परवलयिक रूप से केंद्र पर अधिकतम","पूरी गहराई में एकसमान रूप से","अक्ष पर शून्य से रैखिक रूप से","ऊपरी तंतु की ओर चरघातांकी रूप से"],
+e:"σ = (M ÷ I) × y – दिए सेक्शन व आघूर्ण हेतु M ÷ I स्थिर, अतः σ ∝ y – <b>सीधी रेखा</b> वितरण (नोट्स Sec 7):<br>• उदासीन अक्ष पर <b>शून्य</b>;<br>• चरम तंतुओं पर <b>अधिकतम</b> – एक ओर संपीडन, दूसरी ओर तनाव।<br><b>अन्य क्यों नहीं:</b> (a) आयताकार सेक्शन में अपरूपण प्रतिबल; (b) प्रत्यक्ष अक्षीय प्रतिबल; (d) निराधार।<br><b>आधार:</b> समतल काट समतल रहते → विकृति ∝ y → प्रत्यास्थ सीमा में प्रतिबल ∝ y।"}},
+
+/* 3 */ {ans:3, lv:"h", num:1, tag:{en:"Numerical – maximum bending stress",hi:"न्यूमेरिकल – अधिकतम बंकन प्रतिबल"},
+en:{q:"A timber beam of rectangular section 100 mm wide and 200 mm deep is subjected to a maximum bending moment of 10 kN·m. The maximum bending stress is:",
+o:["30 MPa","7.5 MPa","150 MPa","15 MPa"],
+e:"σ<sub>max</sub> = M ÷ Z, with Z = b d<sup>2</sup> ÷ 6 = 6.67 × 10<sup>5</sup> mm<sup>3</sup> (notes Sec 7).<br>σ<sub>max</sub> = 10 × 10<sup>6</sup> N·mm ÷ 6.67 × 10<sup>5</sup> mm<sup>3</sup> ≈ <b>15 MPa</b> – compressive at the top, tensile at the bottom for sagging.<br><b>Distractor check:</b> (a) 30 MPa – Z taken as b d<sup>2</sup> ÷ 12; (b) 7.5 MPa – Z taken as b d<sup>2</sup> ÷ 3; (c) 150 MPa – kN·m converted wrongly.<br><b>Units:</b> 1 kN·m = 10<sup>6</sup> N·mm."},
+hi:{q:"100 mm चौड़ी व 200 mm गहरी आयताकार काट वाली लकड़ी की बीम पर 10 kN·m का अधिकतम बंकन आघूर्ण है। अधिकतम बंकन प्रतिबल है:",
+o:["30 MPa","7.5 MPa","150 MPa","15 MPa"],
+e:"σ<sub>max</sub> = M ÷ Z, Z = b d<sup>2</sup> ÷ 6 = 6.67 × 10<sup>5</sup> mm<sup>3</sup> (नोट्स Sec 7)।<br>σ<sub>max</sub> = 10 × 10<sup>6</sup> N·mm ÷ 6.67 × 10<sup>5</sup> mm<sup>3</sup> ≈ <b>15 MPa</b> – सैगिंग में ऊपर संपीडन, नीचे तनन।<br><b>गलत विकल्प कैसे बने:</b> (a) 30 MPa – Z को b d<sup>2</sup> ÷ 12 लिया; (b) 7.5 MPa – Z को b d<sup>2</sup> ÷ 3 लिया; (c) 150 MPa – kN·m का गलत रूपांतरण।<br><b>इकाइयाँ:</b> 1 kN·m = 10<sup>6</sup> N·mm।"}},
+
+/* 4 */ {ans:1, lv:"p", tag:{en:"Flexural rigidity",hi:"आनमनी दृढ़ता"},
+en:{q:"The product E I of a beam, which measures its resistance to bending deformation, is called its:",
+o:["section modulus","flexural rigidity","torsional rigidity","axial rigidity"],
+e:"<b>Flexural rigidity = E I</b> – a larger E I means a smaller curvature and smaller deflection for the same moment: 1 ÷ R = M ÷ (E I) (notes Sec 7).<br>Every deflection formula has E I in the denominator, e.g. W L<sup>3</sup> ÷ 3EI.<br><b>Why not the others:</b> (a) Z = I ÷ y<sub>max</sub> – a strength measure; (c) torsional rigidity is G J; (d) axial rigidity is A E.<br><b>Hook:</b> bending – EI; twisting – GJ; stretching – AE."},
+hi:{q:"बीम का गुणनफल E I, जो बंकन विरूपण के प्रति उसका प्रतिरोध मापता है, कहलाता है:",
+o:["सेक्शन मापांक","आनमनी दृढ़ता","ऐंठन दृढ़ता","अक्षीय दृढ़ता"],
+e:"<b>आनमनी दृढ़ता (flexural rigidity) = E I</b> – बड़ा E I = समान आघूर्ण पर कम वक्रता व कम विक्षेप: 1 ÷ R = M ÷ (E I) (नोट्स Sec 7)।<br>हर विक्षेप सूत्र के हर में E I, जैसे W L<sup>3</sup> ÷ 3EI।<br><b>अन्य क्यों नहीं:</b> (a) Z = I ÷ y<sub>max</sub> – सामर्थ्य माप; (c) ऐंठन दृढ़ता G J; (d) अक्षीय दृढ़ता A E।<br><b>ट्रिक:</b> बंकन – EI; ऐंठन – GJ; खिंचाव – AE।"}},
+
+/* 5 */ {ans:3, lv:"h", tag:{en:"Effect of span on deflection",hi:"विक्षेप पर स्पैन का प्रभाव"},
+en:{q:"If the span of a simply supported beam carrying a central point load is doubled, keeping the load and section the same, its maximum deflection becomes:",
+o:["2 times","4 times","16 times","8 times"],
+e:"For a central point load δ = W L<sup>3</sup> ÷ (48 E I) → <b>δ ∝ L<sup>3</sup></b> (notes Sec 7).<br>Doubling L → δ becomes 2<sup>3</sup> = <b>8 times</b>.<br>With a UDL of given intensity w, δ = 5 w L<sup>4</sup> ÷ (384 E I) → ∝ L<sup>4</sup> → 16 times.<br><b>Distractor check:</b> (a) linear assumed; (b) the BM increase for a UDL – wL<sup>2</sup> ÷ 8; (c) the UDL case, not the point load.<br><b>Lesson:</b> span is the most powerful factor in deflection."},
+hi:{q:"केंद्रीय बिंदु भार वाली सरल आधारित बीम का स्पैन दोगुना किया जाए, भार व सेक्शन समान रखकर, तो उसका अधिकतम विक्षेप हो जाता है:",
+o:["2 गुना","4 गुना","16 गुना","8 गुना"],
+e:"केंद्रीय बिंदु भार हेतु δ = W L<sup>3</sup> ÷ (48 E I) → <b>δ ∝ L<sup>3</sup></b> (नोट्स Sec 7)।<br>L दोगुना → δ = 2<sup>3</sup> = <b>8 गुना</b>।<br>दी तीव्रता w के UDL पर δ = 5 w L<sup>4</sup> ÷ (384 E I) → ∝ L<sup>4</sup> → 16 गुना।<br><b>गलत विकल्प कैसे बने:</b> (a) रैखिक माना; (b) UDL हेतु BM वृद्धि – wL<sup>2</sup> ÷ 8; (c) UDL की स्थिति, बिंदु भार की नहीं।<br><b>सीख:</b> विक्षेप में स्पैन सबसे प्रभावी कारक।"}},
+
+/* 6 */ {ans:3, lv:"h", tag:{en:"Stresses in beams · assertion–reason",hi:"बीम में प्रतिबल · कथन–कारण"},
+en:{q:"Assertion (A): In a beam of rectangular section, the maximum transverse shear stress occurs at the top and bottom fibres.<br>Reason (R): The bending stress in a beam is maximum at the extreme fibres.",
+o:["Both A and R are true and R explains A","Both are true but R does not explain A","A is true but R is false","A is false but R is true"],
+e:"<b>A is false:</b> the shear stress in a rectangular section is <b>zero</b> at the top and bottom fibres and <b>maximum at the neutral axis</b> = 1.5 τ<sub>avg</sub> (notes Sec 7).<br><b>R is true:</b> σ = M y ÷ I is maximum where y is largest – the extreme fibres.<br>The two stresses peak at opposite places – that is the key idea.<br><b>So the answer is (d)</b>."},
+hi:{q:"कथन (A): आयताकार सेक्शन की बीम में अधिकतम अनुप्रस्थ अपरूपण प्रतिबल ऊपरी व निचले तंतुओं पर होता है।<br>कारण (R): बीम में बंकन प्रतिबल चरम तंतुओं पर अधिकतम होता है।",
+o:["A व R दोनों सत्य और R से A की व्याख्या होती है","दोनों सत्य पर R से A की व्याख्या नहीं होती","A सत्य है पर R असत्य है","A असत्य है पर R सत्य है"],
+e:"<b>A असत्य:</b> आयताकार सेक्शन में अपरूपण प्रतिबल ऊपरी व निचले तंतुओं पर <b>शून्य</b> और <b>उदासीन अक्ष पर अधिकतम</b> = 1.5 τ<sub>avg</sub> (नोट्स Sec 7)।<br><b>R सत्य:</b> σ = M y ÷ I वहाँ अधिकतम जहाँ y सबसे बड़ा – चरम तंतु।<br>दोनों प्रतिबल विपरीत स्थानों पर शिखर पर – यही मुख्य विचार।<br><b>अतः उत्तर (d)</b>।"}},
+
+/* 7 */ {ans:2, lv:"e", tag:{en:"Unit of section modulus",hi:"सेक्शन मापांक का मात्रक"},
+en:{q:"The section modulus of a beam section is expressed in:",
+o:["mm<sup>4</sup>","mm<sup>2</sup>","mm<sup>3</sup>","N/mm<sup>2</sup>"],
+e:"Z = I ÷ y<sub>max</sub> = mm<sup>4</sup> ÷ mm = <b>mm<sup>3</sup></b> (notes Sec 7).<br><b>Why not the others:</b> (a) mm<sup>4</sup> is the unit of moment of inertia; (b) mm<sup>2</sup> is area; (d) N/mm<sup>2</sup> is stress.<br><b>Check:</b> σ = M ÷ Z → N·mm ÷ mm<sup>3</sup> = N/mm<sup>2</sup> ✓."},
+hi:{q:"बीम सेक्शन का सेक्शन मापांक व्यक्त किया जाता है:",
+o:["mm<sup>4</sup>","mm<sup>2</sup>","mm<sup>3</sup>","N/mm<sup>2</sup>"],
+e:"Z = I ÷ y<sub>max</sub> = mm<sup>4</sup> ÷ mm = <b>mm<sup>3</sup></b> (नोट्स Sec 7)।<br><b>अन्य क्यों नहीं:</b> (a) mm<sup>4</sup> जड़त्व आघूर्ण का मात्रक; (b) mm<sup>2</sup> क्षेत्रफल; (d) N/mm<sup>2</sup> प्रतिबल।<br><b>जाँच:</b> σ = M ÷ Z → N·mm ÷ mm<sup>3</sup> = N/mm<sup>2</sup> ✓।"}},
+
+/* 8 */ {ans:3, lv:"p", tag:{en:"I-section load sharing",hi:"I-सेक्शन भार बँटवारा"},
+en:{q:"In an I-section beam, the bending moment and the shear force are mainly resisted respectively by the:",
+o:["web and the flanges","flanges and the flanges","web and the web","flanges and the web"],
+e:"• <b>Bending moment</b> – the <b>flanges</b>, far from the neutral axis, carry most of the bending stress and give the large I and Z (notes Sec 7);<br>• <b>shear force</b> – the <b>web</b> carries most of it – about 90 % or more – and the shear stress in the web is almost uniform, roughly V ÷ (web area).<br><b>Why not the others:</b> (a) is reversed; (b) and (c) ignore the division of work.<br><b>Design use:</b> flange size is chosen from M, web thickness from V."},
+hi:{q:"I-सेक्शन बीम में बंकन आघूर्ण व अपरूपण बल मुख्यतः क्रमशः किससे रोके जाते हैं?",
+o:["वेब व फ़्लेंज","फ़्लेंज व फ़्लेंज","वेब व वेब","फ़्लेंज व वेब"],
+e:"• <b>बंकन आघूर्ण</b> – उदासीन अक्ष से दूर <b>फ़्लेंज</b> अधिकांश बंकन प्रतिबल वहन करते और बड़ा I व Z देते (नोट्स Sec 7);<br>• <b>अपरूपण बल</b> – <b>वेब</b> अधिकांश – लगभग 90 % या अधिक – वहन करता, और वेब में अपरूपण प्रतिबल लगभग एकसमान, लगभग V ÷ (वेब क्षेत्रफल)।<br><b>अन्य क्यों नहीं:</b> (a) उल्टा; (b) व (c) कार्य विभाजन अनदेखा।<br><b>डिज़ाइन उपयोग:</b> फ़्लेंज आकार M से, वेब मोटाई V से।"}},
+
+/* 9 */ {ans:0, lv:"p", tag:{en:"Neutral axis",hi:"उदासीन अक्ष"},
+en:{q:"In a beam under simple bending, the bending stress at the neutral axis is:",
+o:["zero","maximum tensile","maximum compressive","equal to the average stress"],
+e:"From σ = M y ÷ I, the stress is proportional to the distance y from the <b>neutral axis</b>. At the neutral axis y = 0 → <b>σ = 0</b> – fibres there are neither stretched nor compressed (notes Sec 7).<br>For a beam in pure bending with no axial force, the neutral axis passes through the <b>centroid</b> of the section.<br><b>Why not the others:</b> (b) and (c) occur at the extreme bottom and top fibres; (d) bending stress has no 'average' at the axis.<br><b>Contrast:</b> shear stress in a rectangular beam is maximum at the neutral axis."},
+hi:{q:"सरल बंकन में बीम के उदासीन अक्ष पर बंकन प्रतिबल है:",
+o:["शून्य","अधिकतम तनन","अधिकतम संपीडन","औसत प्रतिबल के बराबर"],
+e:"σ = M y ÷ I से प्रतिबल <b>उदासीन अक्ष</b> से दूरी y के समानुपाती। उदासीन अक्ष पर y = 0 → <b>σ = 0</b> – वहाँ के तंतु न खिंचते न दबते (नोट्स Sec 7)।<br>बिना अक्षीय बल के शुद्ध बंकन में उदासीन अक्ष सेक्शन के <b>केंद्रक</b> से गुजरता।<br><b>अन्य क्यों नहीं:</b> (b) व (c) चरम निचले व ऊपरी तंतुओं पर; (d) अक्ष पर बंकन प्रतिबल का कोई 'औसत' नहीं।<br><b>तुलना:</b> आयताकार बीम में अपरूपण प्रतिबल उदासीन अक्ष पर अधिकतम।"}},
+
+/* 10 */ {ans:3, lv:"e", tag:{en:"Neutral layer",hi:"उदासीन परत"},
+en:{q:"In a beam under bending, the layer of fibres that is neither stretched nor compressed is called the:",
+o:["outer fibre layer","compression flange","tension zone","neutral layer"],
+e:"When a beam bends, the fibres on one side are compressed and on the other stretched. In between lies the <b>neutral layer</b>, whose length does not change – zero strain and zero bending stress. Its line of intersection with the cross-section is the <b>neutral axis</b> (notes Sec 7).<br><b>Why not the others:</b> (a) the outer fibres have the <b>maximum</b> strain; (b) and (c) are the stressed regions on either side."},
+hi:{q:"बंकन में बीम के तंतुओं की वह परत जो न खिंचती है न दबती है, कहलाती है:",
+o:["बाहरी तंतु परत","संपीडन फ़्लेंज","तनन क्षेत्र","उदासीन परत"],
+e:"बीम मुड़ने पर एक ओर के तंतु दबते और दूसरी ओर खिंचते। बीच में <b>उदासीन परत</b> होती, जिसकी लंबाई नहीं बदलती – शून्य विकृति व शून्य बंकन प्रतिबल। अनुप्रस्थ काट से इसकी प्रतिच्छेद रेखा <b>उदासीन अक्ष</b> है (नोट्स Sec 7)।<br><b>अन्य क्यों नहीं:</b> (a) बाहरी तंतुओं पर <b>अधिकतम</b> विकृति; (b) व (c) दोनों ओर के प्रतिबलित क्षेत्र।"}},
+
+/* 11 */ {ans:2, lv:"h", tag:{en:"Slope and deflection of cantilever",hi:"कैंटिलीवर की ढलान व विक्षेप"},
+en:{q:"For a cantilever carrying a point load at its free end, the slope and the deflection are:",
+o:["both maximum at the fixed end","maximum slope at fixed end and maximum deflection at free end","both zero at the fixed end and maximum at the free end","both maximum at the mid-length"],
+e:"At a <b>fixed end</b> the beam cannot move or rotate → <b>slope = 0 and deflection = 0</b> (notes Sec 7).<br>Both increase towards the free end and are <b>maximum at the free end</b>: θ = W L<sup>2</sup> ÷ 2EI, δ = W L<sup>3</sup> ÷ 3EI.<br><b>Why not the others:</b> (a) and (b) – the fixed end allows no slope; (d) mid-length values are smaller.<br><b>Contrast:</b> the BM is maximum at the fixed end – where slope and deflection are zero."},
+hi:{q:"मुक्त सिरे पर बिंदु भार वाले कैंटिलीवर हेतु ढलान व विक्षेप हैं:",
+o:["दोनों स्थिर सिरे पर अधिकतम","स्थिर सिरे पर अधिकतम ढलान व मुक्त सिरे पर अधिकतम विक्षेप","दोनों स्थिर सिरे पर शून्य व मुक्त सिरे पर अधिकतम","दोनों मध्य लंबाई पर अधिकतम"],
+e:"<b>स्थिर सिरे</b> पर बीम न खिसक सकती न घूम सकती → <b>ढलान = 0 व विक्षेप = 0</b> (नोट्स Sec 7)।<br>दोनों मुक्त सिरे की ओर बढ़ते और <b>मुक्त सिरे पर अधिकतम</b>: θ = W L<sup>2</sup> ÷ 2EI, δ = W L<sup>3</sup> ÷ 3EI।<br><b>अन्य क्यों नहीं:</b> (a) व (b) – स्थिर सिरा ढलान नहीं देता; (d) मध्य लंबाई पर मान कम।<br><b>तुलना:</b> BM स्थिर सिरे पर अधिकतम – जहाँ ढलान व विक्षेप शून्य।"}},
+
+/* 12 */ {ans:1, lv:"h", num:1, tag:{en:"Numerical – circular section",hi:"न्यूमेरिकल – वृत्ताकार सेक्शन"},
+en:{q:"A solid circular axle of 100 mm diameter is subjected to a bending moment of 9.82 kN·m. Taking π = 3.142, the maximum bending stress in it is about:",
+o:["50 MPa","100 MPa","200 MPa","25 MPa"],
+e:"Solid circle: Z = π d<sup>3</sup> ÷ 32 → <b>σ<sub>max</sub> = 32 M ÷ (π d<sup>3</sup>)</b> (notes Sec 7).<br>σ = 32 × 9.82 × 10<sup>6</sup> ÷ (3.142 × 10<sup>6</sup>) = 314.2 × 10<sup>6</sup> ÷ 3.142 × 10<sup>6</sup> ≈ <b>100 MPa</b>.<br><b>Distractor check:</b> (a) 50 MPa – 16 used instead of 32 – the torsion formula; (c) 200 MPa – 64 used, the I formula; (d) 25 MPa – a slip.<br><b>Trap:</b> bending uses 32, torsion uses 16."},
+hi:{q:"100 mm व्यास के ठोस वृत्ताकार धुरे पर 9.82 kN·m का बंकन आघूर्ण है। π = 3.142 लेकर उसमें अधिकतम बंकन प्रतिबल लगभग है:",
+o:["50 MPa","100 MPa","200 MPa","25 MPa"],
+e:"ठोस वृत्त: Z = π d<sup>3</sup> ÷ 32 → <b>σ<sub>max</sub> = 32 M ÷ (π d<sup>3</sup>)</b> (नोट्स Sec 7)।<br>σ = 32 × 9.82 × 10<sup>6</sup> ÷ (3.142 × 10<sup>6</sup>) = 314.2 × 10<sup>6</sup> ÷ 3.142 × 10<sup>6</sup> ≈ <b>100 MPa</b>।<br><b>गलत विकल्प कैसे बने:</b> (a) 50 MPa – 32 की जगह 16 – ऐंठन सूत्र; (c) 200 MPa – 64 लिया, I का सूत्र; (d) 25 MPa – चूक।<br><b>जाल:</b> बंकन में 32, ऐंठन में 16।"}},
+
+/* 13 */ {ans:0, lv:"h", num:1, tag:{en:"Numerical – cantilever deflection",hi:"न्यूमेरिकल – कैंटिलीवर विक्षेप"},
+en:{q:"A cantilever 2 m long carries a point load of 10 kN at its free end. Its flexural rigidity is 1 × 10<sup>12</sup> N·mm<sup>2</sup>. The deflection at the free end is about:",
+o:["26.7 mm","80 mm","13.3 mm","3.3 mm"],
+e:"Cantilever, point load W at the free end: <b>δ<sub>max</sub> = W L<sup>3</sup> ÷ (3 E I)</b>, at the free end (notes Sec 7 deflection table).<br>L<sup>3</sup> = 2000<sup>3</sup> = 8 × 10<sup>9</sup> mm<sup>3</sup> → δ = 10000 × 8 × 10<sup>9</sup> ÷ (3 × 10<sup>12</sup>) = 8 × 10<sup>13</sup> ÷ 3 × 10<sup>12</sup> ≈ <b>26.7 mm</b>.<br><b>Distractor check:</b> (b) 80 mm – the 3 left out; (c) 13.3 mm – 6 used, the UDL-style factor; (d) 3.3 mm – 24 used.<br><b>Slope at free end:</b> W L<sup>2</sup> ÷ (2 E I)."},
+hi:{q:"2 m लंबे कैंटिलीवर के मुक्त सिरे पर 10 kN बिंदु भार है। उसकी आनमनी दृढ़ता 1 × 10<sup>12</sup> N·mm<sup>2</sup> है। मुक्त सिरे पर विक्षेप लगभग है:",
+o:["26.7 mm","80 mm","13.3 mm","3.3 mm"],
+e:"कैंटिलीवर, मुक्त सिरे पर बिंदु भार W: <b>δ<sub>max</sub> = W L<sup>3</sup> ÷ (3 E I)</b>, मुक्त सिरे पर (नोट्स Sec 7 विक्षेप तालिका)।<br>L<sup>3</sup> = 2000<sup>3</sup> = 8 × 10<sup>9</sup> mm<sup>3</sup> → δ = 10000 × 8 × 10<sup>9</sup> ÷ (3 × 10<sup>12</sup>) = 8 × 10<sup>13</sup> ÷ 3 × 10<sup>12</sup> ≈ <b>26.7 mm</b>।<br><b>गलत विकल्प कैसे बने:</b> (b) 80 mm – 3 छूटा; (c) 13.3 mm – 6 लिया; (d) 3.3 mm – 24 लिया।<br><b>मुक्त सिरे पर ढलान:</b> W L<sup>2</sup> ÷ (2 E I)।"}},
+
+/* 14 */ {ans:3, lv:"p", tag:{en:"Beam of uniform strength",hi:"एकसमान सामर्थ्य की बीम"},
+en:{q:"A beam whose cross-section is varied along its length so that the maximum bending stress is the same at every section is called a beam of uniform strength. A common example is the:",
+o:["solid circular shaft","fixed-ended railway girder","prismatic cantilever","leaf spring of a vehicle"],
+e:"In a <b>beam of uniform strength</b>, Z varies in proportion to M along the length, so σ = M ÷ Z is the <b>same everywhere</b> – no material is wasted where M is small (notes Sec 7).<br>A <b>laminated leaf spring</b> works on this idea – the stacked leaves of decreasing length give a section that is thickest at the centre, where M is largest.<br><b>Why not the others:</b> (a), (b) and (c) have a constant section, so the stress varies with M.<br><b>Other examples:</b> tapered cantilever brackets, fish-bellied girders."},
+hi:{q:"वह बीम जिसकी अनुप्रस्थ काट लंबाई के अनुदिश ऐसे बदलती है कि हर काट पर अधिकतम बंकन प्रतिबल समान रहे, एकसमान सामर्थ्य की बीम कहलाती है। इसका सामान्य उदाहरण है:",
+o:["ठोस वृत्ताकार शाफ़्ट","स्थिर सिरों वाला रेलवे गर्डर","प्रिज़्मीय कैंटिलीवर","वाहन की लीफ़ स्प्रिंग"],
+e:"<b>एकसमान सामर्थ्य की बीम</b> में Z लंबाई के अनुदिश M के अनुपात में बदलता, अतः σ = M ÷ Z <b>हर जगह समान</b> – जहाँ M कम वहाँ पदार्थ व्यर्थ नहीं (नोट्स Sec 7)।<br><b>स्तरित लीफ़ स्प्रिंग</b> इसी विचार पर – घटती लंबाई की परतें केंद्र पर सबसे मोटा सेक्शन देतीं, जहाँ M सबसे अधिक।<br><b>अन्य क्यों नहीं:</b> (a), (b) व (c) का सेक्शन स्थिर, अतः प्रतिबल M के साथ बदलता।<br><b>अन्य उदाहरण:</b> शंक्वाकार कैंटिलीवर ब्रैकेट, फ़िश-बेलीड गर्डर।"}},
+
+/* 15 */ {ans:0, lv:"h", num:1, tag:{en:"Plank on edge · scenario",hi:"किनारे पर तख्ता · परिस्थिति"},
+en:{q:"A wooden plank 200 mm wide and 50 mm thick is used as a beam. Compared with laying it flat, placing it on its edge with the 200 mm side vertical makes its bending strength:",
+o:["4 times","2 times","16 times","equal"],
+e:"Bending strength ∝ Z = <b>b d<sup>2</sup> ÷ 6</b> – the depth counts as a <b>square</b> (notes Sec 7):<br>• on edge: b = 50, d = 200 → Z ∝ 50 × 200<sup>2</sup> = 2 × 10<sup>6</sup>;<br>• flat: b = 200, d = 50 → Z ∝ 200 × 50<sup>2</sup> = 5 × 10<sup>5</sup>.<br>Ratio = 2 × 10<sup>6</sup> ÷ 5 × 10<sup>5</sup> = <b>4</b> = (200 ÷ 50).<br><b>Distractor check:</b> (b) depth taken to the first power; (c) the stiffness ratio – I ∝ b d<sup>3</sup> gives 16; (d) same area assumed to mean same strength.<br><b>Lesson:</b> joists and rafters are always placed on edge."},
+hi:{q:"200 mm चौड़ा व 50 mm मोटा लकड़ी का तख्ता बीम के रूप में प्रयुक्त है। सपाट रखने की तुलना में 200 mm भुजा ऊर्ध्वाधर रखकर किनारे पर रखने से उसकी बंकन सामर्थ्य होती है:",
+o:["4 गुना","2 गुना","16 गुना","समान"],
+e:"बंकन सामर्थ्य ∝ Z = <b>b d<sup>2</sup> ÷ 6</b> – गहराई का <b>वर्ग</b> (नोट्स Sec 7):<br>• किनारे पर: b = 50, d = 200 → Z ∝ 50 × 200<sup>2</sup> = 2 × 10<sup>6</sup>;<br>• सपाट: b = 200, d = 50 → Z ∝ 200 × 50<sup>2</sup> = 5 × 10<sup>5</sup>।<br>अनुपात = 2 × 10<sup>6</sup> ÷ 5 × 10<sup>5</sup> = <b>4</b> = (200 ÷ 50)।<br><b>गलत विकल्प कैसे बने:</b> (b) गहराई की पहली घात ली; (c) दृढ़ता का अनुपात – I ∝ b d<sup>3</sup> से 16; (d) समान क्षेत्रफल को समान सामर्थ्य माना।<br><b>सीख:</b> धरन व कड़ियाँ सदा किनारे पर रखी जातीं।"}},
+
+/* 16 */ {ans:0, lv:"p", tag:{en:"Section properties · match",hi:"सेक्शन गुण · मिलान"},
+en:{q:"Match each section property (List-I) with its formula (List-II), where b is the width, d the depth or diameter:<br>P. MOI of a rectangle about its centroidal axis<br>Q. MOI of a solid circle about a diameter<br>R. Section modulus of a rectangle<br>S. Section modulus of a solid circle<br>1. πd<sup>3</sup>/32<br>2. bd<sup>2</sup>/6<br>3. πd<sup>4</sup>/64<br>4. bd<sup>3</sup>/12",
+o:["P-4 Q-3 R-2 S-1","P-2 Q-3 R-4 S-1","P-4 Q-1 R-2 S-3","P-4 Q-3 R-1 S-2"],
+e:"Section properties (notes Sec 7 table):<br><b>P – 4: Rectangle I</b> = b d<sup>3</sup> ÷ 12 – unit mm<sup>4</sup>.<br><b>Q – 3: Circle I</b> = π d<sup>4</sup> ÷ 64.<br><b>R – 2: Rectangle Z</b> = I ÷ (d ÷ 2) = b d<sup>2</sup> ÷ 6 – unit mm<sup>3</sup>.<br><b>S – 1: Circle Z</b> = (π d<sup>4</sup> ÷ 64) ÷ (d ÷ 2) = π d<sup>3</sup> ÷ 32.<br><b>Traps:</b> (b) swaps the rectangle's I and Z; (c) swaps the circle's I and Z; (d) swaps the two Z values."},
+hi:{q:"प्रत्येक सेक्शन गुण (सूची-I) का उसके सूत्र (सूची-II) से मिलान करें, जहाँ b चौड़ाई, d गहराई या व्यास:<br>P. केंद्रकीय अक्ष के परितः आयत का MOI<br>Q. व्यास के परितः ठोस वृत्त का MOI<br>R. आयत का सेक्शन मापांक<br>S. ठोस वृत्त का सेक्शन मापांक<br>1. πd<sup>3</sup>/32<br>2. bd<sup>2</sup>/6<br>3. πd<sup>4</sup>/64<br>4. bd<sup>3</sup>/12",
+o:["P-4 Q-3 R-2 S-1","P-2 Q-3 R-4 S-1","P-4 Q-1 R-2 S-3","P-4 Q-3 R-1 S-2"],
+e:"सेक्शन गुण (नोट्स Sec 7 तालिका):<br><b>P – 4: आयत I</b> = b d<sup>3</sup> ÷ 12 – मात्रक mm<sup>4</sup>।<br><b>Q – 3: वृत्त I</b> = π d<sup>4</sup> ÷ 64।<br><b>R – 2: आयत Z</b> = I ÷ (d ÷ 2) = b d<sup>2</sup> ÷ 6 – मात्रक mm<sup>3</sup>।<br><b>S – 1: वृत्त Z</b> = (π d<sup>4</sup> ÷ 64) ÷ (d ÷ 2) = π d<sup>3</sup> ÷ 32।<br><b>चालें:</b> (b) आयत के I व Z उलटे; (c) वृत्त के I व Z उलटे; (d) दोनों Z मान उलटे।"}},
+
+/* 17 */ {ans:2, lv:"p", tag:{en:"Cantilever vs simply supported",hi:"कैंटिलीवर बनाम सरल आधारित"},
+en:{q:"A simply supported beam with a central point load W is compared with a cantilever of the same span, section and material carrying the same load W at its free end. The maximum deflection of the simply supported beam is:",
+o:["one-fourth","one-eighth","one-sixteenth","one forty-eighth"],
+e:"• SS beam, central load: δ = W L<sup>3</sup> ÷ (48 E I);<br>• cantilever, end load: δ = W L<sup>3</sup> ÷ (3 E I) (notes Sec 7 deflection table).<br>Ratio = 3 ÷ 48 = <b>1 ÷ 16</b>.<br><b>Distractor check:</b> (a) the BM ratio – WL ÷ 4 versus WL; (b) a guess; (d) the 48 written alone.<br><b>Insight:</b> supporting both ends makes a beam far stiffer."},
+hi:{q:"केंद्रीय बिंदु भार W वाली सरल आधारित बीम की तुलना समान स्पैन, सेक्शन व पदार्थ के ऐसे कैंटिलीवर से की जाती है जिसके मुक्त सिरे पर वही भार W है। सरल आधारित बीम का अधिकतम विक्षेप है:",
+o:["एक-चौथाई","एक-आठवाँ","एक-सोलहवाँ","एक-अड़तालीसवाँ"],
+e:"• SS बीम, केंद्रीय भार: δ = W L<sup>3</sup> ÷ (48 E I);<br>• कैंटिलीवर, सिरा भार: δ = W L<sup>3</sup> ÷ (3 E I) (नोट्स Sec 7 विक्षेप तालिका)।<br>अनुपात = 3 ÷ 48 = <b>1 ÷ 16</b>।<br><b>गलत विकल्प कैसे बने:</b> (a) BM अनुपात – WL ÷ 4 बनाम WL; (b) अनुमान; (d) केवल 48 लिखा।<br><b>अंतर्दृष्टि:</b> दोनों सिरों पर आधार देने से बीम बहुत दृढ़ होती।"}},
+
+/* 18 */ {ans:2, lv:"p", tag:{en:"Strength in bending",hi:"बंकन में सामर्थ्य"},
+en:{q:"For a given allowable stress, the bending moment a beam section can safely resist is directly proportional to its:",
+o:["cross-sectional area","radius of gyration","section modulus","polar moment of inertia"],
+e:"From σ = M ÷ Z → <b>M = σ<sub>allow</sub> × Z</b>. So the <b>moment of resistance</b> – the strength of the section in bending – is directly proportional to the <b>section modulus Z</b> (notes Sec 7).<br>Two sections of the same area can have very different Z – an I-section has a much larger Z than a square of the same area.<br><b>Why not the others:</b> (a) area governs axial strength, not bending; (b) radius of gyration governs column buckling; (d) polar MOI governs torsion."},
+hi:{q:"दिए अनुमेय प्रतिबल हेतु बीम सेक्शन जितना बंकन आघूर्ण सुरक्षित रूप से रोक सकता है, वह किसके सीधे समानुपाती है?",
+o:["अनुप्रस्थ क्षेत्रफल","घूर्णन त्रिज्या","सेक्शन मापांक","ध्रुवीय जड़त्व आघूर्ण"],
+e:"σ = M ÷ Z से → <b>M = σ<sub>allow</sub> × Z</b>। अतः <b>प्रतिरोध आघूर्ण</b> – बंकन में सेक्शन की सामर्थ्य – <b>सेक्शन मापांक Z</b> के सीधे समानुपाती (नोट्स Sec 7)।<br>समान क्षेत्रफल के दो सेक्शनों के Z बहुत भिन्न हो सकते – समान क्षेत्रफल के वर्ग से I-सेक्शन का Z बहुत अधिक।<br><b>अन्य क्यों नहीं:</b> (a) क्षेत्रफल अक्षीय सामर्थ्य तय करता, बंकन नहीं; (b) घूर्णन त्रिज्या स्तंभ बकलिंग तय करती; (d) ध्रुवीय MOI ऐंठन तय करता।"}},
+
+/* 19 */ {ans:1, lv:"p", tag:{en:"Deflection – SS beam with UDL",hi:"विक्षेप – UDL वाली SS बीम"},
+en:{q:"The maximum deflection of a simply supported beam of span L carrying a uniformly distributed load w per unit length over the whole span is:",
+o:["w L<sup>4</sup> ÷ 8EI","5 w L<sup>4</sup> ÷ 384EI","w L<sup>3</sup> ÷ 48EI","w L<sup>4</sup> ÷ 384EI"],
+e:"Standard deflections (notes Sec 7 table):<br>• SS beam, UDL – <b>5 w L<sup>4</sup> ÷ (384 E I)</b> at mid-span;<br>• SS beam, central load W – W L<sup>3</sup> ÷ (48 E I);<br>• cantilever, UDL – w L<sup>4</sup> ÷ (8 E I);<br>• cantilever, end load – W L<sup>3</sup> ÷ (3 E I);<br>• fixed beam, UDL – w L<sup>4</sup> ÷ (384 E I) – one-fifth of the SS value.<br><b>Why not the others:</b> (a) cantilever; (c) central point load form; (d) fixed–fixed beam."},
+hi:{q:"पूरे स्पैन पर प्रति इकाई लंबाई w के एकसमान वितरित भार वाली L स्पैन की सरल आधारित बीम का अधिकतम विक्षेप है:",
+o:["w L<sup>4</sup> ÷ 8EI","5 w L<sup>4</sup> ÷ 384EI","w L<sup>3</sup> ÷ 48EI","w L<sup>4</sup> ÷ 384EI"],
+e:"मानक विक्षेप (नोट्स Sec 7 तालिका):<br>• SS बीम, UDL – मध्य-स्पैन पर <b>5 w L<sup>4</sup> ÷ (384 E I)</b>;<br>• SS बीम, केंद्रीय भार W – W L<sup>3</sup> ÷ (48 E I);<br>• कैंटिलीवर, UDL – w L<sup>4</sup> ÷ (8 E I);<br>• कैंटिलीवर, सिरा भार – W L<sup>3</sup> ÷ (3 E I);<br>• स्थिर बीम, UDL – w L<sup>4</sup> ÷ (384 E I) – SS मान का पाँचवाँ भाग।<br><b>अन्य क्यों नहीं:</b> (a) कैंटिलीवर; (c) केंद्रीय बिंदु भार रूप; (d) स्थिर–स्थिर बीम।"}},
+
+/* 20 */ {ans:1, lv:"h", tag:{en:"Bending · statements",hi:"बंकन · कथन"},
+en:{q:"Consider these statements about a beam of rectangular section:<br>I. The bending stress at the neutral axis is maximum.<br>II. The section modulus equals the moment of inertia divided by the distance of the extreme fibre from the neutral axis.<br>III. The maximum transverse shear stress is twice the average shear stress.<br>Which of these are correct?",
+o:["I only","II only","I and III only","II and III only"],
+e:"<b>I – wrong:</b> bending stress at the neutral axis is <b>zero</b> (notes Sec 7).<br><b>II – correct:</b> Z = I ÷ y<sub>max</sub>; for a rectangle b d<sup>2</sup> ÷ 6.<br><b>III – wrong:</b> for a rectangle τ<sub>max</sub> = <b>1.5</b> τ<sub>avg</sub>; the factor 2 belongs to a thin-walled tube.<br><b>So the answer is 'II only'</b>.<br><b>Exam tip:</b> two statements are false here."},
+hi:{q:"आयताकार सेक्शन की बीम के बारे में निम्न कथनों पर विचार करें:<br>I. उदासीन अक्ष पर बंकन प्रतिबल अधिकतम होता है।<br>II. सेक्शन मापांक जड़त्व आघूर्ण भाग उदासीन अक्ष से चरम तंतु की दूरी के बराबर है।<br>III. अधिकतम अनुप्रस्थ अपरूपण प्रतिबल औसत अपरूपण प्रतिबल का दोगुना है।<br>इनमें से कौन-से सही हैं?",
+o:["केवल I","केवल II","केवल I और III","केवल II और III"],
+e:"<b>I – गलत:</b> उदासीन अक्ष पर बंकन प्रतिबल <b>शून्य</b> (नोट्स Sec 7)।<br><b>II – सही:</b> Z = I ÷ y<sub>max</sub>; आयत हेतु b d<sup>2</sup> ÷ 6।<br><b>III – गलत:</b> आयत हेतु τ<sub>max</sub> = <b>1.5</b> τ<sub>avg</sub>; गुणक 2 पतली दीवार वाली नली का।<br><b>अतः उत्तर 'केवल II'</b>।<br><b>परीक्षा सुझाव:</b> यहाँ दो कथन गलत हैं।"}},
+
+/* 21 */ {ans:3, lv:"p", tag:{en:"Assumptions of simple bending",hi:"सरल बंकन की मान्यताएँ"},
+en:{q:"Which of the following is NOT an assumption of the theory of simple bending?",
+o:["plane sections remain plane after bending","the material obeys Hooke's law","E is the same in tension and compression","stress goes beyond the elastic limit"],
+e:"Assumptions of simple bending (notes Sec 7):<br>• the material is homogeneous and isotropic;<br>• it obeys <b>Hooke's law</b> – stresses stay <b>within the elastic limit</b>;<br>• <b>E is the same</b> in tension and compression;<br>• transverse <b>plane sections remain plane</b> after bending;<br>• the radius of curvature is large compared with the depth.<br><b>So (d) is not an assumption</b> – beyond the elastic limit, σ ∝ y no longer holds.<br><b>Why not the others:</b> (a), (b) and (c) are all standard assumptions."},
+hi:{q:"निम्न में से कौन सरल बंकन सिद्धांत की मान्यता नहीं है?",
+o:["बंकन के बाद समतल काट समतल रहते हैं","पदार्थ हुक के नियम का पालन करता है","तनाव व संपीडन में E समान है","बीम प्रत्यास्थ सीमा से आगे प्रतिबलित है"],
+e:"सरल बंकन की मान्यताएँ (नोट्स Sec 7):<br>• पदार्थ समांगी व समदैशिक;<br>• <b>हुक के नियम</b> का पालन – प्रतिबल <b>प्रत्यास्थ सीमा में</b>;<br>• तनाव व संपीडन में <b>E समान</b>;<br>• अनुप्रस्थ <b>समतल काट</b> बंकन के बाद <b>समतल रहते</b>;<br>• गहराई की तुलना में वक्रता त्रिज्या बड़ी।<br><b>अतः (d) मान्यता नहीं</b> – प्रत्यास्थ सीमा के आगे σ ∝ y लागू नहीं।<br><b>अन्य क्यों नहीं:</b> (a), (b) व (c) सभी मानक मान्यताएँ।"}},
+
+/* 22 */ {ans:1, lv:"p", tag:{en:"Shear stress in a rectangle",hi:"आयत में अपरूपण प्रतिबल"},
+en:{q:"In a beam of rectangular cross-section, the transverse shear stress across the depth varies:",
+o:["linearly with maximum at the top","as a parabola peaking at neutral axis","uniformly over the whole depth","parabolically with zero at the neutral axis"],
+e:"Shear stress <b>τ = V A ȳ ÷ (I b)</b> (notes Sec 7). For a rectangle this gives a <b>parabola</b>:<br>• <b>zero</b> at the top and bottom edges;<br>• <b>maximum at the neutral axis</b> = 1.5 × average shear stress.<br><b>Why not the others:</b> (a) linear variation is bending stress; (c) uniform is the simple average V ÷ A; (d) the neutral axis has the maximum, not zero.<br><b>Contrast:</b> bending stress is zero where shear stress is maximum."},
+hi:{q:"आयताकार अनुप्रस्थ काट वाली बीम में गहराई के आर-पार अनुप्रस्थ अपरूपण प्रतिबल बदलता है:",
+o:["रैखिक रूप से शीर्ष पर अधिकतम","परवलय रूप में अक्ष पर अधिकतम","पूरी गहराई में एकसमान","परवलयिक रूप से उदासीन अक्ष पर शून्य"],
+e:"अपरूपण प्रतिबल <b>τ = V A ȳ ÷ (I b)</b> (नोट्स Sec 7)। आयत हेतु यह <b>परवलय</b> देता:<br>• ऊपरी व निचले किनारों पर <b>शून्य</b>;<br>• <b>उदासीन अक्ष पर अधिकतम</b> = 1.5 × औसत अपरूपण प्रतिबल।<br><b>अन्य क्यों नहीं:</b> (a) रैखिक वितरण बंकन प्रतिबल का; (c) एकसमान केवल साधारण औसत V ÷ A; (d) उदासीन अक्ष पर अधिकतम, शून्य नहीं।<br><b>तुलना:</b> जहाँ अपरूपण प्रतिबल अधिकतम, वहाँ बंकन प्रतिबल शून्य।"}},
+
+/* 23 */ {ans:2, lv:"p", tag:{en:"Shear stress in a circle",hi:"वृत्त में अपरूपण प्रतिबल"},
+en:{q:"For a beam of solid circular cross-section, the ratio of maximum transverse shear stress to average shear stress is:",
+o:["3/2","2","4/3","1"],
+e:"Ratio of maximum to average transverse shear stress (notes Sec 7):<br>• rectangle – <b>3 ÷ 2</b> = 1.5;<br>• <b>solid circle – 4 ÷ 3</b> ≈ 1.33;<br>• thin-walled circular tube – 2;<br>In each case the maximum occurs at the <b>neutral axis</b>.<br><b>Why not the others:</b> (a) is the rectangle; (b) is the thin tube; (d) would mean a uniform stress."},
+hi:{q:"ठोस वृत्ताकार अनुप्रस्थ काट वाली बीम हेतु अधिकतम अनुप्रस्थ अपरूपण प्रतिबल व औसत अपरूपण प्रतिबल का अनुपात है:",
+o:["3/2","2","4/3","1"],
+e:"अधिकतम व औसत अनुप्रस्थ अपरूपण प्रतिबल का अनुपात (नोट्स Sec 7):<br>• आयत – <b>3 ÷ 2</b> = 1.5;<br>• <b>ठोस वृत्त – 4 ÷ 3</b> ≈ 1.33;<br>• पतली दीवार वाली वृत्ताकार नली – 2;<br>हर स्थिति में अधिकतम <b>उदासीन अक्ष</b> पर।<br><b>अन्य क्यों नहीं:</b> (a) आयत; (b) पतली नली; (d) एकसमान प्रतिबल का अर्थ।"}},
+
+/* 24 */ {ans:0, lv:"h", num:1, tag:{en:"Numerical – maximum shear stress",hi:"न्यूमेरिकल – अधिकतम अपरूपण प्रतिबल"},
+en:{q:"A rectangular beam 100 mm wide and 200 mm deep carries a shear force of 40 kN at a section. The maximum shear stress at that section is:",
+o:["3 MPa","2 MPa","4 MPa","1.5 MPa"],
+e:"Average shear stress τ<sub>avg</sub> = V ÷ (b d) = 40000 ÷ (100 × 200) = 2 MPa (notes Sec 7).<br>For a rectangle, <b>τ<sub>max</sub> = 1.5 τ<sub>avg</sub></b> = 1.5 × 2 = <b>3 MPa</b>, at the neutral axis.<br><b>Distractor check:</b> (b) 2 MPa – the average only; (c) 4 MPa – factor 2 used; (d) 1.5 MPa – the factor written as the answer."},
+hi:{q:"100 mm चौड़ी व 200 mm गहरी आयताकार बीम के किसी काट पर 40 kN अपरूपण बल है। उस काट पर अधिकतम अपरूपण प्रतिबल है:",
+o:["3 MPa","2 MPa","4 MPa","1.5 MPa"],
+e:"औसत अपरूपण प्रतिबल τ<sub>avg</sub> = V ÷ (b d) = 40000 ÷ (100 × 200) = 2 MPa (नोट्स Sec 7)।<br>आयत हेतु <b>τ<sub>max</sub> = 1.5 τ<sub>avg</sub></b> = 1.5 × 2 = <b>3 MPa</b>, उदासीन अक्ष पर।<br><b>गलत विकल्प कैसे बने:</b> (b) 2 MPa – केवल औसत; (c) 4 MPa – गुणक 2 लिया; (d) 1.5 MPa – गुणक को उत्तर लिखा।"}},
+
+/* 25 */ {ans:0, lv:"p", num:1, tag:{en:"Numerical – section modulus",hi:"न्यूमेरिकल – सेक्शन मापांक"},
+en:{q:"A rectangular beam section is 100 mm wide and 200 mm deep. Its section modulus about the horizontal neutral axis is about:",
+o:["6.67 × 10<sup>5</sup> mm<sup>3</sup>","3.33 × 10<sup>5</sup> mm<sup>3</sup>","1.33 × 10<sup>6</sup> mm<sup>3</sup>","6.67 × 10<sup>7</sup> mm<sup>3</sup>"],
+e:"Section modulus <b>Z = I ÷ y<sub>max</sub></b>; for a rectangle Z = (b d<sup>3</sup> ÷ 12) ÷ (d ÷ 2) = <b>b d<sup>2</sup> ÷ 6</b> (notes Sec 7).<br>Z = 100 × 200<sup>2</sup> ÷ 6 = 100 × 40000 ÷ 6 = 4 × 10<sup>6</sup> ÷ 6 ≈ <b>6.67 × 10<sup>5</sup> mm<sup>3</sup></b>.<br><b>Distractor check:</b> (b) b d<sup>2</sup> ÷ 12 – I and Z mixed; (c) b d<sup>2</sup> ÷ 3; (d) 6.67 × 10<sup>7</sup> mm<sup>4</sup> – that is I, not Z.<br><b>Use:</b> σ<sub>max</sub> = M ÷ Z."},
+hi:{q:"एक आयताकार बीम सेक्शन 100 mm चौड़ा व 200 mm गहरा है। क्षैतिज उदासीन अक्ष के परितः उसका सेक्शन मापांक लगभग है:",
+o:["6.67 × 10<sup>5</sup> mm<sup>3</sup>","3.33 × 10<sup>5</sup> mm<sup>3</sup>","1.33 × 10<sup>6</sup> mm<sup>3</sup>","6.67 × 10<sup>7</sup> mm<sup>3</sup>"],
+e:"सेक्शन मापांक <b>Z = I ÷ y<sub>max</sub></b>; आयत हेतु Z = (b d<sup>3</sup> ÷ 12) ÷ (d ÷ 2) = <b>b d<sup>2</sup> ÷ 6</b> (नोट्स Sec 7)।<br>Z = 100 × 200<sup>2</sup> ÷ 6 = 100 × 40000 ÷ 6 = 4 × 10<sup>6</sup> ÷ 6 ≈ <b>6.67 × 10<sup>5</sup> mm<sup>3</sup></b>।<br><b>गलत विकल्प कैसे बने:</b> (b) b d<sup>2</sup> ÷ 12 – I व Z मिलाए; (c) b d<sup>2</sup> ÷ 3; (d) 6.67 × 10<sup>7</sup> mm<sup>4</sup> – यह I है, Z नहीं।<br><b>उपयोग:</b> σ<sub>max</sub> = M ÷ Z।"}}
+];
+const LIMIT = 20*60;
+let lang = "en";
+let mode = "test";
+let picked = new Array(Q.length).fill(null);
+let showAll = false;
+let submitted = false;
+let autoSub = false;
+let left = LIMIT;
+let tick = null;
+const L = ["a","b","c","d"];
+const $ = id => document.getElementById(id);
+
+function fmt(t){ const m=Math.floor(t/60), s=t%60; return String(m).padStart(2,"0")+":"+String(s).padStart(2,"0"); }
+
+function startTimer(){
+  stopTimer();
+  if(mode!=="test" || submitted) return;
+  tick = setInterval(()=>{
+    left--;
+    if(left<=0){ left=0; autoSub=true; doSubmit(); return; }
+    paintTimer();
+  },1000);
+}
+function stopTimer(){ if(tick){clearInterval(tick); tick=null;} }
+function paintTimer(){
+  const t=$("timer"), u=UI[lang];
+  if(mode!=="test"){ t.classList.add("hidden"); return; }
+  t.classList.remove("hidden");
+  t.textContent = submitted ? u.taken+": "+fmt(LIMIT-left) : u.time+": "+fmt(left);
+  t.classList.toggle("low", !submitted && left<=120);
+}
+
+function isRevealed(i){ return mode==="practice" ? (picked[i]!==null || showAll) : submitted; }
+
+function render(){
+  const u = UI[lang];
+  document.documentElement.lang = lang;
+  $("title").textContent = u.title;
+  $("subtitle").textContent = u.sub;
+  $("rules").textContent = mode==="test" ? u.rules : u.rulesP;
+  $("foot").textContent = u.foot;
+  $("mTest").textContent = u.test; $("mPrac").textContent = u.prac;
+  $("mTest").setAttribute("aria-pressed", mode==="test");
+  $("mPrac").setAttribute("aria-pressed", mode==="practice");
+  $("bSubmit").textContent = u.submit;
+  $("bSubmit").classList.toggle("hidden", !(mode==="test" && !submitted));
+  $("bShow").textContent = showAll ? u.hide : u.show;
+  $("bShow").classList.toggle("hidden", mode!=="practice");
+  $("bReset").textContent = u.reset;
+  $("bEn").setAttribute("aria-pressed", lang==="en");
+  $("bHi").setAttribute("aria-pressed", lang==="hi");
+
+  let html = "";
+  Q.forEach((q,i)=>{
+    if(q.num && i>0 && !Q[i-1].num) html += `<div class="sec">${u.num}</div>`;
+    const d = q[lang], p = picked[i], rev = isRevealed(i);
+    const lvClass = q.lv==="t" ? "lv-t" : q.lv==="h" ? "lv-h" : "";
+    html += `<article class="q" id="q${i}">
+      <div class="qhead"><span class="qno">Q${i+1}.</span><span class="chip">${q.tag[lang]}</span><span class="chip ${lvClass}">${u.lv[q.lv]}</span></div>
+      <div class="qtext">${d.q}</div><div class="opts">`;
+    d.o.forEach((o,j)=>{
+      let cls = "opt";
+      if(rev && j===q.ans) cls += " right";
+      if(rev && p===j && p!==q.ans) cls += " wrong";
+      if(!rev && p===j) cls += " sel";
+      html += `<button class="${cls}" data-q="${i}" data-o="${j}" ${rev?"disabled":""} aria-pressed="${p===j}"><span class="l">(${L[j]})</span><span>${o}</span></button>`;
+    });
+    html += `</div>`;
+    if(rev){
+      let v = "";
+      if(p!==null) v = p===q.ans ? `<div>${u.right}</div>` : `<div class="verdict-bad">${u.yours}</div>`;
+      else if(mode==="test") v = `<div class="verdict-bad">${u.un}</div>`;
+      html += `<div class="ex">${v}<div class="ans">${u.ans}: (${L[q.ans]})</div>${d.e}</div>`;
+    }
+    html += `</article>`;
+  });
+  $("list").innerHTML = html;
+  stats(); paintTimer(); result();
+}
+
+function counts(){
+  let c=0,w=0,a=0;
+  picked.forEach((p,i)=>{ if(p!==null){a++; if(p===Q[i].ans)c++; else w++;} });
+  return {c,w,a,s:(c-w/3).toFixed(2)};
+}
+
+function stats(){
+  const u = UI[lang], k = counts();
+  const hide = mode==="test" && !submitted;
+  $("sAtt").textContent = `${u.att}: ${k.a}/${Q.length}`;
+  $("sC").textContent = `${u.c}: ${k.c}`;
+  $("sW").textContent = `${u.w}: ${k.w}`;
+  $("sS").textContent = `${u.s}: ${k.s}`;
+  ["sC","sW","sS"].forEach(id=>$(id).classList.toggle("hidden", hide));
+}
+
+function result(){
+  const box = $("result");
+  if(!(mode==="test" && submitted)){ box.innerHTML=""; return; }
+  const u = UI[lang], k = counts();
+  const acc = k.a ? Math.round(k.c*100/k.a) : 0;
+  box.innerHTML = `<section class="result" aria-live="polite">
+    <h2>${u.res}: ${k.s} / ${Q.length}</h2>
+    <div class="rgrid">
+      <div>${u.c}<b>${k.c}</b></div><div>${u.w}<b>${k.w}</b></div>
+      <div>${u.un}<b>${Q.length-k.a}</b></div><div>${u.acc}<b>${acc}%</b></div>
+      <div>${u.taken}<b>${fmt(LIMIT-left)}</b></div>
+    </div>
+    <p>${autoSub ? u.auto+" " : ""}${u.resNote}</p></section>`;
+}
+
+function doSubmit(){
+  submitted = true; stopTimer(); render();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function resetAll(){
+  picked = new Array(Q.length).fill(null);
+  showAll=false; submitted=false; autoSub=false; left=LIMIT;
+  render(); startTimer(); window.scrollTo({top:0});
+}
+
+$("list").addEventListener("click", e=>{
+  const b = e.target.closest(".opt");
+  if(!b || b.disabled) return;
+  const i = +b.dataset.q, j = +b.dataset.o;
+  if(mode==="test"){ picked[i] = picked[i]===j ? null : j; }
+  else { if(picked[i]!==null) return; picked[i] = j; }
+  render();
+  const btn = document.querySelector(`#q${i} .opt[data-o="${j}"]`) || document.querySelector(`#q${i} .opt`);
+  if(btn) btn.focus({preventScroll:true});
+});
+$("bEn").onclick = ()=>{ lang="en"; render(); };
+$("bHi").onclick = ()=>{ lang="hi"; render(); };
+function setMode(m){
+  if(m===mode) return;
+  const dirty = picked.some(p=>p!==null) || submitted;
+  if(dirty && !confirm(UI[lang].cMode)) return;
+  mode = m; resetAll();
+}
+$("mTest").onclick = ()=>setMode("test");
+$("mPrac").onclick = ()=>setMode("practice");
+$("bSubmit").onclick = ()=>{ if(confirm(UI[lang].cSub)) doSubmit(); };
+$("bShow").onclick = ()=>{ showAll=!showAll; render(); };
+$("bReset").onclick = resetAll;
+
+function paintStart(){
+  const u=UI[lang];
+  $("stTitle").textContent=u.title;
+  $("stSub").textContent=u.stSub;
+  $("stTest").innerHTML=u.stT+"<small>"+u.stTs+"</small>";
+  $("stPrac").innerHTML=u.stP+"<small>"+u.stPs+"</small>";
+  $("stEn").setAttribute("aria-pressed",lang==="en");
+  $("stHi").setAttribute("aria-pressed",lang==="hi");
+}
+function begin(m){ mode=m; $("start").classList.add("hidden"); resetAll(); }
+$("stTest").onclick=()=>begin("test");
+$("stPrac").onclick=()=>begin("practice");
+$("stEn").onclick=()=>{ lang="en"; render(); paintStart(); };
+$("stHi").onclick=()=>{ lang="hi"; render(); paintStart(); };
+$("bEn").addEventListener("click",paintStart);
+$("bHi").addEventListener("click",paintStart);
+render(); paintStart(); $("stTest").focus();
+</script>
+</body>
+</html>
