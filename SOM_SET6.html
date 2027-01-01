@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Strength of Materials Smart MCQ Set 6 – Thin Cylinders, Columns, Principal Stresses &amp; Revision | THE EXAM ENGINEER</title>
+<style>
+:root{
+  --navy:#12306b; --navy-deep:#0c2350; --orange:#f07f1a;
+  --bg:#f3f6fb; --card:#ffffff; --text:#16213a; --muted:#5b6782;
+  --line:#d9e0ec; --opt:#f7f9fd; --opt-hover:#eaf0fa;
+  --ok:#17803d; --ok-bg:#e6f6ec; --bad:#c0272d; --bad-bg:#fdecec;
+  --ex-bg:#fff7ee; --ex-line:#f3c58f; --chip:#e9eef8;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --navy:#2b4f9a; --navy-deep:#16264a; --orange:#ff9a3d;
+    --bg:#0f1524; --card:#18213a; --text:#e8edf8; --muted:#a3aec6;
+    --line:#2c3857; --opt:#1e2944; --opt-hover:#26345a;
+    --ok:#4cd17e; --ok-bg:#163a26; --bad:#ff6b70; --bad-bg:#3d1a1e;
+    --ex-bg:#2a2216; --ex-line:#6b4b22; --chip:#25304d;
+    color-scheme: dark;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:"Segoe UI","Noto Sans","Nirmala UI","Mangal",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  line-height:1.6;font-size:16px}
+header{background:var(--navy-deep);color:#fff;padding:22px 16px 18px}
+.wrap{max-width:860px;margin:0 auto}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand a{color:var(--orange);font-weight:700;text-decoration:none}
+.brand a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.channel{font-weight:800;letter-spacing:.5px}
+h1{margin:14px 0 4px;font-size:clamp(1.4rem,4.5vw,2rem);line-height:1.2}
+.sub{margin:0;color:#c9d5ee;font-size:.95rem}
+.rules{margin-top:10px;font-size:.88rem;color:#c9d5ee}
+.bar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:3px solid var(--orange);
+  box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 16px}
+.seg{display:inline-flex;border:2px solid var(--navy);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:transparent;color:var(--text);padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.stats{display:flex;gap:12px;flex-wrap:wrap;font-size:.9rem;font-weight:600}
+.stats .c{color:var(--ok)} .stats .w{color:var(--bad)} .stats .s{color:var(--orange)}
+.tools button{border:1px solid var(--line);background:var(--opt);color:var(--text);border-radius:8px;
+  padding:6px 10px;font:inherit;font-size:.85rem;cursor:pointer}
+.tools button:hover{background:var(--opt-hover)}
+button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+main{padding:18px 16px 40px}
+.q{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--navy);
+  border-radius:10px;padding:16px 16px 14px;margin:0 0 16px}
+.qhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.qno{font-weight:800;color:var(--navy)}
+@media (prefers-color-scheme: dark){.qno{color:#8fb0f5}}
+.chip{background:var(--chip);color:var(--muted);font-size:.75rem;font-weight:700;padding:2px 9px;border-radius:999px}
+.chip.lv-t{background:var(--bad-bg);color:var(--bad)}
+.chip.lv-h{background:var(--ex-bg);color:var(--orange)}
+.qtext{font-weight:600;margin:4px 0 12px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;border:1.5px solid var(--line);
+  background:var(--opt);color:var(--text);border-radius:8px;padding:9px 12px;font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){background:var(--opt-hover)}
+.opt:disabled{cursor:default}
+.opt .l{font-weight:800;min-width:1.8em;color:var(--muted)}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.opt.right .l{color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt.wrong .l{color:var(--bad)}
+.opt.sel{border-color:var(--navy);background:var(--opt-hover);box-shadow:inset 0 0 0 1px var(--navy)}
+.opt.sel .l{color:var(--navy)}
+@media (prefers-color-scheme: dark){.opt.sel .l{color:#8fb0f5}.opt.sel{border-color:#8fb0f5;box-shadow:inset 0 0 0 1px #8fb0f5}}
+.timer{font-variant-numeric:tabular-nums;font-weight:800}
+.timer.low{color:var(--bad)}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+.tools button.primary{background:var(--orange);border-color:var(--orange);color:#fff;font-weight:700}
+.tools button.primary:hover{filter:brightness(1.05);background:var(--orange)}
+.hidden{display:none !important}
+.result{background:var(--card);border:2px solid var(--orange);border-radius:12px;padding:16px;margin-bottom:18px}
+.result h2{margin:0 0 10px;font-size:1.2rem;color:var(--orange)}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.rgrid div{background:var(--opt);border-radius:8px;padding:8px 10px}
+.rgrid b{display:block;font-size:1.3rem}
+.result p{margin:10px 0 0;color:var(--muted);font-size:.9rem}
+.start{position:fixed;inset:0;z-index:20;background:rgba(8,18,40,.78);display:flex;align-items:center;justify-content:center;padding:16px}
+.start .card{background:var(--card);color:var(--text);border-top:6px solid var(--orange);border-radius:14px;max-width:440px;width:100%;padding:22px 20px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.start h2{margin:0 0 6px;font-size:1.3rem;color:var(--navy)}
+@media (prefers-color-scheme: dark){.start h2{color:#8fb0f5}}
+.start p{margin:0 0 16px;color:var(--muted);font-size:.92rem}
+.start .big{display:block;width:100%;margin:10px 0;padding:14px;border-radius:10px;font:inherit;font-size:1.05rem;font-weight:800;cursor:pointer;border:2px solid var(--navy);background:var(--opt);color:var(--text)}
+.start .big.primary{background:var(--orange);border-color:var(--orange);color:#fff}
+.start .big small{display:block;font-weight:500;font-size:.82rem;opacity:.9;margin-top:2px}
+.start .seg{margin-top:10px}
+.ex{margin-top:12px;background:var(--ex-bg);border:1px solid var(--ex-line);border-radius:8px;padding:12px 14px;font-size:.95rem}
+.ex .ans{font-weight:800;color:var(--ok);margin-bottom:4px}
+.ex .verdict-bad{color:var(--bad)}
+.sec{margin:24px 0 12px;font-weight:800;color:var(--orange);font-size:1.05rem;border-bottom:2px solid var(--line);padding-bottom:4px}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:10px 16px 30px}
+footer a{color:var(--orange)}
+@media (prefers-reduced-motion: no-preference){.ex{animation:show .25s ease-out}
+  @keyframes show{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<div class="start" id="start" role="dialog" aria-modal="true" aria-labelledby="stTitle">
+  <div class="card">
+    <h2 id="stTitle"></h2>
+    <p id="stSub"></p>
+    <button class="big primary" id="stTest"></button>
+    <button class="big" id="stPrac"></button>
+    <div class="seg" role="group" aria-label="Language">
+      <button id="stEn" aria-pressed="true">English</button>
+      <button id="stHi" aria-pressed="false">हिंदी</button>
+    </div>
+  </div>
+</div>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <span class="channel">THE EXAM ENGINEER</span>
+      <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a>
+    </div>
+    <h1 id="title"></h1>
+    <p class="sub" id="subtitle"></p>
+    <p class="rules" id="rules"></p>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="seg" role="group" aria-label="Language">
+      <button id="bEn" aria-pressed="true">English</button>
+      <button id="bHi" aria-pressed="false">हिंदी</button>
+    </div>
+    <div class="seg" role="group" aria-label="Mode">
+      <button id="mTest" aria-pressed="true"></button>
+      <button id="mPrac" aria-pressed="false"></button>
+    </div>
+    <div class="stats" aria-live="polite">
+      <span class="timer" id="timer"></span>
+      <span id="sAtt"></span><span class="c" id="sC"></span><span class="w" id="sW"></span><span class="s" id="sS"></span>
+    </div>
+    <div class="tools">
+      <button id="bSubmit" class="primary"></button>
+      <button id="bShow"></button>
+      <button id="bReset"></button>
+    </div>
+  </div>
+</div>
+
+<main><div class="wrap"><div id="result"></div><div id="list"></div></div></main>
+
+<footer>
+  <div id="foot"></div>
+  <div>© 2026 THE EXAM ENGINEER · <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a> · theexamengineer1@gmail.com</div>
+  <div>SSC JE AIR 14 · RRB JE 2025 (DMS)</div>
+</footer>
+
+<script>
+const UI = {
+  en:{title:"Strength of Materials Smart MCQ – Set 6",
+      sub:"Thin Cylinders & Spheres, Columns, Principal Stresses, Theories of Failure & Revision · RRB JE CBT-2 (Mechanical & Allied) · RRB JE PYQ based",
+      rules:"25 questions · 20 minutes (RRB CBT-2 pace: 150 Qs in 120 min) · +1 correct, −1/3 wrong",
+      stT:"Start Test",stTs:"20 minutes · timer · submit · full result",stP:"Practice Mode",stPs:"no timer · answer and explanation instantly",stSub:"Choose how you want to attempt this set",
+      rulesP:"Practice mode · no timer · tap an option to see the answer with full explanation instantly",
+      test:"Test",prac:"Practice",submit:"Submit test",time:"Time left",
+      cSub:"Submit the test now? You cannot change answers after submitting.",
+      cMode:"Switching mode will reset your current attempt. Continue?",
+      res:"Your result",un:"Not attempted",taken:"Time taken",acc:"Accuracy",auto:"Time over – test submitted automatically.",
+      resNote:"Answers and full explanations are now shown below each question. Read the explanation of every wrong and unattempted question.",
+      att:"Attempted",c:"Correct",w:"Wrong",s:"Score",show:"Show all answers",hide:"Hide unattempted answers",reset:"Reset",
+      ans:"Correct answer",yours:"Your answer is wrong.",right:"Your answer is correct.",num:"Simple numericals",
+      lv:{e:"Easy",p:"PYQ level",h:"Higher",t:"Tough"},
+      foot:"Original work, free for personal study. Share as it is with the channel link – no re-branding."},
+  hi:{title:"पदार्थ सामर्थ्य स्मार्ट MCQ – सेट 6",
+      sub:"पतले सिलिंडर व गोले, स्तंभ, मुख्य प्रतिबल, विफलता सिद्धांत एवं पुनरावृत्ति · RRB JE CBT-2 (मैकेनिकल एवं संबद्ध) · RRB JE PYQ आधारित",
+      rules:"25 प्रश्न · 20 मिनट (RRB CBT-2 गति: 120 मिनट में 150 प्रश्न) · सही +1, गलत −1/3",
+      stT:"टेस्ट शुरू करें",stTs:"20 मिनट · टाइमर · सबमिट · पूरा परिणाम",stP:"प्रैक्टिस मोड",stPs:"कोई टाइमर नहीं · उत्तर व व्याख्या तुरंत",stSub:"यह सेट कैसे हल करना है, चुनें",
+      rulesP:"प्रैक्टिस मोड · कोई टाइमर नहीं · विकल्प पर टैप करें, उत्तर और पूरी व्याख्या तुरंत दिखेगी",
+      test:"टेस्ट",prac:"प्रैक्टिस",submit:"टेस्ट सबमिट करें",time:"शेष समय",
+      cSub:"क्या अभी टेस्ट सबमिट करें? सबमिट के बाद उत्तर नहीं बदल सकेंगे।",
+      cMode:"मोड बदलने पर आपका वर्तमान प्रयास रीसेट हो जाएगा। जारी रखें?",
+      res:"आपका परिणाम",un:"बिना प्रयास",taken:"लिया गया समय",acc:"सटीकता",auto:"समय समाप्त – टेस्ट स्वतः सबमिट हो गया।",
+      resNote:"अब हर प्रश्न के नीचे उत्तर और पूरी व्याख्या दिख रही है। हर गलत और बिना प्रयास वाले प्रश्न की व्याख्या ज़रूर पढ़ें।",
+      att:"प्रयास",c:"सही",w:"गलत",s:"स्कोर",show:"सभी उत्तर दिखाएँ",hide:"बिना प्रयास वाले उत्तर छिपाएँ",reset:"रीसेट",
+      ans:"सही उत्तर",yours:"आपका उत्तर गलत है।",right:"आपका उत्तर सही है।",num:"सरल न्यूमेरिकल",
+      lv:{e:"आसान",p:"PYQ स्तर",h:"उच्च",t:"कठिन"},
+      foot:"मौलिक कार्य, व्यक्तिगत अध्ययन हेतु निःशुल्क। चैनल लिंक सहित जैसा है वैसा ही शेयर करें – री-ब्रांडिंग नहीं।"}
+};
+
+const Q = [
+/* 1 */ {ans:1, lv:"e", tag:{en:"Thin cylinder condition",hi:"पतले सिलिंडर की शर्त"},
+en:{q:"A pressure vessel is usually treated as a thin cylinder when its wall thickness is less than about:",
+o:["one-half of the diameter","one-twentieth of the diameter","one-fifth of the diameter","the full diameter"],
+e:"A cylinder is <b>thin</b> when <b>t < d ÷ 20</b> (some books use d ÷ 10). Then the hoop stress can be taken as <b>uniform</b> across the thickness and radial stress is negligible (notes Sec 10).<br>Thicker vessels – gun barrels, high-pressure hydraulic cylinders – are <b>thick cylinders</b>, analysed by Lamé's equations, where stress varies across the wall.<br><b>Why not the others:</b> (a), (c) and (d) describe thick walls.<br><b>Examples of thin shells:</b> boilers, gas cylinders, water pipes, air reservoirs of railway brakes."},
+hi:{q:"दाब पात्र को सामान्यतः पतला सिलिंडर तब माना जाता है जब उसकी दीवार की मोटाई लगभग किससे कम हो?",
+o:["व्यास का आधा","व्यास का बीसवाँ भाग","व्यास का पाँचवाँ भाग","पूरा व्यास"],
+e:"सिलिंडर <b>पतला</b> तब जब <b>t < d ÷ 20</b> (कुछ पुस्तकें d ÷ 10)। तब परिधीय प्रतिबल मोटाई में <b>एकसमान</b> माना जा सकता और त्रिज्य प्रतिबल नगण्य (नोट्स Sec 10)।<br>मोटे पात्र – तोप की नली, उच्च दाब हाइड्रोलिक सिलिंडर – <b>मोटे सिलिंडर</b>, लामे समीकरणों से विश्लेषित, जहाँ प्रतिबल दीवार में बदलता।<br><b>अन्य क्यों नहीं:</b> (a), (c) व (d) मोटी दीवारें।<br><b>पतले कोश के उदाहरण:</b> बॉयलर, गैस सिलिंडर, जल पाइप, रेलवे ब्रेक के वायु जलाशय।"}},
+
+/* 2 */ {ans:0, lv:"p", tag:{en:"Thin sphere",hi:"पतला गोला"},
+en:{q:"In a thin spherical shell of diameter d and thickness t under internal pressure p, the stress in the wall is:",
+o:["p d ÷ 4t in every direction","p d ÷ 2t in every direction","p d ÷ 2t around and p d ÷ 4t along","zero at the poles only"],
+e:"A sphere has no 'length' – any section through the centre is a great circle. Force balance on a hemisphere: p × π d<sup>2</sup> ÷ 4 = σ × π d t → <b>σ = p d ÷ 4t</b>, the same in <b>all directions</b> (notes Sec 10).<br>So for the same p, d and allowable stress, a sphere needs only <b>half the thickness</b> of a cylinder – which is why large gas holders are spherical.<br><b>Why not the others:</b> (b) is the cylinder's hoop stress; (c) describes a cylinder; (d) has no basis."},
+hi:{q:"आंतरिक दाब p के अधीन व्यास d व मोटाई t वाले पतले गोलीय कोश में दीवार का प्रतिबल है:",
+o:["हर दिशा में p d ÷ 4t","हर दिशा में p d ÷ 2t","परिधि पर p d ÷ 2t व अक्ष पर p d ÷ 4t","केवल ध्रुवों पर शून्य"],
+e:"गोले की कोई 'लंबाई' नहीं – केंद्र से गुजरता हर काट बड़ा वृत्त। अर्धगोले पर बल संतुलन: p × π d<sup>2</sup> ÷ 4 = σ × π d t → <b>σ = p d ÷ 4t</b>, <b>सभी दिशाओं</b> में समान (नोट्स Sec 10)।<br>अतः समान p, d व अनुमेय प्रतिबल पर गोले को सिलिंडर की <b>आधी मोटाई</b> चाहिए – इसीलिए बड़े गैस पात्र गोलीय।<br><b>अन्य क्यों नहीं:</b> (b) सिलिंडर का परिधीय प्रतिबल; (c) सिलिंडर का वर्णन; (d) निराधार।"}},
+
+/* 3 */ {ans:0, lv:"p", tag:{en:"Mohr's circle",hi:"मोर वृत्त"},
+en:{q:"In Mohr's circle for a two-dimensional stress system, the radius of the circle represents the:",
+o:["maximum in-plane shear stress","average normal stress","maximum principal stress","sum of the two normal stresses"],
+e:"Mohr's circle (notes Sec 11):<br>• <b>centre</b> at σ<sub>avg</sub> = (σ<sub>x</sub> + σ<sub>y</sub>) ÷ 2 on the σ-axis;<br>• <b>radius R</b> = √[((σ<sub>x</sub> − σ<sub>y</sub>) ÷ 2)<sup>2</sup> + τ<sup>2</sup>] = <b>maximum in-plane shear stress</b>;<br>• principal stresses σ<sub>1</sub>,<sub>2</sub> = centre ± R – where the circle cuts the σ-axis.<br>An angle 2θ on the circle corresponds to θ on the element.<br><b>Why not the others:</b> (b) is the centre; (c) is centre + radius; (d) is twice the centre."},
+hi:{q:"द्विविमीय प्रतिबल प्रणाली के मोर वृत्त में वृत्त की त्रिज्या दर्शाती है:",
+o:["अधिकतम अपरूपण प्रतिबल","औसत अभिलंब प्रतिबल का मान","अधिकतम मुख्य प्रतिबल","दोनों अभिलंब प्रतिबलों का योग"],
+e:"मोर वृत्त (नोट्स Sec 11):<br>• σ-अक्ष पर σ<sub>avg</sub> = (σ<sub>x</sub> + σ<sub>y</sub>) ÷ 2 पर <b>केंद्र</b>;<br>• <b>त्रिज्या R</b> = √[((σ<sub>x</sub> − σ<sub>y</sub>) ÷ 2)<sup>2</sup> + τ<sup>2</sup>] = <b>अधिकतम तल-अंतर्गत अपरूपण प्रतिबल</b>;<br>• मुख्य प्रतिबल σ<sub>1</sub>,<sub>2</sub> = केंद्र ± R – जहाँ वृत्त σ-अक्ष को काटता।<br>वृत्त पर कोण 2θ अवयव पर θ के संगत।<br><b>अन्य क्यों नहीं:</b> (b) केंद्र; (c) केंद्र + त्रिज्या; (d) केंद्र का दोगुना।"}},
+
+/* 4 */ {ans:3, lv:"e", tag:{en:"Revision – Poisson's ratio",hi:"पुनरावृत्ति – पॉइसन अनुपात"},
+en:{q:"The ratio of lateral strain to longitudinal strain in a bar under axial load is called:",
+o:["modulus of rigidity","bulk modulus","modular ratio","Poisson's ratio"],
+e:"<b>Poisson's ratio μ = lateral strain ÷ longitudinal strain</b> – about 0.3 for steel; it lies between 0 and 0.5 (notes Sec 3).<br><b>Why not the others:</b> (a) G = shear stress ÷ shear strain; (b) K = hydrostatic stress ÷ volumetric strain; (c) modular ratio = E<sub>1</sub> ÷ E<sub>2</sub> of two materials, used in composite sections.<br><b>Revision link:</b> E = 2G (1 + μ) = 3K (1 − 2μ)."},
+hi:{q:"अक्षीय भार में छड़ की पार्श्व विकृति व अनुदैर्ध्य विकृति का अनुपात कहलाता है:",
+o:["दृढ़ता मापांक","आयतन मापांक","मॉड्यूलर अनुपात","पॉइसन अनुपात"],
+e:"<b>पॉइसन अनुपात μ = पार्श्व विकृति ÷ अनुदैर्ध्य विकृति</b> – इस्पात हेतु लगभग 0.3; 0 व 0.5 के बीच (नोट्स Sec 3)।<br><b>अन्य क्यों नहीं:</b> (a) G = अपरूपण प्रतिबल ÷ अपरूपण विकृति; (b) K = द्रवस्थैतिक प्रतिबल ÷ आयतनी विकृति; (c) मॉड्यूलर अनुपात = दो पदार्थों का E<sub>1</sub> ÷ E<sub>2</sub>, संयुक्त सेक्शनों में।<br><b>पुनरावृत्ति संबंध:</b> E = 2G (1 + μ) = 3K (1 − 2μ)।"}},
+
+/* 5 */ {ans:2, lv:"h", num:1, tag:{en:"Numerical – principal stresses",hi:"न्यूमेरिकल – मुख्य प्रतिबल"},
+en:{q:"At a point in a machine part, σ<sub>x</sub> = 80 MPa tensile, σ<sub>y</sub> = 20 MPa tensile and the shear stress τ<sub>xy</sub> = 40 MPa. The principal stresses are:",
+o:["80 MPa and 20 MPa","90 MPa and 10 MPa","100 MPa and 0 MPa","130 MPa and −30 MPa"],
+e:"<b>σ<sub>1</sub>,<sub>2</sub> = (σ<sub>x</sub> + σ<sub>y</sub>) ÷ 2 ± √[((σ<sub>x</sub> − σ<sub>y</sub>) ÷ 2)<sup>2</sup> + τ<sup>2</sup>]</b> (notes Sec 11).<br>(σ<sub>x</sub> + σ<sub>y</sub>) ÷ 2 = 50; (σ<sub>x</sub> − σ<sub>y</sub>) ÷ 2 = 30; √(30<sup>2</sup> + 40<sup>2</sup>) = 50.<br>σ<sub>1</sub> = 50 + 50 = <b>100 MPa</b>; σ<sub>2</sub> = 50 − 50 = <b>0</b>.<br>Maximum in-plane shear = radius of Mohr's circle = <b>50 MPa</b>.<br><b>Distractor check:</b> (a) shear ignored; (b) radius taken as 40; (d) radius taken as 80 – τ added twice."},
+hi:{q:"एक मशीन पुर्ज़े के किसी बिंदु पर σ<sub>x</sub> = 80 MPa तनन, σ<sub>y</sub> = 20 MPa तनन व अपरूपण प्रतिबल τ<sub>xy</sub> = 40 MPa है। मुख्य प्रतिबल हैं:",
+o:["80 MPa व 20 MPa","90 MPa व 10 MPa","100 MPa व 0 MPa","130 MPa व −30 MPa"],
+e:"<b>σ<sub>1</sub>,<sub>2</sub> = (σ<sub>x</sub> + σ<sub>y</sub>) ÷ 2 ± √[((σ<sub>x</sub> − σ<sub>y</sub>) ÷ 2)<sup>2</sup> + τ<sup>2</sup>]</b> (नोट्स Sec 11)।<br>(σ<sub>x</sub> + σ<sub>y</sub>) ÷ 2 = 50; (σ<sub>x</sub> − σ<sub>y</sub>) ÷ 2 = 30; √(30<sup>2</sup> + 40<sup>2</sup>) = 50।<br>σ<sub>1</sub> = 50 + 50 = <b>100 MPa</b>; σ<sub>2</sub> = 50 − 50 = <b>0</b>।<br>अधिकतम तल-अंतर्गत अपरूपण = मोर वृत्त की त्रिज्या = <b>50 MPa</b>।<br><b>गलत विकल्प कैसे बने:</b> (a) अपरूपण अनदेखा; (b) त्रिज्या 40 ली; (d) त्रिज्या 80 – τ दो बार जोड़ा।"}},
+
+/* 6 */ {ans:0, lv:"p", num:1, tag:{en:"Numerical – cylinder stresses",hi:"न्यूमेरिकल – सिलिंडर प्रतिबल"},
+en:{q:"A thin cylindrical air receiver of 1 m diameter and 10 mm wall thickness holds air at an internal pressure of 2 MPa. The hoop stress and the longitudinal stress are:",
+o:["100 MPa and 50 MPa","50 MPa and 100 MPa","200 MPa and 100 MPa","100 MPa and 100 MPa"],
+e:"(notes Sec 10):<br>• σ<sub>h</sub> = p d ÷ 2t = 2 × 1000 ÷ (2 × 10) = <b>100 MPa</b>;<br>• σ<sub>l</sub> = p d ÷ 4t = 2 × 1000 ÷ (4 × 10) = <b>50 MPa</b>.<br><b>Distractor check:</b> (b) values swapped; (c) the 2 in 2t left out; (d) sphere-like equal stresses assumed – and doubled.<br><b>Units:</b> MPa × mm ÷ mm = MPa."},
+hi:{q:"1 m व्यास व 10 mm दीवार मोटाई वाले पतले बेलनाकार वायु पात्र में 2 MPa आंतरिक दाब पर वायु है। परिधीय प्रतिबल व अनुदैर्ध्य प्रतिबल हैं:",
+o:["100 MPa व 50 MPa","50 MPa व 100 MPa","200 MPa व 100 MPa","100 MPa व 100 MPa"],
+e:"(नोट्स Sec 10):<br>• σ<sub>h</sub> = p d ÷ 2t = 2 × 1000 ÷ (2 × 10) = <b>100 MPa</b>;<br>• σ<sub>l</sub> = p d ÷ 4t = 2 × 1000 ÷ (4 × 10) = <b>50 MPa</b>।<br><b>गलत विकल्प कैसे बने:</b> (b) मान उलटे; (c) 2t का 2 छूटा; (d) गोले जैसे समान प्रतिबल माने – और दोगुने।<br><b>इकाइयाँ:</b> MPa × mm ÷ mm = MPa।"}},
+
+/* 7 */ {ans:2, lv:"p", tag:{en:"Theories of failure",hi:"विफलता सिद्धांत"},
+en:{q:"For designing parts made of brittle materials such as cast iron, the theory of failure generally used is the:",
+o:["maximum shear stress theory","maximum distortion energy theory","maximum principal stress theory","maximum strain energy theory"],
+e:"Theories of failure (notes Sec 11):<br>• <b>maximum principal stress theory – Rankine</b> – failure when σ<sub>1</sub> reaches the ultimate tensile strength; suits <b>brittle</b> materials, which fail by tension;<br>• <b>maximum shear stress – Tresca / Guest</b> and <b>distortion energy – von Mises</b> – suit <b>ductile</b> materials, which yield in shear; von Mises agrees best with tests;<br>• maximum strain and strain energy theories are of less practical use.<br><b>Why not the others:</b> (a) and (b) are for ductile materials; (d) is rarely used."},
+hi:{q:"ढलवाँ लोहे जैसे भंगुर पदार्थों के पुर्ज़ों के डिज़ाइन हेतु सामान्यतः प्रयुक्त विफलता सिद्धांत है:",
+o:["अधिकतम अपरूपण प्रतिबल सिद्धांत","अधिकतम विरूपण ऊर्जा सिद्धांत","अधिकतम मुख्य प्रतिबल सिद्धांत","अधिकतम विकृति ऊर्जा सिद्धांत"],
+e:"विफलता सिद्धांत (नोट्स Sec 11):<br>• <b>अधिकतम मुख्य प्रतिबल सिद्धांत – रैंकिन</b> – σ<sub>1</sub> चरम तनन सामर्थ्य तक पहुँचने पर विफलता; <b>भंगुर</b> पदार्थों हेतु उपयुक्त, जो तनाव से विफल होते;<br>• <b>अधिकतम अपरूपण प्रतिबल – ट्रेस्का / गेस्ट</b> व <b>विरूपण ऊर्जा – वॉन मिसेज़</b> – <b>तन्य</b> पदार्थों हेतु, जो अपरूपण में पराभूत होते; वॉन मिसेज़ परीक्षणों से सबसे अधिक मेल खाता;<br>• अधिकतम विकृति व विकृति ऊर्जा सिद्धांत कम व्यावहारिक।<br><b>अन्य क्यों नहीं:</b> (a) व (b) तन्य पदार्थों हेतु; (d) कम प्रयुक्त।"}},
+
+/* 8 */ {ans:1, lv:"p", tag:{en:"Principal planes",hi:"मुख्य तल"},
+en:{q:"Principal planes at a point in a stressed body are the planes on which the:",
+o:["normal stress is zero","shear stress is zero","shear stress is maximum","resultant stress is zero"],
+e:"<b>Principal planes</b> – planes carrying <b>zero shear stress</b>; the normal stresses on them are the <b>principal stresses</b> – the maximum σ<sub>1</sub> and minimum σ<sub>2</sub> normal stresses at that point. There are two, at 90° to each other (notes Sec 11).<br>Planes of <b>maximum shear</b> are at <b>45°</b> to the principal planes.<br><b>Why not the others:</b> (a) zero normal stress is a different condition – pure shear planes; (c) max shear planes are at 45°; (d) the resultant is generally not zero."},
+hi:{q:"प्रतिबलित पिंड के किसी बिंदु पर मुख्य तल वे तल हैं जिन पर:",
+o:["अभिलंब प्रतिबल शून्य होता है","अपरूपण प्रतिबल शून्य होता है","अपरूपण प्रतिबल अधिकतम होता है","परिणामी प्रतिबल शून्य होता है"],
+e:"<b>मुख्य तल</b> – <b>शून्य अपरूपण प्रतिबल</b> वाले तल; उन पर अभिलंब प्रतिबल <b>मुख्य प्रतिबल</b> हैं – उस बिंदु पर अधिकतम σ<sub>1</sub> व न्यूनतम σ<sub>2</sub> अभिलंब प्रतिबल। ये दो, एक-दूसरे से 90° पर (नोट्स Sec 11)।<br><b>अधिकतम अपरूपण</b> के तल मुख्य तलों से <b>45°</b> पर।<br><b>अन्य क्यों नहीं:</b> (a) शून्य अभिलंब प्रतिबल भिन्न शर्त – शुद्ध अपरूपण तल; (c) अधिकतम अपरूपण तल 45° पर; (d) परिणामी सामान्यतः शून्य नहीं।"}},
+
+/* 9 */ {ans:3, lv:"h", num:1, tag:{en:"Numerical – wall thickness",hi:"न्यूमेरिकल – दीवार मोटाई"},
+en:{q:"A thin cylindrical pipe of 800 mm diameter is to carry water at an internal pressure of 1.5 MPa. If the allowable tensile stress is 120 MPa, the minimum wall thickness needed is:",
+o:["2.5 mm","10 mm","20 mm","5 mm"],
+e:"Design is governed by the <b>larger</b> stress – the hoop stress (notes Sec 10):<br>σ<sub>h</sub> = p d ÷ 2t ≤ σ<sub>allow</sub> → <b>t = p d ÷ (2 σ<sub>allow</sub>)</b> = 1.5 × 800 ÷ (2 × 120) = 1200 ÷ 240 = <b>5 mm</b>.<br><b>Distractor check:</b> (a) 2.5 mm – designed on the longitudinal stress p d ÷ 4t; (b) 10 mm – the 2 left out; (c) 20 mm – a slip.<br><b>Rule:</b> always design a thin cylinder on the hoop stress."},
+hi:{q:"800 mm व्यास के पतले बेलनाकार पाइप को 1.5 MPa आंतरिक दाब पर जल ले जाना है। अनुमेय तनन प्रतिबल 120 MPa हो तो आवश्यक न्यूनतम दीवार मोटाई है:",
+o:["2.5 mm","10 mm","20 mm","5 mm"],
+e:"डिज़ाइन <b>बड़े</b> प्रतिबल – परिधीय प्रतिबल – से नियंत्रित (नोट्स Sec 10):<br>σ<sub>h</sub> = p d ÷ 2t ≤ σ<sub>allow</sub> → <b>t = p d ÷ (2 σ<sub>allow</sub>)</b> = 1.5 × 800 ÷ (2 × 120) = 1200 ÷ 240 = <b>5 mm</b>।<br><b>गलत विकल्प कैसे बने:</b> (a) 2.5 mm – अनुदैर्ध्य प्रतिबल p d ÷ 4t पर डिज़ाइन; (b) 10 mm – 2 छूटा; (c) 20 mm – चूक।<br><b>नियम:</b> पतला सिलिंडर सदा परिधीय प्रतिबल पर डिज़ाइन करें।"}},
+
+/* 10 */ {ans:2, lv:"p", tag:{en:"Slenderness ratio",hi:"तनुता अनुपात"},
+en:{q:"The slenderness ratio of a column, which decides whether it fails by crushing or by buckling, is the ratio of its:",
+o:["actual length to its diameter","least MOI to its own area","effective length to least k","load to its cross-sectional area"],
+e:"<b>Slenderness ratio λ = L<sub>e</sub> ÷ k<sub>min</sub></b>, where k<sub>min</sub> = √(I<sub>min</sub> ÷ A) (notes Sec 11).<br>• small λ – <b>short column</b> – fails by crushing;<br>• large λ – <b>long column</b> – fails by buckling; Euler load P = π<sup>2</sup> E A ÷ λ<sup>2</sup>.<br><b>Why not the others:</b> (a) ignores end conditions and the shape of the section; (b) I ÷ A is k<sup>2</sup>, not λ; (d) is the direct stress.<br><b>Use:</b> the column buckles about the axis of the <b>least</b> k."},
+hi:{q:"स्तंभ का तनुता अनुपात, जो तय करता है कि वह कुचलन से विफल होगा या बकलिंग से, किसका अनुपात है?",
+o:["वास्तविक लंबाई व उसका व्यास","न्यूनतम MOI व उसका क्षेत्रफल","प्रभावी लंबाई व न्यूनतम k","भार व अनुप्रस्थ क्षेत्रफल"],
+e:"<b>तनुता अनुपात λ = L<sub>e</sub> ÷ k<sub>min</sub></b>, जहाँ k<sub>min</sub> = √(I<sub>min</sub> ÷ A) (नोट्स Sec 11)।<br>• कम λ – <b>छोटा स्तंभ</b> – कुचलन से विफल;<br>• अधिक λ – <b>लंबा स्तंभ</b> – बकलिंग से विफल; ऑयलर भार P = π<sup>2</sup> E A ÷ λ<sup>2</sup>।<br><b>अन्य क्यों नहीं:</b> (a) सिरा दशाएँ व सेक्शन आकृति अनदेखी; (b) I ÷ A = k<sup>2</sup>, λ नहीं; (d) प्रत्यक्ष प्रतिबल।<br><b>उपयोग:</b> स्तंभ <b>न्यूनतम</b> k वाली अक्ष के परितः बकल होता।"}},
+
+/* 11 */ {ans:3, lv:"e", tag:{en:"Hoop stress name",hi:"परिधीय प्रतिबल का नाम"},
+en:{q:"In a thin cylindrical shell under internal pressure, the hoop stress is also known as the:",
+o:["longitudinal stress","radial stress","axial stress","circumferential stress"],
+e:"<b>Hoop stress = circumferential stress</b> – it acts tangentially around the circumference, like the tension in the hoop of a barrel: σ<sub>h</sub> = p d ÷ 2t (notes Sec 10).<br><b>Why not the others:</b> (a) and (c) act along the axis – p d ÷ 4t; (b) radial stress acts through the thickness and is negligible in thin shells.<br><b>Remember:</b> hoop = circumferential = tangential."},
+hi:{q:"आंतरिक दाब वाले पतले बेलनाकार कोश में परिधीय प्रतिबल को यह भी कहते हैं:",
+o:["अनुदैर्ध्य प्रतिबल","त्रिज्य प्रतिबल","अक्षीय प्रतिबल","वृत्ताकार हूप प्रतिबल"],
+e:"<b>परिधीय प्रतिबल = हूप प्रतिबल</b> – परिधि के चारों ओर स्पर्शरेखीय कार्य करता, पीपे के छल्ले के तनाव जैसा: σ<sub>h</sub> = p d ÷ 2t (नोट्स Sec 10)।<br><b>अन्य क्यों नहीं:</b> (a) व (c) अक्ष के अनुदिश – p d ÷ 4t; (b) त्रिज्य प्रतिबल मोटाई में, पतले कोशों में नगण्य।<br><b>याद रखें:</b> हूप = परिधीय = स्पर्शरेखीय।"}},
+
+/* 12 */ {ans:2, lv:"p", num:1, tag:{en:"Numerical – thin sphere",hi:"न्यूमेरिकल – पतला गोला"},
+en:{q:"A thin spherical gas vessel of 1 m diameter has a wall thickness of 5 mm and holds gas at 1 MPa. The stress in its wall is:",
+o:["100 MPa","25 MPa","50 MPa","200 MPa"],
+e:"Thin sphere: <b>σ = p d ÷ 4t</b> (notes Sec 10).<br>σ = 1 × 1000 ÷ (4 × 5) = <b>50 MPa</b> – equal in all directions.<br><b>Distractor check:</b> (a) 100 MPa = p d ÷ 2t – the cylinder hoop formula; (b) 25 MPa – 8t used; (d) 200 MPa = p d ÷ t."},
+hi:{q:"1 m व्यास वाले पतले गोलीय गैस पात्र की दीवार मोटाई 5 mm है और उसमें 1 MPa पर गैस है। उसकी दीवार में प्रतिबल है:",
+o:["100 MPa","25 MPa","50 MPa","200 MPa"],
+e:"पतला गोला: <b>σ = p d ÷ 4t</b> (नोट्स Sec 10)।<br>σ = 1 × 1000 ÷ (4 × 5) = <b>50 MPa</b> – सभी दिशाओं में समान।<br><b>गलत विकल्प कैसे बने:</b> (a) 100 MPa = p d ÷ 2t – सिलिंडर परिधीय सूत्र; (b) 25 MPa – 8t लिया; (d) 200 MPa = p d ÷ t।"}},
+
+/* 13 */ {ans:2, lv:"p", tag:{en:"Hoop and longitudinal stress",hi:"परिधीय व अनुदैर्ध्य प्रतिबल"},
+en:{q:"In a thin cylindrical shell under internal pressure, the ratio of the hoop stress to the longitudinal stress is:",
+o:["1","4","2","0.5"],
+e:"Thin cylinder with internal pressure p, diameter d, thickness t (notes Sec 10):<br>• <b>hoop or circumferential stress σ<sub>h</sub> = p d ÷ 2t</b>;<br>• <b>longitudinal stress σ<sub>l</sub> = p d ÷ 4t</b>.<br>Ratio σ<sub>h</sub> ÷ σ<sub>l</sub> = <b>2</b> – the hoop stress is twice the longitudinal stress.<br><b>Why not the others:</b> (a) is true for a <b>thin sphere</b>, where the stress is p d ÷ 4t in every direction; (b) and (d) have no basis.<br><b>Result:</b> a cylinder bursts along its length."},
+hi:{q:"आंतरिक दाब वाले पतले बेलनाकार कोश में परिधीय प्रतिबल व अनुदैर्ध्य प्रतिबल का अनुपात है:",
+o:["1","4","2","0.5"],
+e:"आंतरिक दाब p, व्यास d, मोटाई t वाला पतला सिलिंडर (नोट्स Sec 10):<br>• <b>परिधीय प्रतिबल σ<sub>h</sub> = p d ÷ 2t</b>;<br>• <b>अनुदैर्ध्य प्रतिबल σ<sub>l</sub> = p d ÷ 4t</b>।<br>अनुपात σ<sub>h</sub> ÷ σ<sub>l</sub> = <b>2</b> – परिधीय प्रतिबल अनुदैर्ध्य का दोगुना।<br><b>अन्य क्यों नहीं:</b> (a) <b>पतले गोले</b> हेतु सत्य, जहाँ हर दिशा में p d ÷ 4t; (b) व (d) निराधार।<br><b>परिणाम:</b> सिलिंडर लंबाई के अनुदिश फटता।"}},
+
+/* 14 */ {ans:3, lv:"h", tag:{en:"Middle-third rule · revision",hi:"मध्य-तिहाई नियम · पुनरावृत्ति"},
+en:{q:"A short rectangular masonry pier of width b carries a compressive load at some eccentricity along the width. For no tension to develop anywhere in the section, the eccentricity must not exceed:",
+o:["b ÷ 2","b ÷ 3","b ÷ 4","b ÷ 6"],
+e:"Combined direct and bending stress: σ = P ÷ A (1 ± 6e ÷ b). Tension appears when 6e ÷ b > 1, so for <b>no tension</b>, <b>e ≤ b ÷ 6</b> (notes Sec 11 eccentric loading).<br>The load must lie within the <b>middle third</b> of the width – the <b>kern or core</b> of the section. For a solid circle, e ≤ d ÷ 8.<br><b>Why not the others:</b> (a), (b) and (c) allow tension at the far edge – dangerous for masonry and concrete, which are weak in tension.<br><b>Revision link:</b> this combines direct stress P ÷ A with bending stress M ÷ Z."},
+hi:{q:"b चौड़ाई वाला छोटा आयताकार चिनाई स्तंभ चौड़ाई के अनुदिश कुछ उत्केंद्रता पर संपीडन भार वहन करता है। काट में कहीं भी तनाव न बनने हेतु उत्केंद्रता अधिक नहीं होनी चाहिए:",
+o:["b ÷ 2","b ÷ 3","b ÷ 4","b ÷ 6"],
+e:"संयुक्त प्रत्यक्ष व बंकन प्रतिबल: σ = P ÷ A (1 ± 6e ÷ b)। 6e ÷ b > 1 पर तनाव आता, अतः <b>तनाव न होने</b> हेतु <b>e ≤ b ÷ 6</b> (नोट्स Sec 11 उत्केंद्री भारण)।<br>भार चौड़ाई के <b>मध्य तिहाई</b> में होना चाहिए – सेक्शन का <b>कर्नेल या कोर</b>। ठोस वृत्त हेतु e ≤ d ÷ 8।<br><b>अन्य क्यों नहीं:</b> (a), (b) व (c) दूर के किनारे पर तनाव देते – चिनाई व कंक्रीट हेतु ख़तरनाक, जो तनाव में कमज़ोर।<br><b>पुनरावृत्ति संबंध:</b> यह प्रत्यक्ष प्रतिबल P ÷ A को बंकन प्रतिबल M ÷ Z से जोड़ता।"}},
+
+/* 15 */ {ans:3, lv:"p", tag:{en:"Rankine's formula",hi:"रैंकिन सूत्र"},
+en:{q:"Rankine's formula for columns is preferred in practice because it:",
+o:["applies only to very long columns","ignores the crushing strength of the material","is exact for ideally straight columns","suits both short and long columns"],
+e:"<b>Rankine–Gordon formula:</b> 1 ÷ P<sub>R</sub> = 1 ÷ P<sub>c</sub> + 1 ÷ P<sub>E</sub>, where P<sub>c</sub> = σ<sub>c</sub> A is the crushing load and P<sub>E</sub> the Euler load (notes Sec 11).<br>• for a <b>short</b> column P<sub>E</sub> is huge → P<sub>R</sub> ≈ P<sub>c</sub> – crushing;<br>• for a <b>long</b> column P<sub>c</sub> is comparatively large → P<sub>R</sub> ≈ P<sub>E</sub> – buckling.<br>So it is an <b>empirical formula covering all lengths</b>: P<sub>R</sub> = σ<sub>c</sub> A ÷ [1 + a (L<sub>e</sub> ÷ k)<sup>2</sup>].<br><b>Why not the others:</b> (a) and (b) describe Euler; (c) Rankine is empirical, not exact."},
+hi:{q:"स्तंभों हेतु रैंकिन सूत्र व्यवहार में पसंद किया जाता है क्योंकि यह:",
+o:["केवल बहुत लंबे स्तंभों पर लागू होता है","पदार्थ की कुचलन सामर्थ्य अनदेखी करता है","आदर्श सीधे स्तंभों हेतु सटीक है","छोटे व लंबे दोनों स्तंभों पर लागू"],
+e:"<b>रैंकिन–गॉर्डन सूत्र:</b> 1 ÷ P<sub>R</sub> = 1 ÷ P<sub>c</sub> + 1 ÷ P<sub>E</sub>, जहाँ P<sub>c</sub> = σ<sub>c</sub> A कुचलन भार और P<sub>E</sub> ऑयलर भार (नोट्स Sec 11)।<br>• <b>छोटे</b> स्तंभ हेतु P<sub>E</sub> बहुत बड़ा → P<sub>R</sub> ≈ P<sub>c</sub> – कुचलन;<br>• <b>लंबे</b> स्तंभ हेतु P<sub>c</sub> तुलनात्मक रूप से बड़ा → P<sub>R</sub> ≈ P<sub>E</sub> – बकलिंग।<br>अतः यह <b>सभी लंबाइयों को कवर करने वाला अनुभवजन्य सूत्र</b>: P<sub>R</sub> = σ<sub>c</sub> A ÷ [1 + a (L<sub>e</sub> ÷ k)<sup>2</sup>]।<br><b>अन्य क्यों नहीं:</b> (a) व (b) ऑयलर का वर्णन; (c) रैंकिन अनुभवजन्य है, सटीक नहीं।"}},
+
+/* 16 */ {ans:1, lv:"p", tag:{en:"Bursting of a pipe · scenario",hi:"पाइप का फटना · परिस्थिति"},
+en:{q:"When an over-pressurised water pipe bursts, the crack usually runs along its length rather than around its circumference. This is because:",
+o:["the longitudinal stress is twice the hoop stress","the hoop stress is twice the longitudinal stress","the pipe is weaker around its circumference","water pressure acts only along the axis"],
+e:"The <b>hoop stress p d ÷ 2t</b> acts around the circumference and tries to split the pipe along a <b>longitudinal plane</b>. It is <b>twice</b> the longitudinal stress p d ÷ 4t, which acts on the cross-section (notes Sec 10).<br>So the pipe reaches the limit first on the longitudinal plane – the crack opens <b>along the length</b>.<br><b>Why not the others:</b> (a) is reversed; (c) has no basis; (d) pressure acts equally in all directions.<br><b>Design consequence:</b> longitudinal riveted or welded seams need a higher efficiency than circumferential seams."},
+hi:{q:"अधिक दाब वाला जल पाइप फटने पर दरार प्रायः परिधि के चारों ओर नहीं, लंबाई के अनुदिश चलती है। इसका कारण है:",
+o:["अनुदैर्ध्य प्रतिबल परिधीय का दोगुना होता है","परिधीय प्रतिबल अनुदैर्ध्य का दोगुना होता है","पाइप परिधि के चारों ओर कमज़ोर होता है","जल दाब केवल अक्ष के अनुदिश कार्य करता है"],
+e:"<b>परिधीय प्रतिबल p d ÷ 2t</b> परिधि के चारों ओर कार्य करता और पाइप को <b>अनुदैर्ध्य तल</b> पर चीरने का प्रयास करता। यह अनुप्रस्थ काट पर कार्यरत अनुदैर्ध्य प्रतिबल p d ÷ 4t का <b>दोगुना</b> (नोट्स Sec 10)।<br>अतः पाइप पहले अनुदैर्ध्य तल पर सीमा तक पहुँचता – दरार <b>लंबाई के अनुदिश</b> खुलती।<br><b>अन्य क्यों नहीं:</b> (a) उल्टा; (c) निराधार; (d) दाब सभी दिशाओं में समान।<br><b>डिज़ाइन परिणाम:</b> अनुदैर्ध्य रिवेट या वेल्ड सीमों को परिधीय सीमों से अधिक दक्षता चाहिए।"}},
+
+/* 17 */ {ans:1, lv:"p", tag:{en:"Pure shear",hi:"शुद्ध अपरूपण"},
+en:{q:"An element is in a state of pure shear with shear stress τ and no normal stresses. Its principal stresses are:",
+o:["τ and zero","+τ and −τ","2τ and zero","τ ÷ 2 and −τ ÷ 2"],
+e:"For σ<sub>x</sub> = σ<sub>y</sub> = 0 and shear τ: σ<sub>1</sub>,<sub>2</sub> = 0 ± √(0 + τ<sup>2</sup>) = <b>±τ</b> – one tensile, one compressive, equal in size, on planes at <b>45°</b> (notes Sec 11).<br>Mohr's circle is centred at the <b>origin</b> with radius τ.<br>This is the state at the surface of a shaft in torsion – which is why brittle shafts break on a 45° helix.<br><b>Why not the others:</b> (a) and (c) need an extra normal stress; (d) halves the values wrongly."},
+hi:{q:"एक अवयव अपरूपण प्रतिबल τ व बिना अभिलंब प्रतिबलों के शुद्ध अपरूपण की अवस्था में है। उसके मुख्य प्रतिबल हैं:",
+o:["τ व शून्य","+τ व −τ","2τ व शून्य","τ ÷ 2 व −τ ÷ 2"],
+e:"σ<sub>x</sub> = σ<sub>y</sub> = 0 व अपरूपण τ हेतु: σ<sub>1</sub>,<sub>2</sub> = 0 ± √(0 + τ<sup>2</sup>) = <b>±τ</b> – एक तनन, एक संपीडन, बराबर, <b>45°</b> तलों पर (नोट्स Sec 11)।<br>मोर वृत्त <b>मूल बिंदु</b> पर केंद्रित, त्रिज्या τ।<br>यही ऐंठन में शाफ़्ट की सतह की अवस्था – इसीलिए भंगुर शाफ़्ट 45° हेलिक्स पर टूटते।<br><b>अन्य क्यों नहीं:</b> (a) व (c) हेतु अतिरिक्त अभिलंब प्रतिबल चाहिए; (d) मान गलत आधे।"}},
+
+/* 18 */ {ans:3, lv:"p", tag:{en:"Validity of Euler's formula",hi:"ऑयलर सूत्र की वैधता"},
+en:{q:"Euler's formula for the crippling load of a column is valid only for:",
+o:["short columns that fail by crushing","columns made of brittle materials only","columns carrying eccentric loads","long slender columns that fail by buckling"],
+e:"<b>Euler's formula:</b> P<sub>E</sub> = π<sup>2</sup> E I ÷ L<sub>e</sub><sup>2</sup> – derived for an <b>ideal long, slender column</b> that fails by <b>elastic buckling</b> before the direct stress reaches the crushing strength (notes Sec 11).<br>For <b>short columns</b> it gives an impossibly high load – they fail by <b>crushing</b> at σ<sub>c</sub> × A. For steel, Euler is valid roughly above a slenderness ratio of about 80 to 100.<br><b>Why not the others:</b> (a) is the opposite; (b) material type is not the criterion; (c) eccentric loading needs the secant or Rankine approach.<br><b>All lengths:</b> Rankine's formula."},
+hi:{q:"स्तंभ के अपंगकारी भार हेतु ऑयलर सूत्र केवल किसके लिए मान्य है?",
+o:["कुचलन से विफल होने वाले छोटे स्तंभ","केवल भंगुर पदार्थों के स्तंभ","उत्केंद्री भार वहन करते स्तंभ","बकलिंग से विफल होने वाले लंबे पतले स्तंभ"],
+e:"<b>ऑयलर सूत्र:</b> P<sub>E</sub> = π<sup>2</sup> E I ÷ L<sub>e</sub><sup>2</sup> – उस <b>आदर्श लंबे, पतले स्तंभ</b> हेतु व्युत्पन्न जो प्रत्यक्ष प्रतिबल के कुचलन सामर्थ्य तक पहुँचने से पहले <b>प्रत्यास्थ बकलिंग</b> से विफल होता (नोट्स Sec 11)।<br><b>छोटे स्तंभों</b> हेतु यह असंभव रूप से अधिक भार देता – वे σ<sub>c</sub> × A पर <b>कुचलन</b> से विफल। इस्पात हेतु ऑयलर लगभग 80 से 100 तनुता अनुपात से ऊपर मान्य।<br><b>अन्य क्यों नहीं:</b> (a) उल्टा; (b) पदार्थ प्रकार कसौटी नहीं; (c) उत्केंद्री भार हेतु सेकेंट या रैंकिन विधि।<br><b>सभी लंबाइयाँ:</b> रैंकिन सूत्र।"}},
+
+/* 19 */ {ans:0, lv:"h", tag:{en:"Columns and stresses · statements",hi:"स्तंभ व प्रतिबल · कथन"},
+en:{q:"Consider these statements:<br>I. Euler's formula is not valid for short columns.<br>II. A column with both ends fixed has an effective length equal to its actual length.<br>III. Principal planes are the planes that carry the maximum shear stress.<br>Which of these are correct?",
+o:["I only","I and II only","II and III only","I and III only"],
+e:"<b>I – correct:</b> short columns fail by crushing; Euler overestimates their strength (notes Sec 11).<br><b>II – wrong:</b> both ends fixed → L<sub>e</sub> = <b>L ÷ 2</b>; L<sub>e</sub> = L is for both ends hinged.<br><b>III – wrong:</b> principal planes carry <b>zero</b> shear stress; maximum shear acts on planes at 45° to them.<br><b>So the answer is 'I only'</b>.<br><b>Exam tip:</b> two statements are false here."},
+hi:{q:"निम्न कथनों पर विचार करें:<br>I. ऑयलर सूत्र छोटे स्तंभों हेतु मान्य नहीं है।<br>II. दोनों सिरे स्थिर स्तंभ की प्रभावी लंबाई उसकी वास्तविक लंबाई के बराबर होती है।<br>III. मुख्य तल वे तल हैं जिन पर अधिकतम अपरूपण प्रतिबल होता है।<br>इनमें से कौन-से सही हैं?",
+o:["केवल I","केवल I और II","केवल II और III","केवल I और III"],
+e:"<b>I – सही:</b> छोटे स्तंभ कुचलन से विफल; ऑयलर उनकी सामर्थ्य अधिक आँकता (नोट्स Sec 11)।<br><b>II – गलत:</b> दोनों सिरे स्थिर → L<sub>e</sub> = <b>L ÷ 2</b>; L<sub>e</sub> = L दोनों सिरे हिंज हेतु।<br><b>III – गलत:</b> मुख्य तलों पर अपरूपण प्रतिबल <b>शून्य</b>; अधिकतम अपरूपण उनसे 45° के तलों पर।<br><b>अतः उत्तर 'केवल I'</b>।<br><b>परीक्षा सुझाव:</b> यहाँ दो कथन गलत हैं।"}},
+
+/* 20 */ {ans:0, lv:"h", tag:{en:"Effect of end fixity",hi:"सिरा स्थिरता का प्रभाव"},
+en:{q:"A column of given length, section and material has both ends hinged. If both ends are instead fixed, its Euler crippling load becomes:",
+o:["4 times","2 times","half","16 times"],
+e:"P<sub>E</sub> = π<sup>2</sup> E I ÷ L<sub>e</sub><sup>2</sup>, so <b>P<sub>E</sub> ∝ 1 ÷ L<sub>e</sub><sup>2</sup></b> (notes Sec 11).<br>• both ends hinged – L<sub>e</sub> = L;<br>• both ends fixed – L<sub>e</sub> = <b>L ÷ 2</b>.<br>P<sub>fixed</sub> ÷ P<sub>hinged</sub> = (L ÷ L<sub>e</sub>)<sup>2</sup> = 2<sup>2</sup> = <b>4</b>.<br><b>Distractor check:</b> (b) L<sub>e</sub> ratio without squaring; (c) reversed; (d) fourth power used.<br><b>Other ratios:</b> fixed–free, L<sub>e</sub> = 2L → one-fourth of the hinged value; fixed–hinged, L<sub>e</sub> = L ÷ √2 → 2 times."},
+hi:{q:"दी लंबाई, सेक्शन व पदार्थ वाले स्तंभ के दोनों सिरे हिंज हैं। यदि दोनों सिरे स्थिर कर दिए जाएँ तो उसका ऑयलर अपंगकारी भार हो जाता है:",
+o:["4 गुना","2 गुना","आधा","16 गुना"],
+e:"P<sub>E</sub> = π<sup>2</sup> E I ÷ L<sub>e</sub><sup>2</sup>, अतः <b>P<sub>E</sub> ∝ 1 ÷ L<sub>e</sub><sup>2</sup></b> (नोट्स Sec 11)।<br>• दोनों सिरे हिंज – L<sub>e</sub> = L;<br>• दोनों सिरे स्थिर – L<sub>e</sub> = <b>L ÷ 2</b>।<br>P<sub>fixed</sub> ÷ P<sub>hinged</sub> = (L ÷ L<sub>e</sub>)<sup>2</sup> = 2<sup>2</sup> = <b>4</b>।<br><b>गलत विकल्प कैसे बने:</b> (b) वर्ग बिना L<sub>e</sub> अनुपात; (c) उल्टा; (d) चौथी घात ली।<br><b>अन्य अनुपात:</b> स्थिर–मुक्त, L<sub>e</sub> = 2L → हिंज मान का एक-चौथाई; स्थिर–हिंज, L<sub>e</sub> = L ÷ √2 → 2 गुना।"}},
+
+/* 21 */ {ans:1, lv:"h", num:1, tag:{en:"Numerical – Euler load",hi:"न्यूमेरिकल – ऑयलर भार"},
+en:{q:"A steel strut 2 m long with both ends hinged has a least moment of inertia of 1 × 10<sup>6</sup> mm<sup>4</sup>. Taking E = 200 GPa and π<sup>2</sup> ≈ 9.87, its Euler crippling load is about:",
+o:["123 kN","493 kN","987 kN","1974 kN"],
+e:"Both ends hinged → L<sub>e</sub> = L = 2000 mm (notes Sec 11).<br><b>P<sub>E</sub> = π<sup>2</sup> E I ÷ L<sub>e</sub><sup>2</sup></b> = 9.87 × 200000 × 10<sup>6</sup> ÷ 2000<sup>2</sup> = 1.974 × 10<sup>12</sup> ÷ 4 × 10<sup>6</sup> ≈ 4.93 × 10<sup>5</sup> N = <b>493 kN</b>.<br><b>Distractor check:</b> (a) 123 kN – L<sub>e</sub> taken as 2L, fixed–free; (c) 987 kN – L<sub>e</sub> = L ÷ √2, fixed–hinged; (d) 1974 kN – L<sub>e</sub> = L ÷ 2, both fixed."},
+hi:{q:"दोनों सिरे हिंज वाले 2 m लंबे इस्पात स्ट्रट का न्यूनतम जड़त्व आघूर्ण 1 × 10<sup>6</sup> mm<sup>4</sup> है। E = 200 GPa व π<sup>2</sup> ≈ 9.87 लेकर उसका ऑयलर अपंगकारी भार लगभग है:",
+o:["123 kN","493 kN","987 kN","1974 kN"],
+e:"दोनों सिरे हिंज → L<sub>e</sub> = L = 2000 mm (नोट्स Sec 11)।<br><b>P<sub>E</sub> = π<sup>2</sup> E I ÷ L<sub>e</sub><sup>2</sup></b> = 9.87 × 200000 × 10<sup>6</sup> ÷ 2000<sup>2</sup> = 1.974 × 10<sup>12</sup> ÷ 4 × 10<sup>6</sup> ≈ 4.93 × 10<sup>5</sup> N = <b>493 kN</b>।<br><b>गलत विकल्प कैसे बने:</b> (a) 123 kN – L<sub>e</sub> = 2L, स्थिर–मुक्त; (c) 987 kN – L<sub>e</sub> = L ÷ √2, स्थिर–हिंज; (d) 1974 kN – L<sub>e</sub> = L ÷ 2, दोनों स्थिर।"}},
+
+/* 22 */ {ans:2, lv:"p", tag:{en:"Effective length · match",hi:"प्रभावी लंबाई · मिलान"},
+en:{q:"Match each column end condition (List-I) with its effective length for actual length L (List-II):<br>P. Both ends hinged<br>Q. One end fixed and the other free<br>R. Both ends fixed<br>S. One end fixed and the other hinged<br>1. L/√2<br>2. 2L<br>3. L<br>4. L/2",
+o:["P-3 Q-4 R-2 S-1","P-2 Q-3 R-4 S-1","P-3 Q-2 R-4 S-1","P-3 Q-2 R-1 S-4"],
+e:"Effective lengths (notes Sec 11 table; RRB-CBT2'19: both hinged L):<br><b>P – 3: Both hinged</b> – L<sub>e</sub> = L – the basic Euler case.<br><b>Q – 2: Fixed–free</b> – L<sub>e</sub> = 2L – weakest; P = π<sup>2</sup> E I ÷ 4L<sup>2</sup>.<br><b>R – 4: Both fixed</b> – L<sub>e</sub> = L ÷ 2 – strongest; P = 4π<sup>2</sup> E I ÷ L<sup>2</sup>.<br><b>S – 1: Fixed–hinged</b> – L<sub>e</sub> = L ÷ √2; P = 2π<sup>2</sup> E I ÷ L<sup>2</sup>.<br><b>Traps:</b> (a) swaps fixed–free and both fixed; (b) swaps hinged and fixed–free; (d) swaps both fixed and fixed–hinged."},
+hi:{q:"प्रत्येक स्तंभ सिरा दशा (सूची-I) का वास्तविक लंबाई L हेतु उसकी प्रभावी लंबाई (सूची-II) से मिलान करें:<br>P. दोनों सिरे हिंज<br>Q. एक सिरा स्थिर व दूसरा मुक्त<br>R. दोनों सिरे स्थिर<br>S. एक सिरा स्थिर व दूसरा हिंज<br>1. L/√2<br>2. 2L<br>3. L<br>4. L/2",
+o:["P-3 Q-4 R-2 S-1","P-2 Q-3 R-4 S-1","P-3 Q-2 R-4 S-1","P-3 Q-2 R-1 S-4"],
+e:"प्रभावी लंबाइयाँ (नोट्स Sec 11 तालिका; RRB-CBT2'19: दोनों हिंज L):<br><b>P – 3: दोनों हिंज</b> – L<sub>e</sub> = L – मूल ऑयलर स्थिति।<br><b>Q – 2: स्थिर–मुक्त</b> – L<sub>e</sub> = 2L – सबसे कमज़ोर; P = π<sup>2</sup> E I ÷ 4L<sup>2</sup>।<br><b>R – 4: दोनों स्थिर</b> – L<sub>e</sub> = L ÷ 2 – सबसे मज़बूत; P = 4π<sup>2</sup> E I ÷ L<sup>2</sup>।<br><b>S – 1: स्थिर–हिंज</b> – L<sub>e</sub> = L ÷ √2; P = 2π<sup>2</sup> E I ÷ L<sup>2</sup>।<br><b>चालें:</b> (a) स्थिर–मुक्त व दोनों स्थिर उलटे; (b) हिंज व स्थिर–मुक्त उलटे; (d) दोनों स्थिर व स्थिर–हिंज उलटे।"}},
+
+/* 23 */ {ans:0, lv:"h", tag:{en:"Buckling axis · scenario",hi:"बकलिंग अक्ष · परिस्थिति"},
+en:{q:"A long rectangular steel strut 20 mm × 60 mm in section, pinned at both ends, is loaded axially until it buckles. It will bend:",
+o:["about the axis with the least moment of inertia","about the axis with the largest moment of inertia","equally about both axes at the same time","without bending since it fails by crushing"],
+e:"P<sub>E</sub> = π<sup>2</sup> E I ÷ L<sub>e</sub><sup>2</sup> – the column buckles at the <b>lowest</b> critical load, i.e. about the axis with the <b>least I</b> – least radius of gyration (notes Sec 11).<br>Here I about the axis parallel to the 60 mm side = 60 × 20<sup>3</sup> ÷ 12 = 40000 mm<sup>4</sup>, about the other axis = 20 × 60<sup>3</sup> ÷ 12 = 360000 mm<sup>4</sup>. So it bends <b>in the direction of the 20 mm thickness</b> – the weaker way.<br><b>Why not the others:</b> (b) needs a load 9 times larger; (c) happens only for sections with equal I – circle, square; (d) a long strut buckles before crushing.<br><b>Design tip:</b> columns use sections with nearly equal I about both axes – tubes, H-sections."},
+hi:{q:"20 mm × 60 mm काट वाला दोनों सिरे पिन से जुड़ा लंबा आयताकार इस्पात स्ट्रट बकल होने तक अक्षीय भारित किया जाता है। यह मुड़ेगा:",
+o:["न्यूनतम जड़त्व आघूर्ण वाली अक्ष के परितः","अधिकतम जड़त्व आघूर्ण वाली अक्ष के परितः","एक साथ दोनों अक्षों के परितः समान","बिना मुड़े क्योंकि यह कुचलन से विफल होता"],
+e:"P<sub>E</sub> = π<sup>2</sup> E I ÷ L<sub>e</sub><sup>2</sup> – स्तंभ <b>न्यूनतम</b> क्रांतिक भार पर बकल होता, यानी <b>न्यूनतम I</b> – न्यूनतम घूर्णन त्रिज्या – वाली अक्ष के परितः (नोट्स Sec 11)।<br>यहाँ 60 mm भुजा के समांतर अक्ष के परितः I = 60 × 20<sup>3</sup> ÷ 12 = 40000 mm<sup>4</sup>, दूसरी अक्ष के परितः = 20 × 60<sup>3</sup> ÷ 12 = 360000 mm<sup>4</sup>। अतः यह <b>20 mm मोटाई की दिशा में</b> – कमज़ोर ओर – मुड़ता।<br><b>अन्य क्यों नहीं:</b> (b) हेतु 9 गुना भार चाहिए; (c) केवल समान I वाले सेक्शन – वृत्त, वर्ग; (d) लंबा स्ट्रट कुचलन से पहले बकल होता।<br><b>डिज़ाइन सुझाव:</b> स्तंभों में दोनों अक्षों पर लगभग समान I वाले सेक्शन – नलियाँ, H-सेक्शन।"}},
+
+/* 24 */ {ans:1, lv:"h", tag:{en:"Thin cylinder · assertion–reason",hi:"पतला सिलिंडर · कथन–कारण"},
+en:{q:"Assertion (A): In a thin cylinder under internal pressure, the hoop stress is twice the longitudinal stress.<br>Reason (R): A cylinder is treated as thin when its wall thickness is less than about one-twentieth of its diameter.",
+o:["Both A and R are true and R explains A","Both are true but R does not explain A","A is true but R is false","A is false but R is true"],
+e:"<b>A is true:</b> σ<sub>h</sub> = p d ÷ 2t and σ<sub>l</sub> = p d ÷ 4t → ratio 2 (notes Sec 10).<br><b>R is true:</b> the thin-wall condition t < d ÷ 20 lets us take the stress as uniform across the wall.<br>But the factor of 2 comes from the <b>force balance</b> – the pressure acts on area d × L for the hoop case but only π d<sup>2</sup> ÷ 4 for the longitudinal case – not from the thickness limit.<br><b>So the answer is (b)</b>."},
+hi:{q:"कथन (A): आंतरिक दाब वाले पतले सिलिंडर में परिधीय प्रतिबल अनुदैर्ध्य प्रतिबल का दोगुना होता है।<br>कारण (R): सिलिंडर को पतला तब माना जाता है जब उसकी दीवार मोटाई व्यास के लगभग बीसवें भाग से कम हो।",
+o:["A व R दोनों सत्य और R से A की व्याख्या होती है","दोनों सत्य पर R से A की व्याख्या नहीं होती","A सत्य है पर R असत्य है","A असत्य है पर R सत्य है"],
+e:"<b>A सत्य:</b> σ<sub>h</sub> = p d ÷ 2t व σ<sub>l</sub> = p d ÷ 4t → अनुपात 2 (नोट्स Sec 10)।<br><b>R सत्य:</b> पतली दीवार शर्त t < d ÷ 20 से प्रतिबल को दीवार में एकसमान माना जा सकता।<br>पर 2 का गुणक <b>बल संतुलन</b> से आता – परिधीय स्थिति में दाब d × L क्षेत्रफल पर पर अनुदैर्ध्य में केवल π d<sup>2</sup> ÷ 4 पर – मोटाई सीमा से नहीं।<br><b>अतः उत्तर (b)</b>।"}},
+
+/* 25 */ {ans:3, lv:"p", num:1, tag:{en:"Numerical – shear in axial bar",hi:"न्यूमेरिकल – अक्षीय छड़ में अपरूपण"},
+en:{q:"A bar is under a simple axial tensile stress of 100 MPa. The maximum shear stress in the bar and the plane on which it acts are:",
+o:["100 MPa on the cross-section","zero on every single plane","100 MPa on the 45° planes","50 MPa on the 45° planes"],
+e:"Uniaxial stress σ: on a plane at θ to the cross-section, τ = (σ ÷ 2) sin 2θ → maximum when θ = <b>45°</b>: <b>τ<sub>max</sub> = σ ÷ 2</b> = <b>50 MPa</b> (notes Sec 11).<br>This is why ductile mild steel specimens show <b>slip lines at 45°</b> and a cup-and-cone fracture.<br><b>Distractor check:</b> (a) the normal stress on the cross-section; (b) shear exists on all inclined planes; (c) value not halved.<br><b>Mohr's circle:</b> centre σ ÷ 2, radius σ ÷ 2."},
+hi:{q:"एक छड़ पर 100 MPa का सरल अक्षीय तनन प्रतिबल है। छड़ में अधिकतम अपरूपण प्रतिबल और जिस तल पर वह कार्य करता है, हैं:",
+o:["अनुप्रस्थ काट पर 100 MPa","हर तल पर शून्य","45° तलों पर 100 MPa","अक्ष से 45° तलों पर 50 MPa"],
+e:"एकअक्षीय प्रतिबल σ: अनुप्रस्थ काट से θ पर तल पर τ = (σ ÷ 2) sin 2θ → θ = <b>45°</b> पर अधिकतम: <b>τ<sub>max</sub> = σ ÷ 2</b> = <b>50 MPa</b> (नोट्स Sec 11)।<br>इसीलिए तन्य मृदु इस्पात नमूनों में <b>45° पर स्लिप रेखाएँ</b> और कप-कोन भंजन।<br><b>गलत विकल्प कैसे बने:</b> (a) अनुप्रस्थ काट पर अभिलंब प्रतिबल; (b) सभी झुके तलों पर अपरूपण होता; (c) मान आधा नहीं किया।<br><b>मोर वृत्त:</b> केंद्र σ ÷ 2, त्रिज्या σ ÷ 2।"}}
+];
+const LIMIT = 20*60;
+let lang = "en";
+let mode = "test";
+let picked = new Array(Q.length).fill(null);
+let showAll = false;
+let submitted = false;
+let autoSub = false;
+let left = LIMIT;
+let tick = null;
+const L = ["a","b","c","d"];
+const $ = id => document.getElementById(id);
+
+function fmt(t){ const m=Math.floor(t/60), s=t%60; return String(m).padStart(2,"0")+":"+String(s).padStart(2,"0"); }
+
+function startTimer(){
+  stopTimer();
+  if(mode!=="test" || submitted) return;
+  tick = setInterval(()=>{
+    left--;
+    if(left<=0){ left=0; autoSub=true; doSubmit(); return; }
+    paintTimer();
+  },1000);
+}
+function stopTimer(){ if(tick){clearInterval(tick); tick=null;} }
+function paintTimer(){
+  const t=$("timer"), u=UI[lang];
+  if(mode!=="test"){ t.classList.add("hidden"); return; }
+  t.classList.remove("hidden");
+  t.textContent = submitted ? u.taken+": "+fmt(LIMIT-left) : u.time+": "+fmt(left);
+  t.classList.toggle("low", !submitted && left<=120);
+}
+
+function isRevealed(i){ return mode==="practice" ? (picked[i]!==null || showAll) : submitted; }
+
+function render(){
+  const u = UI[lang];
+  document.documentElement.lang = lang;
+  $("title").textContent = u.title;
+  $("subtitle").textContent = u.sub;
+  $("rules").textContent = mode==="test" ? u.rules : u.rulesP;
+  $("foot").textContent = u.foot;
+  $("mTest").textContent = u.test; $("mPrac").textContent = u.prac;
+  $("mTest").setAttribute("aria-pressed", mode==="test");
+  $("mPrac").setAttribute("aria-pressed", mode==="practice");
+  $("bSubmit").textContent = u.submit;
+  $("bSubmit").classList.toggle("hidden", !(mode==="test" && !submitted));
+  $("bShow").textContent = showAll ? u.hide : u.show;
+  $("bShow").classList.toggle("hidden", mode!=="practice");
+  $("bReset").textContent = u.reset;
+  $("bEn").setAttribute("aria-pressed", lang==="en");
+  $("bHi").setAttribute("aria-pressed", lang==="hi");
+
+  let html = "";
+  Q.forEach((q,i)=>{
+    if(q.num && i>0 && !Q[i-1].num) html += `<div class="sec">${u.num}</div>`;
+    const d = q[lang], p = picked[i], rev = isRevealed(i);
+    const lvClass = q.lv==="t" ? "lv-t" : q.lv==="h" ? "lv-h" : "";
+    html += `<article class="q" id="q${i}">
+      <div class="qhead"><span class="qno">Q${i+1}.</span><span class="chip">${q.tag[lang]}</span><span class="chip ${lvClass}">${u.lv[q.lv]}</span></div>
+      <div class="qtext">${d.q}</div><div class="opts">`;
+    d.o.forEach((o,j)=>{
+      let cls = "opt";
+      if(rev && j===q.ans) cls += " right";
+      if(rev && p===j && p!==q.ans) cls += " wrong";
+      if(!rev && p===j) cls += " sel";
+      html += `<button class="${cls}" data-q="${i}" data-o="${j}" ${rev?"disabled":""} aria-pressed="${p===j}"><span class="l">(${L[j]})</span><span>${o}</span></button>`;
+    });
+    html += `</div>`;
+    if(rev){
+      let v = "";
+      if(p!==null) v = p===q.ans ? `<div>${u.right}</div>` : `<div class="verdict-bad">${u.yours}</div>`;
+      else if(mode==="test") v = `<div class="verdict-bad">${u.un}</div>`;
+      html += `<div class="ex">${v}<div class="ans">${u.ans}: (${L[q.ans]})</div>${d.e}</div>`;
+    }
+    html += `</article>`;
+  });
+  $("list").innerHTML = html;
+  stats(); paintTimer(); result();
+}
+
+function counts(){
+  let c=0,w=0,a=0;
+  picked.forEach((p,i)=>{ if(p!==null){a++; if(p===Q[i].ans)c++; else w++;} });
+  return {c,w,a,s:(c-w/3).toFixed(2)};
+}
+
+function stats(){
+  const u = UI[lang], k = counts();
+  const hide = mode==="test" && !submitted;
+  $("sAtt").textContent = `${u.att}: ${k.a}/${Q.length}`;
+  $("sC").textContent = `${u.c}: ${k.c}`;
+  $("sW").textContent = `${u.w}: ${k.w}`;
+  $("sS").textContent = `${u.s}: ${k.s}`;
+  ["sC","sW","sS"].forEach(id=>$(id).classList.toggle("hidden", hide));
+}
+
+function result(){
+  const box = $("result");
+  if(!(mode==="test" && submitted)){ box.innerHTML=""; return; }
+  const u = UI[lang], k = counts();
+  const acc = k.a ? Math.round(k.c*100/k.a) : 0;
+  box.innerHTML = `<section class="result" aria-live="polite">
+    <h2>${u.res}: ${k.s} / ${Q.length}</h2>
+    <div class="rgrid">
+      <div>${u.c}<b>${k.c}</b></div><div>${u.w}<b>${k.w}</b></div>
+      <div>${u.un}<b>${Q.length-k.a}</b></div><div>${u.acc}<b>${acc}%</b></div>
+      <div>${u.taken}<b>${fmt(LIMIT-left)}</b></div>
+    </div>
+    <p>${autoSub ? u.auto+" " : ""}${u.resNote}</p></section>`;
+}
+
+function doSubmit(){
+  submitted = true; stopTimer(); render();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function resetAll(){
+  picked = new Array(Q.length).fill(null);
+  showAll=false; submitted=false; autoSub=false; left=LIMIT;
+  render(); startTimer(); window.scrollTo({top:0});
+}
+
+$("list").addEventListener("click", e=>{
+  const b = e.target.closest(".opt");
+  if(!b || b.disabled) return;
+  const i = +b.dataset.q, j = +b.dataset.o;
+  if(mode==="test"){ picked[i] = picked[i]===j ? null : j; }
+  else { if(picked[i]!==null) return; picked[i] = j; }
+  render();
+  const btn = document.querySelector(`#q${i} .opt[data-o="${j}"]`) || document.querySelector(`#q${i} .opt`);
+  if(btn) btn.focus({preventScroll:true});
+});
+$("bEn").onclick = ()=>{ lang="en"; render(); };
+$("bHi").onclick = ()=>{ lang="hi"; render(); };
+function setMode(m){
+  if(m===mode) return;
+  const dirty = picked.some(p=>p!==null) || submitted;
+  if(dirty && !confirm(UI[lang].cMode)) return;
+  mode = m; resetAll();
+}
+$("mTest").onclick = ()=>setMode("test");
+$("mPrac").onclick = ()=>setMode("practice");
+$("bSubmit").onclick = ()=>{ if(confirm(UI[lang].cSub)) doSubmit(); };
+$("bShow").onclick = ()=>{ showAll=!showAll; render(); };
+$("bReset").onclick = resetAll;
+
+function paintStart(){
+  const u=UI[lang];
+  $("stTitle").textContent=u.title;
+  $("stSub").textContent=u.stSub;
+  $("stTest").innerHTML=u.stT+"<small>"+u.stTs+"</small>";
+  $("stPrac").innerHTML=u.stP+"<small>"+u.stPs+"</small>";
+  $("stEn").setAttribute("aria-pressed",lang==="en");
+  $("stHi").setAttribute("aria-pressed",lang==="hi");
+}
+function begin(m){ mode=m; $("start").classList.add("hidden"); resetAll(); }
+$("stTest").onclick=()=>begin("test");
+$("stPrac").onclick=()=>begin("practice");
+$("stEn").onclick=()=>{ lang="en"; render(); paintStart(); };
+$("stHi").onclick=()=>{ lang="hi"; render(); paintStart(); };
+$("bEn").addEventListener("click",paintStart);
+$("bHi").addEventListener("click",paintStart);
+render(); paintStart(); $("stTest").focus();
+</script>
+</body>
+</html>
