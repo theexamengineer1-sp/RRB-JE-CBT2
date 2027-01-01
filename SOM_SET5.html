@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Strength of Materials Smart MCQ Set 5 – Torsion of Shafts &amp; Springs | THE EXAM ENGINEER</title>
+<style>
+:root{
+  --navy:#12306b; --navy-deep:#0c2350; --orange:#f07f1a;
+  --bg:#f3f6fb; --card:#ffffff; --text:#16213a; --muted:#5b6782;
+  --line:#d9e0ec; --opt:#f7f9fd; --opt-hover:#eaf0fa;
+  --ok:#17803d; --ok-bg:#e6f6ec; --bad:#c0272d; --bad-bg:#fdecec;
+  --ex-bg:#fff7ee; --ex-line:#f3c58f; --chip:#e9eef8;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --navy:#2b4f9a; --navy-deep:#16264a; --orange:#ff9a3d;
+    --bg:#0f1524; --card:#18213a; --text:#e8edf8; --muted:#a3aec6;
+    --line:#2c3857; --opt:#1e2944; --opt-hover:#26345a;
+    --ok:#4cd17e; --ok-bg:#163a26; --bad:#ff6b70; --bad-bg:#3d1a1e;
+    --ex-bg:#2a2216; --ex-line:#6b4b22; --chip:#25304d;
+    color-scheme: dark;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:"Segoe UI","Noto Sans","Nirmala UI","Mangal",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  line-height:1.6;font-size:16px}
+header{background:var(--navy-deep);color:#fff;padding:22px 16px 18px}
+.wrap{max-width:860px;margin:0 auto}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand a{color:var(--orange);font-weight:700;text-decoration:none}
+.brand a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.channel{font-weight:800;letter-spacing:.5px}
+h1{margin:14px 0 4px;font-size:clamp(1.4rem,4.5vw,2rem);line-height:1.2}
+.sub{margin:0;color:#c9d5ee;font-size:.95rem}
+.rules{margin-top:10px;font-size:.88rem;color:#c9d5ee}
+.bar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:3px solid var(--orange);
+  box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 16px}
+.seg{display:inline-flex;border:2px solid var(--navy);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:transparent;color:var(--text);padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.stats{display:flex;gap:12px;flex-wrap:wrap;font-size:.9rem;font-weight:600}
+.stats .c{color:var(--ok)} .stats .w{color:var(--bad)} .stats .s{color:var(--orange)}
+.tools button{border:1px solid var(--line);background:var(--opt);color:var(--text);border-radius:8px;
+  padding:6px 10px;font:inherit;font-size:.85rem;cursor:pointer}
+.tools button:hover{background:var(--opt-hover)}
+button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+main{padding:18px 16px 40px}
+.q{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--navy);
+  border-radius:10px;padding:16px 16px 14px;margin:0 0 16px}
+.qhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.qno{font-weight:800;color:var(--navy)}
+@media (prefers-color-scheme: dark){.qno{color:#8fb0f5}}
+.chip{background:var(--chip);color:var(--muted);font-size:.75rem;font-weight:700;padding:2px 9px;border-radius:999px}
+.chip.lv-t{background:var(--bad-bg);color:var(--bad)}
+.chip.lv-h{background:var(--ex-bg);color:var(--orange)}
+.qtext{font-weight:600;margin:4px 0 12px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;border:1.5px solid var(--line);
+  background:var(--opt);color:var(--text);border-radius:8px;padding:9px 12px;font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){background:var(--opt-hover)}
+.opt:disabled{cursor:default}
+.opt .l{font-weight:800;min-width:1.8em;color:var(--muted)}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.opt.right .l{color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt.wrong .l{color:var(--bad)}
+.opt.sel{border-color:var(--navy);background:var(--opt-hover);box-shadow:inset 0 0 0 1px var(--navy)}
+.opt.sel .l{color:var(--navy)}
+@media (prefers-color-scheme: dark){.opt.sel .l{color:#8fb0f5}.opt.sel{border-color:#8fb0f5;box-shadow:inset 0 0 0 1px #8fb0f5}}
+.timer{font-variant-numeric:tabular-nums;font-weight:800}
+.timer.low{color:var(--bad)}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+.tools button.primary{background:var(--orange);border-color:var(--orange);color:#fff;font-weight:700}
+.tools button.primary:hover{filter:brightness(1.05);background:var(--orange)}
+.hidden{display:none !important}
+.result{background:var(--card);border:2px solid var(--orange);border-radius:12px;padding:16px;margin-bottom:18px}
+.result h2{margin:0 0 10px;font-size:1.2rem;color:var(--orange)}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.rgrid div{background:var(--opt);border-radius:8px;padding:8px 10px}
+.rgrid b{display:block;font-size:1.3rem}
+.result p{margin:10px 0 0;color:var(--muted);font-size:.9rem}
+.start{position:fixed;inset:0;z-index:20;background:rgba(8,18,40,.78);display:flex;align-items:center;justify-content:center;padding:16px}
+.start .card{background:var(--card);color:var(--text);border-top:6px solid var(--orange);border-radius:14px;max-width:440px;width:100%;padding:22px 20px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.start h2{margin:0 0 6px;font-size:1.3rem;color:var(--navy)}
+@media (prefers-color-scheme: dark){.start h2{color:#8fb0f5}}
+.start p{margin:0 0 16px;color:var(--muted);font-size:.92rem}
+.start .big{display:block;width:100%;margin:10px 0;padding:14px;border-radius:10px;font:inherit;font-size:1.05rem;font-weight:800;cursor:pointer;border:2px solid var(--navy);background:var(--opt);color:var(--text)}
+.start .big.primary{background:var(--orange);border-color:var(--orange);color:#fff}
+.start .big small{display:block;font-weight:500;font-size:.82rem;opacity:.9;margin-top:2px}
+.start .seg{margin-top:10px}
+.ex{margin-top:12px;background:var(--ex-bg);border:1px solid var(--ex-line);border-radius:8px;padding:12px 14px;font-size:.95rem}
+.ex .ans{font-weight:800;color:var(--ok);margin-bottom:4px}
+.ex .verdict-bad{color:var(--bad)}
+.sec{margin:24px 0 12px;font-weight:800;color:var(--orange);font-size:1.05rem;border-bottom:2px solid var(--line);padding-bottom:4px}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:10px 16px 30px}
+footer a{color:var(--orange)}
+@media (prefers-reduced-motion: no-preference){.ex{animation:show .25s ease-out}
+  @keyframes show{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<div class="start" id="start" role="dialog" aria-modal="true" aria-labelledby="stTitle">
+  <div class="card">
+    <h2 id="stTitle"></h2>
+    <p id="stSub"></p>
+    <button class="big primary" id="stTest"></button>
+    <button class="big" id="stPrac"></button>
+    <div class="seg" role="group" aria-label="Language">
+      <button id="stEn" aria-pressed="true">English</button>
+      <button id="stHi" aria-pressed="false">हिंदी</button>
+    </div>
+  </div>
+</div>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <span class="channel">THE EXAM ENGINEER</span>
+      <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a>
+    </div>
+    <h1 id="title"></h1>
+    <p class="sub" id="subtitle"></p>
+    <p class="rules" id="rules"></p>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="seg" role="group" aria-label="Language">
+      <button id="bEn" aria-pressed="true">English</button>
+      <button id="bHi" aria-pressed="false">हिंदी</button>
+    </div>
+    <div class="seg" role="group" aria-label="Mode">
+      <button id="mTest" aria-pressed="true"></button>
+      <button id="mPrac" aria-pressed="false"></button>
+    </div>
+    <div class="stats" aria-live="polite">
+      <span class="timer" id="timer"></span>
+      <span id="sAtt"></span><span class="c" id="sC"></span><span class="w" id="sW"></span><span class="s" id="sS"></span>
+    </div>
+    <div class="tools">
+      <button id="bSubmit" class="primary"></button>
+      <button id="bShow"></button>
+      <button id="bReset"></button>
+    </div>
+  </div>
+</div>
+
+<main><div class="wrap"><div id="result"></div><div id="list"></div></div></main>
+
+<footer>
+  <div id="foot"></div>
+  <div>© 2026 THE EXAM ENGINEER · <a href="https://t.me/the_exam_engineer" target="_blank" rel="noopener">t.me/the_exam_engineer</a> · theexamengineer1@gmail.com</div>
+  <div>SSC JE AIR 14 · RRB JE 2025 (DMS)</div>
+</footer>
+
+<script>
+const UI = {
+  en:{title:"Strength of Materials Smart MCQ – Set 5",
+      sub:"Torsion of Circular Shafts, Power Transmission, Combined Loading & Springs · RRB JE CBT-2 (Mechanical & Allied) · RRB JE PYQ based",
+      rules:"25 questions · 20 minutes (RRB CBT-2 pace: 150 Qs in 120 min) · +1 correct, −1/3 wrong",
+      stT:"Start Test",stTs:"20 minutes · timer · submit · full result",stP:"Practice Mode",stPs:"no timer · answer and explanation instantly",stSub:"Choose how you want to attempt this set",
+      rulesP:"Practice mode · no timer · tap an option to see the answer with full explanation instantly",
+      test:"Test",prac:"Practice",submit:"Submit test",time:"Time left",
+      cSub:"Submit the test now? You cannot change answers after submitting.",
+      cMode:"Switching mode will reset your current attempt. Continue?",
+      res:"Your result",un:"Not attempted",taken:"Time taken",acc:"Accuracy",auto:"Time over – test submitted automatically.",
+      resNote:"Answers and full explanations are now shown below each question. Read the explanation of every wrong and unattempted question.",
+      att:"Attempted",c:"Correct",w:"Wrong",s:"Score",show:"Show all answers",hide:"Hide unattempted answers",reset:"Reset",
+      ans:"Correct answer",yours:"Your answer is wrong.",right:"Your answer is correct.",num:"Simple numericals",
+      lv:{e:"Easy",p:"PYQ level",h:"Higher",t:"Tough"},
+      foot:"Original work, free for personal study. Share as it is with the channel link – no re-branding."},
+  hi:{title:"पदार्थ सामर्थ्य स्मार्ट MCQ – सेट 5",
+      sub:"वृत्ताकार शाफ़्टों की ऐंठन, शक्ति संचरण, संयुक्त भारण एवं स्प्रिंग · RRB JE CBT-2 (मैकेनिकल एवं संबद्ध) · RRB JE PYQ आधारित",
+      rules:"25 प्रश्न · 20 मिनट (RRB CBT-2 गति: 120 मिनट में 150 प्रश्न) · सही +1, गलत −1/3",
+      stT:"टेस्ट शुरू करें",stTs:"20 मिनट · टाइमर · सबमिट · पूरा परिणाम",stP:"प्रैक्टिस मोड",stPs:"कोई टाइमर नहीं · उत्तर व व्याख्या तुरंत",stSub:"यह सेट कैसे हल करना है, चुनें",
+      rulesP:"प्रैक्टिस मोड · कोई टाइमर नहीं · विकल्प पर टैप करें, उत्तर और पूरी व्याख्या तुरंत दिखेगी",
+      test:"टेस्ट",prac:"प्रैक्टिस",submit:"टेस्ट सबमिट करें",time:"शेष समय",
+      cSub:"क्या अभी टेस्ट सबमिट करें? सबमिट के बाद उत्तर नहीं बदल सकेंगे।",
+      cMode:"मोड बदलने पर आपका वर्तमान प्रयास रीसेट हो जाएगा। जारी रखें?",
+      res:"आपका परिणाम",un:"बिना प्रयास",taken:"लिया गया समय",acc:"सटीकता",auto:"समय समाप्त – टेस्ट स्वतः सबमिट हो गया।",
+      resNote:"अब हर प्रश्न के नीचे उत्तर और पूरी व्याख्या दिख रही है। हर गलत और बिना प्रयास वाले प्रश्न की व्याख्या ज़रूर पढ़ें।",
+      att:"प्रयास",c:"सही",w:"गलत",s:"स्कोर",show:"सभी उत्तर दिखाएँ",hide:"बिना प्रयास वाले उत्तर छिपाएँ",reset:"रीसेट",
+      ans:"सही उत्तर",yours:"आपका उत्तर गलत है।",right:"आपका उत्तर सही है।",num:"सरल न्यूमेरिकल",
+      lv:{e:"आसान",p:"PYQ स्तर",h:"उच्च",t:"कठिन"},
+      foot:"मौलिक कार्य, व्यक्तिगत अध्ययन हेतु निःशुल्क। चैनल लिंक सहित जैसा है वैसा ही शेयर करें – री-ब्रांडिंग नहीं।"}
+};
+
+const Q = [
+/* 1 */ {ans:1, lv:"e", tag:{en:"Torsion equation",hi:"ऐंठन समीकरण"},
+en:{q:"In the torsion equation T/J = τ/r = Gθ/L for a circular shaft, the symbol θ stands for the:",
+o:["angle of the helix of the shaft","angle of twist over length L","slope of the shaft at its end","angle between two key-ways"],
+e:"<b>Torsion equation:</b> T ÷ J = τ ÷ r = G θ ÷ L (notes Sec 8):<br>• T – torque; J – polar moment of inertia;<br>• τ – shear stress at radius r;<br>• G – modulus of rigidity; <b>θ – angle of twist</b> of one end relative to the other over length L, in <b>radians</b>.<br><b>Why not the others:</b> (a), (c) and (d) are not part of the equation.<br><b>Use:</b> θ = T L ÷ (G J) – a larger G J means less twist."},
+hi:{q:"वृत्ताकार शाफ़्ट हेतु ऐंठन समीकरण T/J = τ/r = Gθ/L में प्रतीक θ दर्शाता है:",
+o:["शाफ़्ट के हेलिक्स का कोण","लंबाई L पर रेडियन में ऐंठन कोण","सिरे पर शाफ़्ट की ढलान","दो की-वे के बीच का कोण"],
+e:"<b>ऐंठन समीकरण:</b> T ÷ J = τ ÷ r = G θ ÷ L (नोट्स Sec 8):<br>• T – बल आघूर्ण; J – ध्रुवीय जड़त्व आघूर्ण;<br>• τ – त्रिज्या r पर अपरूपण प्रतिबल;<br>• G – दृढ़ता मापांक; <b>θ – ऐंठन कोण</b>, लंबाई L पर एक सिरे का दूसरे के सापेक्ष, <b>रेडियन</b> में।<br><b>अन्य क्यों नहीं:</b> (a), (c) व (d) समीकरण के भाग नहीं।<br><b>उपयोग:</b> θ = T L ÷ (G J) – बड़ा G J = कम ऐंठन।"}},
+
+/* 2 */ {ans:0, lv:"p", tag:{en:"Shear stress distribution",hi:"अपरूपण प्रतिबल वितरण"},
+en:{q:"In a solid circular shaft under pure torsion, the shear stress across the section:",
+o:["rises linearly from axis to surface","is uniform over the whole section","is maximum at the axis and zero at the surface","varies parabolically with maximum at half radius"],
+e:"From τ ÷ r = T ÷ J, <b>τ ∝ r</b> – a straight-line variation (notes Sec 8; RRB-CBT2'19):<br>• <b>zero at the axis</b>, r = 0;<br>• <b>maximum at the outer surface</b>, r = R: τ<sub>max</sub> = 16 T ÷ (π d<sup>3</sup>).<br><b>Why not the others:</b> (b) uniform stress is only an approximation for thin tubes; (c) is reversed; (d) parabolic is transverse shear in beams.<br><b>Consequence:</b> material near the centre is lightly stressed – hence hollow shafts."},
+hi:{q:"शुद्ध ऐंठन में ठोस वृत्ताकार शाफ़्ट की काट में अपरूपण प्रतिबल:",
+o:["अक्ष से सतह तक रैखिक बढ़ता है","पूरी काट में एकसमान रहता है","अक्ष पर अधिकतम व सतह पर शून्य होता है","आधी त्रिज्या पर अधिकतम के साथ परवलयिक बदलता है"],
+e:"τ ÷ r = T ÷ J से <b>τ ∝ r</b> – सीधी रेखा वितरण (नोट्स Sec 8; RRB-CBT2'19):<br>• <b>अक्ष पर शून्य</b>, r = 0;<br>• <b>बाहरी सतह पर अधिकतम</b>, r = R: τ<sub>max</sub> = 16 T ÷ (π d<sup>3</sup>)।<br><b>अन्य क्यों नहीं:</b> (b) एकसमान प्रतिबल केवल पतली नलियों हेतु सन्निकटन; (c) उल्टा; (d) परवलयिक बीम में अनुप्रस्थ अपरूपण।<br><b>परिणाम:</b> केंद्र के निकट पदार्थ कम प्रतिबलित – इसीलिए खोखले शाफ़्ट।"}},
+
+/* 3 */ {ans:3, lv:"h", tag:{en:"Torsion · statements",hi:"ऐंठन · कथन"},
+en:{q:"Consider these statements about a solid circular shaft in torsion:<br>I. The shear stress at the axis of the shaft is maximum.<br>II. The angle of twist is inversely proportional to the torsional rigidity G J.<br>III. At a given allowable stress, the torque transmitted is proportional to the cube of the diameter.<br>Which of these are correct?",
+o:["I and II only","I and III only","all three statements","II and III only"],
+e:"<b>I – wrong:</b> shear stress is <b>zero</b> at the axis and maximum at the surface (RRB-CBT2'19).<br><b>II – correct:</b> θ = T L ÷ (G J) – stiffer shaft, less twist (notes Sec 8).<br><b>III – correct:</b> T = τ π d<sup>3</sup> ÷ 16 → T ∝ d<sup>3</sup>.<br><b>So the answer is 'II and III only'</b>."},
+hi:{q:"ऐंठन में ठोस वृत्ताकार शाफ़्ट के बारे में निम्न कथनों पर विचार करें:<br>I. शाफ़्ट की अक्ष पर अपरूपण प्रतिबल अधिकतम होता है।<br>II. ऐंठन कोण ऐंठन दृढ़ता G J के व्युत्क्रमानुपाती होता है।<br>III. दिए अनुमेय प्रतिबल पर संचारित बल आघूर्ण व्यास के घन के समानुपाती होता है।<br>इनमें से कौन-से सही हैं?",
+o:["केवल I और II","केवल I और III","तीनों कथन","केवल II और III"],
+e:"<b>I – गलत:</b> अपरूपण प्रतिबल अक्ष पर <b>शून्य</b> और सतह पर अधिकतम (RRB-CBT2'19)।<br><b>II – सही:</b> θ = T L ÷ (G J) – दृढ़ शाफ़्ट, कम ऐंठन (नोट्स Sec 8)।<br><b>III – सही:</b> T = τ π d<sup>3</sup> ÷ 16 → T ∝ d<sup>3</sup>।<br><b>अतः उत्तर 'केवल II और III'</b>।"}},
+
+/* 4 */ {ans:2, lv:"p", tag:{en:"Cutting a spring · scenario",hi:"स्प्रिंग काटना · परिस्थिति"},
+en:{q:"A helical spring is cut into two equal halves. Compared with the original spring, the stiffness of each half is:",
+o:["half","the same","double","four times"],
+e:"k = G d<sup>4</sup> ÷ (8 D<sup>3</sup> n) → <b>k ∝ 1 ÷ n</b> (notes Sec 9). Each half has n ÷ 2 turns, so its stiffness is <b>2k – double</b>.<br>Check: the original spring is like the two halves in series: 1 ÷ k = 1 ÷ 2k + 1 ÷ 2k ✓.<br><b>Why not the others:</b> (a) is the reverse; (b) ignores the number of turns; (d) would need the wire diameter to change.<br><b>Use:</b> a shorter spring of the same wire is stiffer."},
+hi:{q:"एक हेलिकल स्प्रिंग को दो बराबर भागों में काटा जाता है। मूल स्प्रिंग की तुलना में हर आधे भाग की दृढ़ता है:",
+o:["आधी","समान","दोगुनी","चार गुनी"],
+e:"k = G d<sup>4</sup> ÷ (8 D<sup>3</sup> n) → <b>k ∝ 1 ÷ n</b> (नोट्स Sec 9)। हर आधे भाग में n ÷ 2 फेरे, अतः दृढ़ता <b>2k – दोगुनी</b>।<br>जाँच: मूल स्प्रिंग दोनों आधों के श्रेणी संयोजन जैसी: 1 ÷ k = 1 ÷ 2k + 1 ÷ 2k ✓।<br><b>अन्य क्यों नहीं:</b> (a) उल्टा; (b) फेरों की संख्या अनदेखी; (d) हेतु तार व्यास बदलना चाहिए।<br><b>उपयोग:</b> उसी तार की छोटी स्प्रिंग अधिक दृढ़।"}},
+
+/* 5 */ {ans:0, lv:"p", tag:{en:"Stress in spring wire",hi:"स्प्रिंग तार में प्रतिबल"},
+en:{q:"In a close-coiled helical spring carrying an axial load, the wire of the spring is mainly subjected to:",
+o:["torsional shear stress","direct tensile stress","bending stress","bearing stress"],
+e:"In a <b>close-coiled</b> helical spring – helix angle very small – the axial load W acts at the coil axis, at a distance D ÷ 2 from the wire. Each section of the wire carries a <b>torque T = W D ÷ 2</b> → the wire is in <b>torsion</b> (notes Sec 9).<br>τ = 16 T ÷ (π d<sup>3</sup>) = <b>8 W D ÷ (π d<sup>3</sup>)</b>, corrected by the Wahl factor.<br><b>Why not the others:</b> (b) the wire is not pulled along its length; (c) bending matters only in open-coiled springs with a large helix angle; (d) bearing is at the ends only."},
+hi:{q:"अक्षीय भार वहन करती बंद-कुंडली हेलिकल स्प्रिंग में स्प्रिंग का तार मुख्यतः किस प्रतिबल के अधीन होता है?",
+o:["ऐंठन अपरूपण प्रतिबल","प्रत्यक्ष तनन प्रतिबल","बंकन प्रतिबल","धारण प्रतिबल"],
+e:"<b>बंद-कुंडली</b> हेलिकल स्प्रिंग में – हेलिक्स कोण बहुत छोटा – अक्षीय भार W कुंडली अक्ष पर, तार से D ÷ 2 दूरी पर। तार का हर काट <b>बल आघूर्ण T = W D ÷ 2</b> वहन करता → तार <b>ऐंठन</b> में (नोट्स Sec 9)।<br>τ = 16 T ÷ (π d<sup>3</sup>) = <b>8 W D ÷ (π d<sup>3</sup>)</b>, वॉल गुणक से संशोधित।<br><b>अन्य क्यों नहीं:</b> (b) तार लंबाई के अनुदिश नहीं खिंचता; (c) बंकन केवल बड़े हेलिक्स कोण वाली खुली-कुंडली स्प्रिंगों में; (d) धारण केवल सिरों पर।"}},
+
+/* 6 */ {ans:2, lv:"h", tag:{en:"Hollow shaft · assertion–reason",hi:"खोखला शाफ़्ट · कथन–कारण"},
+en:{q:"Assertion (A): A hollow shaft is stronger in torsion than a solid shaft of the same material and weight.<br>Reason (R): In a shaft under torsion, the shear stress is maximum at the centre of the section.",
+o:["Both A and R are true and R explains A","Both are true but R does not explain A","A is true but R is false","A is false but R is true"],
+e:"<b>A is true:</b> for the same weight, the hollow shaft has its material at a larger radius → larger J and Z<sub>p</sub> → more torque at the same stress (notes Sec 8).<br><b>R is false:</b> the shear stress is <b>zero at the centre</b> and <b>maximum at the outer surface</b>, τ ∝ r (RRB-CBT2'19).<br>It is precisely because the centre carries little stress that removing it costs little strength.<br><b>So the answer is (c)</b>."},
+hi:{q:"कथन (A): समान पदार्थ व भार वाले ठोस शाफ़्ट की तुलना में खोखला शाफ़्ट ऐंठन में अधिक सामर्थ्यवान होता है।<br>कारण (R): ऐंठन में शाफ़्ट की काट के केंद्र पर अपरूपण प्रतिबल अधिकतम होता है।",
+o:["A व R दोनों सत्य और R से A की व्याख्या होती है","दोनों सत्य पर R से A की व्याख्या नहीं होती","A सत्य है पर R असत्य है","A असत्य है पर R सत्य है"],
+e:"<b>A सत्य:</b> समान भार पर खोखले शाफ़्ट का पदार्थ बड़ी त्रिज्या पर → बड़ा J व Z<sub>p</sub> → समान प्रतिबल पर अधिक बल आघूर्ण (नोट्स Sec 8)।<br><b>R असत्य:</b> अपरूपण प्रतिबल <b>केंद्र पर शून्य</b> व <b>बाहरी सतह पर अधिकतम</b>, τ ∝ r (RRB-CBT2'19)।<br>ठीक इसलिए कि केंद्र कम प्रतिबल वहन करता, उसे हटाने से सामर्थ्य कम घटती।<br><b>अतः उत्तर (c)</b>।"}},
+
+/* 7 */ {ans:0, lv:"p", tag:{en:"Rigidities · match",hi:"दृढ़ताएँ · मिलान"},
+en:{q:"Match each quantity (List-I) with its expression or meaning (List-II):<br>P. Torsional rigidity<br>Q. Polar modulus<br>R. Spring stiffness<br>S. Flexural rigidity<br>1. G J<br>2. E I<br>3. J ÷ R<br>4. load per unit deflection",
+o:["P-1 Q-3 R-4 S-2","P-2 Q-3 R-4 S-1","P-1 Q-4 R-3 S-2","P-3 Q-1 R-4 S-2"],
+e:"(notes Sec 7, 8 and 9):<br><b>P – 1: Torsional rigidity</b> = G J – torque per radian of twist per unit length.<br><b>Q – 3: Polar modulus</b> Z<sub>p</sub> = J ÷ R – torsional strength.<br><b>R – 4: Spring stiffness</b> k = W ÷ δ – load per unit deflection.<br><b>S – 2: Flexural rigidity</b> = E I – resistance to bending.<br><b>Traps:</b> (b) swaps torsional and flexural rigidity; (c) swaps polar modulus and stiffness; (d) swaps torsional rigidity and polar modulus."},
+hi:{q:"प्रत्येक राशि (सूची-I) का उसके व्यंजक या अर्थ (सूची-II) से मिलान करें:<br>P. ऐंठन दृढ़ता<br>Q. ध्रुवीय मापांक<br>R. स्प्रिंग दृढ़ता<br>S. आनमनी दृढ़ता<br>1. G J<br>2. E I<br>3. J ÷ R<br>4. प्रति इकाई विक्षेप भार",
+o:["P-1 Q-3 R-4 S-2","P-2 Q-3 R-4 S-1","P-1 Q-4 R-3 S-2","P-3 Q-1 R-4 S-2"],
+e:"(नोट्स Sec 7, 8 व 9):<br><b>P – 1: ऐंठन दृढ़ता</b> = G J – प्रति इकाई लंबाई प्रति रेडियन ऐंठन पर बल आघूर्ण।<br><b>Q – 3: ध्रुवीय मापांक</b> Z<sub>p</sub> = J ÷ R – ऐंठन सामर्थ्य।<br><b>R – 4: स्प्रिंग दृढ़ता</b> k = W ÷ δ – प्रति इकाई विक्षेप भार।<br><b>S – 2: आनमनी दृढ़ता</b> = E I – बंकन का प्रतिरोध।<br><b>चालें:</b> (b) ऐंठन व आनमनी दृढ़ता उलटे; (c) ध्रुवीय मापांक व दृढ़ता उलटे; (d) ऐंठन दृढ़ता व ध्रुवीय मापांक उलटे।"}},
+
+/* 8 */ {ans:0, lv:"p", tag:{en:"Spring index",hi:"स्प्रिंग सूचकांक"},
+en:{q:"The spring index of a helical spring is the ratio of the:",
+o:["mean coil diameter to wire diameter","free length to solid length","load to deflection","number of active turns to total turns"],
+e:"<b>Spring index C = D ÷ d</b> – mean coil diameter ÷ wire diameter (notes Sec 9). Practical values are about <b>4 to 12</b>:<br>• too small – hard to coil, high curvature stress;<br>• too large – the spring buckles and tangles easily.<br><b>Why not the others:</b> (b) has no special name in this sense; (c) is the stiffness k; (d) relates to end type.<br><b>Use:</b> Wahl's factor K depends only on C."},
+hi:{q:"हेलिकल स्प्रिंग का स्प्रिंग सूचकांक किसका अनुपात है?",
+o:["कुंडली व्यास व तार व्यास","मुक्त लंबाई व ठोस लंबाई","लगाया भार व विक्षेप","सक्रिय फेरे व कुल फेरे"],
+e:"<b>स्प्रिंग सूचकांक C = D ÷ d</b> – माध्य कुंडली व्यास ÷ तार व्यास (नोट्स Sec 9)। व्यावहारिक मान लगभग <b>4 से 12</b>:<br>• बहुत कम – कुंडली बनाना कठिन, अधिक वक्रता प्रतिबल;<br>• बहुत अधिक – स्प्रिंग आसानी से मुड़ती व उलझती।<br><b>अन्य क्यों नहीं:</b> (b) इस अर्थ में विशेष नाम नहीं; (c) दृढ़ता k; (d) सिरे के प्रकार से संबंधित।<br><b>उपयोग:</b> वॉल गुणक K केवल C पर निर्भर।"}},
+
+/* 9 */ {ans:1, lv:"e", tag:{en:"Polar MOI of solid shaft",hi:"ठोस शाफ़्ट का ध्रुवीय MOI"},
+en:{q:"The polar moment of inertia of a solid circular shaft of diameter d is:",
+o:["π d<sup>4</sup> ÷ 64","π d<sup>4</sup> ÷ 32","π d<sup>3</sup> ÷ 16","π d<sup>2</sup> ÷ 4"],
+e:"<b>J = π d<sup>4</sup> ÷ 32</b> – twice the diametral I = π d<sup>4</sup> ÷ 64, by the perpendicular axis theorem (notes Sec 8; RRB-CBT2'19).<br><b>Why not the others:</b> (a) is I about a diameter; (c) is the polar modulus Z<sub>p</sub>; (d) is the area.<br><b>Hollow:</b> J = π (D<sup>4</sup> − d<sup>4</sup>) ÷ 32."},
+hi:{q:"व्यास d वाले ठोस वृत्ताकार शाफ़्ट का ध्रुवीय जड़त्व आघूर्ण है:",
+o:["π d<sup>4</sup> ÷ 64","π d<sup>4</sup> ÷ 32","π d<sup>3</sup> ÷ 16","π d<sup>2</sup> ÷ 4"],
+e:"<b>J = π d<sup>4</sup> ÷ 32</b> – लंबवत अक्ष प्रमेय से व्यासीय I = π d<sup>4</sup> ÷ 64 का दोगुना (नोट्स Sec 8; RRB-CBT2'19)।<br><b>अन्य क्यों नहीं:</b> (a) व्यास के परितः I; (c) ध्रुवीय मापांक Z<sub>p</sub>; (d) क्षेत्रफल।<br><b>खोखला:</b> J = π (D<sup>4</sup> − d<sup>4</sup>) ÷ 32।"}},
+
+/* 10 */ {ans:3, lv:"e", tag:{en:"Function of springs",hi:"स्प्रिंगों का कार्य"},
+en:{q:"The main function of the springs in the suspension of a railway coach is to:",
+o:["increase the speed of the train","transmit the traction power","reduce the weight of the coach","absorb shocks and cushion vibrations"],
+e:"Springs <b>store strain energy</b> when loaded and release it gradually, so they <b>absorb shocks</b> from rail joints and track irregularities and give a comfortable ride (notes Sec 9).<br>Other uses: storing energy – clocks, toys; applying force – valve springs, clutches, brakes; measuring force – spring balances.<br><b>Why not the others:</b> (a), (b) and (c) are not spring functions.<br><b>Types in railways:</b> helical bogie springs, leaf springs, rubber and air springs."},
+hi:{q:"रेलवे कोच के निलंबन में स्प्रिंगों का मुख्य कार्य है:",
+o:["ट्रेन की चाल को बढ़ाना","कर्षण शक्ति संचारित करना","कोच का कुल भार घटाना","झटके व कंपन सोखना"],
+e:"स्प्रिंगें भारित होने पर <b>विकृति ऊर्जा संचित</b> करतीं और धीरे-धीरे छोड़तीं, अतः रेल जोड़ों व पटरी अनियमितताओं के <b>झटके सोखतीं</b> और आरामदायक सवारी देतीं (नोट्स Sec 9)।<br>अन्य उपयोग: ऊर्जा संचय – घड़ियाँ, खिलौने; बल लगाना – वाल्व स्प्रिंग, क्लच, ब्रेक; बल मापन – स्प्रिंग तुला।<br><b>अन्य क्यों नहीं:</b> (a), (b) व (c) स्प्रिंग के कार्य नहीं।<br><b>रेलवे में प्रकार:</b> हेलिकल बोगी स्प्रिंग, लीफ़ स्प्रिंग, रबर व वायु स्प्रिंग।"}},
+
+/* 11 */ {ans:2, lv:"h", tag:{en:"Hollow shaft · scenario",hi:"खोखला शाफ़्ट · परिस्थिति"},
+en:{q:"Propeller shafts of ships and cars are usually made hollow rather than solid. The main reason is that, for the same weight, a hollow shaft:",
+o:["is easier to weld to the flanges","carries the torque with less total shear","is stronger and stiffer in torsion","has a lower modulus of rigidity"],
+e:"In torsion the shear stress is <b>zero at the centre</b> and <b>maximum at the surface</b> – material near the axis does little work (notes Sec 8).<br>A hollow shaft places the same material at a <b>larger radius</b>, so for the same weight it has a larger J and Z<sub>p</sub> → it transmits <b>more torque</b> and twists <b>less</b>.<br><b>Why not the others:</b> (a) has no bearing; (b) the torque is the same – the stress is lower; (d) G is a material property.<br><b>Also:</b> a hollow shaft allows oil or cables through it."},
+hi:{q:"जहाज़ों व कारों के प्रोपेलर शाफ़्ट प्रायः ठोस के बजाय खोखले बनाए जाते हैं। मुख्य कारण है कि समान भार हेतु खोखला शाफ़्ट:",
+o:["फ़्लेंजों से वेल्ड करना आसान होता है","कम कुल अपरूपण से बल आघूर्ण वहन करता है","ऐंठन में अधिक सामर्थ्य व दृढ़ता रखता है","का दृढ़ता मापांक कम होता है"],
+e:"ऐंठन में अपरूपण प्रतिबल <b>केंद्र पर शून्य</b> व <b>सतह पर अधिकतम</b> – अक्ष के निकट पदार्थ कम कार्य करता (नोट्स Sec 8)।<br>खोखला शाफ़्ट वही पदार्थ <b>बड़ी त्रिज्या</b> पर रखता, अतः समान भार पर बड़ा J व Z<sub>p</sub> → <b>अधिक बल आघूर्ण</b> संचारित करता और <b>कम</b> ऐंठता।<br><b>अन्य क्यों नहीं:</b> (a) संबंध नहीं; (b) बल आघूर्ण समान – प्रतिबल कम; (d) G पदार्थ गुण।<br><b>साथ ही:</b> खोखले शाफ़्ट से तेल या केबल गुजारे जा सकते।"}},
+
+/* 12 */ {ans:1, lv:"p", tag:{en:"Polar modulus",hi:"ध्रुवीय मापांक"},
+en:{q:"The polar modulus of a solid circular shaft of diameter d, which measures its torsional strength, is:",
+o:["π d<sup>4</sup> ÷ 32","π d<sup>3</sup> ÷ 16","π d<sup>3</sup> ÷ 32","π d<sup>4</sup> ÷ 64"],
+e:"<b>Polar modulus Z<sub>p</sub> = J ÷ R</b> = (π d<sup>4</sup> ÷ 32) ÷ (d ÷ 2) = <b>π d<sup>3</sup> ÷ 16</b> (notes Sec 8).<br>Then T = τ<sub>max</sub> × Z<sub>p</sub> – the torque capacity is proportional to Z<sub>p</sub>, just as the bending capacity is proportional to Z.<br><b>Why not the others:</b> (a) is J – polar MOI, unit mm<sup>4</sup>; (c) is the bending section modulus Z; (d) is the diametral I.<br><b>Hook:</b> torsion → 16, bending → 32."},
+hi:{q:"व्यास d वाले ठोस वृत्ताकार शाफ़्ट का ध्रुवीय मापांक, जो उसकी ऐंठन सामर्थ्य मापता है, है:",
+o:["π d<sup>4</sup> ÷ 32","π d<sup>3</sup> ÷ 16","π d<sup>3</sup> ÷ 32","π d<sup>4</sup> ÷ 64"],
+e:"<b>ध्रुवीय मापांक Z<sub>p</sub> = J ÷ R</b> = (π d<sup>4</sup> ÷ 32) ÷ (d ÷ 2) = <b>π d<sup>3</sup> ÷ 16</b> (नोट्स Sec 8)।<br>तब T = τ<sub>max</sub> × Z<sub>p</sub> – बल आघूर्ण क्षमता Z<sub>p</sub> के समानुपाती, जैसे बंकन क्षमता Z के।<br><b>अन्य क्यों नहीं:</b> (a) J – ध्रुवीय MOI, मात्रक mm<sup>4</sup>; (c) बंकन सेक्शन मापांक Z; (d) व्यासीय I।<br><b>ट्रिक:</b> ऐंठन → 16, बंकन → 32।"}},
+
+/* 13 */ {ans:0, lv:"h", num:1, tag:{en:"Numerical – power transmitted",hi:"न्यूमेरिकल – संचारित शक्ति"},
+en:{q:"A shaft running at 300 rpm transmits a steady torque of 1 kN·m. The power transmitted is about:",
+o:["31.4 kW","18.8 kW","3.14 kW","300 kW"],
+e:"<b>P = 2π N T ÷ 60</b>, with N in rpm and T in N·m (notes Sec 8).<br>P = 2 × 3.1416 × 300 × 1000 ÷ 60 = 1884960 ÷ 60 ≈ 31416 W ≈ <b>31.4 kW</b>.<br>Equivalently P = T ω, ω = 2π × 300 ÷ 60 = 31.4 rad/s.<br><b>Distractor check:</b> (b) 18.8 kW – divided by 100 instead of 60; (c) 3.14 kW – power of ten slipped; (d) 300 kW – N × T without 2π ÷ 60."},
+hi:{q:"300 rpm पर चलता शाफ़्ट 1 kN·m स्थिर बल आघूर्ण संचारित करता है। संचारित शक्ति लगभग है:",
+o:["31.4 kW","18.8 kW","3.14 kW","300 kW"],
+e:"<b>P = 2π N T ÷ 60</b>, N rpm में व T N·m में (नोट्स Sec 8)।<br>P = 2 × 3.1416 × 300 × 1000 ÷ 60 = 1884960 ÷ 60 ≈ 31416 W ≈ <b>31.4 kW</b>।<br>इसी प्रकार P = T ω, ω = 2π × 300 ÷ 60 = 31.4 rad/s।<br><b>गलत विकल्प कैसे बने:</b> (b) 18.8 kW – 60 की जगह 100 से भाग; (c) 3.14 kW – दस की घात खिसकी; (d) 300 kW – 2π ÷ 60 बिना N × T।"}},
+
+/* 14 */ {ans:2, lv:"h", num:1, tag:{en:"Numerical – equivalent torque",hi:"न्यूमेरिकल – तुल्य बल आघूर्ण"},
+en:{q:"A shaft is subjected to a bending moment of 3 kN·m and a torque of 4 kN·m at the same section. The equivalent torque for design is:",
+o:["7 kN·m","1 kN·m","5 kN·m","3.5 kN·m"],
+e:"For combined bending and torsion, by the maximum shear stress theory: <b>T<sub>e</sub> = √(M<sup>2</sup> + T<sup>2</sup>)</b> (notes Sec 8).<br>T<sub>e</sub> = √(3<sup>2</sup> + 4<sup>2</sup>) = √25 = <b>5 kN·m</b>.<br>Equivalent bending moment: M<sub>e</sub> = ½ (M + T<sub>e</sub>) = ½ (3 + 5) = 4 kN·m.<br><b>Distractor check:</b> (a) 7 – added directly; (b) 1 – subtracted; (d) 3.5 – average.<br><b>Hook:</b> 3-4-5 again."},
+hi:{q:"एक शाफ़्ट के एक ही काट पर 3 kN·m बंकन आघूर्ण व 4 kN·m बल आघूर्ण है। डिज़ाइन हेतु तुल्य बल आघूर्ण है:",
+o:["7 kN·m","1 kN·m","5 kN·m","3.5 kN·m"],
+e:"संयुक्त बंकन व ऐंठन हेतु अधिकतम अपरूपण प्रतिबल सिद्धांत से: <b>T<sub>e</sub> = √(M<sup>2</sup> + T<sup>2</sup>)</b> (नोट्स Sec 8)।<br>T<sub>e</sub> = √(3<sup>2</sup> + 4<sup>2</sup>) = √25 = <b>5 kN·m</b>।<br>तुल्य बंकन आघूर्ण: M<sub>e</sub> = ½ (M + T<sub>e</sub>) = ½ (3 + 5) = 4 kN·m।<br><b>गलत विकल्प कैसे बने:</b> (a) 7 – सीधे जोड़े; (b) 1 – घटाए; (d) 3.5 – औसत।<br><b>ट्रिक:</b> फिर 3-4-5।"}},
+
+/* 15 */ {ans:2, lv:"h", num:1, tag:{en:"Numerical – spring deflection",hi:"न्यूमेरिकल – स्प्रिंग विक्षेप"},
+en:{q:"A close-coiled helical spring is made of 5 mm wire with a mean coil diameter of 40 mm and 10 active turns. Taking G = 80 GPa, its deflection under an axial load of 100 N is about:",
+o:["5.12 mm","20.48 mm","10.24 mm","1.02 mm"],
+e:"<b>δ = 8 W D<sup>3</sup> n ÷ (G d<sup>4</sup>)</b> (notes Sec 9).<br>D<sup>3</sup> = 40<sup>3</sup> = 64000; d<sup>4</sup> = 5<sup>4</sup> = 625.<br>δ = 8 × 100 × 64000 × 10 ÷ (80000 × 625) = 5.12 × 10<sup>8</sup> ÷ 5 × 10<sup>7</sup> = <b>10.24 mm</b>.<br>Stiffness k = W ÷ δ ≈ 9.77 N/mm.<br><b>Distractor check:</b> (a) 5.12 mm – 4 used instead of 8; (b) 20.48 mm – 16 used; (d) 1.02 mm – turns taken as 1."},
+hi:{q:"एक बंद-कुंडली हेलिकल स्प्रिंग 5 mm तार से बनी है, माध्य कुंडली व्यास 40 mm और 10 सक्रिय फेरे। G = 80 GPa लेकर 100 N अक्षीय भार पर उसका विक्षेप लगभग है:",
+o:["5.12 mm","20.48 mm","10.24 mm","1.02 mm"],
+e:"<b>δ = 8 W D<sup>3</sup> n ÷ (G d<sup>4</sup>)</b> (नोट्स Sec 9)।<br>D<sup>3</sup> = 40<sup>3</sup> = 64000; d<sup>4</sup> = 5<sup>4</sup> = 625।<br>δ = 8 × 100 × 64000 × 10 ÷ (80000 × 625) = 5.12 × 10<sup>8</sup> ÷ 5 × 10<sup>7</sup> = <b>10.24 mm</b>।<br>दृढ़ता k = W ÷ δ ≈ 9.77 N/mm।<br><b>गलत विकल्प कैसे बने:</b> (a) 5.12 mm – 8 की जगह 4; (b) 20.48 mm – 16 लिया; (d) 1.02 mm – फेरे 1 माने।"}},
+
+/* 16 */ {ans:1, lv:"p", tag:{en:"Spring stiffness",hi:"स्प्रिंग दृढ़ता"},
+en:{q:"If the wire diameter of a close-coiled helical spring is doubled, keeping the coil diameter, number of turns and material the same, its stiffness becomes:",
+o:["2 times","16 times","8 times","4 times"],
+e:"Stiffness of a close-coiled spring: <b>k = G d<sup>4</sup> ÷ (8 D<sup>3</sup> n)</b> (notes Sec 9).<br>k ∝ d<sup>4</sup> → doubling d gives 2<sup>4</sup> = <b>16 times</b>.<br><b>Distractor check:</b> (a) linear assumed; (c) d<sup>3</sup> – the strength ratio; (d) d<sup>2</sup> – area ratio.<br><b>Other effects:</b> k ∝ 1 ÷ D<sup>3</sup> – a larger coil is much softer; k ∝ 1 ÷ n – more turns, softer spring."},
+hi:{q:"बंद-कुंडली हेलिकल स्प्रिंग के तार का व्यास दोगुना किया जाए, कुंडली व्यास, फेरों की संख्या व पदार्थ समान रखकर, तो उसकी दृढ़ता हो जाती है:",
+o:["2 गुना","16 गुना","8 गुना","4 गुना"],
+e:"बंद-कुंडली स्प्रिंग की दृढ़ता: <b>k = G d<sup>4</sup> ÷ (8 D<sup>3</sup> n)</b> (नोट्स Sec 9)।<br>k ∝ d<sup>4</sup> → d दोगुना करने पर 2<sup>4</sup> = <b>16 गुना</b>।<br><b>गलत विकल्प कैसे बने:</b> (a) रैखिक माना; (c) d<sup>3</sup> – सामर्थ्य अनुपात; (d) d<sup>2</sup> – क्षेत्रफल अनुपात।<br><b>अन्य प्रभाव:</b> k ∝ 1 ÷ D<sup>3</sup> – बड़ी कुंडली बहुत नरम; k ∝ 1 ÷ n – अधिक फेरे, नरम स्प्रिंग।"}},
+
+/* 17 */ {ans:3, lv:"h", tag:{en:"Brittle shaft failure · scenario",hi:"भंगुर शाफ़्ट विफलता · परिस्थिति"},
+en:{q:"When a piece of chalk or a cast iron shaft is twisted until it breaks, it fractures along a helix at about 45° to its axis. This happens because:",
+o:["the shear stress is maximum on the 45° plane","the material is weakest along its axis","the twisting makes the shaft bend","principal tension acts on the 45° plane"],
+e:"A shaft in pure torsion is in a state of <b>pure shear</b>. Its principal stresses are <b>+τ and −τ</b>, acting on planes at <b>45°</b> to the axis (notes Sec 8 and 11).<br>Brittle materials are much weaker in <b>tension</b> than in shear, so they break on the plane of <b>maximum tensile stress</b> – a 45° helix.<br>Ductile materials such as mild steel are weaker in shear, so they fail on the <b>cross-section</b> – perpendicular to the axis – where shear is maximum.<br><b>Why not the others:</b> (a) the maximum shear acts on the cross-section and axial planes; (b) and (c) have no basis."},
+hi:{q:"चॉक का टुकड़ा या ढलवाँ लोहे का शाफ़्ट टूटने तक ऐंठने पर वह अपनी अक्ष से लगभग 45° पर हेलिक्स के अनुदिश टूटता है। ऐसा इसलिए होता है क्योंकि:",
+o:["45° तल पर अपरूपण प्रतिबल अधिकतम होता है","पदार्थ अपनी अक्ष के अनुदिश सबसे कमज़ोर है","ऐंठन से शाफ़्ट मुड़ जाता है","45° तल पर मुख्य तनन प्रतिबल कार्य करता है"],
+e:"शुद्ध ऐंठन में शाफ़्ट <b>शुद्ध अपरूपण</b> की अवस्था में। इसके मुख्य प्रतिबल <b>+τ व −τ</b>, अक्ष से <b>45°</b> के तलों पर (नोट्स Sec 8 व 11)।<br>भंगुर पदार्थ अपरूपण की अपेक्षा <b>तनाव</b> में बहुत कमज़ोर, अतः <b>अधिकतम तनन प्रतिबल</b> के तल – 45° हेलिक्स – पर टूटते।<br>मृदु इस्पात जैसे तन्य पदार्थ अपरूपण में कमज़ोर, अतः <b>अनुप्रस्थ काट</b> – अक्ष के लंबवत – पर विफल, जहाँ अपरूपण अधिकतम।<br><b>अन्य क्यों नहीं:</b> (a) अधिकतम अपरूपण अनुप्रस्थ व अक्षीय तलों पर; (b) व (c) निराधार।"}},
+
+/* 18 */ {ans:0, lv:"h", num:1, tag:{en:"Numerical – hollow shaft J",hi:"न्यूमेरिकल – खोखला शाफ़्ट J"},
+en:{q:"A hollow shaft has an outer diameter of 100 mm and an inner diameter of 50 mm. Its polar moment of inertia is about:",
+o:["9.2 × 10<sup>6</sup> mm<sup>4</sup>","9.8 × 10<sup>6</sup> mm<sup>4</sup>","4.6 × 10<sup>6</sup> mm<sup>4</sup>","2.9 × 10<sup>8</sup> mm<sup>4</sup>"],
+e:"Hollow shaft: <b>J = π (D<sup>4</sup> − d<sup>4</sup>) ÷ 32</b> (notes Sec 8).<br>D<sup>4</sup> = 10<sup>8</sup>; d<sup>4</sup> = 50<sup>4</sup> = 6.25 × 10<sup>6</sup> → D<sup>4</sup> − d<sup>4</sup> = 9.375 × 10<sup>7</sup>.<br>J = 3.1416 × 9.375 × 10<sup>7</sup> ÷ 32 ≈ <b>9.2 × 10<sup>6</sup> mm<sup>4</sup></b>.<br><b>Distractor check:</b> (b) 9.8 × 10<sup>6</sup> – solid 100 mm shaft; (c) 4.6 × 10<sup>6</sup> – 64 used, the diametral I; (d) ÷ 32 forgotten.<br><b>Insight:</b> removing the inner half of the diameter loses only about 6 % of J but 25 % of the material."},
+hi:{q:"एक खोखले शाफ़्ट का बाहरी व्यास 100 mm व भीतरी व्यास 50 mm है। उसका ध्रुवीय जड़त्व आघूर्ण लगभग है:",
+o:["9.2 × 10<sup>6</sup> mm<sup>4</sup>","9.8 × 10<sup>6</sup> mm<sup>4</sup>","4.6 × 10<sup>6</sup> mm<sup>4</sup>","2.9 × 10<sup>8</sup> mm<sup>4</sup>"],
+e:"खोखला शाफ़्ट: <b>J = π (D<sup>4</sup> − d<sup>4</sup>) ÷ 32</b> (नोट्स Sec 8)।<br>D<sup>4</sup> = 10<sup>8</sup>; d<sup>4</sup> = 50<sup>4</sup> = 6.25 × 10<sup>6</sup> → D<sup>4</sup> − d<sup>4</sup> = 9.375 × 10<sup>7</sup>।<br>J = 3.1416 × 9.375 × 10<sup>7</sup> ÷ 32 ≈ <b>9.2 × 10<sup>6</sup> mm<sup>4</sup></b>।<br><b>गलत विकल्प कैसे बने:</b> (b) 9.8 × 10<sup>6</sup> – ठोस 100 mm शाफ़्ट; (c) 4.6 × 10<sup>6</sup> – 64 लिया, व्यासीय I; (d) ÷ 32 भूले।<br><b>अंतर्दृष्टि:</b> व्यास का भीतरी आधा भाग हटाने से J केवल लगभग 6 % घटता पर पदार्थ 25 %।"}},
+
+/* 19 */ {ans:1, lv:"p", tag:{en:"Wahl's factor",hi:"वॉल गुणक"},
+en:{q:"In the design of helical springs, Wahl's correction factor is used to account for the effect of:",
+o:["temperature on the modulus of rigidity","direct shear and curvature of the wire","fatigue at the end coils only","the weight of the spring itself"],
+e:"The simple formula τ = 8 W D ÷ (π d<sup>3</sup>) considers only torsion. Two more effects raise the stress on the <b>inner side</b> of the coil:<br>• <b>direct shear</b> from the load W itself;<br>• <b>curvature</b> of the wire – the inner fibres are shorter, so they are more strained.<br><b>Wahl's factor K = (4C − 1) ÷ (4C − 4) + 0.615 ÷ C</b> covers both, τ = K × 8 W D ÷ (π d<sup>3</sup>) (notes Sec 9).<br><b>Why not the others:</b> (a), (c) and (d) are not what K corrects."},
+hi:{q:"हेलिकल स्प्रिंगों के डिज़ाइन में वॉल संशोधन गुणक किसके प्रभाव हेतु प्रयुक्त होता है?",
+o:["दृढ़ता मापांक पर ताप का","प्रत्यक्ष अपरूपण व तार की वक्रता का","केवल सिरा कुंडलियों पर श्रांति का","स्वयं स्प्रिंग के भार का"],
+e:"सरल सूत्र τ = 8 W D ÷ (π d<sup>3</sup>) केवल ऐंठन लेता। दो और प्रभाव कुंडली के <b>भीतरी भाग</b> पर प्रतिबल बढ़ाते:<br>• स्वयं भार W से <b>प्रत्यक्ष अपरूपण</b>;<br>• तार की <b>वक्रता</b> – भीतरी तंतु छोटे, अतः अधिक विकृत।<br><b>वॉल गुणक K = (4C − 1) ÷ (4C − 4) + 0.615 ÷ C</b> दोनों को लेता, τ = K × 8 W D ÷ (π d<sup>3</sup>) (नोट्स Sec 9)।<br><b>अन्य क्यों नहीं:</b> (a), (c) व (d) K द्वारा संशोधित नहीं।"}},
+
+/* 20 */ {ans:2, lv:"p", num:1, tag:{en:"Numerical – shaft stress",hi:"न्यूमेरिकल – शाफ़्ट प्रतिबल"},
+en:{q:"A solid circular shaft of 50 mm diameter transmits a torque of 1 kN·m. The maximum shear stress in the shaft is about:",
+o:["81.5 MPa","20.4 MPa","40.7 MPa","10.2 MPa"],
+e:"Solid shaft: <b>τ<sub>max</sub> = 16 T ÷ (π d<sup>3</sup>)</b> (notes Sec 8).<br>τ = 16 × 10<sup>6</sup> ÷ (3.1416 × 50<sup>3</sup>) = 16 × 10<sup>6</sup> ÷ (3.1416 × 125000) = 16 × 10<sup>6</sup> ÷ 392700 ≈ <b>40.7 MPa</b>.<br><b>Distractor check:</b> (a) 81.5 MPa – 32 used, the bending form; (b) 20.4 MPa – 8 used; (d) 10.2 MPa – radius cubed mixed up.<br><b>Units:</b> 1 kN·m = 10<sup>6</sup> N·mm."},
+hi:{q:"50 mm व्यास का ठोस वृत्ताकार शाफ़्ट 1 kN·m बल आघूर्ण संचारित करता है। शाफ़्ट में अधिकतम अपरूपण प्रतिबल लगभग है:",
+o:["81.5 MPa","20.4 MPa","40.7 MPa","10.2 MPa"],
+e:"ठोस शाफ़्ट: <b>τ<sub>max</sub> = 16 T ÷ (π d<sup>3</sup>)</b> (नोट्स Sec 8)।<br>τ = 16 × 10<sup>6</sup> ÷ (3.1416 × 50<sup>3</sup>) = 16 × 10<sup>6</sup> ÷ (3.1416 × 125000) = 16 × 10<sup>6</sup> ÷ 392700 ≈ <b>40.7 MPa</b>।<br><b>गलत विकल्प कैसे बने:</b> (a) 81.5 MPa – 32 लिया, बंकन रूप; (b) 20.4 MPa – 8 लिया; (d) 10.2 MPa – त्रिज्या का घन मिलाया।<br><b>इकाइयाँ:</b> 1 kN·m = 10<sup>6</sup> N·mm।"}},
+
+/* 21 */ {ans:3, lv:"h", tag:{en:"Torque capacity and diameter",hi:"बल आघूर्ण क्षमता व व्यास"},
+en:{q:"For the same allowable shear stress, if the diameter of a solid shaft is doubled, the torque it can transmit becomes:",
+o:["2 times","4 times","16 times","8 times"],
+e:"From τ = 16 T ÷ (π d<sup>3</sup>) → <b>T = τ π d<sup>3</sup> ÷ 16</b>, so at a given τ, <b>T ∝ d<sup>3</sup></b> (notes Sec 8).<br>Doubling d → T becomes 2<sup>3</sup> = <b>8 times</b>.<br><b>Distractor check:</b> (a) linear assumed; (b) area ratio d<sup>2</sup>; (c) the <b>stiffness</b> ratio – J ∝ d<sup>4</sup> gives 16 times less twist.<br><b>Design use:</b> d = ∛(16 T ÷ π τ)."},
+hi:{q:"समान अनुमेय अपरूपण प्रतिबल हेतु यदि ठोस शाफ़्ट का व्यास दोगुना किया जाए, तो वह जितना बल आघूर्ण संचारित कर सकता है वह हो जाता है:",
+o:["2 गुना","4 गुना","16 गुना","8 गुना"],
+e:"τ = 16 T ÷ (π d<sup>3</sup>) से → <b>T = τ π d<sup>3</sup> ÷ 16</b>, अतः दिए τ पर <b>T ∝ d<sup>3</sup></b> (नोट्स Sec 8)।<br>d दोगुना → T = 2<sup>3</sup> = <b>8 गुना</b>।<br><b>गलत विकल्प कैसे बने:</b> (a) रैखिक माना; (b) क्षेत्रफल अनुपात d<sup>2</sup>; (c) <b>दृढ़ता</b> अनुपात – J ∝ d<sup>4</sup> से 16 गुना कम ऐंठन।<br><b>डिज़ाइन उपयोग:</b> d = ∛(16 T ÷ π τ)।"}},
+
+/* 22 */ {ans:3, lv:"p", num:1, tag:{en:"Numerical – angle of twist",hi:"न्यूमेरिकल – ऐंठन कोण"},
+en:{q:"A shaft 1 m long with a polar moment of inertia of 1 × 10<sup>6</sup> mm<sup>4</sup> carries a torque of 1 kN·m. Taking G = 80 GPa, the angle of twist is:",
+o:["0.125 rad","0.00125 rad","1.25 rad","0.0125 rad"],
+e:"<b>θ = T L ÷ (G J)</b> (notes Sec 8).<br>θ = 10<sup>6</sup> × 1000 ÷ (80000 × 10<sup>6</sup>) = 10<sup>9</sup> ÷ 8 × 10<sup>10</sup> = <b>0.0125 rad</b> ≈ 0.72°.<br><b>Distractor check:</b> (a) 0.125 rad – G taken as 8 GPa; (b) 0.00125 rad – length taken as 100 mm; (c) 1.25 rad – units of T mixed.<br><b>Convert:</b> degrees = rad × 180 ÷ π."},
+hi:{q:"1 × 10<sup>6</sup> mm<sup>4</sup> ध्रुवीय जड़त्व आघूर्ण वाला 1 m लंबा शाफ़्ट 1 kN·m बल आघूर्ण वहन करता है। G = 80 GPa लेकर ऐंठन कोण है:",
+o:["0.125 rad","0.00125 rad","1.25 rad","0.0125 rad"],
+e:"<b>θ = T L ÷ (G J)</b> (नोट्स Sec 8)।<br>θ = 10<sup>6</sup> × 1000 ÷ (80000 × 10<sup>6</sup>) = 10<sup>9</sup> ÷ 8 × 10<sup>10</sup> = <b>0.0125 rad</b> ≈ 0.72°।<br><b>गलत विकल्प कैसे बने:</b> (a) 0.125 rad – G को 8 GPa लिया; (b) 0.00125 rad – लंबाई 100 mm ली; (c) 1.25 rad – T की इकाइयाँ मिलाईं।<br><b>रूपांतरण:</b> डिग्री = रेडियन × 180 ÷ π।"}},
+
+/* 23 */ {ans:1, lv:"p", tag:{en:"Shafts in series",hi:"श्रेणी में शाफ़्ट"},
+en:{q:"Two shafts of different diameters are joined end to end – in series – and twisted by a torque applied at the free end. The two shafts have the same:",
+o:["angle of twist","torque","maximum shear stress","polar moment of inertia"],
+e:"• <b>Series</b> connection – the same <b>torque</b> passes through both shafts; total twist = θ<sub>1</sub> + θ<sub>2</sub> (notes Sec 8);<br>• <b>parallel</b> or compound – both twist by the <b>same angle</b>; T = T<sub>1</sub> + T<sub>2</sub>.<br><b>Why not the others:</b> (a) twists differ because J and L differ; (c) stresses differ because d differs; (d) J depends on the diameter.<br><b>Same idea as springs:</b> series – same force; parallel – same deflection."},
+hi:{q:"भिन्न व्यास के दो शाफ़्ट सिरे से सिरा – श्रेणी में – जोड़े गए हैं और मुक्त सिरे पर लगे बल आघूर्ण से ऐंठे जाते हैं। दोनों शाफ़्टों में समान होगा:",
+o:["ऐंठन कोण","बल आघूर्ण","अधिकतम अपरूपण प्रतिबल","ध्रुवीय जड़त्व आघूर्ण"],
+e:"• <b>श्रेणी</b> संयोजन – दोनों शाफ़्टों से <b>समान बल आघूर्ण</b> गुजरता; कुल ऐंठन = θ<sub>1</sub> + θ<sub>2</sub> (नोट्स Sec 8);<br>• <b>समांतर</b> या संयुक्त – दोनों <b>समान कोण</b> से ऐंठते; T = T<sub>1</sub> + T<sub>2</sub>।<br><b>अन्य क्यों नहीं:</b> (a) J व L भिन्न होने से ऐंठन भिन्न; (c) d भिन्न होने से प्रतिबल भिन्न; (d) J व्यास पर निर्भर।<br><b>स्प्रिंगों जैसा विचार:</b> श्रेणी – समान बल; समांतर – समान विक्षेप।"}},
+
+/* 24 */ {ans:3, lv:"p", num:1, tag:{en:"Numerical – springs in series",hi:"न्यूमेरिकल – श्रेणी में स्प्रिंग"},
+en:{q:"Two identical springs, each of stiffness 20 N/mm, are connected in series. The stiffness of the combination is:",
+o:["40 N/mm","20 N/mm","400 N/mm","10 N/mm"],
+e:"<b>Series</b> – same force, deflections add: <b>1 ÷ k = 1 ÷ k<sub>1</sub> + 1 ÷ k<sub>2</sub></b> (notes Sec 9).<br>1 ÷ k = 1 ÷ 20 + 1 ÷ 20 = 1 ÷ 10 → <b>k = 10 N/mm</b> – the combination is softer.<br><b>Parallel</b> – same deflection, forces add: k = k<sub>1</sub> + k<sub>2</sub> = 40 N/mm.<br><b>Distractor check:</b> (a) parallel value; (b) one spring; (c) product."},
+hi:{q:"20 N/mm दृढ़ता की दो समान स्प्रिंगें श्रेणी में जुड़ी हैं। संयोजन की दृढ़ता है:",
+o:["40 N/mm","20 N/mm","400 N/mm","10 N/mm"],
+e:"<b>श्रेणी</b> – समान बल, विक्षेप जुड़ते: <b>1 ÷ k = 1 ÷ k<sub>1</sub> + 1 ÷ k<sub>2</sub></b> (नोट्स Sec 9)।<br>1 ÷ k = 1 ÷ 20 + 1 ÷ 20 = 1 ÷ 10 → <b>k = 10 N/mm</b> – संयोजन नरम।<br><b>समांतर</b> – समान विक्षेप, बल जुड़ते: k = k<sub>1</sub> + k<sub>2</sub> = 40 N/mm।<br><b>गलत विकल्प कैसे बने:</b> (a) समांतर मान; (b) एक स्प्रिंग; (c) गुणनफल।"}},
+
+/* 25 */ {ans:3, lv:"p", tag:{en:"Leaf springs",hi:"लीफ़ स्प्रिंग"},
+en:{q:"The laminated leaf springs used in the suspension of railway wagons and trucks are mainly subjected to:",
+o:["torsional shear stress","direct compressive stress","hoop stress","bending stress"],
+e:"A <b>leaf spring</b> acts like a beam – simply supported at the ends with the load at the centre, or as two cantilevers from the central clamp. The leaves therefore carry <b>bending stress</b> (notes Sec 9).<br>The graded leaves make it close to a <b>beam of uniform strength</b>; friction between the leaves also damps vibration.<br><b>Why not the others:</b> (a) is for helical springs; (b) is not the main stress; (c) hoop stress belongs to cylinders.<br><b>Railway use:</b> bearing springs of wagons, older coaches."},
+hi:{q:"रेलवे वैगनों व ट्रकों के निलंबन में प्रयुक्त स्तरित लीफ़ स्प्रिंगें मुख्यतः किस प्रतिबल के अधीन होती हैं?",
+o:["ऐंठन अपरूपण प्रतिबल","प्रत्यक्ष संपीडन प्रतिबल","परिधीय प्रतिबल","बंकन प्रतिबल"],
+e:"<b>लीफ़ स्प्रिंग</b> बीम की तरह कार्य करती – सिरों पर सरल आधारित व केंद्र पर भार, या केंद्रीय क्लैंप से दो कैंटिलीवर। अतः पत्तियाँ <b>बंकन प्रतिबल</b> वहन करतीं (नोट्स Sec 9)।<br>क्रमिक पत्तियाँ इसे <b>एकसमान सामर्थ्य की बीम</b> के निकट बनातीं; पत्तियों के बीच घर्षण कंपन को भी अवमंदित करता।<br><b>अन्य क्यों नहीं:</b> (a) हेलिकल स्प्रिंगों हेतु; (b) मुख्य प्रतिबल नहीं; (c) परिधीय प्रतिबल सिलिंडरों का।<br><b>रेलवे उपयोग:</b> वैगनों, पुराने कोचों के बेयरिंग स्प्रिंग।"}}
+];
+const LIMIT = 20*60;
+let lang = "en";
+let mode = "test";
+let picked = new Array(Q.length).fill(null);
+let showAll = false;
+let submitted = false;
+let autoSub = false;
+let left = LIMIT;
+let tick = null;
+const L = ["a","b","c","d"];
+const $ = id => document.getElementById(id);
+
+function fmt(t){ const m=Math.floor(t/60), s=t%60; return String(m).padStart(2,"0")+":"+String(s).padStart(2,"0"); }
+
+function startTimer(){
+  stopTimer();
+  if(mode!=="test" || submitted) return;
+  tick = setInterval(()=>{
+    left--;
+    if(left<=0){ left=0; autoSub=true; doSubmit(); return; }
+    paintTimer();
+  },1000);
+}
+function stopTimer(){ if(tick){clearInterval(tick); tick=null;} }
+function paintTimer(){
+  const t=$("timer"), u=UI[lang];
+  if(mode!=="test"){ t.classList.add("hidden"); return; }
+  t.classList.remove("hidden");
+  t.textContent = submitted ? u.taken+": "+fmt(LIMIT-left) : u.time+": "+fmt(left);
+  t.classList.toggle("low", !submitted && left<=120);
+}
+
+function isRevealed(i){ return mode==="practice" ? (picked[i]!==null || showAll) : submitted; }
+
+function render(){
+  const u = UI[lang];
+  document.documentElement.lang = lang;
+  $("title").textContent = u.title;
+  $("subtitle").textContent = u.sub;
+  $("rules").textContent = mode==="test" ? u.rules : u.rulesP;
+  $("foot").textContent = u.foot;
+  $("mTest").textContent = u.test; $("mPrac").textContent = u.prac;
+  $("mTest").setAttribute("aria-pressed", mode==="test");
+  $("mPrac").setAttribute("aria-pressed", mode==="practice");
+  $("bSubmit").textContent = u.submit;
+  $("bSubmit").classList.toggle("hidden", !(mode==="test" && !submitted));
+  $("bShow").textContent = showAll ? u.hide : u.show;
+  $("bShow").classList.toggle("hidden", mode!=="practice");
+  $("bReset").textContent = u.reset;
+  $("bEn").setAttribute("aria-pressed", lang==="en");
+  $("bHi").setAttribute("aria-pressed", lang==="hi");
+
+  let html = "";
+  Q.forEach((q,i)=>{
+    if(q.num && i>0 && !Q[i-1].num) html += `<div class="sec">${u.num}</div>`;
+    const d = q[lang], p = picked[i], rev = isRevealed(i);
+    const lvClass = q.lv==="t" ? "lv-t" : q.lv==="h" ? "lv-h" : "";
+    html += `<article class="q" id="q${i}">
+      <div class="qhead"><span class="qno">Q${i+1}.</span><span class="chip">${q.tag[lang]}</span><span class="chip ${lvClass}">${u.lv[q.lv]}</span></div>
+      <div class="qtext">${d.q}</div><div class="opts">`;
+    d.o.forEach((o,j)=>{
+      let cls = "opt";
+      if(rev && j===q.ans) cls += " right";
+      if(rev && p===j && p!==q.ans) cls += " wrong";
+      if(!rev && p===j) cls += " sel";
+      html += `<button class="${cls}" data-q="${i}" data-o="${j}" ${rev?"disabled":""} aria-pressed="${p===j}"><span class="l">(${L[j]})</span><span>${o}</span></button>`;
+    });
+    html += `</div>`;
+    if(rev){
+      let v = "";
+      if(p!==null) v = p===q.ans ? `<div>${u.right}</div>` : `<div class="verdict-bad">${u.yours}</div>`;
+      else if(mode==="test") v = `<div class="verdict-bad">${u.un}</div>`;
+      html += `<div class="ex">${v}<div class="ans">${u.ans}: (${L[q.ans]})</div>${d.e}</div>`;
+    }
+    html += `</article>`;
+  });
+  $("list").innerHTML = html;
+  stats(); paintTimer(); result();
+}
+
+function counts(){
+  let c=0,w=0,a=0;
+  picked.forEach((p,i)=>{ if(p!==null){a++; if(p===Q[i].ans)c++; else w++;} });
+  return {c,w,a,s:(c-w/3).toFixed(2)};
+}
+
+function stats(){
+  const u = UI[lang], k = counts();
+  const hide = mode==="test" && !submitted;
+  $("sAtt").textContent = `${u.att}: ${k.a}/${Q.length}`;
+  $("sC").textContent = `${u.c}: ${k.c}`;
+  $("sW").textContent = `${u.w}: ${k.w}`;
+  $("sS").textContent = `${u.s}: ${k.s}`;
+  ["sC","sW","sS"].forEach(id=>$(id).classList.toggle("hidden", hide));
+}
+
+function result(){
+  const box = $("result");
+  if(!(mode==="test" && submitted)){ box.innerHTML=""; return; }
+  const u = UI[lang], k = counts();
+  const acc = k.a ? Math.round(k.c*100/k.a) : 0;
+  box.innerHTML = `<section class="result" aria-live="polite">
+    <h2>${u.res}: ${k.s} / ${Q.length}</h2>
+    <div class="rgrid">
+      <div>${u.c}<b>${k.c}</b></div><div>${u.w}<b>${k.w}</b></div>
+      <div>${u.un}<b>${Q.length-k.a}</b></div><div>${u.acc}<b>${acc}%</b></div>
+      <div>${u.taken}<b>${fmt(LIMIT-left)}</b></div>
+    </div>
+    <p>${autoSub ? u.auto+" " : ""}${u.resNote}</p></section>`;
+}
+
+function doSubmit(){
+  submitted = true; stopTimer(); render();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function resetAll(){
+  picked = new Array(Q.length).fill(null);
+  showAll=false; submitted=false; autoSub=false; left=LIMIT;
+  render(); startTimer(); window.scrollTo({top:0});
+}
+
+$("list").addEventListener("click", e=>{
+  const b = e.target.closest(".opt");
+  if(!b || b.disabled) return;
+  const i = +b.dataset.q, j = +b.dataset.o;
+  if(mode==="test"){ picked[i] = picked[i]===j ? null : j; }
+  else { if(picked[i]!==null) return; picked[i] = j; }
+  render();
+  const btn = document.querySelector(`#q${i} .opt[data-o="${j}"]`) || document.querySelector(`#q${i} .opt`);
+  if(btn) btn.focus({preventScroll:true});
+});
+$("bEn").onclick = ()=>{ lang="en"; render(); };
+$("bHi").onclick = ()=>{ lang="hi"; render(); };
+function setMode(m){
+  if(m===mode) return;
+  const dirty = picked.some(p=>p!==null) || submitted;
+  if(dirty && !confirm(UI[lang].cMode)) return;
+  mode = m; resetAll();
+}
+$("mTest").onclick = ()=>setMode("test");
+$("mPrac").onclick = ()=>setMode("practice");
+$("bSubmit").onclick = ()=>{ if(confirm(UI[lang].cSub)) doSubmit(); };
+$("bShow").onclick = ()=>{ showAll=!showAll; render(); };
+$("bReset").onclick = resetAll;
+
+function paintStart(){
+  const u=UI[lang];
+  $("stTitle").textContent=u.title;
+  $("stSub").textContent=u.stSub;
+  $("stTest").innerHTML=u.stT+"<small>"+u.stTs+"</small>";
+  $("stPrac").innerHTML=u.stP+"<small>"+u.stPs+"</small>";
+  $("stEn").setAttribute("aria-pressed",lang==="en");
+  $("stHi").setAttribute("aria-pressed",lang==="hi");
+}
+function begin(m){ mode=m; $("start").classList.add("hidden"); resetAll(); }
+$("stTest").onclick=()=>begin("test");
+$("stPrac").onclick=()=>begin("practice");
+$("stEn").onclick=()=>{ lang="en"; render(); paintStart(); };
+$("stHi").onclick=()=>{ lang="hi"; render(); paintStart(); };
+$("bEn").addEventListener("click",paintStart);
+$("bHi").addEventListener("click",paintStart);
+render(); paintStart(); $("stTest").focus();
+</script>
+</body>
+</html>
